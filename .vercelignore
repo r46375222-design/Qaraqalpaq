@@ -1,0 +1,4 @@
+# Not part of the site: SQL that Musa runs in the Supabase SQL Editor (Part 3).
+# Vercel serves the repo root ("Output Directory = ."), so without this line
+# /supabase/*.sql would be downloadable.
+supabase/

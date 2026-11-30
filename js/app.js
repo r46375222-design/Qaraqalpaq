@@ -145,6 +145,9 @@
     // the streak badge in the header (v136)
     'streak.days.one': '{n} day in a row', 'streak.days.many': '{n} days in a row',
     'streak.zero': 'No streak yet',
+    // real numbers in the home social proof, shown only above 50 learners (v137)
+    'proof.real': '{n} {people} have practised Karakalpak here · came back on another day: {r}',
+    'proof.people.one': 'learner', 'proof.people.many': 'learners',
     'streak.how': 'Every day: a word, a quiz or Sózle',
     'streak.todayDone': 'Today is done',
     'streak.todayNot': 'Not yet today',
@@ -376,6 +379,8 @@
     'pw.quizBest': 'Рекорд квиза',
     'streak.days.one': '{n} день подряд', 'streak.days.few': '{n} дня подряд', 'streak.days.many': '{n} дней подряд',
     'streak.zero': 'Стрика пока нет',
+    'proof.real': 'Здесь уже учили каракалпакский {n} {people} · вернулись в другой день: {r}',
+    'proof.people.one': 'человек', 'proof.people.few': 'человека', 'proof.people.many': 'человек',
     'streak.how': 'Каждый день: слово, квиз или Sózle',
     'streak.todayDone': 'Сегодня уже засчитано',
     'streak.todayNot': 'Сегодня ещё нет',
@@ -803,7 +808,7 @@
 
   function setLearned(id, learned) {
     if (learned) {
-      if (!PROGRESS.learned[id]) PROGRESS.learned[id] = { at: Date.now() };
+      if (!PROGRESS.learned[id]) { PROGRESS.learned[id] = { at: Date.now() }; usageAdd('learned'); }
       recordPractice();
     } else {
       delete PROGRESS.learned[id];
@@ -820,8 +825,10 @@
       PROGRESS.quizCorrect[id] = (PROGRESS.quizCorrect[id] || 0) + 1;
       if (PROGRESS.quizCorrect[id] >= 3 && !PROGRESS.learned[id]) {
         PROGRESS.learned[id] = { at: Date.now() };
+        usageAdd('learned');
       }
     }
+    usageAdd('quiz');
     recordPractice();
   }
 
@@ -2377,6 +2384,7 @@
     sozle.done = true;
     sozle.win = win;
     sozle.doneAt = Date.now(); // the feedback card waits a moment after this (see initFeedbackWidget)
+    usageAdd('sozle');   // daily and practice games alike (usage stats, v137)
     if (sozle.mode === 'daily') {
       const s = loadSozleStats();
       s.current = null; // no longer in progress
@@ -3437,6 +3445,122 @@
       }
     }
   }
+
+  // ===== USAGE STATS (v137, Part 3a) =====
+  // Anonymous retention numbers in our own Supabase table (supabase/01_stats.sql): one row
+  // per device per local day + counters (page views, quiz answers, Sózle games, learned
+  // words). The device id is a random UUID in localStorage (qaraqalpaq_device) — not tied to
+  // a person. Nothing about the visitor is sent: no IP or user agent is stored by our
+  // function, no e-mail, no words they typed.
+  // Plain fetch to the RPC endpoint — the supabase-js library is NEVER loaded for this
+  // (guests on slow phones download nothing extra).
+  // Sent ONLY from the live host (QQ_CONFIG.statsHost), never from localhost or a Vercel
+  // preview, and not at all when the browser asks not to be tracked (GPC / Do Not Track).
+  // Counters wait in localStorage (qaraqalpaq_usage) and go out in one batch: 4 s after the
+  // last change, when the tab is hidden, and on the next load if a send failed.
+  const QQ = window.QQ_CONFIG || {};
+  const USAGE_KEY = 'qaraqalpaq_usage';
+  const DEVICE_KEY = 'qaraqalpaq_device';
+  const USAGE_PAGE = document.querySelector('.nf-main') ? '404'
+    : ((location.pathname.split('/').pop() || 'index.html').replace('.html', '') || 'index');
+  const USAGE_ON = (() => {
+    if (!QQ.supabaseUrl || !QQ.supabaseKey || location.hostname !== QQ.statsHost) return false;
+    if (navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || window.doNotTrack === '1') return false;
+    try { localStorage.setItem(USAGE_KEY + '_t', '1'); localStorage.removeItem(USAGE_KEY + '_t'); } catch (e) { return false; }
+    return true;
+  })();
+  function deviceId() {
+    let id = localStorage.getItem(DEVICE_KEY);
+    if (!/^[0-9a-f-]{36}$/i.test(id || '')) {
+      id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+        : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+          const r = (crypto.getRandomValues(new Uint8Array(1))[0] & 15);
+          return (c === 'x' ? r : (r & 3) | 8).toString(16);
+        });
+      localStorage.setItem(DEVICE_KEY, id);
+    }
+    return id;
+  }
+  const usageLoad = () => { try { return JSON.parse(localStorage.getItem(USAGE_KEY)) || {}; } catch (e) { return {}; } };
+  const usageSave = p => { try { localStorage.setItem(USAGE_KEY, JSON.stringify(p)); } catch (e) {} };
+  let usageTimer = 0;
+  // kind: 'view' | 'quiz' | 'sozle' | 'learned'
+  function usageAdd(kind) {
+    if (!USAGE_ON) return;
+    const p = usageLoad();
+    const day = todayStr();
+    const e = p[day] || (p[day] = { page: USAGE_PAGE, view: 0, quiz: 0, sozle: 0, learned: 0 });
+    e[kind] = (e[kind] || 0) + 1;
+    usageSave(p);
+    clearTimeout(usageTimer);
+    usageTimer = setTimeout(() => usageFlush(false), 4000);
+  }
+  function usageFlush(leaving) {
+    if (!USAGE_ON) return;
+    clearTimeout(usageTimer);
+    const p = usageLoad();
+    const days = Object.keys(p);
+    if (!days.length) return;
+    usageSave({});   // taken out now; a failed send puts its day back
+    const oldest = yesterdayStr();
+    days.forEach(day => {
+      if (day < oldest) return;   // the server would refuse it anyway
+      const e = p[day];
+      fetch(QQ.supabaseUrl + '/rest/v1/rpc/log_day', {
+        method: 'POST',
+        keepalive: !!leaving,
+        headers: { apikey: QQ.supabaseKey, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          p_device_id: deviceId(), p_day: day, p_page: e.page, p_kind: e.view ? 'view' : 'batch',
+          p_quiz: e.quiz || 0, p_sozle: e.sozle || 0, p_learned: e.learned || 0,
+        }),
+      }).then(r => { if (!r.ok) throw new Error(r.status); }).catch(() => {
+        const q = usageLoad();
+        const back = q[day] || (q[day] = { page: e.page, view: 0, quiz: 0, sozle: 0, learned: 0 });
+        ['view', 'quiz', 'sozle', 'learned'].forEach(k => { back[k] = (back[k] || 0) + (e[k] || 0); });
+        usageSave(q);
+      });
+    });
+  }
+  if (USAGE_ON) {
+    usageAdd('view');
+    document.addEventListener('visibilitychange', () => { if (document.hidden) usageFlush(true); });
+    window.addEventListener('pagehide', () => usageFlush(true));
+  }
+
+  // The home page's social proof shows REAL numbers once more than 50 devices have
+  // practised (public_stats(), aggregates only). Until then "Just launched…" stays.
+  // Read on any host (it changes nothing), cached for 6 hours.
+  const PUBSTATS_KEY = 'qaraqalpaq_pubstats';
+  const PROOF_MIN = 50;
+  function initRealProof() {
+    const cap = $('.avatar-caption');
+    if (!cap || !QQ.supabaseUrl) return;
+    let stats = null;
+    const draw = () => {
+      if (!stats || !(stats.learners > PROOF_MIN)) return;
+      cap.removeAttribute('data-i18n-html');
+      cap.innerHTML = tHtml('proof.real', {
+        n: `<strong>${fmtNum(stats.learners)}</strong>`,
+        people: escapeHtml(plural(stats.learners, 'proof.people')),
+        r: `<strong>${fmtNum(stats.returning)}</strong>`,
+      });
+    };
+    try {
+      const c = JSON.parse(localStorage.getItem(PUBSTATS_KEY));
+      if (c && Date.now() - c.t < 6 * 3600e3) { stats = c.data; draw(); LANG_REDRAW.push(draw); return; }
+    } catch (e) {}
+    fetch(QQ.supabaseUrl + '/rest/v1/rpc/public_stats', {
+      method: 'POST', headers: { apikey: QQ.supabaseKey, 'Content-Type': 'application/json' }, body: '{}',
+    }).then(r => (r.ok ? r.json() : null)).then(data => {
+      if (!data || typeof data.learners !== 'number') return;
+      stats = data;
+      try { localStorage.setItem(PUBSTATS_KEY, JSON.stringify({ t: Date.now(), data })); } catch (e) {}
+      draw();
+      LANG_REDRAW.push(draw);
+    }).catch(() => {});
+  }
+  initRealProof();
 
   // ===== STREAK BADGE (v136) =====
   // A flame + the day streak in the top right corner of every page (#streakBadge in the
