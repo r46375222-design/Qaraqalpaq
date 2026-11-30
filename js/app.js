@@ -4005,7 +4005,10 @@
     LANG_REDRAW.push(renderAuthBtn);
     b.addEventListener('click', () => (ACCOUNT.user || (hasStoredSession() && readJSON(PROFILE_CACHE, null)) ? toggleProfilePop() : openAuth('in')));
     document.addEventListener('click', e => {
-      if (profilePop && !profilePop.hidden && !profilePop.contains(e.target) && !b.contains(e.target)) toggleProfilePop(false);
+      // composedPath, not contains(): the menu redraws itself on "Delete account", so the
+      // pressed button is already detached when this runs — it must not count as "outside"
+      const path = e.composedPath ? e.composedPath() : [e.target];
+      if (profilePop && !profilePop.hidden && !path.includes(profilePop) && !path.includes(b)) toggleProfilePop(false);
       const hint = e.target.closest && e.target.closest('[data-open-auth]');
       if (hint) { e.preventDefault(); openAuth(hint.dataset.openAuth || 'in'); }
     });
