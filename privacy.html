@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07090d">
+<title>Privacy — Qaraqalpaq Tili</title>
+<meta name="description" content="What Qaraqalpaq Tili stores, what it does not, and how to delete your account.">
+<link rel="icon" type="image/png" sizes="32x32" href="/public/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/public/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css?v=137">
+<script>/* the interface language, before the first paint */try{if(localStorage.getItem('qaraqalpaq_lang')==='ru')document.documentElement.lang='ru'}catch(e){}</script>
+<!-- Vercel Web Analytics: visitors, pages, where people come from. Loads only on the real site, never on localhost or preview links -->
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};if(location.hostname==='qaraqalpaq.vercel.app')(function(){var s=document.createElement('script');s.defer=true;s.src='/_vercel/insights/script.js';document.head.appendChild(s)})();</script>
+</head>
+<body class="page-privacy">
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="/index.html" class="brand">
+      <img src="/public/assets/logo.png" alt="Qaraqalpaq Tili logo" data-i18n-attr="alt:a11y.logo" class="brand-mark">
+      <span class="brand-name">QARAQALPAQ <strong>TILI</strong></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="/index.html" class="nav-link" data-page="index" data-i18n="nav.home">Home</a>
+      <a href="/dictionary.html" class="nav-link" data-page="dictionary" data-i18n="nav.dictionary">Dictionary</a>
+      <a href="/flashcards.html" class="nav-link" data-page="flashcards" data-i18n="nav.flashcards">Flashcards</a>
+      <a href="/quiz.html" class="nav-link" data-page="quiz" data-i18n="nav.quiz">Quiz</a>
+      <a href="/game.html" class="nav-link" data-page="game">Sózle</a>
+      <button type="button" class="ui-lang" id="uiLang" aria-label="Switch to Russian"><span class="ui-lang-thumb" aria-hidden="true"></span><span class="ui-lang-opt ui-lang-en" lang="en">EN</span><span class="ui-lang-opt ui-lang-ru" lang="ru">RU</span></button>
+    </nav>
+    <button type="button" class="streak-badge" id="streakBadge" aria-label="Day streak"></button>
+    <button type="button" class="auth-btn" id="authBtn" aria-haspopup="dialog"></button>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu" data-i18n-attr="aria-label:a11y.menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- Privacy (v137, Part 3b). Paths start with "/" like on the 404 page. All texts are keys
+       priv.* in STRINGS_EN / STRINGS_RU — keep them TRUE when the site changes what it stores. -->
+  <section class="container container-narrow priv">
+    <h1 data-i18n="priv.title">Privacy</h1>
+    <p class="priv-lead" data-i18n="priv.lead">Qaraqalpaq Tili is a free, non-commercial project. Here is exactly what it keeps — and what it doesn't.</p>
+    <h2 data-i18n="priv.storeH">What is stored</h2>
+    <ul class="priv-list" data-i18n-html="priv.store"><li><strong>Your e-mail and password</strong> — only if you create an account. The password is kept by Supabase, our database host, as a one-way hash: nobody can read it.</li><li><strong>Your name on the leaderboard</strong> — the one you choose. A real name is not needed.</li><li><strong>Your progress</strong> — learned words, quiz results, rating, streak and Sózle stats, so they follow you to other devices. Without an account they stay only in this browser.</li><li><strong>Anonymous visit counters</strong> — a random device number and, for each day, how many pages, quiz answers, Sózle games and learned words. This shows how many people come back. If you are signed in, the day is linked to your account.</li><li><strong>Words the translator could not find</strong> — saved without anything about you, so we know which words to add.</li><li><strong>What you send in the feedback and “missing word” forms</strong> — it goes to Google Forms.</li></ul>
+    <h2 data-i18n="priv.notH">What is not stored</h2>
+    <p data-i18n="priv.not">Our database keeps no IP addresses, no browser details, no location and no contacts. There are no ads and no advertising cookies, and no data is sold or shared. Our hosts (Vercel and Supabase) see IP addresses in short-lived technical logs, as every website host does. If your browser sends “Do Not Track” or Global Privacy Control, no visit counters are sent at all.</p>
+    <h2 data-i18n="priv.deleteH">How to delete your account</h2>
+    <p data-i18n-html="priv.delete">Sign in, press your avatar in the top right corner → <strong>Delete account</strong> → <strong>Yes, delete</strong>. The account, your name, your saved progress and your rating are deleted at once and for good. The anonymous day counters stay, but no longer point to you. Progress saved in this browser stays until you clear the site's data.</p>
+    <h2 data-i18n="priv.contactH">Questions</h2>
+    <p><span data-i18n="priv.contact">Write to</span> <a href="https://t.me/MusXD" target="_blank" rel="noopener">@MusXD</a></p>
+    <p class="priv-date" data-i18n="priv.updated">Last updated: 30 November 2026</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="/public/assets/logo.png" alt="Qaraqalpaq Tili logo" data-i18n-attr="alt:a11y.logo" class="brand-mark small">
+      <span>QARAQALPAQ TILI</span>
+    </div>
+    <p data-i18n="footer.tagline">Keeping the Karakalpak language alive, one word at a time.</p>
+    <p class="footer-contact"><span data-i18n="footer.questions">Questions?</span> <a href="https://t.me/MusXD" target="_blank" rel="noopener">@MusXD</a><span class="footer-sep" aria-hidden="true">·</span><a href="/privacy.html" data-i18n="footer.privacy">Privacy</a></p>
+  </div>
+</footer>
+
+<script src="/js/config.js?v=137"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

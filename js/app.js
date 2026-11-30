@@ -148,6 +148,39 @@
     // real numbers in the home social proof, shown only above 50 learners (v137)
     'proof.real': '{n} {people} have practised Karakalpak here · came back on another day: {r}',
     'proof.people.one': 'learner', 'proof.people.many': 'learners',
+    // accounts (v137, Part 3b)
+    'auth.signIn': 'Sign in', 'auth.create': 'Create an account',
+    'auth.tabSignIn': 'Sign in', 'auth.tabCreate': 'Create account',
+    'auth.why': 'Keep your progress, streak and rating on every device.',
+    'auth.optional': 'The whole site works without an account.',
+    'auth.username': 'Name on the leaderboard', 'auth.usernameHint': '3–20 letters, digits or _ · no real name needed',
+    'auth.email': 'E-mail', 'auth.password': 'Password', 'auth.passwordHint': 'At least 8 characters',
+    'auth.submitIn': 'Sign in', 'auth.submitCreate': 'Create account', 'auth.close': 'Close', 'auth.busy': 'One moment…',
+    'auth.checkMail': 'Almost done: open the link in the e-mail we sent to {email}.',
+    'auth.err.invalid': 'Wrong e-mail or password.', 'auth.err.exists': 'There is already an account with this e-mail — sign in instead.',
+    'auth.err.taken': 'This name is taken — try another one.', 'auth.err.nameFormat': 'The name needs 3–20 letters, digits or _.',
+    'auth.err.email': 'Check the e-mail address.', 'auth.err.password': 'The password needs at least 8 characters.',
+    'auth.err.rate': 'Too many tries. Wait a minute and try again.', 'auth.err.network': 'No connection. Try again.',
+    'auth.err.generic': 'Something went wrong. Try again.',
+    'a11y.profile': 'Your profile: {name}',
+    'profile.rating': 'Rating', 'profile.provisional': 'Provisional: settles after 20 rated answers',
+    'profile.signOut': 'Sign out', 'profile.delete': 'Delete account',
+    'profile.deleteConfirm': 'Delete the account and all its data? This cannot be undone.',
+    'profile.deleteYes': 'Yes, delete', 'profile.cancel': 'Cancel',
+    'streak.signHint': 'Sign in so your streak isn’t lost on another device',
+    'footer.privacy': 'Privacy',
+    // the privacy page (v137)
+    'priv.title': 'Privacy',
+    'priv.lead': 'Qaraqalpaq Tili is a free, non-commercial project. Here is exactly what it keeps — and what it doesn\'t.',
+    'priv.storeH': 'What is stored',
+    'priv.store': '<li><strong>Your e-mail and password</strong> — only if you create an account. The password is kept by Supabase, our database host, as a one-way hash: nobody can read it.</li><li><strong>Your name on the leaderboard</strong> — the one you choose. A real name is not needed.</li><li><strong>Your progress</strong> — learned words, quiz results, rating, streak and Sózle stats, so they follow you to other devices. Without an account they stay only in this browser.</li><li><strong>Anonymous visit counters</strong> — a random device number and, for each day, how many pages, quiz answers, Sózle games and learned words. This shows how many people come back. If you are signed in, the day is linked to your account.</li><li><strong>Words the translator could not find</strong> — saved without anything about you, so we know which words to add.</li><li><strong>What you send in the feedback and “missing word” forms</strong> — it goes to Google Forms.</li>',
+    'priv.notH': 'What is not stored',
+    'priv.not': 'Our database keeps no IP addresses, no browser details, no location and no contacts. There are no ads and no advertising cookies, and no data is sold or shared. Our hosts (Vercel and Supabase) see IP addresses in short-lived technical logs, as every website host does. If your browser sends “Do Not Track” or Global Privacy Control, no visit counters are sent at all.',
+    'priv.deleteH': 'How to delete your account',
+    'priv.delete': 'Sign in, press your avatar in the top right corner → <strong>Delete account</strong> → <strong>Yes, delete</strong>. The account, your name, your saved progress and your rating are deleted at once and for good. The anonymous day counters stay, but no longer point to you. Progress saved in this browser stays until you clear the site\'s data.',
+    'priv.contactH': 'Questions',
+    'priv.contact': 'Write to',
+    'priv.updated': 'Last updated: 30 November 2026',
     'streak.how': 'Every day: a word, a quiz or Sózle',
     'streak.todayDone': 'Today is done',
     'streak.todayNot': 'Not yet today',
@@ -381,6 +414,37 @@
     'streak.zero': 'Стрика пока нет',
     'proof.real': 'Здесь уже учили каракалпакский {n} {people} · вернулись в другой день: {r}',
     'proof.people.one': 'человек', 'proof.people.few': 'человека', 'proof.people.many': 'человек',
+    'auth.signIn': 'Войти', 'auth.create': 'Создать аккаунт',
+    'auth.tabSignIn': 'Вход', 'auth.tabCreate': 'Новый аккаунт',
+    'auth.why': 'Прогресс, стрик и рейтинг — на любом устройстве.',
+    'auth.optional': 'Весь сайт работает и без аккаунта.',
+    'auth.username': 'Имя в таблице лидеров', 'auth.usernameHint': '3–20 букв, цифр или _ · настоящее имя не нужно',
+    'auth.email': 'E-mail', 'auth.password': 'Пароль', 'auth.passwordHint': 'Минимум 8 символов',
+    'auth.submitIn': 'Войти', 'auth.submitCreate': 'Создать аккаунт', 'auth.close': 'Закрыть', 'auth.busy': 'Секунду…',
+    'auth.checkMail': 'Почти готово: открой ссылку из письма на {email}.',
+    'auth.err.invalid': 'Неверный e-mail или пароль.', 'auth.err.exists': 'Аккаунт с этим e-mail уже есть — просто войди.',
+    'auth.err.taken': 'Это имя уже занято — попробуй другое.', 'auth.err.nameFormat': 'В имени нужно 3–20 букв, цифр или _.',
+    'auth.err.email': 'Проверь адрес e-mail.', 'auth.err.password': 'В пароле нужно минимум 8 символов.',
+    'auth.err.rate': 'Слишком много попыток. Подожди минуту и попробуй снова.', 'auth.err.network': 'Нет связи. Попробуй ещё раз.',
+    'auth.err.generic': 'Что-то пошло не так. Попробуй ещё раз.',
+    'a11y.profile': 'Твой профиль: {name}',
+    'profile.rating': 'Рейтинг', 'profile.provisional': 'Временный: уточнится после 20 ответов на рейтинг',
+    'profile.signOut': 'Выйти', 'profile.delete': 'Удалить аккаунт',
+    'profile.deleteConfirm': 'Удалить аккаунт и все его данные? Это нельзя отменить.',
+    'profile.deleteYes': 'Да, удалить', 'profile.cancel': 'Отмена',
+    'streak.signHint': 'Войди, чтобы стрик не потерялся на другом устройстве',
+    'footer.privacy': 'Приватность',
+    'priv.title': 'Приватность',
+    'priv.lead': 'Qaraqalpaq Tili — бесплатный некоммерческий проект. Вот что именно он хранит, а что нет.',
+    'priv.storeH': 'Что хранится',
+    'priv.store': '<li><strong>Твой e-mail и пароль</strong> — только если ты создаёшь аккаунт. Пароль хранит Supabase (наша база данных) в виде необратимого хэша: прочитать его не может никто.</li><li><strong>Имя в таблице лидеров</strong> — то, которое ты выберешь. Настоящее имя не нужно.</li><li><strong>Твой прогресс</strong> — выученные слова, результаты квиза, рейтинг, стрик и статистика Sózle, чтобы они были с тобой на любом устройстве. Без аккаунта всё это остаётся только в этом браузере.</li><li><strong>Анонимные счётчики посещений</strong> — случайный номер устройства и за каждый день: сколько страниц, ответов в квизе, игр Sózle и выученных слов. Так видно, сколько людей возвращается. Если ты в аккаунте, день привязывается к нему.</li><li><strong>Слова, которые не нашёл переводчик</strong> — сохраняются без каких-либо данных о тебе, чтобы мы знали, что добавить.</li><li><strong>То, что ты отправляешь в формах отзыва и «нет слова»</strong> — уходит в Google Forms.</li>',
+    'priv.notH': 'Что не хранится',
+    'priv.not': 'Наша база не хранит IP-адреса, данные о браузере, местоположение и контакты. Здесь нет рекламы и рекламных cookie, данные никому не продаются и не передаются. Хостинги (Vercel и Supabase) видят IP-адреса в коротких технических журналах — как у любого сайта. Если браузер отправляет «Do Not Track» или Global Privacy Control, счётчики посещений не отправляются вовсе.',
+    'priv.deleteH': 'Как удалить аккаунт',
+    'priv.delete': 'Войди, нажми на аватар справа вверху → <strong>Удалить аккаунт</strong> → <strong>Да, удалить</strong>. Аккаунт, имя, сохранённый прогресс и рейтинг удаляются сразу и навсегда. Анонимные дневные счётчики остаются, но больше не указывают на тебя. Прогресс в этом браузере остаётся, пока ты не очистишь данные сайта.',
+    'priv.contactH': 'Вопросы',
+    'priv.contact': 'Пиши',
+    'priv.updated': 'Обновлено: 30 ноября 2026',
     'streak.how': 'Каждый день: слово, квиз или Sózle',
     'streak.todayDone': 'Сегодня уже засчитано',
     'streak.todayNot': 'Сегодня ещё нет',
@@ -762,6 +826,7 @@
 
   function saveProgress() {
     try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(PROGRESS)); } catch (e) {}
+    try { cloudTouch(); } catch (e) {}   // + the account's cloud copy (v137); not ready yet during start-up (migrateIds)
   }
 
   // Days are LOCAL calendar days (same as Sózle). toISOString() is UTC: it moved
@@ -2243,7 +2308,8 @@
     try { return Object.assign(sozleDefaultStats(), JSON.parse(localStorage.getItem(SOZLE_KEY) || '{}')); }
     catch (e) { return sozleDefaultStats(); }
   }
-  function saveSozleStats(s) { try { localStorage.setItem(SOZLE_KEY, JSON.stringify(s)); } catch (e) {} }
+  function saveSozleStatsRaw(s) { try { localStorage.setItem(SOZLE_KEY, JSON.stringify(s)); } catch (e) {} }
+  function saveSozleStats(s) { saveSozleStatsRaw(s); try { cloudTouch(); } catch (e) {} }   // + the account's cloud copy (v137)
 
   // Classic Wordle evaluation: two passes so repeated letters colour correctly
   function sozleEval(guess, answer) {
@@ -2542,7 +2608,7 @@
     document.addEventListener('keydown', e => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.target && /^(input|textarea|select)$/i.test(e.target.tagName)) return; // don't steal typing from forms
-      if (e.target && e.target.closest && e.target.closest('#navHelp, #tourCard, #tourAsk, #footerGuide, #uiLang, #streakBadge, #streakPop')) return; // the guide, the EN / RU switch or the streak, not the game
+      if (e.target && e.target.closest && e.target.closest('#navHelp, #tourCard, #tourAsk, #footerGuide, #uiLang, #streakBadge, #streakPop, #authBtn, #authModal, #profilePop')) return; // the guide, the EN / RU switch, the streak or the account, not the game
       if (e.key === 'Enter') {
         // Enter always submits the guess — it never "presses" a focused on-screen key
         if (e.target && e.target.closest && e.target.closest('.sozle-key')) e.preventDefault();
@@ -2866,7 +2932,7 @@
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const tag = (e.target && e.target.tagName) || '';
       if (/^(input|textarea|select)$/i.test(tag)) return; // the category dropdown uses the arrows itself
-      if (e.target.closest && e.target.closest('#uiLang, #streakBadge, #streakPop')) return; // ← → on the EN / RU switch pick a language; Enter on the streak opens it
+      if (e.target.closest && e.target.closest('#uiLang, #streakBadge, #streakPop, #authBtn, #authModal, #profilePop')) return; // ← → on the EN / RU switch pick a language; Enter on the streak / account opens it
       if (e.key === 'ArrowRight') stepFlashcard(1);
       else if (e.key === 'ArrowLeft') stepFlashcard(-1);
       else if ((e.key === ' ' || e.key === 'Enter') && !/^(button|a)$/i.test(tag)) {
@@ -3509,7 +3575,9 @@
       fetch(QQ.supabaseUrl + '/rest/v1/rpc/log_day', {
         method: 'POST',
         keepalive: !!leaving,
-        headers: { apikey: QQ.supabaseKey, 'Content-Type': 'application/json' },
+        // signed in (Part 3b): the row is linked to the account
+        headers: Object.assign({ apikey: QQ.supabaseKey, 'Content-Type': 'application/json' },
+          storedAccessToken() ? { Authorization: 'Bearer ' + storedAccessToken() } : {}),
         body: JSON.stringify({
           p_device_id: deviceId(), p_day: day, p_page: e.page, p_kind: e.view ? 'view' : 'batch',
           p_quiz: e.quiz || 0, p_sozle: e.sozle || 0, p_learned: e.learned || 0,
@@ -3561,6 +3629,401 @@
     }).catch(() => {});
   }
   initRealProof();
+
+  // ===== ACCOUNTS (v137, Part 3b) =====
+  // The whole site works without an account. "Sign in" (#authBtn, top right) opens the
+  // sign-in / create-account window ONLY when pressed — nothing ever pops up by itself.
+  // supabase-js is loaded lazily (exact version + SRI) and ONLY when: a session is already
+  // stored, the person pressed "Sign in", or a page needs it (the leaderboard, Part 4).
+  // Server side: supabase/02_accounts.sql (profiles, progress, RLS, RPCs).
+  // PROGRESS SYNC: the cloud copy is the main one, localStorage stays a cache.
+  //   - first sign-in on a device: local and cloud are MERGED (learned words united, the
+  //     bigger streak with its date, Sózle stats by maximum) and saved to both;
+  //   - every local change marks the copy dirty and is pushed 5 s later;
+  //   - on a later load: a dirty local copy (changes made offline) is merged and pushed,
+  //     otherwise the cloud copy replaces the local one (so un-marking a word sticks).
+  const SB_LIB = {
+    src: 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js',
+    integrity: 'sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV',
+  };
+  const SB_STORE = QQ.supabaseUrl ? 'sb-' + new URL(QQ.supabaseUrl).hostname.split('.')[0] + '-auth-token' : '';
+  const PROFILE_CACHE = 'qaraqalpaq_profile';   // {username, rating, rated_count} — draws the avatar before the library arrives
+  const SYNC_KEY = 'qaraqalpaq_sync';           // {uid, dirty, at}
+  const USERNAME_RE = /^[A-Za-zÁáǴǵÍıŃńÓóÚúА-Яа-яЁё0-9_]{3,20}$/;
+  const hasStoredSession = () => { try { return !!localStorage.getItem(SB_STORE); } catch (e) { return false; } };
+  // the stored access token, for plain fetches (usage stats) — only while it is valid
+  function storedAccessToken() {
+    try {
+      const s = JSON.parse(localStorage.getItem(SB_STORE));
+      return s && s.access_token && s.expires_at * 1000 > Date.now() + 30e3 ? s.access_token : null;
+    } catch (e) { return null; }
+  }
+  let sbClient = null, sbLoading = null;
+  function loadSupabase() {
+    if (sbClient) return Promise.resolve(sbClient);
+    if (sbLoading) return sbLoading;
+    sbLoading = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = SB_LIB.src; s.integrity = SB_LIB.integrity; s.crossOrigin = 'anonymous'; s.async = true;
+      s.onload = () => {
+        try {
+          sbClient = window.supabase.createClient(QQ.supabaseUrl, QQ.supabaseKey, {
+            auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: SB_STORE },
+          });
+          resolve(sbClient);
+        } catch (e) { reject(e); }
+      };
+      s.onerror = () => { sbLoading = null; s.remove(); reject(new Error('network')); };
+      document.head.appendChild(s);
+    });
+    return sbLoading;
+  }
+
+  const ACCOUNT = { user: null, profile: null };
+  const readJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
+  const writeJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+  // ---- merging two copies of the progress ----
+  function effStreak(p) {
+    const last = p && p.lastPracticeDate;
+    return last && last >= yesterdayStr() ? (p.streak || 0) : 0;
+  }
+  function mergeProgress(a, b) {
+    a = Object.assign(defaultProgress(), a || {}); b = Object.assign(defaultProgress(), b || {});
+    const out = defaultProgress();
+    out.learned = Object.assign({}, b.learned);
+    for (const [id, e] of Object.entries(a.learned || {})) {
+      const o = out.learned[id];
+      out.learned[id] = o && o.at && e && e.at ? { at: Math.min(o.at, e.at) } : (o || e);
+    }
+    out.quizCorrect = Object.assign({}, b.quizCorrect);
+    for (const [id, n] of Object.entries(a.quizCorrect || {})) out.quizCorrect[id] = Math.max(out.quizCorrect[id] || 0, n || 0);
+    const ra = a.quizBestRound, rb = b.quizBestRound;
+    out.quizBestRound = !ra ? rb : !rb ? ra : (ra.score >= rb.score ? ra : rb);
+    // the bigger streak, together with its date (a streak that already ended counts as 0)
+    const ea = effStreak(a), eb = effStreak(b);
+    const win = ea > eb || (ea === eb && (a.lastPracticeDate || '') >= (b.lastPracticeDate || '')) ? a : b;
+    out.streak = win.streak || 0; out.lastPracticeDate = win.lastPracticeDate || null;
+    out.practiceDays = Array.from(new Set([...(a.practiceDays || []), ...(b.practiceDays || [])])).sort().slice(-PRACTICE_DAYS_MAX);
+    return out;
+  }
+  function mergeSozle(a, b) {
+    a = Object.assign(sozleDefaultStats(), a || {}); b = Object.assign(sozleDefaultStats(), b || {});
+    const out = Object.assign({}, a);
+    ['played', 'won', 'maxStreak', 'lastPlayedNum'].forEach(k => { out[k] = Math.max(a[k] || 0, b[k] || 0); });
+    out.dist = (a.dist || []).map((n, i) => Math.max(n || 0, (b.dist || [])[i] || 0));
+    const w = (a.lastWonNum || 0) >= (b.lastWonNum || 0) ? a : b;   // the current streak belongs to its last win
+    out.lastWonNum = w.lastWonNum; out.streak = w.streak;
+    out.lastGame = (a.lastPlayedNum || 0) >= (b.lastPlayedNum || 0) ? a.lastGame : b.lastGame;
+    out.current = a.current;   // a game in progress stays on this device
+    return out;
+  }
+  const localBundle = () => ({ progress: PROGRESS, sozle: loadSozleStats() });
+  function applyBundle(d) {
+    const p = Object.assign(defaultProgress(), d.progress || {});
+    Object.keys(PROGRESS).forEach(k => delete PROGRESS[k]);
+    Object.assign(PROGRESS, p);
+    try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(PROGRESS)); } catch (e) {}
+    if (d.sozle) { const cur = loadSozleStats().current; saveSozleStatsRaw(Object.assign(sozleDefaultStats(), d.sozle, { current: cur })); }
+    // redraw whatever shows progress (the same list a language switch uses)
+    renderStreakBadge();
+    LANG_REDRAW.forEach(fn => { try { fn(); } catch (e) {} });
+    if ($('#progressWidget')) renderProgressWidget();
+    if ($('#progressBarWrap')) renderProgressBar();
+  }
+
+  // ---- sync ----
+  let syncTimer = 0, syncBusy = false;
+  function cloudTouch() {   // called by saveProgress / saveSozleStats
+    if (!ACCOUNT.user) {
+      if (!hasStoredSession()) return;
+      const st = readJSON(SYNC_KEY, {}); st.dirty = true; writeJSON(SYNC_KEY, st);   // signed in, library not here yet
+      return;
+    }
+    const st = readJSON(SYNC_KEY, {}); st.dirty = true; st.uid = ACCOUNT.user.id; writeJSON(SYNC_KEY, st);
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(pushProgress, 5000);
+  }
+  async function pushProgress() {
+    if (!ACCOUNT.user || !sbClient || syncBusy) return;
+    syncBusy = true;
+    try {
+      const { data, error } = await sbClient.rpc('save_progress', { p_data: localBundle() });
+      if (error) throw error;
+      writeJSON(SYNC_KEY, { uid: ACCOUNT.user.id, dirty: false, at: data });
+    } catch (e) { /* stays dirty; tried again on the next change or load */ }
+    syncBusy = false;
+  }
+  async function pullProgress(firstOnThisDevice) {
+    const { data, error } = await sbClient.rpc('get_progress');
+    if (error) throw error;
+    const cloud = data && data.data && Object.keys(data.data).length ? data.data : null;
+    const st = readJSON(SYNC_KEY, {});
+    const local = localBundle();
+    if (!cloud) { await pushProgress(); return; }
+    if (firstOnThisDevice || st.dirty || st.uid !== ACCOUNT.user.id) {
+      const merged = { progress: mergeProgress(local.progress, cloud.progress), sozle: mergeSozle(local.sozle, cloud.sozle) };
+      applyBundle(merged);
+      await pushProgress();
+    } else if (JSON.stringify(cloud.progress) !== JSON.stringify(local.progress) || JSON.stringify(Object.assign({}, cloud.sozle, { current: null })) !== JSON.stringify(Object.assign({}, local.sozle, { current: null }))) {
+      applyBundle(cloud);
+      writeJSON(SYNC_KEY, { uid: ACCOUNT.user.id, dirty: false, at: data.updated_at });
+    }
+  }
+  async function loadProfile() {
+    const { data, error } = await sbClient.rpc('my_profile');
+    if (error) throw error;
+    if (data) { ACCOUNT.profile = data; writeJSON(PROFILE_CACHE, data); }
+    renderAuthBtn();
+  }
+  async function onSignedIn(user, firstOnThisDevice) {
+    ACCOUNT.user = user;
+    renderAuthBtn();
+    try { await loadProfile(); } catch (e) {}
+    try { await pullProgress(firstOnThisDevice); } catch (e) {}
+    renderStreakPop();
+  }
+  function onSignedOut() {
+    ACCOUNT.user = null; ACCOUNT.profile = null;
+    try { localStorage.removeItem(PROFILE_CACHE); localStorage.removeItem(SYNC_KEY); } catch (e) {}
+    renderAuthBtn();
+    renderStreakPop();
+  }
+
+  // ---- the button in the header ----
+  function renderAuthBtn() {
+    const b = $('#authBtn');
+    if (!b) return;
+    const prof = ACCOUNT.profile || (hasStoredSession() ? readJSON(PROFILE_CACHE, null) : null);
+    if (prof && prof.username) {
+      const letter = Array.from(prof.username)[0].toLocaleUpperCase(LANG === 'ru' ? 'ru' : 'en').replace('I', prof.username[0] === 'ı' ? 'Í' : 'I');
+      b.className = 'auth-btn is-user is-ready';
+      b.innerHTML = `<span class="auth-ava" aria-hidden="true">${escapeHtml(letter)}</span>`;
+      b.setAttribute('aria-label', t('a11y.profile', { name: prof.username }));
+    } else {
+      b.className = 'auth-btn is-ready';
+      b.textContent = t('auth.signIn');
+      b.removeAttribute('aria-label');
+    }
+  }
+
+  // ---- the sign-in / create-account window ----
+  let authModal = null, authLastFocus = null;
+  function authError(e) {
+    const m = String((e && (e.message || e.code)) || e || '').toLowerCase();
+    if (/invalid login|invalid_credentials/.test(m)) return t('auth.err.invalid');
+    if (/already registered|user_already_exists|already been registered/.test(m)) return t('auth.err.exists');
+    if (/username_taken|database error saving new user/.test(m)) return t('auth.err.taken');
+    if (/rate|too many|over_email_send_rate/.test(m)) return t('auth.err.rate');
+    if (/password/.test(m)) return t('auth.err.password');
+    if (/email/.test(m) && /invalid|valid/.test(m)) return t('auth.err.email');
+    if (/network|fetch|failed to fetch|load failed/.test(m)) return t('auth.err.network');
+    return t('auth.err.generic');
+  }
+  function buildAuthModal() {
+    const wrap = document.createElement('div');
+    wrap.className = 'auth-modal';
+    wrap.id = 'authModal';
+    wrap.hidden = true;
+    document.body.appendChild(wrap);
+    wrap.addEventListener('click', e => { if (e.target === wrap || e.target.closest('[data-auth-close]')) closeAuth(); });
+    wrap.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { e.stopPropagation(); closeAuth(); }
+      if (e.key === 'Tab') {   // keep the focus inside the window
+        const f = $$('button:not([disabled]), input, a[href]', wrap).filter(el => el.offsetParent);
+        if (!f.length) return;
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+      }
+    });
+    wrap.addEventListener('submit', onAuthSubmit);
+    wrap.addEventListener('click', e => {
+      const tab = e.target.closest('[data-auth-tab]');
+      if (tab) drawAuth(tab.dataset.authTab);
+    });
+    return wrap;
+  }
+  function drawAuth(mode, msg) {
+    authModal.dataset.mode = mode;
+    const create = mode === 'create';
+    authModal.innerHTML = `
+      <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+        <button type="button" class="auth-x" data-auth-close aria-label="${escapeHtml(t('auth.close'))}">${icon('x')}</button>
+        <h2 class="auth-title" id="authTitle">${escapeHtml(t(create ? 'auth.create' : 'auth.signIn'))}</h2>
+        <p class="auth-why">${escapeHtml(t('auth.why'))}</p>
+        <div class="auth-tabs" role="tablist">
+          <button type="button" role="tab" data-auth-tab="in" aria-selected="${!create}" class="${create ? '' : 'on'}">${escapeHtml(t('auth.tabSignIn'))}</button>
+          <button type="button" role="tab" data-auth-tab="create" aria-selected="${create}" class="${create ? 'on' : ''}">${escapeHtml(t('auth.tabCreate'))}</button>
+        </div>
+        <form class="auth-form" novalidate>
+          ${create ? `<label class="auth-field"><span>${escapeHtml(t('auth.username'))}</span>
+            <input name="username" autocomplete="username" maxlength="20" required spellcheck="false" autocapitalize="off">
+            <small>${escapeHtml(t('auth.usernameHint'))}</small></label>` : ''}
+          <label class="auth-field"><span>${escapeHtml(t('auth.email'))}</span>
+            <input name="email" type="email" autocomplete="email" required spellcheck="false" autocapitalize="off"></label>
+          <label class="auth-field"><span>${escapeHtml(t('auth.password'))}</span>
+            <input name="password" type="password" autocomplete="${create ? 'new-password' : 'current-password'}" minlength="8" required>
+            ${create ? `<small>${escapeHtml(t('auth.passwordHint'))}</small>` : ''}</label>
+          <p class="auth-msg${msg && msg.ok ? ' is-ok' : ''}" role="status" aria-live="polite">${msg ? escapeHtml(msg.text) : ''}</p>
+          <button type="submit" class="btn btn-primary auth-submit">${escapeHtml(t(create ? 'auth.submitCreate' : 'auth.submitIn'))}</button>
+        </form>
+        <p class="auth-note">${escapeHtml(t('auth.optional'))} <a href="/privacy.html">${escapeHtml(t('footer.privacy'))}</a></p>
+      </div>`;
+    const first = authModal.querySelector('input');
+    if (first) first.focus();
+  }
+  function openAuth(mode) {
+    if (!QQ.supabaseUrl) return;
+    if (!authModal) authModal = buildAuthModal();
+    authLastFocus = document.activeElement;
+    const sp = $('#streakPop');
+    if (sp && !sp.hidden) { $('#streakBadge').click(); authLastFocus = $('#streakBadge'); }   // the streak panel closes under the window
+    drawAuth(mode || 'in');
+    authModal.hidden = false;
+    document.documentElement.classList.add('auth-open');
+    void authModal.offsetWidth;
+    authModal.classList.add('is-open');
+    authModal.querySelector('input').focus();
+    loadSupabase().catch(() => {});   // start downloading while the person types
+  }
+  function closeAuth() {
+    if (!authModal || authModal.hidden) return;
+    authModal.classList.remove('is-open');
+    document.documentElement.classList.remove('auth-open');
+    setTimeout(() => { authModal.hidden = true; }, MOTION_OK ? 160 : 0);
+    if (authLastFocus && authLastFocus.focus) authLastFocus.focus();
+  }
+  async function onAuthSubmit(e) {
+    e.preventDefault();
+    const form = e.target;
+    const create = authModal.dataset.mode === 'create';
+    const msg = form.querySelector('.auth-msg');
+    const btn = form.querySelector('.auth-submit');
+    const say = (text, ok) => { msg.textContent = text; msg.classList.toggle('is-ok', !!ok); };
+    const email = form.email.value.trim(), password = form.password.value;
+    const username = create ? form.username.value.trim() : '';
+    if (create && !USERNAME_RE.test(username)) { say(t('auth.err.nameFormat')); form.username.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say(t('auth.err.email')); form.email.focus(); return; }
+    if (password.length < 8) { say(t('auth.err.password')); form.password.focus(); return; }
+    btn.disabled = true; say(t('auth.busy'), true);
+    try {
+      const sb = await loadSupabase();
+      if (create) {
+        const free = await sb.rpc('username_available', { p_name: username });
+        if (free.error) throw free.error;
+        if (!free.data) { say(t('auth.err.taken')); btn.disabled = false; form.username.focus(); return; }
+        const { data, error } = await sb.auth.signUp({ email, password, options: { data: { username } } });
+        if (error) throw error;
+        if (!data.session) {   // "Confirm email" is still on in Supabase
+          say(t('auth.checkMail', { email }), true); btn.disabled = false; return;
+        }
+        closeAuth();
+        await onSignedIn(data.user, true);
+      } else {
+        const { data, error } = await sb.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        closeAuth();
+        await onSignedIn(data.user, true);
+      }
+    } catch (err) {
+      say(authError(err));
+      btn.disabled = false;
+    }
+  }
+
+  // ---- the profile menu (avatar) ----
+  let profilePop = null;
+  function drawProfilePop(confirming) {
+    const p = ACCOUNT.profile || readJSON(PROFILE_CACHE, {}) || {};
+    const provisional = (p.rated_count || 0) < 20;
+    profilePop.innerHTML = `
+      <p class="pp-name">${escapeHtml(p.username || '')}</p>
+      <div class="pp-stats">
+        <div><b>${fmtNum(p.rating || 1000)}${provisional ? '<span class="pp-q" title="' + escapeHtml(t('profile.provisional')) + '">?</span>' : ''}</b><span>${escapeHtml(t('profile.rating'))}</span></div>
+        <div><b>${fmtNum(currentStreak())}</b><span>${escapeHtml(t('pw.streak'))}</span></div>
+      </div>
+      ${confirming ? `
+        <p class="pp-warn">${escapeHtml(t('profile.deleteConfirm'))}</p>
+        <div class="pp-row"><button type="button" class="pp-btn pp-danger" data-pp="delete-yes">${escapeHtml(t('profile.deleteYes'))}</button>
+          <button type="button" class="pp-btn" data-pp="cancel">${escapeHtml(t('profile.cancel'))}</button></div>` : `
+        <button type="button" class="pp-btn" data-pp="signout">${escapeHtml(t('profile.signOut'))}</button>
+        <button type="button" class="pp-link" data-pp="delete">${escapeHtml(t('profile.delete'))}</button>`}`;
+  }
+  function placeProfilePop() {
+    const r = $('#authBtn').getBoundingClientRect();
+    const w = profilePop.offsetWidth;
+    profilePop.style.left = Math.max(12, Math.min(r.right - w, innerWidth - w - 12)) + 'px';
+    profilePop.style.top = (r.bottom + 10) + 'px';
+  }
+  function toggleProfilePop(show) {
+    if (!profilePop) {
+      profilePop = document.createElement('div');
+      profilePop.className = 'profile-pop';
+      profilePop.id = 'profilePop';
+      profilePop.setAttribute('role', 'dialog');
+      profilePop.hidden = true;
+      document.body.appendChild(profilePop);
+      profilePop.addEventListener('click', onProfileClick);
+    }
+    const open = show ?? profilePop.hidden;
+    if (open) {
+      drawProfilePop(false);
+      profilePop.hidden = false; placeProfilePop();
+      void profilePop.offsetWidth; profilePop.classList.add('is-open');
+    } else {
+      profilePop.classList.remove('is-open'); profilePop.hidden = true;
+    }
+    $('#authBtn').setAttribute('aria-expanded', String(open));
+  }
+  async function onProfileClick(e) {
+    const a = e.target.closest('[data-pp]');
+    if (!a) return;
+    const act = a.dataset.pp;
+    if (act === 'delete') { drawProfilePop(true); return; }
+    if (act === 'cancel') { drawProfilePop(false); return; }
+    a.disabled = true;
+    try {
+      const sb = await loadSupabase();
+      if (act === 'delete-yes') {
+        const { error } = await sb.rpc('delete_account');
+        if (error) throw error;
+      }
+      await sb.auth.signOut({ scope: 'local' });
+    } catch (err) {
+      a.disabled = false;
+      if (act === 'delete-yes') { a.textContent = authError(err); return; }
+      try { localStorage.removeItem(SB_STORE); } catch (e2) {}   // sign out locally whatever the network says
+    }
+    toggleProfilePop(false);
+    onSignedOut();
+  }
+
+  function initAccounts() {
+    const b = $('#authBtn');
+    if (!b || !QQ.supabaseUrl) { if (b) b.remove(); return; }
+    renderAuthBtn();
+    LANG_REDRAW.push(renderAuthBtn);
+    b.addEventListener('click', () => (ACCOUNT.user || (hasStoredSession() && readJSON(PROFILE_CACHE, null)) ? toggleProfilePop() : openAuth('in')));
+    document.addEventListener('click', e => {
+      if (profilePop && !profilePop.hidden && !profilePop.contains(e.target) && !b.contains(e.target)) toggleProfilePop(false);
+      const hint = e.target.closest && e.target.closest('[data-open-auth]');
+      if (hint) { e.preventDefault(); openAuth(hint.dataset.openAuth || 'in'); }
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && profilePop && !profilePop.hidden) { toggleProfilePop(false); b.focus(); } });
+    window.addEventListener('resize', () => { if (profilePop && !profilePop.hidden) placeProfilePop(); });
+    // already signed in on this device: load the library and sync quietly
+    if (hasStoredSession()) {
+      loadSupabase().then(async sb => {
+        const { data } = await sb.auth.getSession();
+        if (data && data.session) await onSignedIn(data.session.user, false);
+        else onSignedOut();
+        sb.auth.onAuthStateChange((ev, session) => { if (ev === 'SIGNED_OUT') onSignedOut(); else if (session) ACCOUNT.user = session.user; });
+      }).catch(() => {});
+    }
+    // leave with unsent changes: try once more
+    document.addEventListener('visibilitychange', () => { if (document.hidden && ACCOUNT.user && readJSON(SYNC_KEY, {}).dirty) pushProgress(); });
+  }
+  initAccounts();
 
   // ===== STREAK BADGE (v136) =====
   // A flame + the day streak in the top right corner of every page (#streakBadge in the
@@ -3638,7 +4101,8 @@
       <div class="sp-head${lit ? ' is-lit' : ''}">${sbSvg('sp-fire')}<span class="sp-days">${escapeHtml(streakDaysText(n))}</span></div>
       <p class="sp-today${lit ? ' is-lit' : ''}">${escapeHtml(t(lit ? 'streak.todayDone' : 'streak.todayNot'))}</p>
       <ol class="sp-week" aria-label="${escapeHtml(t('streak.week'))}">${week}</ol>
-      <p class="sp-how">${escapeHtml(t('streak.how'))}</p>`;
+      <p class="sp-how">${escapeHtml(t('streak.how'))}</p>${QQ.supabaseUrl && !ACCOUNT.user && !hasStoredSession() ? `
+      <button type="button" class="sp-auth" data-open-auth="create">${escapeHtml(t('streak.signHint'))}</button>` : ''}`;
   }
   function initStreakBadge() {
     const b = $('#streakBadge');
