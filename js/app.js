@@ -142,6 +142,16 @@
     'wotd.label': 'Word of the Day',
     'progress.bar': '{n} / {total} words learned',
     'pw.today': 'Learned Today', 'pw.total': 'Total Learned', 'pw.streak': 'Day Streak', 'pw.quizBest': 'Quiz Best',
+    // the streak badge in the header (v136)
+    'streak.days.one': '{n} day in a row', 'streak.days.many': '{n} days in a row',
+    'streak.zero': 'No streak yet',
+    'streak.how': 'Every day: a word, a quiz or Sózle',
+    'streak.todayDone': 'Today is done',
+    'streak.todayNot': 'Not yet today',
+    'streak.week': 'This week',
+    'streak.wd': 'Mo,Tu,We,Th,Fr,Sa,Su',
+    'a11y.streak': 'Day streak: {n}. Show this week',
+    'tip.index.streak': 'Your day streak. Learn a word, answer a quiz or play Sózle every day to keep it burning.',
     'flash.none': 'No words in this category',
     'quiz.tooFew': 'Not enough words in this category for a quiz. Try "All Categories".',
     // Sózle
@@ -364,6 +374,15 @@
     'pw.total': 'Выучено всего',
     'pw.streak': 'Дней подряд',
     'pw.quizBest': 'Рекорд квиза',
+    'streak.days.one': '{n} день подряд', 'streak.days.few': '{n} дня подряд', 'streak.days.many': '{n} дней подряд',
+    'streak.zero': 'Стрика пока нет',
+    'streak.how': 'Каждый день: слово, квиз или Sózle',
+    'streak.todayDone': 'Сегодня уже засчитано',
+    'streak.todayNot': 'Сегодня ещё нет',
+    'streak.week': 'Эта неделя',
+    'streak.wd': 'Пн,Вт,Ср,Чт,Пт,Сб,Вс',
+    'a11y.streak': 'Дней подряд: {n}. Показать неделю',
+    'tip.index.streak': 'Твой стрик. Учи слово, отвечай в квизе или играй в Sózle каждый день — и огонёк не погаснет.',
     'flash.none': 'В этой категории пока нет слов',
     'quiz.tooFew': 'В этой категории слишком мало слов для квиза. Выбери «Все категории».',
     'sozle.played': 'Игр: {n}',
@@ -616,17 +635,35 @@
 
   function defaultProgress() {
     // quizBestRound {score, size} (v133) replaced quizBestScore (the best score of the old endless quiz, no longer read)
-    return { learned: {}, quizCorrect: {}, quizBestRound: null, streak: 0, lastPracticeDate: null };
+    // practiceDays (v136): the LOCAL dates with practice, oldest first, the last PRACTICE_DAYS_MAX
+    return { learned: {}, quizCorrect: {}, quizBestRound: null, streak: 0, lastPracticeDate: null, practiceDays: [] };
   }
 
   function loadProgress() {
     try {
       const raw = localStorage.getItem(PROGRESS_KEY);
       if (!raw) return defaultProgress();
-      return Object.assign(defaultProgress(), JSON.parse(raw));
+      const saved = JSON.parse(raw);
+      const p = Object.assign(defaultProgress(), saved);
+      // progress saved before v136 has no practiceDays: a stored streak of N ending on
+      // lastPracticeDate means exactly those N days in a row, so they are filled in once
+      if (!Array.isArray(saved.practiceDays)) p.practiceDays = seedPracticeDays(p.lastPracticeDate, p.streak);
+      return p;
     } catch (e) {
       return defaultProgress();
     }
+  }
+  const PRACTICE_DAYS_MAX = 60;
+  function seedPracticeDays(last, streak) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(last || '');
+    if (!m) return [];
+    const days = [];
+    const d = new Date(+m[1], +m[2] - 1, +m[3]);
+    for (let i = 0; i < Math.min(Math.max(streak || 1, 1), PRACTICE_DAYS_MAX); i++) {
+      days.unshift(localDateStr(d));
+      d.setDate(d.getDate() - 1);
+    }
+    return days;
   }
 
   let PROGRESS = loadProgress();
@@ -748,11 +785,20 @@
 
   function recordPractice() {
     const today = todayStr();
+    let lit = false;
     if (PROGRESS.lastPracticeDate !== today) {
+      lit = true;   // the first practice of the day: the streak grows (or starts again at 1)
       PROGRESS.streak = PROGRESS.lastPracticeDate === yesterdayStr() ? (PROGRESS.streak || 0) + 1 : 1;
       PROGRESS.lastPracticeDate = today;
     }
+    const days = Array.isArray(PROGRESS.practiceDays) ? PROGRESS.practiceDays : (PROGRESS.practiceDays = []);
+    if (days[days.length - 1] !== today) {
+      if (!days.includes(today)) days.push(today);
+      days.sort();
+      if (days.length > PRACTICE_DAYS_MAX) days.splice(0, days.length - PRACTICE_DAYS_MAX);
+    }
     saveProgress();
+    if (lit) streakLit();
   }
 
   function setLearned(id, learned) {
@@ -2488,7 +2534,7 @@
     document.addEventListener('keydown', e => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.target && /^(input|textarea|select)$/i.test(e.target.tagName)) return; // don't steal typing from forms
-      if (e.target && e.target.closest && e.target.closest('#navHelp, #tourCard, #tourAsk, #footerGuide, #uiLang')) return; // the guide or the EN / RU switch, not the game
+      if (e.target && e.target.closest && e.target.closest('#navHelp, #tourCard, #tourAsk, #footerGuide, #uiLang, #streakBadge, #streakPop')) return; // the guide, the EN / RU switch or the streak, not the game
       if (e.key === 'Enter') {
         // Enter always submits the guess — it never "presses" a focused on-screen key
         if (e.target && e.target.closest && e.target.closest('.sozle-key')) e.preventDefault();
@@ -2812,7 +2858,7 @@
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const tag = (e.target && e.target.tagName) || '';
       if (/^(input|textarea|select)$/i.test(tag)) return; // the category dropdown uses the arrows itself
-      if (e.target.closest && e.target.closest('#uiLang')) return; // ← → on the EN / RU switch pick a language
+      if (e.target.closest && e.target.closest('#uiLang, #streakBadge, #streakPop')) return; // ← → on the EN / RU switch pick a language; Enter on the streak opens it
       if (e.key === 'ArrowRight') stepFlashcard(1);
       else if (e.key === 'ArrowLeft') stepFlashcard(-1);
       else if ((e.key === ' ' || e.key === 'Enter') && !/^(button|a)$/i.test(tag)) {
@@ -3392,6 +3438,140 @@
     }
   }
 
+  // ===== STREAK BADGE (v136) =====
+  // A flame + the day streak in the top right corner of every page (#streakBadge in the
+  // html: in the header on a computer, in the top bar on a phone). Grey until the first
+  // practice of the day, orange after it. That first practice (recordPractice → streakLit)
+  // lights it: a spark, the flame grows and trembles twice, the number rolls up to the new
+  // one, "+1" floats above — about 1.2 s, transform and opacity only, nothing blocks the
+  // page. recordPractice lights it only when the date changes, so once a day per device.
+  // Reduced motion: only the colour and the number change.
+  // A click opens a small panel: "N days in a row", the seven days of this week (from
+  // PROGRESS.practiceDays), how to keep it. The Sózle streak is separate and not shown here.
+  const SB_FLAME = '<path class="ph-tint" d="M208,144a80,80,0,0,1-160,0c0-30.57,14.42-58.26,31-80l33,32,26.27-72C159.86,41.92,208,88.15,208,144Z"/><path d="M216,144a88,88,0,0,1-176,0c0-27.92,11-56.47,32.66-84.85a8,8,0,0,1,11.93-.89l24.12,23.41,22-60.41a8,8,0,0,1,12.63-3.41C165.21,36,216,84.55,216,144Zm-16,0c0-46.09-35.79-85.92-58.21-106.33L119.52,98.74a8,8,0,0,1-13.09,3L80.06,76.16C64.09,99.21,56,122,56,144a72,72,0,0,0,144,0Z"/>';
+  const sbSvg = cls => `<svg class="ph ${cls}" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false">${SB_FLAME}</svg>`;
+  const streakDoneToday = () => PROGRESS.lastPracticeDate === todayStr();
+  function streakDaysText(n) {
+    return n ? plural(n, 'streak.days').replace('{n}', fmtNum(n)) : t('streak.zero');
+  }
+
+  function renderStreakBadge() {
+    const b = $('#streakBadge');
+    if (!b) return;
+    const n = currentStreak();
+    if (!b.querySelector('.sb-icon')) {
+      b.innerHTML = `<span class="sb-icon" aria-hidden="true"><span class="sb-spark"></span>${sbSvg('sb-off')}${sbSvg('sb-on')}</span>` +
+        `<span class="sb-num" aria-hidden="true"><span class="sb-n"></span></span><span class="sb-plus" aria-hidden="true">+1</span>`;
+    }
+    if (!b.classList.contains('is-igniting')) {
+      b.querySelector('.sb-num').innerHTML = `<span class="sb-n">${fmtNum(n)}</span>`;
+      b.classList.toggle('is-lit', streakDoneToday());
+    }
+    b.dataset.n = n;
+    b.setAttribute('aria-label', t('a11y.streak', { n: fmtNum(n) }));
+    b.classList.add('is-ready');
+    renderStreakPop();
+  }
+
+  // the first practice of the day
+  function streakLit() {
+    const b = $('#streakBadge');
+    if (!b || !b.querySelector('.sb-icon')) { renderStreakBadge(); return; }
+    const from = +b.dataset.n || 0;
+    const to = currentStreak();
+    if (!MOTION_OK) { renderStreakBadge(); return; }
+    clearTimeout(streakLit.timer);
+    b.classList.remove('is-igniting', 'is-lit');
+    b.querySelector('.sb-num').innerHTML = `<span class="sb-n sb-n-old">${fmtNum(from)}</span><span class="sb-n sb-n-new">${fmtNum(to)}</span>`;
+    void b.offsetWidth;   // restart the keyframes
+    b.classList.add('is-igniting', 'is-lit');
+    b.dataset.n = to;
+    b.setAttribute('aria-label', t('a11y.streak', { n: fmtNum(to) }));
+    renderStreakPop();
+    streakLit.timer = setTimeout(() => { b.classList.remove('is-igniting'); renderStreakBadge(); }, 1500);
+  }
+
+  // ---- the panel ----
+  function renderStreakPop() {
+    const pop = $('#streakPop');
+    if (!pop) return;
+    const n = currentStreak();
+    const done = new Set(PROGRESS.practiceDays || []);
+    const today = new Date();
+    const monday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - ((today.getDay() + 6) % 7));
+    const names = t('streak.wd').split(',');
+    const todayS = todayStr();
+    let week = '';
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i);
+      const s = localDateStr(d);
+      const cls = ['sp-day', done.has(s) ? 'is-done' : '', s === todayS ? 'is-today' : '', s > todayS ? 'is-future' : ''].filter(Boolean).join(' ');
+      week += `<li class="${cls}"><span class="sp-dot">${done.has(s) ? icon('check') : ''}</span><span class="sp-wd">${escapeHtml(names[i] || '')}</span></li>`;
+    }
+    const lit = streakDoneToday();
+    pop.setAttribute('aria-label', t('pw.streak'));
+    pop.innerHTML = `
+      <div class="sp-head${lit ? ' is-lit' : ''}">${sbSvg('sp-fire')}<span class="sp-days">${escapeHtml(streakDaysText(n))}</span></div>
+      <p class="sp-today${lit ? ' is-lit' : ''}">${escapeHtml(t(lit ? 'streak.todayDone' : 'streak.todayNot'))}</p>
+      <ol class="sp-week" aria-label="${escapeHtml(t('streak.week'))}">${week}</ol>
+      <p class="sp-how">${escapeHtml(t('streak.how'))}</p>`;
+  }
+  function initStreakBadge() {
+    const b = $('#streakBadge');
+    if (!b) return;
+    const pop = document.createElement('div');
+    pop.className = 'streak-pop';
+    pop.id = 'streakPop';
+    pop.setAttribute('role', 'dialog');
+    pop.hidden = true;
+    document.body.appendChild(pop);
+    b.setAttribute('aria-controls', 'streakPop');
+    b.setAttribute('aria-expanded', 'false');
+    renderStreakBadge();
+
+    let open = false, hideTimer = 0, raf = 0;
+    const place = () => {
+      const r = b.getBoundingClientRect();
+      const w = pop.offsetWidth;
+      const left = Math.max(12, Math.min(r.right - w, innerWidth - w - 12));
+      pop.style.left = left + 'px';
+      pop.style.top = (r.bottom + 10) + 'px';
+      pop.style.setProperty('--sp-arrow', Math.max(16, Math.min(w - 16, r.left + r.width / 2 - left)) + 'px');
+    };
+    const follow = () => { if (!open) return; place(); raf = requestAnimationFrame(follow); };
+    function show() {
+      if (open) return;
+      open = true;
+      clearTimeout(hideTimer);
+      renderStreakPop();
+      pop.hidden = false;
+      place();
+      void pop.offsetWidth;
+      pop.classList.add('is-open');
+      b.setAttribute('aria-expanded', 'true');
+      raf = requestAnimationFrame(follow);   // the nav pill shrinks / grows under it while scrolling
+    }
+    function hide(focusBack) {
+      if (!open) return;
+      open = false;
+      cancelAnimationFrame(raf);
+      pop.classList.remove('is-open');
+      b.setAttribute('aria-expanded', 'false');
+      hideTimer = setTimeout(() => { pop.hidden = true; }, MOTION_OK ? 160 : 0);
+      if (focusBack) b.focus();
+    }
+    b.addEventListener('click', () => (open ? hide() : show()));
+    document.addEventListener('click', e => {
+      if (open && !b.contains(e.target) && !pop.contains(e.target)) hide();
+    });
+    document.addEventListener('keydown', e => { if (open && e.key === 'Escape') hide(true); });
+    window.addEventListener('resize', () => hide());
+    // a day may have passed while the tab was in the background
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) renderStreakBadge(); });
+    LANG_REDRAW.push(renderStreakBadge);
+  }
+  initStreakBadge();
+
   // ===== GUIDE — a spotlight tour of the page =====
   // The page dims and ONE real element at a time is lit, with a short caption next to
   // it and Next / Skip. THE TOUR NEVER STARTS BY ITSELF — on any page. (It did once, on
@@ -3422,6 +3602,7 @@
   const HELP_TIPS = {
     index: [
       ['#translator .tr-pane-src', 'tip.index.tr'],
+      ['#streakBadge', 'tip.index.streak'],   // v136
       ['.game-banner', 'tip.index.game'],
       ['#wordReq .wordreq', 'tip.index.req'],
     ],
