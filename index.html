@@ -33,6 +33,8 @@
 <link rel="preload" href="public/fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>/* HOME HERO: variant B is the home page for everybody since v130 (class hero-b on <html> above). ?hero=old shows the old hero for this one page load only — nothing is remembered; the fallback goes away on 24.10.2026. A Russian page also preloads the Cyrillic Oswald. */(function(){var d=document.documentElement;if(/[?&]hero=old(&|$)/.test(location.search))d.classList.remove('hero-b');try{localStorage.removeItem('qaraqalpaq_hero_preview');if(d.lang==='ru'&&d.classList.contains('hero-b')){var l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='anonymous';l.href='public/fonts/oswald-cyrillic-700-normal.woff2';document.head.appendChild(l)}}catch(e){}})();</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<!-- Vercel Web Analytics: visitors, pages, where people come from. Loads only on the real site, never on localhost or preview links -->
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};if(location.hostname==='qaraqalpaq.vercel.app')(function(){var s=document.createElement('script');s.defer=true;s.src='/_vercel/insights/script.js';document.head.appendChild(s)})();</script>
 </head>
 <body class="page-home">
 
