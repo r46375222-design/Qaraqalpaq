@@ -1,6 +1,7 @@
 # Private / local-only files — never publish to GitHub
 .claude/
 CLAUDE.md
+CLAUDE_HISTORY.md
 KARAKALPAK_GRAMMAR.md
 .tmp/
 .env
@@ -11,6 +12,7 @@ token.json
 LOGISTIKA_PODACHI.md
 20_VOPROSOV.md
 *.ics
+_postuplenie/
 
 # Local dev server & backups — not needed in production
 server.ps1
