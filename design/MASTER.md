@@ -12,7 +12,8 @@ Status: `[ ]` old style · `[~]` designed on the mock-up (`.tmp/redesign/plus.ht
 real page · `[x]` done on the real page, self-check clean.
 
 ### Shared (every page)
-- [~] Header: logo, links, EN / RU switch, streak badge, Sign in / avatar, "?" tour button — sliding pill + carnelian glow line, island on scroll, word ticker, flame flicker, Sign in shine, entrance after the light
+- [~] Header: logo, links, EN / RU switch, streak badge, Sign in / avatar, "?" tour button — sliding pill + dark-blue glow line, island on scroll, flame flicker, Sign in shine, comes in together with the light (logo from the first frame); the word ticker was removed
+- [~] Blue palette leftovers: text selection, focus rings, caret (no lime anywhere)
 - [~] The studio light: blue, switches on with "lamp" on the first visit of a session, "warm" on a reload
 - [~] Background: studio light + grain + bottom vignette
 - [ ] Footer: brand, tagline, contact, Guide, Privacy, 3D credit line if needed
