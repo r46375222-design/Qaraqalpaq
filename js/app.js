@@ -44,6 +44,7 @@
     'nav.home': 'Home', 'nav.dictionary': 'Dictionary', 'nav.flashcards': 'Flashcards', 'nav.quiz': 'Quiz',
     'a11y.logo': 'Qaraqalpaq Tili logo', 'a11y.help': 'How to use this site', 'a11y.menu': 'Menu',
     'a11y.toRu': 'Switch to Russian', 'a11y.toEn': 'Switch to English',
+    'a11y.toLight': 'Switch to the light theme', 'a11y.toDark': 'Switch to the dark theme',   // redesign: the sun / moon button
     'footer.tagline': 'Keeping the Karakalpak language alive, one word at a time.', 'footer.questions': 'Questions?',
     'footer.guide': 'Guide', 'footer.guideTitle': 'A quick tour of this page',
     // home
@@ -265,6 +266,7 @@
     'a11y.help': 'Как пользоваться сайтом',
     'a11y.menu': 'Меню',
     'a11y.toRu': 'Переключить на русский',
+    'a11y.toLight': 'Включить светлую тему', 'a11y.toDark': 'Включить тёмную тему',
     'a11y.toEn': 'Переключить на английский',
     'footer.tagline': 'Помогаем каракалпакскому языку жить — слово за словом.',
     'footer.questions': 'Есть вопросы?',
@@ -4856,7 +4858,33 @@
     a.insertAdjacentHTML('beforeend', `<span class="fx-shine" aria-hidden="true"><span class="fx-shine-band"><span class="fx-shine-text">${escapeHtml(a.textContent)}</span></span></span>`);
   }
 
+  // the theme (sun / moon button, #uiTheme): the head script already set <html data-theme> before
+  // the first paint; a click switches and REMEMBERS the choice (qaraqalpaq_theme); without a choice
+  // the page follows the system setting live. A 200 ms colour change (html.theme-anim), none on load.
+  function uiTheme() {
+    const d = document.documentElement, btn = $('#uiTheme');
+    const meta = $('meta[name="theme-color"]');
+    const label = () => { if (btn) btn.setAttribute('aria-label', t(d.dataset.theme === 'light' ? 'a11y.toDark' : 'a11y.toLight')); };
+    const apply = (theme, animate) => {
+      if (animate && MOTION_OK) { d.classList.add('theme-anim'); clearTimeout(apply.t); apply.t = setTimeout(() => d.classList.remove('theme-anim'), 260); }
+      d.setAttribute('data-theme', theme);
+      if (meta) meta.content = theme === 'light' ? '#eceef3' : '#0d0f14';
+      label();
+    };
+    label();
+    LANG_REDRAW.push(label);
+    if (btn) btn.addEventListener('click', () => {
+      const next = d.dataset.theme === 'light' ? 'dark' : 'light';
+      try { localStorage.setItem('qaraqalpaq_theme', next); } catch (e) {}
+      apply(next, true);
+    });
+    const sys = matchMedia('(prefers-color-scheme: light)');
+    const follow = () => { let saved = null; try { saved = localStorage.getItem('qaraqalpaq_theme'); } catch (e) {} if (saved !== 'light' && saved !== 'dark') apply(sys.matches ? 'light' : 'dark', true); };
+    if (sys.addEventListener) sys.addEventListener('change', follow);
+  }
+
   function initUiLayer() {
+    uiTheme();
     if (MOTION_OK) document.documentElement.classList.add('fx-on');
     uiNavIndicator();
     uiNavIsland();

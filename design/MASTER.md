@@ -13,8 +13,8 @@ win. This folder is not deployed (`.vercelignore`). Visual reference: the approv
   draws (pop-ups, translator, tour) take the new palette.
 - `css/<page>.css` — only the arrangement of one page (`css/home.css`). No new colours there.
 - A redesigned page: `<html class="ui">`; stylesheets `styles.css → tokens.css → ui.css → <page>.css`
-  (same `?v=`); in `<head>` the guide-done script and the STUDIO LIGHT script (copy it from
-  index.html); first thing in `<body>`: `<div class="studio-light" aria-hidden="true"></div>`;
+  (same `?v=`); in `<head>` the guide-done script, the THEME script and the STUDIO LIGHT script, in
+  that order (copy them from index.html); first thing in `<body>`: `<div class="studio-light" aria-hidden="true"></div>`;
   header = `header.nav.ui-nav` with `<span class="nv-island" aria-hidden="true"></span>` as the
   first child of `.nav-inner`.
 - app.js "UI LAYER" runs only on `html.ui`: navbar indicator + island, card light / spotlight /
@@ -39,6 +39,19 @@ win. This folder is not deployed (`.vercelignore`). Visual reference: the approv
 - Never: lime, the old indigo glass, rainbow / multi-colour text, filled colour cards, emoji objects.
 - The light: blue (`--light`), from the top, fades out by 1100px; grain over it; a dark vignette at
   the bottom.
+
+## 2b. Two themes (Part 2, 2026-12-01)
+- Dark = `:root` tokens; light = `:root[data-theme="light"]` in tokens.css. Components never test the
+  theme themselves — only the few things tokens can't carry (the logo turns dark, the grain inverts,
+  edged Sign in) live in ui.css under `[data-theme="light"]`.
+- The head THEME script sets `data-theme` before the first paint: the remembered choice
+  (`qaraqalpaq_theme`) or the system setting; the sun / moon button (`#uiTheme`, next to EN / RU and
+  in the phone menu) switches and remembers; without a choice the page follows the system live.
+  A 200 ms colour change on a switch (`html.theme-anim`), none on load, none with reduced motion.
+- Light: silver text = gunmetal (`--chrome` in dark steel), silver buttons keep dark text + an edge,
+  glass = frosted white, the light softer and "warm" only, the Chrome 3D objects unchanged, the
+  Glass Fold on the light background. Every new colour goes into BOTH token sets.
+- Every page and state is checked in both themes (the self-check does both by default).
 
 ## 3. Type
 - Montserrat for headings, numbers, buttons, labels and every Karakalpak word; Inter for body text.
@@ -101,79 +114,81 @@ win. This folder is not deployed (`.vercelignore`). Visual reference: the approv
 
 Musa's rule: when `redesign` is merged into `main`, no page, pop-up or state may still look like
 the old site (indigo glass, Oswald caps hero, dotted WebGL background, old tiles).
-Status: `[ ]` old style · `[~]` restyled, not yet checked on screen / mock-up only · `[x]` done on
-the real page, self-check clean (Musa's OK noted per page).
+Status per theme — `[dark|light]` (Musa, 2026-12-01: every page and state is done and checked in
+BOTH themes): `x` done on the real page, self-check clean · `~` restyled (tokens), not yet looked at
+on screen · ` ` old style. Musa's OK is noted per page. Light-theme sections that are a whole part
+(Part 2) use a single box.
 
-### Design system (step 0b) — done 2026-12-01
-- [x] `css/tokens.css` (the two accents: `--accent`, `--accent-warm`), `css/ui.css`, this file
-- [x] Shared: studio light (blue; lamp first visit / warm reload), grain, vignette, selection, focus, caret
+### Design system (step 0b) — done 2026-12-01 (light token set added in Part 2)
+- [x|x] `css/tokens.css` (the two accents: `--accent`, `--accent-warm`), `css/ui.css`, this file
+- [x|x] Shared: studio light (blue; lamp first visit / warm reload; light theme: warm only), ambient light, grain, Glass Fold, selection, focus, caret, theme toggle
 
 ### Light, plan and duel (NEXT_MESSAGE_4, 2026-12-01) — one part at a time, Musa's OK after each
 - [x] Part 1 (done 2026-12-01, waiting for Musa's OK) — dark theme lifted below the hero: no page-high darkening, a fixed ambient blue light, surfaces one step lighter (--bg #0d0f14, --surface #171a21, --surface-2 #1f232b, --line .10), translator a touch lighter
 - [x] Hero background "Glass Fold" (Musa's pick, 2026-12-01): js/bg-fold.js — GradFlow's foldGradient (MIT, credit in the file), colours from tokens (--fold-c1/2/3), opacity 0.5, masked toward the headline and the bottom (one column: only behind the word card), half-res, ≤ 30 fps, paused off-screen / hidden tab, one still frame under reduced motion, nothing without WebGL, appears with the light; glass cards got --glass-base (dim text 5.3:1 over the fold); test `?bg=none`
-- [ ] Part 2 — light theme: `[data-theme="light"]` token set; gunmetal chrome text; silver buttons with an edge; frosted white navbar island; softer blue light, "warm" only; sun / moon toggle in the header + phone menu (system default, remembered choice, set before first paint, 200 ms switch); self-check screenshots in both themes; a "light" column in this checklist
+- [x] Part 2 (done 2026-12-01, waiting for Musa's OK) — light theme: `[data-theme="light"]` token set; gunmetal chrome text; silver buttons with an edge; frosted white navbar island; softer blue light, "warm" only; sun / moon toggle in the header + phone menu (system default, remembered choice, set before first paint, 200 ms switch); self-check screenshots in both themes; a "light" column in this checklist
 - [ ] Part 3 — "Today" card (after the translator): flame + streak, goal ring, up to 3 tasks (learn N words of the current topic → flashcards on that topic; review recent mistakes / a quiz round; today's Sózle), week row (perfect ✓ blue · active • · rest day zz · missed ! · today = filling ring); daily goal Casual 5 / Regular 10 / Serious 20 chosen in an inline card; one free rest day a week; the streak pop-up shows the same week row; localStorage + cloud sync; EN + RU
 - [ ] Part 4 — Duel (duel.html + "Duel" in the nav): the Supabase plan first (.sql + summary, Musa's OK; the advisor applies it). States: create + share link (Telegram, copy) · waiting for the friend · live round (same word for both, 4 options, first correct wins, wrong = out of the round; server decides who was first) · round won / lost · friend left · async play of the same 10 words + result · expired link · result screen (winner, scores, the 10 words with translations, Rematch, Share). Guests with a nickname; signed-in players see their duels in the profile; no Elo change. "Numbers" mode only if Musa approves.
 
 ### Shared (every page)
-- [x] Header (on index): sliding pill + blue line, island on scroll, flame flicker, Sign in shine, comes in with the light, "?" — each page gets it when it is redesigned
-- [x] Footer (on index)
-- [ ] Phone menu (burger dropdown) → replaced by the bottom tab bar (Home · Dictionary · Learn · Sózle · Top)
-- [ ] Phone top bar: logo · streak · rating (signed in) · avatar / Sign in
+- [x|x] Header (on index): sliding pill + blue line, island on scroll, flame flicker, Sign in shine, comes in with the light, "?" — each page gets it when it is redesigned
+- [x|x] Footer (on index)
+- [ | ] Phone menu (burger dropdown) → replaced by the bottom tab bar (Home · Dictionary · Learn · Sózle · Top)
+- [ | ] Phone top bar: logo · streak · rating (signed in) · avatar / Sign in
 
 ### Home — index.html (done 2026-12-01, waiting for Musa's OK)
-- [x] Hero: headline (chrome word + one shine), buttons, á ǵ ı ń ó ú keycaps (type into the translator), Word of the day + this week's words
-- [x] Translator, full width (word found, phrase, no match checked; sentence / several matches use the same restyled panes)
-- [x] Your progress: tiles + streak card — with progress / first visit (invitations)
-- [x] Continue learning (lesson card) + Phrase of the day (equal heights; phrases send to the translator)
-- [x] Practice: four mode cards
-- [x] First steps + Just launched (rating box + real-numbers caption kept)
-- [x] Pick a topic (jewel tones, "Up next") — the very bottom
-- [x] Word request form (restyled card; sending / thanks / error messages keep their text)
-- [x] Old sections removed: Sózle banner, showcase, phone mock-up, features, CTA, WebGL hero (three.js no longer loaded), Oswald, `?hero=old` fallback
-- [~] Feedback card (stars + comment + thanks) — restyled in ui.css, not yet looked at on screen
+- [x|x] Hero: headline (chrome word + one shine), buttons, á ǵ ı ń ó ú keycaps (type into the translator), Word of the day + this week's words
+- [x|x] Translator, full width (word found, phrase, no match checked; sentence / several matches use the same restyled panes)
+- [x|x] Your progress: tiles + streak card — with progress / first visit (invitations)
+- [x|x] Continue learning (lesson card) + Phrase of the day (equal heights; phrases send to the translator)
+- [x|x] Practice: four mode cards
+- [x|x] First steps + Just launched (rating box + real-numbers caption kept)
+- [x|x] Pick a topic (jewel tones, "Up next") — the very bottom
+- [x|x] Word request form (restyled card; sending / thanks / error messages keep their text)
+- [x|x] Old sections removed: Sózle banner, showcase, phone mock-up, features, CTA, WebGL hero (three.js no longer loaded), Oswald, `?hero=old` fallback
+- [~|~] Feedback card (stars + comment + thanks) — restyled in ui.css, not yet looked at on screen
 
 ### Dictionary — dictionary.html
-- [ ] Page head, progress widget, Word of the day
-- [ ] Translator (same component as home)
-- [ ] Search + result count, "0 results", data failed to load
-- [ ] Category pills / all 48 category cards (each its own jewel icon tile)
-- [ ] Word cards: front / back (flip), learned mark, category badge
-- [ ] Pagination, loading state before words.json arrives
-- [ ] Word request form (as on home)
+- [ | ] Page head, progress widget, Word of the day
+- [ | ] Translator (same component as home)
+- [ | ] Search + result count, "0 results", data failed to load
+- [ | ] Category pills / all 48 category cards (each its own jewel icon tile)
+- [ | ] Word cards: front / back (flip), learned mark, category badge
+- [ | ] Pagination, loading state before words.json arrives
+- [ | ] Word request form (as on home)
 
 ### Flashcards — flashcards.html
-- [ ] Category select (+ a `?cat=` link so "Continue learning" opens the right topic), progress, big word card (front / back) + part-of-speech chip, learned state
-- [ ] Prev / Flip / Next / Shuffle / "I know it", swipe on phones, end of a category
+- [ | ] Category select (+ a `?cat=` link so "Continue learning" opens the right topic), progress, big word card (front / back) + part-of-speech chip, learned state
+- [ | ] Prev / Flip / Next / Shuffle / "I know it", swipe on phones, end of a category
 
 ### Quiz — quiz.html
-- [ ] Intro: category, answer language toggle (`.lang-btn`), Start
-- [ ] Question: counter + round progress, big word, answer tiles A–D (chosen one outlined), live score / streak
-- [ ] Answer feedback: correct / wrong bottom sheet with a big Next, the "burst"
-- [ ] Result: score, best round, again; (Part 4) rating "+12 / −8", guest line "Sign in — your answers count"
+- [ | ] Intro: category, answer language toggle (`.lang-btn`), Start
+- [ | ] Question: counter + round progress, big word, answer tiles A–D (chosen one outlined), live score / streak
+- [ | ] Answer feedback: correct / wrong bottom sheet with a big Next, the "burst"
+- [ | ] Result: score, best round, again; (Part 4) rating "+12 / −8", guest line "Sign in — your answers count"
 
 ### Sózle — game.html
-- [ ] Board: dark bevelled keycap tiles; green / yellow only for game states; still fits one phone screen (`--sozle-chrome`)
-- [ ] Keyboard (same keycaps, á ǵ ı ń ó ú), message toasts ("too short", "not in list")
-- [ ] Hint, Random word (free play), stats row
-- [ ] End panel: win / lose, share text (emoji kept), next-word countdown
-- [ ] Tab bar hides during a game, exit "×"
+- [ | ] Board: dark bevelled keycap tiles; green / yellow only for game states; still fits one phone screen (`--sozle-chrome`)
+- [ | ] Keyboard (same keycaps, á ǵ ı ń ó ú), message toasts ("too short", "not in list")
+- [ | ] Hint, Random word (free play), stats row
+- [ | ] End panel: win / lose, share text (emoji kept), next-word countdown
+- [ | ] Tab bar hides during a game, exit "×"
 
 ### Leaderboard — leaderboard.html (Part 4, new)
-- [ ] Tabs Rating / This week, podium top 3, list, own row, provisional "?", streak flame
-- [ ] Loading, empty ("few players yet"), signed-out view, error
+- [ | ] Tabs Rating / This week, podium top 3, list, own row, provisional "?", streak flame
+- [ | ] Loading, empty ("few players yet"), signed-out view, error
 
 ### Other pages
-- [ ] privacy.html (EN / RU)
-- [ ] 404.html
+- [ | ] privacy.html (EN / RU)
+- [ | ] 404.html
 
 ### Pop-ups, windows, overlays
-- [x] Sign in / Create account window (smoked glass, silver tabs + button; checked on screen) — errors / busy / success keep their text
-- [~] Profile menu: name, rating with "?", streak, Sign out, Delete account + confirm — restyled in ui.css, not yet looked at
-- [~] Streak pop-up: lit / not lit, week circles, guest hint — restyled; phone version (Odama style) still to do
-- [x] Tour ("?"): the one-time note + caption steps (smoked glass, silver "Next"); HELP_TIPS index updated (the six letters replace the Sózle banner)
-- [~] Feedback card, word-request messages, swap tip, Sózle toasts
+- [x|~] Sign in / Create account window (smoked glass, silver tabs + button; checked on screen) — errors / busy / success keep their text
+- [~|~] Profile menu: name, rating with "?", streak, Sign out, Delete account + confirm — restyled in ui.css, not yet looked at
+- [~|~] Streak pop-up: lit / not lit, week circles, guest hint — restyled; phone version (Odama style) still to do
+- [x|~] Tour ("?"): the one-time note + caption steps (smoked glass, silver "Next"); HELP_TIPS index updated (the six letters replace the Sózle banner)
+- [~|~] Feedback card, word-request messages, swap tip, Sózle toasts
 
 ### Cleanup (last, before the merge)
-- [ ] Delete dead CSS (styles.css: hero, showcase, phone mock-up, features, CTA, tubelight, pill nav …) and dead app.js (WebGL `initDottedSurface`, `initPhoneMockup`, `setupBannerTiles`, unused strings)
-- [ ] `?v=` bump on every page at release
+- [ | ] Delete dead CSS (styles.css: hero, showcase, phone mock-up, features, CTA, tubelight, pill nav …) and dead app.js (WebGL `initDottedSurface`, `initPhoneMockup`, `setupBannerTiles`, unused strings)
+- [ | ] `?v=` bump on every page at release

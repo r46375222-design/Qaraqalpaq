@@ -11,7 +11,7 @@
 .h-hero > * { min-width: 0; }
 .h-tag {
   display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px 8px 12px; border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1px var(--line);
+  background: var(--tint); box-shadow: inset 0 0 0 1px var(--line);
   font-family: var(--font-display); font-weight: var(--fw-semi); font-size: 0.8rem; color: var(--text-dim);
 }
 .h-tag .ht-tag:first-of-type { color: var(--text); }
@@ -35,7 +35,7 @@
 .h-mean { margin-top: 16px; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: var(--fs-xl); line-height: 1.2; }
 .h-mean2 { margin-top: 4px; font-size: 1rem; color: var(--text-dim); }
 .h-actions { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }
-.h-week { margin-top: 22px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.h-week { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
 .h-week ol { margin: 10px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
 .h-week li { display: grid; justify-items: center; gap: 5px; }
 .h-week li > span:last-child { font-size: 0.7rem; font-weight: var(--fw-semi); color: var(--text-dim); }
@@ -65,7 +65,7 @@
 .h-streak-text small { display: block; margin-top: 6px; max-width: 260px; font-size: 0.82rem; color: var(--text-dim); }
 .h-streak .ui-dot { width: 42px; height: 42px; }
 .h-mini { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.h-mini > div { padding: 12px 14px; border-radius: var(--r-md); background: rgba(255, 255, 255, 0.04); box-shadow: inset 0 0 0 1px var(--line); }
+.h-mini > div { padding: 12px 14px; border-radius: var(--r-md); background: var(--tint-1); box-shadow: inset 0 0 0 1px var(--line); }
 .h-mini b { display: block; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.5rem; line-height: 1.1; }
 .h-mini span { font-size: 0.76rem; font-weight: 600; color: var(--text-dim); }
 
@@ -82,7 +82,7 @@
 .h-lesson > .ui-kicker, .h-phrase > .ui-kicker:not(:first-of-type) { margin-top: 20px; }
 .h-phrase > .ui-kicker:first-of-type { padding-right: 110px; }
 .h-next { list-style: none; margin: 10px 0 20px; padding: 0; width: 100%; display: grid; gap: 6px; }
-.h-next li, .h-next-btn { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.04); box-shadow: inset 0 0 0 1px var(--line); }
+.h-next li, .h-next-btn { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 14px; background: var(--tint-1); box-shadow: inset 0 0 0 1px var(--line); }
 .h-next li:has(> .h-next-btn) { padding: 0; background: none; box-shadow: none; }
 .h-next-btn { width: 100%; min-height: var(--touch); text-align: left; color: inherit; overflow: hidden; }
 @media (hover: hover) { .h-next-btn:hover { box-shadow: inset 0 0 0 1px var(--line-strong); } }
@@ -148,7 +148,7 @@
 .h-cat .h-next-k { display: block; margin-bottom: 6px; font: var(--kicker); letter-spacing: 1.2px; text-transform: uppercase; color: var(--j-hi); }
 .h-n { display: block; margin-top: 6px; font-weight: var(--fw-semi); font-size: 0.85rem; color: var(--text-dim); }
 .h-samples { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px; }
-.h-samples > span { padding: 5px 10px; border-radius: var(--r-pill); font-size: 0.8rem; font-weight: var(--fw-semi); background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px var(--line); }
+.h-samples > span { padding: 5px 10px; border-radius: var(--r-pill); font-size: 0.8rem; font-weight: var(--fw-semi); background: var(--tint); box-shadow: inset 0 0 0 1px var(--line); }
 .h-cat-foot { margin-top: auto; padding-top: 18px; display: flex; align-items: center; gap: 14px; }
 .h-prog { flex: 1; }
 .h-prog small { display: block; margin-bottom: 7px; font-weight: var(--fw-semi); font-size: 0.78rem; color: var(--text-dim); }
@@ -212,3 +212,6 @@
 @media (max-width: 400px) { .h-hero .ui-h1 { font-size: 2.3rem; } .h-week ol { gap: 0; } }
 /* phones: an invitation already says it all — the small label under it would only crowd the tile */
 @media (max-width: 768px) { .h-invite + span { display: none; } }
+
+/* light theme: the light jewel shade is too pale on white — "Up next" takes the deep one */
+[data-theme="light"] .h-cat .h-next-k { color: var(--j-lo); }

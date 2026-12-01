@@ -32,8 +32,18 @@
   --scrim: rgba(5, 6, 8, 0.66);                    /* behind a modal */
   --line: rgba(255, 255, 255, 0.1);                /* borders, dividers */
   --line-strong: rgba(255, 255, 255, 0.17);
+  --tint-1: rgba(255, 255, 255, 0.04);             /* the faintest surface tint (small boxes, the language switch) */
   --tint: rgba(255, 255, 255, 0.06);               /* ghost buttons, chips */
   --tint-2: rgba(255, 255, 255, 0.1);
+  --ring: rgba(255, 255, 255, 0.12);               /* the outline of a day circle */
+  --ring-faint: rgba(255, 255, 255, 0.07);         /* a future day */
+  --track: rgba(255, 255, 255, 0.08);              /* the empty part of a progress bar */
+  --wash: rgba(255, 255, 255, 0.06);               /* the light-up wash on a lit card */
+  --spot: rgba(255, 255, 255, 0.07);               /* the cursor spotlight */
+  --edge-light: rgba(255, 255, 255, 0.75);         /* the border light that follows the cursor */
+  --glass-edge: rgba(255, 255, 255, 0.12);         /* the edge of a glass card */
+  --glass-rim: rgba(214, 219, 227, 0.16);          /* the silver rim of the island and the modals */
+  --sh-deep: 0 30px 70px -24px rgba(0, 0, 0, 0.9); /* modals, the island */
 
   /* ---------- text ---------- */
   --text: #f4f5f7;
@@ -83,6 +93,7 @@
   --ink: #12141a;                                  /* near-black buttons */
   --focus: var(--accent-light);
   --selection: rgba(96, 132, 230, 0.35);
+  --selection-text: #fff;
   --caret: #9db4f5;
 
   /* ---------- type ---------- */
@@ -126,4 +137,76 @@
 
   /* ---------- layers ---------- */
   --z-light: 0; --z-grain: 1; --z-main: 2; --z-nav: 100; --z-pop: 160; --z-modal: 1000;
+}
+
+/* =====================================================================
+   LIGHT THEME (Musa, 2026-12-01). <html data-theme="light"> — set before the first paint by the
+   head script (the visitor's system setting, or their remembered choice; the sun / moon button).
+   Same components, these values. Silver text turns GUNMETAL (the same horizon-line chrome in dark
+   steel); silver buttons keep dark text and get a visible edge; glass is frosted white; the blue
+   studio light is softer and switches on with "warm" only; the Chrome 3D objects stay as they are.
+   ===================================================================== */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --accent-light: #2f4cb3;                         /* accent on text / rings: >= 4.5:1 on white and --bg */
+  --accent-soft: rgba(61, 95, 214, 0.12);
+  --accent-glow: rgba(61, 95, 214, 0.45);
+  --accent-warm-hi: #b4532f;
+
+  --bg: #eceef3;
+  --surface: #ffffff;
+  --surface-2: #f4f5f8;
+  --surface-3: #f7f8fa;                            /* keycaps */
+  --surface-sunken: #e4e7ec;
+  --glass: linear-gradient(160deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.64));
+  --glass-base: rgba(255, 255, 255, 0.4);
+  --glass-smoke: linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(246, 247, 250, 0.9));   /* frosted white */
+  --scrim: rgba(20, 24, 32, 0.35);
+  --line: rgba(12, 14, 20, 0.09);
+  --line-strong: rgba(12, 14, 20, 0.16);
+  --tint-1: rgba(12, 14, 20, 0.03);
+  --tint: rgba(12, 14, 20, 0.04);
+  --tint-2: rgba(12, 14, 20, 0.07);
+  --ring: rgba(12, 14, 20, 0.16);
+  --ring-faint: rgba(12, 14, 20, 0.08);
+  --track: rgba(12, 14, 20, 0.08);
+  --wash: rgba(61, 95, 214, 0.05);
+  --spot: rgba(61, 95, 214, 0.08);
+  --edge-light: rgba(61, 95, 214, 0.55);
+  --glass-edge: rgba(12, 14, 20, 0.08);
+  --glass-rim: rgba(12, 14, 20, 0.1);
+  --sh-deep: 0 30px 70px -28px rgba(16, 24, 40, 0.32);
+
+  --text: #111318;
+  --text-dim: #4b525e;                             /* 7.4:1 on white, 6.4:1 on --bg */
+  --text-faint: #5f6672;                           /* placeholders: >= 4.5:1 even on --surface-sunken */
+
+  --silver: #3a414b;
+  --silver-hi: #2b3038;                            /* used as TEXT / icon colour (outline chips, the rating star) */
+  --silver-lo: #5a626e;
+  --chrome: linear-gradient(180deg, #5a626e 0%, #3a414b 30%, #7d8592 47%, #1b1f26 53%, #454c57 64%, #2b3038 100%);   /* gunmetal */
+  --silver-text: linear-gradient(180deg, #4a515c 8%, #1d2128 92%);
+  --lit: rgba(12, 14, 20, 0.22);
+  --lit-glow: rgba(20, 30, 60, 0.14);
+
+  --light: radial-gradient(70% 60% at 50% -8%, rgba(96, 132, 230, 0.16) 0%, rgba(96, 132, 230, 0.05) 45%, rgba(96, 132, 230, 0) 80%);
+  --ambient: radial-gradient(60% 45% at 50% 0%, rgba(96, 132, 230, 0.05), transparent 70%),
+             radial-gradient(45% 55% at 0% 50%, rgba(96, 132, 230, 0.035), transparent 70%),
+             radial-gradient(55% 50% at 100% 100%, rgba(96, 132, 230, 0.06), transparent 70%);
+  --grain-opacity: 0.035;
+  --fold-c2: #eceef3;                              /* = the light --bg */
+  --nav-bar: rgba(255, 255, 255, 0.72);
+
+  --focus: var(--accent-light);
+  --selection: rgba(61, 95, 214, 0.22);
+  --selection-text: #111318;
+  --caret: #3d5fd6;
+
+  --sh-card: 0 1px 2px rgba(16, 24, 40, 0.05), 0 10px 26px -14px rgba(16, 24, 40, 0.16);
+  --sh-float: 0 24px 60px -28px rgba(16, 24, 40, 0.28);
+  --sh-btn-edge: inset 0 0 0 1px rgba(12, 14, 20, 0.14), 0 3px 0 #a3a9b3;   /* silver on white needs an edge */
+  --sh-btn-edge-dark: inset 0 0 0 1px rgba(12, 14, 20, 0.1), 0 3px 0 rgba(12, 14, 20, 0.16);
+  --sh-key: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(12, 14, 20, 0.12), 0 3px 0 #c3c8d0;
+  --sh-obj: drop-shadow(0 14px 16px rgba(16, 24, 40, 0.3));
+  --obj-glow: rgba(61, 95, 214, 0.08);
 }

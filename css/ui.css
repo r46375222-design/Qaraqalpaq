@@ -42,7 +42,7 @@ html.ui body::before {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 html.ui main { position: relative; z-index: var(--z-main); padding-top: 0; background: none; }
-html.ui ::selection { background: var(--selection); color: #fff; -webkit-text-fill-color: #fff; }
+html.ui ::selection { background: var(--selection); color: var(--selection-text); -webkit-text-fill-color: var(--selection-text); }
 html.ui :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 :where(html.ui a) { color: inherit; }   /* zero specificity: never beats a component's own colour (a silver button keeps its dark text) */
 
@@ -118,7 +118,7 @@ html.ui .ui-nav .nav-inner {
 .nv-island {
   position: absolute; z-index: -1; inset: 6px 10px; border-radius: 20px; pointer-events: none;
   background: var(--glass-smoke); -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
-  box-shadow: inset 0 0 0 1px rgba(214, 219, 227, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 18px 40px -18px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(0, 0, 0, 0.4);
+  box-shadow: inset 0 0 0 1px var(--glass-rim), inset 0 1px 0 rgba(255, 255, 255, 0.12), var(--sh-float), 0 0 0 1px rgba(0, 0, 0, 0.06);
   opacity: 0; transform: translateY(-4px) scale(0.985);
   transition: opacity 0.35s ease, transform 0.45s var(--ease-out);
 }
@@ -150,12 +150,13 @@ html.ui .tubelight-indicator { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) { .nv-ind.is-ready > i { transition: transform 0.45s var(--ease-spring); } }
 
-html.ui .ui-lang { border-color: var(--line); background: rgba(255, 255, 255, 0.04); }
-html.ui .ui-lang-thumb { background: rgba(255, 255, 255, 0.16); }
+html.ui .ui-lang { border-color: var(--line); background: var(--tint-1); }
+html.ui .ui-lang-thumb { background: var(--tint-2); box-shadow: inset 0 0 0 1px var(--line); }
+html.ui .ui-lang-opt { color: var(--text); }
 html.ui .nav-help { border-color: var(--line-strong); background: var(--tint); color: var(--text); }
 @media (hover: hover) { html.ui .nav-help:hover, html.ui .nav-help[aria-expanded="true"] { background: var(--accent); color: #fff; } }
 /* streak badge: carnelian when lit; the flame flickers + glows while the streak is alive */
-html.ui .streak-badge { border-color: var(--line); background: rgba(255, 255, 255, 0.05); }
+html.ui .streak-badge { border-color: var(--line); background: var(--tint); }
 html.ui .streak-badge::before { border-color: rgba(200, 100, 63, 0.5); background: rgba(200, 100, 63, 0.12); }
 html.ui .sb-on { color: var(--accent-warm); }
 html.ui .streak-badge.is-lit .sb-icon::after {
@@ -239,7 +240,8 @@ html.ui .btn.btn-outline { background: var(--tint); color: var(--text); border: 
 
 /* ---------- 6. CHIPS ---------- */
 .ui-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--r-pill); font-size: 0.74rem; font-weight: var(--fw-semi); background: var(--tint); color: var(--text); }
-.ui-chip--outline { background: transparent; box-shadow: inset 0 0 0 1px rgba(195, 200, 208, 0.5); color: var(--silver-hi); }
+.ui-chip--outline { background: transparent; box-shadow: inset 0 0 0 1px var(--chip-ring, rgba(195, 200, 208, 0.5)); color: var(--silver-hi); }
+[data-theme="light"] .ui-chip--outline { --chip-ring: var(--line-strong); }
 .ui-chip--lg { padding: 10px 14px; font-size: 0.86rem; }
 
 /* ---------- 7. CARDS + their effects ----------
@@ -251,25 +253,25 @@ html.ui .btn.btn-outline { background: var(--tint); color: var(--text); border: 
 .ui-card { position: relative; border-radius: var(--r-xl); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--sh-card); color: var(--text); }
 .ui-card--glass {
   background: var(--glass), var(--glass-base); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
-  border-color: rgba(255, 255, 255, 0.12); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), var(--sh-float);
+  border-color: var(--glass-edge); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), var(--sh-float);
 }
 a.ui-card { text-decoration: none; }
 .fx-card { isolation: isolate; -webkit-tap-highlight-color: transparent; transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px)); transition: transform 0.55s var(--ease-out), scale var(--t-fast) ease; }
 .fx-card.fx-hot { --lift: -4px; transition: transform 0.16s linear, scale var(--t-fast) ease; }
 .fx-card > :not(.fx-clip) { position: relative; z-index: 1; }
 .fx-card::before, .fx-card::after { content: ''; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.35s ease; }
-.fx-card::before { z-index: 0; background: radial-gradient(130% 100% at 100% 0%, rgba(255, 255, 255, 0.06), transparent 62%); }
+.fx-card::before { z-index: 0; background: radial-gradient(130% 100% at 100% 0%, var(--wash), transparent 62%); }
 .fx-card::after { z-index: 2; box-shadow: inset 0 0 0 1px var(--lit), 0 22px 60px -26px var(--lit-glow); }
 .fx-card.is-rec::before, .fx-card.is-rec::after, .fx-card:focus-visible::before, .fx-card:focus-visible::after, .fx-card:active::before, .fx-card:active::after { opacity: 1; }
 .fx-clip { position: absolute; inset: 0; z-index: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
 .fx-spot, .fx-edge > i { position: absolute; left: 0; top: 0; border-radius: 50%; pointer-events: none; transform: translate(calc(var(--sx, -999px) - 50%), calc(var(--sy, -999px) - 50%)); }
-.fx-spot { width: 460px; height: 460px; background: radial-gradient(circle, rgba(255, 255, 255, 0.07), transparent 62%); opacity: 0; transition: opacity 0.3s ease; }
+.fx-spot { width: 460px; height: 460px; background: radial-gradient(circle, var(--spot), transparent 62%); opacity: 0; transition: opacity 0.3s ease; }
 .fx-edge {
   position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; opacity: 0; transition: opacity 0.3s ease;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
-.fx-edge > i { width: 300px; height: 300px; background: radial-gradient(circle, rgba(255, 255, 255, 0.75), transparent 64%); }
+.fx-edge > i { width: 300px; height: 300px; background: radial-gradient(circle, var(--edge-light), transparent 64%); }
 .fx-hot .fx-spot, .fx-hot .fx-edge { opacity: 1; }
 /* a topic card lights up in its own jewel tone */
 .fx-card[data-jewel]::before { background: radial-gradient(130% 100% at 100% 0%, color-mix(in srgb, var(--j) 18%, transparent), transparent 62%); }
@@ -340,7 +342,7 @@ a.ui-card { text-decoration: none; }
 .chrome-t { display: inline-block; line-height: 1.15; padding: 0 0.02em; background: var(--chrome); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--silver); }
 
 /* ---------- 11. PROGRESS: bars (carnelian) and the week's circles ---------- */
-.ui-bar { height: 8px; border-radius: 8px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.ui-bar { height: 8px; border-radius: 8px; background: var(--track); overflow: hidden; }
 .ui-bar i { display: block; height: 100%; border-radius: 8px; background: var(--accent-warm); transform-origin: 0 50%; transform: scaleX(var(--f, 0)); }
 @media (prefers-reduced-motion: no-preference) {   /* bars fill when they scroll into view (html.fx-on + .is-in, app.js) */
   .fx-on .ui-bar i { transform: scaleX(0); transition: transform 1.1s var(--ease-out) 0.25s; }
@@ -351,13 +353,13 @@ a.ui-card { text-decoration: none; }
 .ui-days li { display: grid; justify-items: center; gap: 6px; }
 .ui-days li > span:last-child { font-size: var(--fs-xs); font-weight: var(--fw-semi); color: var(--text-dim); }
 .ui-days .today > span:last-child { color: var(--text); }
-.ui-dot { position: relative; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.12); color: var(--accent-warm-ink); }
+.ui-dot { position: relative; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); box-shadow: inset 0 0 0 2px var(--ring); color: var(--accent-warm-ink); }
 .ui-dot .ph { width: 20px; height: 20px; }
 .ui-dot .ph-tint { opacity: 0.35; }
 .ui-days .done .ui-dot { background: var(--accent-warm); box-shadow: none; }
 .ui-days .today .ui-dot { box-shadow: inset 0 0 0 2px var(--accent-warm); }
 .ui-days .today.done .ui-dot { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent-warm); }
-.ui-days .future .ui-dot { background: transparent; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.07); }
+.ui-days .future .ui-dot { background: transparent; box-shadow: inset 0 0 0 2px var(--ring-faint); }
 .ui-days .today .ui-dot::after, .ui-day.is-today::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid var(--accent-warm); opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: no-preference) { .ui-days .today .ui-dot::after, .ui-day.is-today::after { animation: mo-pulse 2.6s ease-out infinite; } }
 @keyframes mo-pulse { 0% { opacity: 0.7; transform: scale(0.86); } 70%, 100% { opacity: 0; transform: scale(1.32); } }
@@ -365,11 +367,11 @@ a.ui-card { text-decoration: none; }
 .ui-day {
   position: relative; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
   font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 0.95rem; color: var(--text);
-  background: rgba(255, 255, 255, 0.07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  background: var(--tint); box-shadow: inset 0 0 0 1px var(--ring);
   transition: transform 0.25s var(--ease-pop), scale var(--t-fast) ease;
 }
 .ui-day .kl { background: none; -webkit-text-fill-color: currentColor; color: inherit; }
-.ui-day.is-future { background: transparent; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.07); }
+.ui-day.is-future { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ring-faint); }
 .ui-day.is-on { background: var(--silver-grad); color: var(--text-on-silver); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75); }
 .ui-day.is-today:not(.is-on) { box-shadow: inset 0 0 0 2px var(--accent-warm); }
 .ui-hit { display: grid; place-items: center; width: 100%; max-width: 46px; height: 46px; margin: -4px 0; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -404,7 +406,7 @@ html.ui .tr-pane-src { border-right-color: var(--line); }
 html.ui .tr-pane, html.ui .tr-pane-src textarea, html.ui .tr-output { min-height: 190px; }
 html.ui .tr-pane-src textarea { padding: 22px 46px 22px 24px; }
 html.ui .tr-pane-src textarea::placeholder { color: var(--text-faint); font-size: 1rem; }
-html.ui .tr-output { padding: 22px 24px; background: rgba(255, 255, 255, 0.035); }
+html.ui .tr-output { padding: 22px 24px; background: var(--tint-1); }
 html.ui .tr-output-hint { color: var(--text-dim); }
 @media (max-width: 768px) {
   html.ui .translator { --tr-size: 1.2rem; padding: 14px; border-radius: var(--r-lg); }
@@ -423,7 +425,7 @@ html.ui .auth-card, html.ui .profile-pop, html.ui .streak-pop, html.ui .feedback
     radial-gradient(120% 60% at 50% 120%, rgba(200, 100, 63, 0.16), transparent 60%),
     var(--glass-smoke);
   -webkit-backdrop-filter: blur(22px) saturate(140%); backdrop-filter: blur(22px) saturate(140%);
-  border: 1px solid rgba(214, 219, 227, 0.16); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 30px 70px -24px rgba(0, 0, 0, 0.9);
+  border: 1px solid var(--glass-rim); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), var(--sh-deep);
   color: var(--text);
 }
 html.ui .auth-card { border-radius: var(--r-lg); }
@@ -499,7 +501,52 @@ html.ui .footer-guide { min-height: var(--touch); padding: 0 8px; }
 html.ui .tour-ask button { min-height: var(--touch); }
 
 /* the tour: the one-time "Need a quick tour?" note and the step captions — smoked glass, a silver "Show me" / "Next" */
-html.ui .tour-ask-box, html.ui .tour-card { background: var(--glass-smoke); -webkit-backdrop-filter: blur(22px) saturate(140%); backdrop-filter: blur(22px) saturate(140%); border: 1px solid rgba(214, 219, 227, 0.16); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 30px 70px -24px rgba(0, 0, 0, 0.9); color: var(--text); }
+html.ui .tour-ask-box, html.ui .tour-card { background: var(--glass-smoke); -webkit-backdrop-filter: blur(22px) saturate(140%); backdrop-filter: blur(22px) saturate(140%); border: 1px solid var(--glass-rim); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), var(--sh-deep); color: var(--text); }
 html.ui .tour-ask-yes, html.ui .tour-next { background: var(--silver-grad); color: var(--text-on-silver); }
 @media (hover: hover) { html.ui .tour-ask-yes:hover, html.ui .tour-next:hover { background: var(--silver-grad); filter: brightness(1.06); } }
 html.ui .tour-card.is-below::before, html.ui .tour-card.is-above::before { background: #1c1e23; border-color: rgba(214, 219, 227, 0.16); }
+
+/* =====================================================================
+   LIGHT THEME — the few things tokens can't carry (values: css/tokens.css [data-theme="light"])
+   ===================================================================== */
+html.ui[data-theme="light"] .brand-mark { filter: brightness(0); opacity: 0.86; }   /* the white logo turns dark */
+html.ui[data-theme="light"] body::before { filter: invert(1); }                      /* dark grain on a light page */
+html.ui[data-theme="light"] .auth-btn:not(.is-user) { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), inset 0 0 0 1px rgba(12, 14, 20, 0.14), 0 2px 0 #a3a9b3; }
+html.ui[data-theme="light"] .auth-btn.is-user { background: #2a2d33; color: #fff; }
+html.ui[data-theme="light"] .ui-btn--ink, html.ui[data-theme="light"] .h-rating .proof-rate { color: #fff; }
+html.ui[data-theme="light"] .ui-dot { color: var(--accent-warm-ink); }
+html.ui[data-theme="light"] .tour-ask-yes, html.ui[data-theme="light"] .tour-next { box-shadow: inset 0 0 0 1px rgba(12, 14, 20, 0.14); }
+
+/* ---------- the theme toggle (sun / moon): next to EN / RU, and in the phone menu ---------- */
+.ui-theme {
+  position: relative; flex-shrink: 0; align-self: center; display: grid; place-items: center;
+  width: 36px; height: 36px; margin-left: 6px; border-radius: 50%;
+  color: var(--text); background: var(--tint-1); box-shadow: inset 0 0 0 1px var(--line);
+}
+.ui-theme .ico { width: 18px; height: 18px; transition: transform 0.4s var(--ease-pop), opacity 0.2s ease; }
+.ui-theme .ico-moon { position: absolute; }
+:root:not([data-theme="light"]) .ui-theme .ico-moon, :root[data-theme="light"] .ui-theme .ico-sun { opacity: 0; transform: rotate(-60deg) scale(0.6); }
+@media (hover: hover) { .ui-theme:hover { background: var(--tint-2); } }
+@media (max-width: 768px) { .ui-theme { width: var(--touch); height: var(--touch); margin: 6px 0 0; } }
+/* a 200 ms colour change while the theme switches (app.js sets html.theme-anim for ~0.25 s);
+   none on load, none under reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, fill 0.2s ease, stroke 0.2s ease, filter 0.2s ease !important;
+  }
+}
+/* the phone menu opened while the one-time tour note shows: the nav is dimmed then (.tour-on),
+   but an OPEN menu must be fully readable */
+html.ui .nav.menu-open .nav-links { opacity: 1; pointer-events: auto; }
+/* the header on narrow computer screens (769–1100px): EN / RU + the theme button + streak + Sign in +
+   "?" must fit — the links tighten (the brand text already hides at 769–920px, styles.css) */
+@media (max-width: 1100px) and (min-width: 769px) {
+  html.ui .nav-link { padding-left: 10px; padding-right: 10px; }
+  html.ui .nav-links { gap: 2px; }
+  html.ui .ui-nav .nav-inner { gap: 10px; }
+}
+@media (max-width: 900px) and (min-width: 769px) {
+  html.ui .nav-link { padding-left: 6px; padding-right: 6px; font-size: 0.82rem; }
+  html.ui .ui-theme { margin-left: 4px; width: 34px; height: 34px; }
+  html.ui .ui-lang { margin-left: 6px; }
+}
