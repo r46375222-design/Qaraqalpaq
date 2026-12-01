@@ -12,7 +12,8 @@ Status: `[ ]` old style · `[~]` designed on the mock-up (`.tmp/redesign/plus.ht
 real page · `[x]` done on the real page, self-check clean.
 
 ### Shared (every page)
-- [~] Header: logo, links, EN / RU switch, streak badge, Sign in / avatar, "?" tour button
+- [~] Header: logo, links, EN / RU switch, streak badge, Sign in / avatar, "?" tour button — sliding pill + carnelian glow line, island on scroll, word ticker, flame flicker, Sign in shine, entrance after the light
+- [~] The studio light: blue, switches on with "lamp" on the first visit of a session, "warm" on a reload
 - [~] Background: studio light + grain + bottom vignette
 - [ ] Footer: brand, tagline, contact, Guide, Privacy, 3D credit line if needed
 - [ ] Phone menu (burger dropdown) → replaced by the bottom tab bar (Home · Dictionary · Learn · Sózle · Top)
