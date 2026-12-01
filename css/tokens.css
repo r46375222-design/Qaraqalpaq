@@ -1,0 +1,117 @@
+/* =====================================================================
+   QARAQALPAQ TILI — DESIGN TOKENS (redesign, step 0b, 2026-12-01)
+   Every colour, radius, shadow, spacing step, type size and motion value of the new design lives
+   here. Components (css/ui.css) and page layouts (css/home.css …) use ONLY these variables —
+   no one-off values. Rules for using them: design/MASTER.md.
+   Palette (Musa, 2026-12-01): SILVER + Chrome 3D objects, a blue studio light, two accents:
+     --accent       dark blue  — interactive: nav line + pill, selection, focus, links
+     --accent-warm  carnelian  — progress: bars, streak days, today's circle, the live flame
+   Switching an accent later = change ONE line below.
+   ===================================================================== */
+:root {
+  /* ---------- the two accents ---------- */
+  --accent: #3d5fd6;
+  --accent-warm: #c8643f;
+  --accent-glow: rgba(96, 132, 230, 0.6);          /* the glow around --accent (nav line) */
+  --accent-soft: rgba(96, 132, 230, 0.13);         /* a tinted surface: the nav pill */
+  --accent-light: #7d9cf0;                         /* --accent on text / rings: >= 3:1 on every surface */
+  --accent-warm-hi: #e48d6a;
+  --accent-warm-ink: #fff4ef;                      /* text / glyph on a carnelian fill */
+  --accent-warm-glow: rgba(200, 100, 63, 0.45);
+
+  /* ---------- surfaces (near-black, cool) ---------- */
+  --bg: #0a0b0e;                                   /* the page */
+  --surface: #131417;                              /* cards */
+  --surface-2: #1b1d21;                            /* inset areas, tracks */
+  --surface-3: #1f2126;                            /* keycaps */
+  --surface-sunken: #0d0e11;                       /* text fields, translator panes */
+  --glass: linear-gradient(160deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.02));   /* glassy cards */
+  --glass-smoke: linear-gradient(180deg, rgba(30, 32, 38, 0.72), rgba(14, 15, 19, 0.78));      /* island, modals */
+  --scrim: rgba(5, 6, 8, 0.66);                    /* behind a modal */
+  --line: rgba(255, 255, 255, 0.07);               /* borders, dividers */
+  --line-strong: rgba(255, 255, 255, 0.14);
+  --tint: rgba(255, 255, 255, 0.06);               /* ghost buttons, chips */
+  --tint-2: rgba(255, 255, 255, 0.1);
+
+  /* ---------- text ---------- */
+  --text: #f4f5f7;
+  --text-dim: #a3a9b4;                             /* >= 7:1 on --surface */
+  --text-faint: #8b919c;                           /* placeholders, hints: >= 4.5:1 */
+  --text-on-silver: #121418;                       /* dark text on silver buttons: >= 9:1 */
+
+  /* ---------- silver ---------- */
+  --silver: #c3c8d0;
+  --silver-hi: #e6e9ee;
+  --silver-lo: #a9afb8;
+  --silver-grad: linear-gradient(180deg, #e6e9ee 0%, #a9afb8 100%);          /* buttons, active circles */
+  --chrome: linear-gradient(180deg, #fbfcfd 0%, #e4e8ed 30%, #b9bfc8 47%, #7f8691 53%, #aeb4bd 64%, #e9ecf0 86%, #c3c8cf 100%);   /* metal with a horizon: headline word, keycap letters */
+  --silver-text: linear-gradient(180deg, #f1f3f6 8%, #a9afb8 92%);           /* the six letters inside words */
+  --lit: rgba(214, 219, 227, 0.55);                /* the edge of a lit card */
+  --lit-glow: rgba(200, 208, 220, 0.16);
+
+  /* ---------- jewel tones (Karakalpak jewelry) — ONLY on topic icon tiles + their glow ---------- */
+  --jewel-carnelian: #c8643f; --jewel-carnelian-hi: #e48d6a; --jewel-carnelian-lo: #7a321d;
+  --jewel-amber: #c58b2c;     --jewel-amber-hi: #e5b866;     --jewel-amber-lo: #774f10;
+  --jewel-coral: #cf6f60;     --jewel-coral-hi: #eb9d8f;     --jewel-coral-lo: #833629;
+  --jewel-lapis: #3e5fad;     --jewel-lapis-hi: #7393d9;     --jewel-lapis-lo: #1d326c;
+  --jewel-turquoise: #2f9a93; --jewel-turquoise-hi: #62c7bf; --jewel-turquoise-lo: #11595a;
+  --jewel-jade: #4a926e;      --jewel-jade-hi: #7cc29d;      --jewel-jade-lo: #22573e;
+
+  /* ---------- Sózle game states (white letters >= 4.5:1) ---------- */
+  --sozle-green: #15803d;
+  --sozle-yellow: #a16207;
+  --sozle-grey: #2b2e35;
+
+  /* ---------- the studio light (blue, Musa's pick) ---------- */
+  --light: radial-gradient(70% 60% at 50% -8%, rgba(96, 132, 230, 0.26) 0%, rgba(96, 132, 230, 0.07) 45%, rgba(96, 132, 230, 0) 80%);
+  --light-height: 1100px;
+  --vignette: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.5) 100%);
+  --grain-opacity: 0.05;
+
+  /* ---------- focus + selection ---------- */
+  --focus: var(--accent-light);
+  --selection: rgba(96, 132, 230, 0.35);
+  --caret: #9db4f5;
+
+  /* ---------- type ---------- */
+  --font-display: 'Montserrat', sans-serif;        /* headings, numbers, buttons, Karakalpak words */
+  --font-body: 'Inter', sans-serif;
+  --fs-xs: 0.72rem;   --fs-sm: 0.86rem;   --fs-md: 1rem;   --fs-lg: 1.15rem;   --fs-xl: 1.4rem;
+  --fs-h2: clamp(1.5rem, 3vw, 2rem);
+  --fs-h1: clamp(2.4rem, 4.9vw, 4.4rem);
+  --fs-word: clamp(2.4rem, 3.9vw, 3.7rem);         /* a big Karakalpak word */
+  --fs-num: clamp(2.3rem, 4vw, 3.1rem);            /* big chunky numbers */
+  --fw-heavy: 900; --fw-bold: 800; --fw-semi: 700;
+  --tracking-tight: -0.04em;
+  --kicker: 800 0.72rem/1.2 var(--font-display);  /* small UPPERCASE labels (+ letter-spacing 1.2px) */
+
+  /* ---------- radii ---------- */
+  --r-xs: 8px; --r-sm: 12px; --r-md: 16px; --r-lg: 24px; --r-xl: 30px; --r-pill: 999px;
+
+  /* ---------- spacing (4 / 8 rhythm) ---------- */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-7: 32px; --sp-8: 48px; --sp-9: 72px;
+  --wrap: 1140px;                                  /* content width */
+  --gutter: 24px;                                  /* 16px on phones (ui.css) */
+  --touch: 44px;                                   /* minimum touch target */
+
+  /* ---------- shadows ---------- */
+  --sh-card: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --sh-float: 0 30px 70px -30px rgba(0, 0, 0, 0.8);
+  --sh-btn-edge: 0 3px 0 #5d626a;                  /* the hard bottom edge of a primary button */
+  --sh-btn-edge-dark: 0 3px 0 rgba(0, 0, 0, 0.55);
+  --sh-key: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 3px 0 #050607;
+  --sh-tile: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -2px 4px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 20px -12px rgba(0, 0, 0, 0.8);
+  --sh-obj: drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.35)) drop-shadow(0 0 1px rgba(230, 235, 242, 0.35)) drop-shadow(0 16px 18px rgba(0, 0, 0, 0.7));
+  --obj-chrome: grayscale(1) sepia(0.12) hue-rotate(180deg) saturate(0.7) brightness(1.18) contrast(1.12);   /* Premium 3D set → black + silver */
+  --obj-carnelian: grayscale(1) sepia(1) hue-rotate(-28deg) saturate(2.4) brightness(0.95) contrast(1.12);  /* the live flame */
+  --obj-glow: rgba(200, 210, 225, 0.14);
+
+  /* ---------- motion (transform / opacity only; reduced motion = still) ---------- */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.3, 1.25, 0.5, 1);
+  --ease-pop: cubic-bezier(0.3, 0.7, 0.3, 1.35);
+  --t-fast: 0.14s; --t-base: 0.3s; --t-slow: 0.6s;
+
+  /* ---------- layers ---------- */
+  --z-light: 0; --z-grain: 1; --z-main: 2; --z-nav: 100; --z-pop: 160; --z-modal: 1000;
+}

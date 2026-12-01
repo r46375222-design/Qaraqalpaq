@@ -1,37 +1,130 @@
 # Qaraqalpaq Tili — design MASTER
 
-Global design rules live here (written in step 0b). A page that needs an exception gets
-`design/pages/<page>.md`; before building a page, read its page file if it exists, otherwise this
-file. CLAUDE.md decisions always win. This folder is not deployed (`.vercelignore`).
+The global design rules. A page that needs an exception gets `design/pages/<page>.md`; before
+building a page, read its page file if it exists, otherwise this file. CLAUDE.md decisions always
+win. This folder is not deployed (`.vercelignore`). Visual reference: the approved mock-up
+`.tmp/redesign/plus.html` (backup: `D:\Desktop\website-backups\redesign-2026-12-01`).
+
+## 1. Files and how a page joins the new design
+- `css/tokens.css` — EVERY value: colours, the two accents, silver / chrome, jewel tones, the light,
+  type, radii, spacing, shadows, motion, layers. Components and pages use only these variables.
+- `css/ui.css` — the shared components (below) + a bridge that maps the old variables of
+  `css/styles.css` (`--teal`, `--bg-elevated`, …) to the tokens, so the parts styles.css still
+  draws (pop-ups, translator, tour) take the new palette.
+- `css/<page>.css` — only the arrangement of one page (`css/home.css`). No new colours there.
+- A redesigned page: `<html class="ui">`; stylesheets `styles.css → tokens.css → ui.css → <page>.css`
+  (same `?v=`); in `<head>` the guide-done script and the STUDIO LIGHT script (copy it from
+  index.html); first thing in `<body>`: `<div class="studio-light" aria-hidden="true"></div>`;
+  header = `header.nav.ui-nav` with `<span class="nv-island" aria-hidden="true"></span>` as the
+  first child of `.nav-inner`.
+- app.js "UI LAYER" runs only on `html.ui`: navbar indicator + island, card light / spotlight /
+  tilt, magnetic primary buttons, touch ripples, count-up numbers (`data-to`), filling bars
+  (`.ui-bar`), the headline shine. Page code goes in its own app.js block (e.g. "HOME").
+- When every page is redesigned: delete the dead parts of styles.css and app.js (WebGL hero,
+  phone mock-up, showcase / features / CTA styles and strings, tubelight, pill nav).
+
+## 2. Palette
+- Near-black, cool surfaces (`--bg`, `--surface`, `--surface-2`, `--surface-sunken`); text white
+  (`--text`) only for body text, `--text-dim` / `--text-faint` for the rest.
+- **SILVER** is the brand: primary buttons (silver gradient, dark text ≥ 9:1), the headline word and
+  the keycap letters (`--chrome` — metal with a horizon line), the six letters inside words
+  (`.kl`, `--silver-text`), lit card edges (`--lit`), the selected day circle.
+- **Two accents, one line each in tokens.css:**
+  - `--accent` dark blue #3d5fd6 — interactive: the nav line + pill, text selection, focus rings
+    (`--accent-light`), links, tinted controls; it also replaces the old indigo (`--teal`).
+  - `--accent-warm` carnelian #c8643f — progress only: bars, streak days, today's circle, the live
+    flame (3D + badge), the streak number.
+- **Jewel tones** (carnelian, amber, coral, lapis, turquoise, jade) ONLY on topic icon tiles and the
+  glow of a lit topic card.
+- Never: lime, the old indigo glass, rainbow / multi-colour text, filled colour cards, emoji objects.
+- The light: blue (`--light`), from the top, fades out by 1100px; grain over it; a dark vignette at
+  the bottom.
+
+## 3. Type
+- Montserrat for headings, numbers, buttons, labels and every Karakalpak word; Inter for body text.
+  Both have á ǵ ı ń ó ú + capitals + Cyrillic; check any new font's glyphs first (CLAUDE.md list).
+- Sizes from tokens (`--fs-*`). Small labels = `.ui-kicker` (uppercase, tracked). Never
+  `text-transform: uppercase` on a Karakalpak word with ı (Í is its capital).
+- `.kl` changes ONLY the colour of a letter — never style it through a broad `span` selector.
+
+## 4. Components (css/ui.css)
+| Class | What |
+|---|---|
+| `.ui-wrap`, `.ui-sec`, `.ui-head`, `.ui-kicker`, `.ui-h1`, `.ui-link` | layout, section heads, labels |
+| `.ui-nav` (+ `.nv-island`, `.nv-ind` by app.js) | the navbar: bar → island on scroll, sliding pill + blue line |
+| `.studio-light` | the light layer; html `light-play on-lamp/on-warm light-go` from the head script |
+| `.ui-btn` `--primary` `--ghost` `--ink` `--sm` `--block` | chunky pill buttons that press down; primary = silver, magnetic |
+| `.ui-go` | the round arrow button at a card's foot |
+| `.ui-chip` `--outline` `--lg` | chips (part of speech = outline) |
+| `.ui-card` `--glass` + `.fx-card` (+ `.fx-clip` layers) | cards; lit on hover / focus / tap, spotlight + tilt on desktop; `.is-rec` = lit permanently; `[data-jewel]` = lights up in its jewel tone |
+| `.fx-press` | anything pressable: press scale + touch ripple |
+| `.ui-tile` `[data-jewel]` | glossy icon tiles (graphite + silver glyph; jewel for topics) |
+| `.ui-obj` `.is-float` `.is-warm` | 3D objects (chrome filter; `.is-warm` = carnelian) |
+| `.ui-key` + `.chrome-t` | keycaps (the six letters; later Sózle) |
+| `.ui-bar` | progress bars (carnelian; fill on scroll) |
+| `.ui-days` + `.ui-dot` | the streak week |
+| `.ui-day` in a `.ui-hit` | a pressable day circle with a 44px hit area |
+| `.ui-input` | text fields (16px on phones) |
+| `.sz-mini`, `.sz-word` | the Sózle squares motif |
+| restyled in place | translator, sign-in window, profile menu, streak pop-up, feedback card, tour, footer, word request |
+
+## 5. 3D objects
+- 3dicons.co "Premium" renders (CC0 — no credit required), `dynamic` angle, trimmed to ≤ 300px
+  WebP (~10 KB) in `public/3d/`; css turns them black + silver (`--obj-chrome`).
+- Whole objects, never cropped; `loading="lazy"` below the first screen; `alt=""` +
+  `aria-hidden` (decoration). 3dicons has no book / globe; its "cap" is a winter hat (not used).
+- Used: bookmark (word of the day), chat-text (translator), bulb / calendar / trophy (progress;
+  trophy only for records and the leaderboard), fire (streak), notebook (lesson), chat-bubble
+  (phrase), zoom / copy / pencil (practice modes), headphone (just launched).
+
+## 6. Motion
+- Transform / opacity only (filters are static); everything inside
+  `prefers-reduced-motion: no-preference`; hover only inside `(hover: hover)`; pointer effects only
+  for a real mouse. `.nav` itself never animates — its pieces do.
+- Reveal on scroll: app.js `setupReveal` (`.fx-rv` → `data-reveal`), uses `translate`, so a card's
+  tilt (`transform`) is never fought over. Nothing is hidden without JS.
+- Keyframes named `mo-…`.
+
+## 7. Accessibility and honesty
+- Text ≥ 4.5:1 (3:1 large), focus ring on everything, touch targets ≥ 44px (exception: the seven
+  day circles on a 360px phone are ~41px wide — geometry), inputs 16px on phones.
+- Every UI string in STRINGS_EN + STRINGS_RU; numbers that depend on the data (word / topic counts)
+  are computed (`{n}`), never typed in. A first-time visitor sees invitations, not rows of zeros.
+- No invented numbers, transcriptions or audio.
+
+## 8. Checking
+- Before every report: `MSYS_NO_PATHCONV=1 python .tmp/tools/selfcheck.py /page.html` (+ `--seed empty`),
+  then LOOK at the screenshots (silver not white, accents in their places, no fills, no emoji, no
+  cropped 3D, no rainbow text), fix, re-run. UI UX Pro Max skill = checker only.
 
 ## Redesign checklist — every page and every state
 
 Musa's rule: when `redesign` is merged into `main`, no page, pop-up or state may still look like
 the old site (indigo glass, Oswald caps hero, dotted WebGL background, old tiles).
-Status: `[ ]` old style · `[~]` designed on the mock-up (`.tmp/redesign/plus.html`), not yet on the
-real page · `[x]` done on the real page, self-check clean.
+Status: `[ ]` old style · `[~]` restyled, not yet checked on screen / mock-up only · `[x]` done on
+the real page, self-check clean (Musa's OK noted per page).
+
+### Design system (step 0b) — done 2026-12-01
+- [x] `css/tokens.css` (the two accents: `--accent`, `--accent-warm`), `css/ui.css`, this file
+- [x] Shared: studio light (blue; lamp first visit / warm reload), grain, vignette, selection, focus, caret
 
 ### Shared (every page)
-- [~] Header: logo, links, EN / RU switch, streak badge, Sign in / avatar, "?" tour button — sliding pill + dark-blue glow line, island on scroll, flame flicker, Sign in shine, comes in together with the light (logo from the first frame); the word ticker was removed
-- [~] Blue palette leftovers: text selection, focus rings, caret (no lime anywhere)
-- [~] The studio light: blue, switches on with "lamp" on the first visit of a session, "warm" on a reload
-- [~] Background: studio light + grain + bottom vignette
-- [ ] Footer: brand, tagline, contact, Guide, Privacy, 3D credit line if needed
+- [x] Header (on index): sliding pill + blue line, island on scroll, flame flicker, Sign in shine, comes in with the light, "?" — each page gets it when it is redesigned
+- [x] Footer (on index)
 - [ ] Phone menu (burger dropdown) → replaced by the bottom tab bar (Home · Dictionary · Learn · Sózle · Top)
 - [ ] Phone top bar: logo · streak · rating (signed in) · avatar / Sign in
-- [ ] Focus rings, hover / press / ripple states, reduced-motion versions
 
-### Home — index.html
-- [~] Hero: headline, buttons, á ǵ ı ń ó ú keycaps, Word of the day (+ this week's words)
-- [~] Translator, full width — empty, word found, several matches, phrase, sentence (beta), "no match", swap tip
-- [~] Your progress: tiles + streak card — with progress / first visit (invitations)
-- [~] Continue learning (lesson card) + Phrase of the day
-- [~] Practice: four mode cards
-- [~] First steps + Just launched (rating: "Rate the site" / ★ score; real-numbers caption when > 50 learners)
-- [~] Pick a topic (jewel tones, "Up next")
-- [ ] Word request form — empty, sending, thanks, error
-- [ ] Old sections to remove or restyle: Sózle banner, showcase, phone mock-up, features, CTA, WebGL hero, `?hero=old` fallback
-- [ ] Feedback card (stars + comment + thanks)
+### Home — index.html (done 2026-12-01, waiting for Musa's OK)
+- [x] Hero: headline (chrome word + one shine), buttons, á ǵ ı ń ó ú keycaps (type into the translator), Word of the day + this week's words
+- [x] Translator, full width (word found, phrase, no match checked; sentence / several matches use the same restyled panes)
+- [x] Your progress: tiles + streak card — with progress / first visit (invitations)
+- [x] Continue learning (lesson card) + Phrase of the day (equal heights; phrases send to the translator)
+- [x] Practice: four mode cards
+- [x] First steps + Just launched (rating box + real-numbers caption kept)
+- [x] Pick a topic (jewel tones, "Up next") — the very bottom
+- [x] Word request form (restyled card; sending / thanks / error messages keep their text)
+- [x] Old sections removed: Sózle banner, showcase, phone mock-up, features, CTA, WebGL hero (three.js no longer loaded), Oswald, `?hero=old` fallback
+- [~] Feedback card (stars + comment + thanks) — restyled in ui.css, not yet looked at on screen
 
 ### Dictionary — dictionary.html
 - [ ] Page head, progress widget, Word of the day
@@ -43,7 +136,7 @@ real page · `[x]` done on the real page, self-check clean.
 - [ ] Word request form (as on home)
 
 ### Flashcards — flashcards.html
-- [ ] Category select, progress, big word card (front / back) + part-of-speech chip, learned state
+- [ ] Category select (+ a `?cat=` link so "Continue learning" opens the right topic), progress, big word card (front / back) + part-of-speech chip, learned state
 - [ ] Prev / Flip / Next / Shuffle / "I know it", swipe on phones, end of a category
 
 ### Quiz — quiz.html
@@ -68,12 +161,12 @@ real page · `[x]` done on the real page, self-check clean.
 - [ ] 404.html
 
 ### Pop-ups, windows, overlays
-- [ ] Sign in / Create account window: tabs, fields, errors (8 kinds), busy, success
-- [ ] Profile menu: name, rating with "?", streak, Sign out, Delete account + confirm
-- [ ] Streak pop-up: lit / not lit, week circles, guest hint; phone version (Odama style)
-- [ ] Tour ("?"): the one-time "Show me" note, spotlight hole + caption steps, HELP_TIPS per page
-- [ ] Feedback card, word-request messages, swap tip, Sózle toasts
+- [x] Sign in / Create account window (smoked glass, silver tabs + button; checked on screen) — errors / busy / success keep their text
+- [~] Profile menu: name, rating with "?", streak, Sign out, Delete account + confirm — restyled in ui.css, not yet looked at
+- [~] Streak pop-up: lit / not lit, week circles, guest hint — restyled; phone version (Odama style) still to do
+- [x] Tour ("?"): the one-time note + caption steps (smoked glass, silver "Next"); HELP_TIPS index updated (the six letters replace the Sózle banner)
+- [~] Feedback card, word-request messages, swap tip, Sózle toasts
 
-### Design system (step 0b)
-- [ ] `css/tokens.css` — colours, radii, shadows, spacing, type; every page uses it
-- [ ] This file: global rules; `design/pages/*.md` only for exceptions
+### Cleanup (last, before the merge)
+- [ ] Delete dead CSS (styles.css: hero, showcase, phone mock-up, features, CTA, tubelight, pill nav …) and dead app.js (WebGL `initDottedSurface`, `initPhoneMockup`, `setupBannerTiles`, unused strings)
+- [ ] `?v=` bump on every page at release

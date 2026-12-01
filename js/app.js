@@ -213,6 +213,28 @@
     'tip.index.tr': 'Type any word — the language is detected automatically.',
     'tip.index.game': 'A new Karakalpak word to guess every day.',
     'tip.index.req': 'Missing a word or spotted a mistake? Tell us here.',
+    // HOME (redesign 2026-12-01): the new home page; {n} = counted from the data, never typed in
+    'h.letters': 'Karakalpak letters — tap to type', 'h.lettersAria': 'Type {l} into the translator',
+    'h.wotd': 'Word of the day', 'h.learnIt': 'Learn it', 'h.inDict': 'In the dictionary', 'h.weekWords': "This week's words",
+    'h.pos.verb': 'verb', 'h.pos.adjective': 'adjective', 'h.pos.numeral': 'numeral', 'h.pos.phrase': 'phrase',
+    'h.progress': 'Your progress', 'h.total': 'Words learned', 'h.today': 'Learned today', 'h.best': 'Quiz record',
+    'h.firstWord': 'Learn your first word', 'h.startToday': 'Start with one word today', 'h.firstRecord': 'Set your first record',
+    'h.streakN.one': 'day streak', 'h.streakN.many': 'day streak',
+    'h.streakStart': 'Start your streak today', 'h.streakSub': 'A word, a quiz or a Sózle game a day keeps it alive',
+    'h.days30': 'Days practised in 30 days', 'h.weekLearned': 'Words learned this week',
+    'h.lesson': 'Lesson', 'h.cont': 'Continue learning', 'h.ofWords': '{a} of {b} words learned', 'h.nextWords': 'Next words', 'h.go': 'Continue',
+    'h.phrase': 'Phrase of the day', 'h.morePh': 'More from the phrasebook', 'h.tryIt': 'Try it in the translator',
+    'h.practice': 'Practice',
+    'h.m.dictK': 'Words', 'h.m.dictP': '{n} words in three languages',
+    'h.m.flashK': 'Practice', 'h.m.flashP': 'Flip, remember, repeat',
+    'h.m.quizK': 'Review', 'h.m.quizP': 'Four options, one right answer',
+    'h.m.sozleK': 'Game', 'h.m.sozleP': 'Guess the word of the day',
+    'h.steps': 'First steps', 'h.stepsP': 'Small goals for your first days',
+    'h.s1': 'Learn your first 10 words', 'h.s2': 'Keep a 3-day streak', 'h.s3': 'Finish a quiz round', 'h.s4': 'Play a game of Sózle', 'h.done': 'Done',
+    'h.launchK': 'Just launched', 'h.launchH': 'Be among the first learners', 'h.launchP': 'Qaraqalpaq online, from the very first word. Every word is checked by a native speaker from Nukus.',
+    'h.words.one': 'word', 'h.words.many': 'words', 'h.wordsN': '{n} {words}',
+    'h.topics': 'Pick a topic', 'h.allTopics': 'All {n} topics', 'h.upNext': 'Up next', 'h.learnedLw': 'learned',
+    'tip.index.keys': 'The six Karakalpak letters English has no key for — tap one to type it into the translator.',
     'tip.dict.search': 'Search in any of the 3 languages — plain letters work too: salem finds Sálem.',
     'tip.dict.card': 'Click a card to see the translation.', 'tip.dict.cardTouch': 'Tap a card to see the translation.',
     'tip.learn': 'Mark the words you know — your progress is saved on this device.',
@@ -500,6 +522,28 @@
     'tip.index.tr': 'Напиши любое слово — язык определится сам.',
     'tip.index.game': 'Каждый день новое слово — угадай его.',   // №51
     'tip.index.req': 'Нет нужного слова или нашлась ошибка? Напиши здесь.',
+    // HOME (redesign 2026-12-01)
+    'h.letters': 'Каракалпакские буквы — нажми, чтобы напечатать', 'h.lettersAria': 'Напечатать {l} в переводчике',
+    'h.wotd': 'Слово дня', 'h.learnIt': 'Учить', 'h.inDict': 'В словаре', 'h.weekWords': 'Слова этой недели',
+    'h.pos.verb': 'глагол', 'h.pos.adjective': 'прилагательное', 'h.pos.numeral': 'числительное', 'h.pos.phrase': 'фраза',
+    'h.progress': 'Твой прогресс', 'h.total': 'Выучено слов', 'h.today': 'Выучено сегодня', 'h.best': 'Рекорд квиза',
+    'h.firstWord': 'Выучи первое слово', 'h.startToday': 'Начни сегодня с одного слова', 'h.firstRecord': 'Поставь первый рекорд',
+    'h.streakN.one': 'день подряд', 'h.streakN.few': 'дня подряд', 'h.streakN.many': 'дней подряд',
+    'h.streakStart': 'Начни серию сегодня', 'h.streakSub': 'Слово, квиз или Sózle в день — и серия живёт',
+    'h.days30': 'Дней практики за 30 дней', 'h.weekLearned': 'Выучено за неделю',
+    'h.lesson': 'Урок', 'h.cont': 'Продолжай учить', 'h.ofWords': 'Выучено {a} из {b}', 'h.nextWords': 'Следующие слова', 'h.go': 'Продолжить',
+    'h.phrase': 'Фраза дня', 'h.morePh': 'Ещё из разговорника', 'h.tryIt': 'Попробуй в переводчике',
+    'h.practice': 'Практика',
+    'h.m.dictK': 'Слова', 'h.m.dictP': '{n} {words} на трёх языках',
+    'h.m.flashK': 'Практика', 'h.m.flashP': 'Переверни, запомни, повтори',
+    'h.m.quizK': 'Повторение', 'h.m.quizP': 'Четыре варианта, один верный',
+    'h.m.sozleK': 'Игра', 'h.m.sozleP': 'Угадай слово дня',
+    'h.steps': 'Первые шаги', 'h.stepsP': 'Маленькие цели на первые дни',
+    'h.s1': 'Выучи первые 10 слов', 'h.s2': 'Держи серию 3 дня', 'h.s3': 'Пройди раунд квиза', 'h.s4': 'Сыграй в Sózle', 'h.done': 'Готово',
+    'h.launchK': 'Мы только запустились', 'h.launchH': 'Будь среди первых', 'h.launchP': 'Каракалпакский онлайн — с самого первого слова. Каждое слово проверил носитель языка из Нукуса.',
+    'h.words.one': 'слово', 'h.words.few': 'слова', 'h.words.many': 'слов', 'h.wordsN': '{n} {words}',
+    'h.topics': 'Выбери тему', 'h.allTopics': 'Все темы ({n})', 'h.upNext': 'Дальше', 'h.learnedLw': 'выучено',
+    'tip.index.keys': 'Шесть каракалпакских букв, которых нет на английской клавиатуре: нажми — и буква появится в переводчике.',
     'tip.dict.search': 'Ищи на любом из 3 языков — можно и простыми буквами: salem найдёт Sálem.',
     'tip.dict.card': 'Кликни по карточке — увидишь перевод.',
     'tip.dict.cardTouch': 'Нажми на карточку — увидишь перевод.',
@@ -971,6 +1015,7 @@
     'star': '<path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873l-6.158 -3.245"/>',
     'rotate-clockwise': '<path d="M4.05 11a8 8 0 1 1 .5 4m-.5 5v-5h5"/>',
     'rotate': '<path d="M19.95 11a8 8 0 1 0 -.5 4m.5 5v-5h-5"/>',
+    'arrow-right': '<path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/>',   // redesign: the round arrow buttons
   };
   const ICON_ATTRS = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"';
   function icon(name, cls) {
@@ -1006,6 +1051,8 @@
     't-shirt': '<path d="M247.11,78.77l-19.27,36.81a8.44,8.44,0,0,1-7.5,4.42H192V40l51.78,28.25A7.81,7.81,0,0,1,247.11,78.77Zm-238.22,0,19.27,36.81a8.44,8.44,0,0,0,7.5,4.42H64V40L12.22,68.25A7.81,7.81,0,0,0,8.89,78.77Z" class="ph-tint"/><path d="M247.59,61.22,195.83,33A8,8,0,0,0,192,32H160a8,8,0,0,0-8,8,24,24,0,0,1-48,0,8,8,0,0,0-8-8H64a8,8,0,0,0-3.84,1L8.41,61.22A15.76,15.76,0,0,0,1.82,82.48l19.27,36.81A16.37,16.37,0,0,0,35.67,128H56v80a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V128h20.34a16.37,16.37,0,0,0,14.58-8.71l19.27-36.81A15.76,15.76,0,0,0,247.59,61.22ZM35.67,112a.62.62,0,0,1-.41-.13L16.09,75.26,56,53.48V112ZM184,208H72V48h16.8a40,40,0,0,0,78.38,0H184Zm36.75-96.14a.55.55,0,0,1-.41.14H200V53.48l39.92,21.78Z"/>',
     'text-aa': '<path d="M232,164c0,15.46-14.33,28-32,28s-32-12.54-32-28,14.33-28,32-28S232,148.54,232,164ZM34.82,152h90.36L80,56Z" class="ph-tint"/><path d="M87.24,52.59a8,8,0,0,0-14.48,0l-64,136a8,8,0,1,0,14.48,6.81L39.9,160h80.2l16.66,35.4a8,8,0,1,0,14.48-6.81ZM47.43,144,80,74.79,112.57,144ZM200,96c-12.76,0-22.73,3.47-29.63,10.32a8,8,0,0,0,11.26,11.36c3.8-3.77,10-5.68,18.37-5.68,13.23,0,24,9,24,20v3.22A42.76,42.76,0,0,0,200,128c-22.06,0-40,16.15-40,36s17.94,36,40,36a42.73,42.73,0,0,0,24-7.25,8,8,0,0,0,16-.75V132C240,112.15,222.06,96,200,96Zm0,88c-13.23,0-24-9-24-20s10.77-20,24-20,24,9,24,20S213.23,184,200,184Z"/>',
     'users': '<path d="M136,108A52,52,0,1,1,84,56,52,52,0,0,1,136,108Z" class="ph-tint"/><path d="M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Zm210.14,98.7a8,8,0,0,1-11.07-2.33A79.83,79.83,0,0,0,172,168a8,8,0,0,1,0-16,44,44,0,1,0-16.34-84.87,8,8,0,1,1-5.94-14.85,60,60,0,0,1,55.53,105.64,95.83,95.83,0,0,1,47.22,37.71A8,8,0,0,1,250.14,206.7Z"/>',
+    'flame': '<path class="ph-tint" d="M208,144a80,80,0,0,1-160,0c0-30.57,14.42-58.26,31-80l33,32,26.27-72C159.86,41.92,208,88.15,208,144Z"/><path d="M216,144a88,88,0,0,1-176,0c0-27.92,11-56.47,32.66-84.85a8,8,0,0,1,11.93-.89l24.12,23.41,22-60.41a8,8,0,0,1,12.63-3.41C165.21,36,216,84.55,216,144Zm-16,0c0-46.09-35.79-85.92-58.21-106.33L119.52,98.74a8,8,0,0,1-13.09,3L80.06,76.16C64.09,99.21,56,122,56,144a72,72,0,0,0,144,0Z"/>',   // the same flame as the streak badge (SB_FLAME)
+    'trophy': '<path d="M200,48v63.1c0,39.7-31.75,72.6-71.45,72.9A72,72,0,0,1,56,112V48Z" class="ph-tint"/><path d="M232,64H208V48a8,8,0,0,0-8-8H56a8,8,0,0,0-8,8V64H24A16,16,0,0,0,8,80V96a40,40,0,0,0,40,40h3.65A80.13,80.13,0,0,0,120,191.61V216H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V191.58c31.94-3.23,58.44-25.64,68.08-55.58H208a40,40,0,0,0,40-40V80A16,16,0,0,0,232,64ZM48,120A24,24,0,0,1,24,96V80H48v32q0,4,.39,8Zm144-8.9c0,35.52-29,64.64-64,64.9a64,64,0,0,1-64-64V56H192ZM232,96a24,24,0,0,1-24,24h-.5a81.81,81.81,0,0,0,.5-8.9V80h24Z"/>',   // TILE_ICONS.trophy without its hover layers
     'wrench': '<path d="M224,96a64,64,0,0,1-94.94,56L73,217A24,24,0,0,1,39,183L104,126.94a64,64,0,0,1,80-90.29L144,80l5.66,26.34L176,112l43.35-40A63.8,63.8,0,0,1,224,96Z" class="ph-tint"/><path d="M226.76,69a8,8,0,0,0-12.84-2.88l-40.3,37.19-17.23-3.7-3.7-17.23,37.19-40.3A8,8,0,0,0,187,29.24,72,72,0,0,0,88,96,72.34,72.34,0,0,0,94,124.94L33.79,177c-.15.12-.29.26-.43.39a32,32,0,0,0,45.26,45.26c.13-.13.27-.28.39-.42L131.06,162A72,72,0,0,0,232,96,71.56,71.56,0,0,0,226.76,69ZM160,152a56.14,56.14,0,0,1-27.07-7,8,8,0,0,0-9.92,1.77L67.11,211.51a16,16,0,0,1-22.62-22.62L109.18,133a8,8,0,0,0,1.77-9.93,56,56,0,0,1,58.36-82.31l-31.2,33.81a8,8,0,0,0-1.94,7.1L141.83,108a8,8,0,0,0,6.14,6.14l26.35,5.66a8,8,0,0,0,7.1-1.94l33.81-31.2A56.06,56.06,0,0,1,160,152Z"/>',
   };
   function bigIcon(name, cls) {
@@ -1104,9 +1151,8 @@
 
   function init() {
     setupNavActive();
-    setupTubelight();
+    if (!UI_PAGE) { setupTubelight(); setupNavScroll(); }   // redesigned pages: the UI LAYER draws the navbar (indicator, island)
     setupNavToggle();
-    setupNavScroll();
     if ($('#heroCanvas')) {
       try { initDottedSurface(); }
       catch (e) {
@@ -1126,6 +1172,7 @@
     if ($('.stat-num')) setupStatsAnimation();
     if ($('.phone-screen')) initPhoneMockup();
     if ($('#translatorInput')) initTranslator(); // dictionary page AND home page
+    if ($('#homeWotd')) initHome();              // the redesigned home page (2026-12-01)
     if ($('#wordGrid')) initDictionaryPage();
     if ($('#flashcard')) initFlashcardsPage();
     if ($('#quizIntro')) initQuizPage();
@@ -1153,7 +1200,7 @@
   // no scroll handler). They are hidden ONLY from here on — data-reveal on each block and
   // html.reveal-on, set by this function: if app.js fails to load or stops before this point,
   // nothing is ever hidden (Musa's condition). Blocks already on screen are left alone.
-  const REVEAL_SEL = '.section-head, .translator-more, .game-banner, .progress-widget .pw-stat, .avatar-row, .proof-stat, .showcase-card, .phone-text, .phone-frame, .feature-card, .wordreq, .cta-box';
+  const REVEAL_SEL = '.fx-rv, .section-head, .translator-more, .game-banner, .progress-widget .pw-stat, .avatar-row, .proof-stat, .showcase-card, .phone-text, .phone-frame, .feature-card, .wordreq, .cta-box';
   function setupReveal() {
     if (!MOTION_OK || !('IntersectionObserver' in window)) return;
     const fold = innerHeight * 0.92;
@@ -4194,7 +4241,7 @@
     index: [
       ['#translator .tr-pane-src', 'tip.index.tr'],
       ['#streakBadge', 'tip.index.streak'],   // v136
-      ['.game-banner', 'tip.index.game'],
+      ['.h-keys', 'tip.index.keys'],   // redesign 2026-12-01: the Sózle banner is gone
       ['#wordReq .wordreq', 'tip.index.req'],
     ],
     dictionary: [
@@ -4672,6 +4719,366 @@
     }, { passive: true });
   }
   initHelp();
+
+  // ===== UI LAYER (redesign 2026-12-01) =====
+  // Runs only on redesigned pages: <html class="ui"> + css/tokens.css + css/ui.css (rules:
+  // design/MASTER.md). What it does — transform / opacity only, nothing when MOTION_OK is false
+  // except the always-needed placing:
+  //  - the navbar: a pill + a thin blue glow line glide to the hovered / focused link and back to
+  //    the current page (.nv-ind; built from two caps + a scaled middle, driven by --x --y --w --h);
+  //    the bar turns into a floating island after 40px of scroll (.ui-nav.is-island);
+  //  - cards (.fx-card): the cursor spotlight + border light and a <= 6° tilt (mouse only), a soft
+  //    ripple under a finger (.fx-press), magnetic primary buttons (mouse only);
+  //  - numbers that count up (data-to) and bars that fill (.ui-bar) when they scroll into view;
+  //  - the studio light (head script of the page): when it is full, ONE shine across the silver
+  //    headline word (html.shine-go).
+  const UI_PAGE = document.documentElement.classList.contains('ui');
+  const FINE_POINTER = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  let uiScanned = false, uiIO = null;
+
+  function uiNavIndicator() {
+    const links = $('#navLinks');
+    if (!links) return;
+    const ind = document.createElement('span');
+    ind.className = 'nv-ind';
+    ind.setAttribute('aria-hidden', 'true');
+    ind.innerHTML = '<i class="nv-cap nv-cap-l"></i><i class="nv-mid"></i><i class="nv-cap nv-cap-r"></i><i class="nv-line"></i>';
+    links.insertBefore(ind, links.firstChild);
+    const page = (location.pathname.split('/').pop() || 'index.html').replace('.html', '') || 'index';
+    const current = () => links.querySelector('.nav-link.active') || links.querySelector(`.nav-link[data-page="${page}"]`);
+    const place = a => {
+      if (!a || !a.offsetWidth) { ind.classList.remove('is-on'); return; }
+      ind.style.setProperty('--x', a.offsetLeft);
+      ind.style.setProperty('--y', a.offsetTop);
+      ind.style.setProperty('--w', a.offsetWidth);
+      ind.style.setProperty('--h', a.offsetHeight);
+      ind.classList.add('is-on');
+    };
+    const back = () => { if (!links.matches(':hover') && !links.contains(document.activeElement)) place(current()); };
+    back();
+    requestAnimationFrame(() => requestAnimationFrame(() => ind.classList.add('is-ready')));   // no slide on the first placing
+    links.addEventListener('mouseover', e => { const a = e.target.closest('.nav-link'); if (a) place(a); });
+    links.addEventListener('focusin', e => { const a = e.target.closest('.nav-link'); if (a) place(a); });
+    links.addEventListener('mouseleave', () => place(current()));
+    links.addEventListener('focusout', () => setTimeout(back, 0));
+    addEventListener('resize', back, { passive: true });
+    LANG_REDRAW.push(back);   // the links change width with the language
+    if (document.fonts) {     // placed first in the fallback font: place again once the fonts are in
+      if (document.fonts.ready) document.fonts.ready.then(back);
+      if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', back);
+    }
+  }
+
+  function uiNavIsland() {
+    const nav = $('.ui-nav');
+    if (!nav) return;
+    let raf = 0;
+    const set = () => { raf = 0; nav.classList.toggle('is-island', scrollY > 40); };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(set); }, { passive: true });
+    set();
+  }
+
+  // the cursor: spotlight + border light + tilt on the card under it, a pull on primary buttons
+  function uiPointer() {
+    let card = null, rect = null, btn = null, brect = null, ev = null, raf = 0;
+    const leaveCard = () => { if (!card) return; card.classList.remove('fx-hot'); card.style.removeProperty('--rx'); card.style.removeProperty('--ry'); card = null; };
+    const leaveBtn = () => { if (!btn) return; btn.style.removeProperty('--mx'); btn.style.removeProperty('--my'); btn = null; };
+    const frame = () => {
+      raf = 0;
+      const e = ev, c = e.target.closest && e.target.closest('.fx-card');
+      if (c !== card) { leaveCard(); if (c) { card = c; rect = c.getBoundingClientRect(); c.classList.add('fx-hot'); } }
+      if (card) {
+        const x = e.clientX - rect.left, y = e.clientY - rect.top;
+        const max = card.classList.contains('fx-flat') ? 0 : rect.width > 520 ? 3 : 6;   // wide cards tilt less, fields not at all
+        card.style.setProperty('--sx', x + 'px'); card.style.setProperty('--sy', y + 'px');
+        card.style.setProperty('--rx', ((0.5 - y / rect.height) * 2 * max).toFixed(2) + 'deg');
+        card.style.setProperty('--ry', ((x / rect.width - 0.5) * 2 * max).toFixed(2) + 'deg');
+      }
+      let b = null;   // the pull starts 28px before a primary button's edge
+      for (const el of $$('.ui-btn--primary')) {
+        const r = el === btn ? brect : el.getBoundingClientRect();
+        if (e.clientX > r.left - 28 && e.clientX < r.right + 28 && e.clientY > r.top - 28 && e.clientY < r.bottom + 28) { b = el; break; }
+      }
+      if (b !== btn) { leaveBtn(); if (b) { btn = b; brect = b.getBoundingClientRect(); } }
+      if (btn) {
+        const dx = e.clientX - (brect.left + brect.width / 2), dy = e.clientY - (brect.top + brect.height / 2);
+        btn.style.setProperty('--mx', Math.max(-8, Math.min(8, dx * 0.2)).toFixed(1) + 'px');
+        btn.style.setProperty('--my', Math.max(-6, Math.min(6, dy * 0.3)).toFixed(1) + 'px');
+      }
+    };
+    document.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; ev = e; if (!raf) raf = requestAnimationFrame(frame); }, { passive: true });
+    document.addEventListener('pointerleave', () => { leaveCard(); leaveBtn(); });
+    addEventListener('scroll', () => { if (card) rect = card.getBoundingClientRect(); if (btn) brect = btn.getBoundingClientRect(); }, { passive: true });
+  }
+
+  // a soft ripple from the finger (touch / pen); the press scale itself is CSS (:active)
+  function uiRipple() {
+    document.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse') return;
+      const el = e.target.closest('.fx-press');
+      if (!el) return;
+      const host = el.querySelector(':scope > .fx-clip') || el, r = el.getBoundingClientRect(), size = Math.max(r.width, r.height) * 2.2;
+      const rp = document.createElement('i');
+      rp.className = 'fx-ripple';
+      rp.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - r.left - size / 2}px;top:${e.clientY - r.top - size / 2}px`;
+      host.appendChild(rp);
+      rp.addEventListener('animationend', () => rp.remove());
+    }, { passive: true });
+  }
+
+  function uiCountUp(el) {
+    const to = +el.dataset.to, suf = el.dataset.suffix || '', t0 = performance.now(), dur = 900 + Math.min(600, to);
+    if (!to) return;
+    const step = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = fmtNum(Math.round(to * e)) + suf; if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  // numbers count up and bars fill when they scroll into view — once; a redraw (language switch,
+  // cloud sync) shows the final values at once
+  function uiScan() {
+    if (!UI_PAGE || !MOTION_OK || !('IntersectionObserver' in window)) return;
+    const els = $$('.ui-bar, [data-to]');
+    if (uiScanned) { els.forEach(el => el.classList.add('is-in')); return; }
+    uiScanned = true;
+    $$('[data-to]').forEach(el => { if (+el.dataset.to) el.textContent = fmtNum(0) + (el.dataset.suffix || ''); });
+    uiIO = new IntersectionObserver(entries => entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      uiIO.unobserve(en.target);
+      en.target.classList.add('is-in');
+      if (en.target.matches('[data-to]')) uiCountUp(en.target);
+    }), { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(el => uiIO.observe(el));
+  }
+
+  // the one shine across the silver headline word, when the studio light is full
+  function uiShine() {
+    const a = $('.ui-h1 .hero-accent');
+    if (!a || a.querySelector('.fx-shine')) return;
+    a.insertAdjacentHTML('beforeend', `<span class="fx-shine" aria-hidden="true"><span class="fx-shine-band"><span class="fx-shine-text">${escapeHtml(a.textContent)}</span></span></span>`);
+  }
+
+  function initUiLayer() {
+    if (MOTION_OK) document.documentElement.classList.add('fx-on');
+    uiNavIndicator();
+    uiNavIsland();
+    if (FINE_POINTER && MOTION_OK) uiPointer();
+    if (MOTION_OK) uiRipple();
+    uiShine();
+    LANG_REDRAW.push(uiShine);   // the headline is rewritten on a language switch
+    const light = $('.studio-light');
+    if (light && document.documentElement.classList.contains('light-play')) {
+      light.addEventListener('animationend', () => document.documentElement.classList.add('shine-go'), { once: true });
+    }
+  }
+  if (UI_PAGE) initUiLayer();
+
+  // ===== HOME (redesign 2026-12-01): index.html =====
+  // Order of the page: hero (headline, buttons, the six letters | word of the day) → translator →
+  // your progress → continue learning + phrase of the day → practice → first steps + just launched
+  // → word request → pick a topic. Everything shown is real: the visitor's own progress
+  // (PROGRESS, Sózle stats), words.json, phrases.json — no invented numbers. A first-time visitor
+  // sees invitations instead of zeros. Redrawn on a language switch and after a cloud sync
+  // (applyBundle runs LANG_REDRAW).
+  const HOME_CATS = [['Basic Phrases', 'carnelian'], ['Animal World', 'amber'], ['Food & Drinks', 'coral'], ['Numbers', 'lapis'], ['Nature, Weather & Geography', 'turquoise'], ['Anatomy & Human Body', 'jade']];
+  const HOME_LETTERS = ['á', 'ǵ', 'ı', 'ń', 'ó', 'ú'];
+  // 3dicons.co "Premium" renders (CC0), trimmed to 300px WebP; css turns them black + silver
+  const OBJ_SIZE = { bookmark: [200, 300], bulb: [300, 294], calendar: [254, 300], 'chat-bubble': [300, 272], 'chat-text': [300, 288], copy: [233, 300], fire: [231, 300], headphone: [292, 300], notebook: [272, 300], pencil: [155, 300], trophy: [229, 300], zoom: [220, 300] };
+  const obj3d = (name, cls, eager) => `<span class="ui-obj${cls ? ' ' + cls : ''}" aria-hidden="true"><img src="public/3d/${name}.webp" width="${OBJ_SIZE[name][0]}" height="${OBJ_SIZE[name][1]}" alt="" decoding="async"${eager ? '' : ' loading="lazy"'}></span>`;
+  const FX_LAYERS = '<span class="fx-clip" aria-hidden="true"><i class="fx-spot"></i><i class="fx-edge"><i></i></i></span>';
+  const arrowGo = () => `<span class="ui-go" aria-hidden="true">${icon('arrow-right', 'ui-arrow')}</span>`;
+  const uiTile = (name, size, jewel) => `<span class="ui-tile"${jewel ? ` data-jewel="${jewel}"` : ''}${size ? ` style="--s:${size}px"` : ''} aria-hidden="true">${bigIcon(name)}</span>`;
+  // the six Karakalpak letters in a word: ONLY their colour changes (css .kl)
+  const klHtml = s => escapeHtml(s).replace(/[áǵıńóúÁǴÍŃÓÚ]/g, m => `<span class="kl">${m}</span>`);
+  const upKaa = c => (c === 'ı' ? 'Í' : c.toUpperCase());   // Karakalpak capital of ı is Í
+  const posOf = c => (/verb/i.test(c) ? 'verb' : /adjective/i.test(c) ? 'adjective' : /^numbers$/i.test(c) ? 'numeral' : /phrase/i.test(c) ? 'phrase' : null);
+  // the same pick as renderWordOfDay(): the day of the year → a position in words.json
+  function wotdFor(offset) {
+    const d = new Date(Date.now() + offset * 86400000);
+    return WORDS[Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000) % WORDS.length];
+  }
+  let homeWotdPick = 0;
+
+  function renderHomeKeys() {
+    const box = $('#homeKeys');
+    if (!box) return;
+    box.innerHTML = `<span class="ui-kicker">${escapeHtml(t('h.letters'))}</span>
+      <div class="h-keyrow">${HOME_LETTERS.map(l => `<button type="button" class="ui-key fx-press" data-key="${l}" lang="kaa" aria-label="${escapeAttr(t('h.lettersAria', { l }))}"><span class="chrome-t">${l}</span></button>`).join('')}</div>`;
+  }
+
+  function renderHomeWotd() {
+    const box = $('#homeWotd');
+    if (!box || !WORDS.length) return;
+    const w = wotdFor(homeWotdPick), [[m1, l1], [m2, l2]] = meanings(w), pos = posOf(w.category);
+    const dow = (new Date().getDay() + 6) % 7, wd = t('streak.wd').split(',');
+    let days = '';
+    for (let i = 0; i < 7; i++) {
+      const off = i - dow, past = off <= 0, dw = past ? wotdFor(off) : null;
+      const circle = `<span class="ui-day${off === 0 ? ' is-today' : ''}${off === homeWotdPick ? ' is-on' : ''}${past ? '' : ' is-future'}">${past ? klHtml(upKaa(dw.kk.charAt(0))) : ''}</span>`;
+      days += `<li>${past ? `<button type="button" class="ui-hit fx-press" data-off="${off}" aria-label="${escapeAttr(dw.kk)}" aria-pressed="${off === homeWotdPick}">${circle}</button>` : `<span class="ui-hit" aria-hidden="true">${circle}</span>`}<span>${escapeHtml(wd[i] || '')}</span></li>`;
+    }
+    const date = new Date(Date.now() + homeWotdPick * 86400000).toLocaleDateString(LANG === 'ru' ? 'ru-RU' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+    box.innerHTML = `<span class="h-blob" aria-hidden="true"></span>
+      <div class="ui-card ui-card--glass fx-card">${FX_LAYERS}
+        <div class="h-wotd-top"><span class="ui-kicker">${escapeHtml(t('h.wotd'))}</span><span class="h-date">${escapeHtml(date)}</span></div>
+        <p class="h-word" lang="kaa">${klHtml(w.kk)}</p>
+        <div class="h-chips">${pos ? `<span class="ui-chip ui-chip--outline">${escapeHtml(t('h.pos.' + pos))}</span>` : ''}<span class="ui-chip">${escapeHtml(catLabel(w.category))}</span></div>
+        <p class="h-mean" lang="${l1}">${escapeHtml(m1)}</p><p class="h-mean2" lang="${l2}">${escapeHtml(m2)}</p>
+        <div class="h-actions"><a class="ui-btn ui-btn--primary ui-btn--sm fx-press" href="flashcards.html">${escapeHtml(t('h.learnIt'))}</a><a class="ui-btn ui-btn--ghost ui-btn--sm fx-press" href="dictionary.html?q=${encodeURIComponent(w.kk)}">${escapeHtml(t('h.inDict'))}</a></div>
+        <div class="h-week"><span class="ui-kicker">${escapeHtml(t('h.weekWords'))}</span><ol>${days}</ol></div>
+      </div>
+      ${obj3d('bookmark', 'h-wotd-obj is-float', true)}`;
+  }
+
+  function renderHome() {
+    if (!$('#homeProgress') || !WORDS.length) return;
+    const soz = loadSozleStats();
+    const learned = PROGRESS.learned || {};
+    const now = new Date(), today = localDateStr(now);
+    const streak = currentStreak();
+    const learnedToday = Object.values(learned).filter(e => e && localDateStr(new Date(e.at)) === today).length;
+    const total = Object.keys(learned).filter(id => WORD_IDS.has(id)).length;
+    const qb = PROGRESS.quizBestRound && PROGRESS.quizBestRound.score ? PROGRESS.quizBestRound : null;
+    const days = new Set(PROGRESS.practiceDays || []);
+    const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
+    const d30 = localDateStr(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 29));
+    const days30 = [...days].filter(d => d >= d30 && d <= today).length;
+    const weekLearned = Object.values(learned).filter(e => e && e.at >= mon.getTime()).length;
+    const wordsN = n => t('h.wordsN', { n: fmtNum(n), words: plural(n, 'h.words') });
+    const num = (n, suffix = '') => `<b class="h-num" data-to="${n}"${suffix ? ` data-suffix="${suffix}"` : ''}>${fmtNum(n)}${suffix}</b>`;
+
+    // 1. your progress — three tiles (a first-time visitor sees invitations) + the streak card
+    const tile = (o, n, suffix, label, href, key, invite) => `<a class="ui-card h-tile${key ? ' is-key' : ''} fx-card fx-press fx-rv" href="${href}">${FX_LAYERS}
+      ${obj3d(o)}${n ? num(n, suffix) : `<b class="h-invite">${escapeHtml(invite)}</b>`}<span>${escapeHtml(label)}</span></a>`;
+    const wd = t('streak.wd').split(',');
+    let week = '';
+    for (let i = 0; i < 7; i++) {
+      const s = localDateStr(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i));
+      week += `<li class="${[days.has(s) ? 'done' : '', s === today ? 'today' : '', s > today ? 'future' : ''].join(' ')}"><span class="ui-dot">${days.has(s) ? bigIcon('flame') : ''}</span><span>${escapeHtml(wd[i] || '')}</span></li>`;
+    }
+    $('#homeProgress').innerHTML = `<div class="ui-head fx-rv"><h2>${escapeHtml(t('h.progress'))}</h2></div>
+      <div class="h-tiles">${tile('bulb', total, '', t('h.total'), total ? 'dictionary.html' : 'flashcards.html', true, t('h.firstWord'))}${tile('calendar', learnedToday, '', t('h.today'), 'flashcards.html', false, t('h.startToday'))}${tile('trophy', qb ? qb.score : 0, qb ? '/' + qb.size : '', t('h.best'), 'quiz.html', false, t('h.firstRecord'))}</div>
+      <div class="ui-card h-streak fx-card fx-rv">${FX_LAYERS}
+        <div class="h-streak-main">${obj3d('fire', 'h-fire is-float' + (streak ? ' is-warm' : ''))}
+          <div class="h-streak-text">${streak ? `<b class="h-streak-num" data-to="${streak}">${fmtNum(streak)}</b><span class="h-streak-n">${escapeHtml(plural(streak, 'h.streakN'))}</span>` : `<span class="h-streak-n h-streak-start">${escapeHtml(t('h.streakStart'))}</span>`}<small>${escapeHtml(t('h.streakSub'))}</small></div></div>
+        <div><ol class="ui-days">${week}</ol>
+          ${days30 ? `<div class="h-mini"><div><b data-to="${days30}">${fmtNum(days30)}</b><span>${escapeHtml(t('h.days30'))}</span></div><div><b data-to="${weekLearned}">${fmtNum(weekLearned)}</b><span>${escapeHtml(t('h.weekLearned'))}</span></div></div>` : ''}</div>
+      </div>`;
+
+    // counts per topic + the recommended topic: started and unfinished with the most learned;
+    // nothing started yet → Basic Phrases
+    const count = {}, learnedIn = {}, samples = {}, byCat = {};
+    WORDS.forEach(w => {
+      count[w.category] = (count[w.category] || 0) + 1;
+      (byCat[w.category] = byCat[w.category] || []).push(w);
+      if (learned[wordId(w)]) learnedIn[w.category] = (learnedIn[w.category] || 0) + 1;
+      const s = (samples[w.category] = samples[w.category] || []);
+      if (s.length < 3 && w.kk.length <= 11 && !/[!?.,]/.test(w.kk)) s.push(w);
+    });
+    let rec = count['Basic Phrases'] ? 'Basic Phrases' : CATEGORIES[0], recL = 0;
+    Object.keys(count).forEach(k => { const l = learnedIn[k] || 0; if (l > recL && l < count[k]) { rec = k; recL = l; } });
+    const jewelOf = k => (HOME_CATS.find(c => c[0] === k) || [0, 'carnelian'])[1];
+
+    // 2. continue learning (a lesson card) + phrase of the day (a whole sentence; the same
+    //    part of the phrasebook fills the card, so the two cards stand equally tall)
+    const nextW = (byCat[rec] || []).filter(w => !learned[wordId(w)]).slice(0, 3);
+    const recN = count[rec] || 0, recLearned = learnedIn[rec] || 0;
+    const sentences = PHRASES.filter(x => /\s/.test(x.kk.trim()));
+    const dayN = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
+    const ph1 = sentences.length ? sentences[dayN % sentences.length] : null;
+    const more = ph1 ? PHRASES.filter(x => x.cat === ph1.cat && x !== ph1).slice(0, 3) : [];
+    if (ph1 && more.length < 3) more.push(...PHRASES.filter(x => x !== ph1 && !more.includes(x)).slice(0, 3 - more.length));
+    const phMain = x => (LANG === 'ru' ? x.ru : x.en), phSecond = x => (LANG === 'ru' ? x.en : x.ru);
+    $('#homeLearn').innerHTML = `<div class="h-learn">
+      <div class="ui-card h-lesson fx-card fx-rv">${FX_LAYERS}${obj3d('notebook', 'is-float')}
+        <span class="ui-chip ui-chip--outline">${escapeHtml(t('h.lesson'))}</span>
+        <div class="h-lesson-head">${uiTile(categoryIcon(rec), 52, jewelOf(rec))}<div><span class="ui-kicker">${escapeHtml(t('h.cont'))}</span><h3>${escapeHtml(catLabel(rec))}</h3></div></div>
+        <div class="h-lesson-prog"><small>${escapeHtml(t('h.ofWords', { a: fmtNum(recLearned), b: fmtNum(recN) }))}</small><div class="ui-bar"><i style="--f:${recN ? recLearned / recN : 0}"></i></div></div>
+        ${nextW.length ? `<span class="ui-kicker">${escapeHtml(t('h.nextWords'))}</span><ul class="h-next">${nextW.map(w => `<li><b lang="kaa">${klHtml(w.kk)}</b><span>${escapeHtml(meanings(w)[0][0])}</span></li>`).join('')}</ul>` : ''}
+        <a class="ui-btn ui-btn--primary ui-btn--block fx-press" href="flashcards.html">${escapeHtml(t('h.go'))} ${icon('arrow-right', 'ui-arrow')}</a>
+      </div>
+      ${ph1 ? `<div class="ui-card h-phrase fx-card fx-rv">${FX_LAYERS}${obj3d('chat-bubble', 'is-float')}
+        <span class="ui-kicker">${escapeHtml(t('h.phrase'))}</span>
+        <p class="h-phrase-kk" lang="kaa">${klHtml(ph1.kk)}</p>
+        <p class="h-mean">${escapeHtml(phMain(ph1))}</p><p class="h-mean2">${escapeHtml(phSecond(ph1))}</p>
+        <span class="ui-kicker">${escapeHtml(t('h.morePh'))}</span>
+        <ul class="h-next">${more.map(x => `<li><button type="button" class="h-next-btn fx-press" data-try="${escapeAttr(x.kk)}"><b lang="kaa">${klHtml(x.kk)}</b><span>${escapeHtml(phMain(x))}</span></button></li>`).join('')}</ul>
+        <button type="button" class="ui-btn ui-btn--ghost ui-btn--block fx-press" data-try="${escapeAttr(ph1.kk)}">${escapeHtml(t('h.tryIt'))}</button>
+      </div>` : ''}</div>`;
+
+    // 3. practice — round mode badges
+    const modes = [
+      ['zoom', 'dictionary.html', 'h.m.dictK', t('nav.dictionary'), t('h.m.dictP', { n: fmtNum(WORDS.length), words: plural(WORDS.length, 'h.words') })],
+      ['copy', 'flashcards.html', 'h.m.flashK', t('nav.flashcards'), t('h.m.flashP')],
+      ['pencil', 'quiz.html', 'h.m.quizK', t('nav.quiz'), t('h.m.quizP')],
+      [null, 'game.html', 'h.m.sozleK', null, t('h.m.sozleP')],
+    ];
+    $('#homeModes').innerHTML = `<div class="ui-head fx-rv"><h2>${escapeHtml(t('h.practice'))}</h2></div>
+      <div class="h-modes">${modes.map(([o, href, k, name, p]) => `<a class="ui-card h-mode fx-card fx-press fx-rv" href="${href}">${FX_LAYERS}
+        <span class="h-badge" aria-hidden="true">${o ? obj3d(o) : '<span class="sz-word"><i class="g">S</i><i class="y">Ó</i><i>Z</i></span>'}</span>
+        <span class="ui-chip">${escapeHtml(t(k))}</span>
+        <h3>${name ? escapeHtml(name) : '<span class="sz-word" aria-label="Sózle"><i class="g">S</i><i class="y">Ó</i><i class="g">Z</i><i>L</i><i class="y">E</i></span>'}</h3><p>${escapeHtml(p)}</p>
+        ${arrowGo()}</a>`).join('')}</div>`;
+
+    // 4. first steps (the "Just launched" card beside it is static markup: initRealProof and
+    //    renderRating draw into it)
+    const played = soz.played || 0;
+    const step = (ic, title, have, need, href) => {
+      const f = Math.min(1, have / need), done = have >= need;
+      return `<a class="h-step${done ? ' is-done' : ''} fx-press" href="${href}">${uiTile(ic, 44)}
+        <div><b>${escapeHtml(title)}</b><div class="ui-bar"><i style="--f:${f}"></i></div></div>
+        <em>${done ? escapeHtml(t('h.done')) : fmtNum(Math.min(have, need)) + ' / ' + fmtNum(need)}</em></a>`;
+    };
+    $('#homeSteps').innerHTML = `<h3>${escapeHtml(t('h.steps'))}</h3><p>${escapeHtml(t('h.stepsP'))}</p>
+      ${step('books', t('h.s1'), total, 10, 'flashcards.html')}${step('flame', t('h.s2'), streak, 3, 'flashcards.html')}${step('trophy', t('h.s3'), qb ? 1 : 0, 1, 'quiz.html')}${step('rocket', t('h.s4'), played, 1, 'game.html')}`;
+    const chip = $('#homeWordsChip');
+    if (chip) chip.textContent = wordsN(WORDS.length);
+
+    // 5. pick a topic — dark cards, each topic's icon tile in its own jewel tone; the
+    //    recommended one is lit (border + glow + "Up next"), never filled
+    $('#homeCats').innerHTML = `<div class="ui-head fx-rv"><h2>${escapeHtml(t('h.topics'))}</h2><a href="dictionary.html">${escapeHtml(t('h.allTopics', { n: fmtNum(CATEGORIES.length) }))} ${icon('arrow-right', 'ui-arrow')}</a></div>
+      <div class="h-cats">${HOME_CATS.filter(([k]) => count[k]).map(([key, jewel]) => {
+        const n = count[key], l = learnedIn[key] || 0, isRec = key === rec;
+        return `<a class="ui-card h-cat${isRec ? ' is-rec' : ''} fx-card fx-press fx-rv" data-jewel="${jewel}" href="flashcards.html">${FX_LAYERS}
+          <div class="h-cat-top"><div>${isRec ? `<span class="h-next-k">${escapeHtml(t('h.upNext'))}</span>` : ''}<h3>${escapeHtml(catLabel(key))}</h3><span class="h-n">${escapeHtml(wordsN(n))}</span></div>${uiTile(categoryIcon(key), 56, jewel)}</div>
+          <div class="h-samples" lang="kaa">${(samples[key] || []).map(w => `<span title="${escapeAttr(meanings(w)[0][0])}">${klHtml(w.kk)}</span>`).join('')}</div>
+          <div class="h-cat-foot"><div class="h-prog"><small>${fmtNum(l)} / ${fmtNum(n)}<span class="lw"> ${escapeHtml(t('h.learnedLw'))}</span></small><div class="ui-bar"><i style="--f:${n ? l / n : 0}"></i></div></div>${arrowGo()}</div></a>`;
+      }).join('')}</div>`;
+    uiScan();
+  }
+
+  // the translator gets a letter / a phrase: app.js translates on "input"
+  function homeTypeInto(text, replace) {
+    const ta = $('#translatorInput');
+    if (!ta) return;
+    if (replace) ta.value = text;
+    else {
+      const a = ta.selectionStart ?? ta.value.length, b = ta.selectionEnd ?? ta.value.length;
+      ta.value = ta.value.slice(0, a) + text + ta.value.slice(b);
+      ta.selectionStart = ta.selectionEnd = a + text.length;
+    }
+    ta.dispatchEvent(new Event('input', { bubbles: true }));
+    const r = $('#translator').getBoundingClientRect();
+    if (replace || r.top > innerHeight - 120 || r.bottom < 80) $('#translator').scrollIntoView({ behavior: MOTION_OK ? 'smooth' : 'auto', block: 'center' });
+  }
+
+  function initHome() {
+    renderHomeKeys();
+    renderHomeWotd();
+    renderHome();
+    LANG_REDRAW.push(renderHomeKeys, renderHomeWotd, renderHome);
+    // the phrases may arrive after the words: draw the phrase of the day then
+    const prev = onPhrases;
+    onPhrases = () => { if (prev) prev(); renderHome(); };
+    // keys: a mouse click keeps the caret in the translator
+    document.addEventListener('mousedown', e => { if (e.target.closest('.ui-key[data-key]')) e.preventDefault(); });
+    document.addEventListener('click', e => {
+      const key = e.target.closest('.ui-key[data-key]');
+      if (key) { homeTypeInto(key.dataset.key); return; }
+      const tr = e.target.closest('[data-try]');
+      if (tr) { homeTypeInto(tr.dataset.try, true); return; }
+      const day = e.target.closest('.ui-hit[data-off]');
+      if (day) { homeWotdPick = +day.dataset.off; renderHomeWotd(); const b = $(`.ui-hit[data-off="${homeWotdPick}"]`); if (b) b.focus(); }
+    });
+  }
 
   // ===== UTIL =====
   function shuffle(arr) {

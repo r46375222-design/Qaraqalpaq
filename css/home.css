@@ -1,0 +1,214 @@
+/* =====================================================================
+   HOME PAGE LAYOUT (index.html, redesign 2026-12-01). Only the arrangement of the home page:
+   every look comes from the shared components in ui.css and the values from tokens.css.
+   Order: hero (headline, buttons, six letters | word of the day) → translator → your progress →
+   continue learning + phrase of the day → practice → first steps + just launched → word request →
+   pick a topic (very bottom).
+   ===================================================================== */
+
+/* ---------- hero: ~58 / 42 ---------- */
+.h-hero { display: grid; grid-template-columns: 1.38fr 1fr; gap: 56px; align-items: center; padding-top: 84px; }
+.h-hero > * { min-width: 0; }
+.h-tag {
+  display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px 8px 12px; border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1px var(--line);
+  font-family: var(--font-display); font-weight: var(--fw-semi); font-size: 0.8rem; color: var(--text-dim);
+}
+.h-tag .ht-tag:first-of-type { color: var(--text); }
+.h-hero .ui-h1 { margin-top: 22px; }
+.h-hero .ui-h1 .ht-l { white-space: normal; }
+.h-hero .hero-accent { position: relative; display: inline-block; background: var(--chrome); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--silver); }
+.h-sub { margin-top: 20px; max-width: 540px; font-size: 1.08rem; line-height: 1.6; color: var(--text-dim); }
+.h-cta { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
+.h-keys { margin-top: 30px; }
+.h-keyrow { margin-top: 10px; display: flex; gap: 8px; }
+
+/* word of the day: a glassy card over a soft blob of the blue light, the 3D bookmark on its corner */
+.h-wotd { position: relative; margin-top: 44px; }
+.h-blob { position: absolute; inset: 12% 6% 6% 10%; z-index: 0; pointer-events: none; border-radius: 50%; background: radial-gradient(50% 55% at 45% 45%, rgba(96, 132, 230, 0.12), transparent 72%); }
+.h-wotd .ui-card { z-index: 1; padding: 28px 28px 22px; border-radius: 32px; }
+.h-wotd-obj { position: absolute; z-index: 3; top: -58px; right: 18px; width: 92px; }
+.h-wotd-top { display: flex; align-items: center; gap: 10px; padding-right: 100px; }
+.h-date { padding: 4px 10px; border-radius: var(--r-pill); font-size: 0.74rem; font-weight: var(--fw-semi); color: var(--text-dim); background: var(--tint); }
+.h-word { margin-top: 22px; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: var(--fs-word); line-height: 1.02; letter-spacing: var(--tracking-tight); overflow-wrap: break-word; }
+.h-chips { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
+.h-mean { margin-top: 16px; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: var(--fs-xl); line-height: 1.2; }
+.h-mean2 { margin-top: 4px; font-size: 1rem; color: var(--text-dim); }
+.h-actions { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }
+.h-week { margin-top: 22px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.h-week ol { margin: 10px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.h-week li { display: grid; justify-items: center; gap: 5px; }
+.h-week li > span:last-child { font-size: 0.7rem; font-weight: var(--fw-semi); color: var(--text-dim); }
+
+/* ---------- translator ---------- */
+.h-tr { position: relative; }
+.h-tr-obj { position: absolute; z-index: 3; top: -78px; right: 26px; width: 108px; }
+.h-more { margin-top: 10px; }
+
+/* ---------- your progress: three tiles with a 3D object + the streak card ---------- */
+.h-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.h-tile { min-height: 196px; padding: 18px; display: flex; flex-direction: column; border-radius: 26px; color: var(--text); }
+.h-tile > .ui-obj { position: absolute; top: 14px; right: 16px; width: 92px; }
+.h-num { display: block; margin-top: auto; padding-top: 96px; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: var(--fs-num); line-height: 1; letter-spacing: -1.5px; color: var(--text); }
+.h-tile.is-key .h-num { background: var(--chrome); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.h-tile > span:last-child { margin-top: 6px; font-family: var(--font-display); font-weight: var(--fw-semi); font-size: 0.86rem; color: var(--text-dim); }
+/* a first-time visitor sees an invitation instead of a zero */
+.h-invite { display: block; margin-top: auto; padding-top: 92px; max-width: 70%; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: var(--fs-lg); line-height: 1.2; color: var(--text); }
+.h-invite::after { content: '\00a0→'; color: var(--accent-light); }   /* a no-break space: the arrow never sits alone */
+
+.h-streak { margin-top: 14px; padding: 24px 28px; display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: center; }
+.h-streak-main { display: flex; align-items: center; gap: 18px; }
+.h-streak .h-fire { width: 108px; flex-shrink: 0; }
+.h-streak-num { display: block; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 4.2rem; line-height: 0.95; letter-spacing: -2px; color: var(--accent-warm); }
+.h-streak-n { display: block; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 1.25rem; }
+.h-streak-start { font-size: 1.5rem; max-width: 220px; line-height: 1.15; }
+.h-streak-text small { display: block; margin-top: 6px; max-width: 260px; font-size: 0.82rem; color: var(--text-dim); }
+.h-streak .ui-dot { width: 42px; height: 42px; }
+.h-mini { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.h-mini > div { padding: 12px 14px; border-radius: var(--r-md); background: rgba(255, 255, 255, 0.04); box-shadow: inset 0 0 0 1px var(--line); }
+.h-mini b { display: block; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.5rem; line-height: 1.1; }
+.h-mini span { font-size: 0.76rem; font-weight: 600; color: var(--text-dim); }
+
+/* ---------- continue learning (a lesson card) + phrase of the day: equal heights ---------- */
+.h-learn { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: stretch; }
+.h-lesson, .h-phrase { padding: 26px; display: flex; flex-direction: column; align-items: flex-start; }
+.h-lesson > .ui-obj { position: absolute; top: -36px; right: 22px; width: 96px; }
+.h-phrase > .ui-obj { position: absolute; top: -32px; right: 22px; width: 100px; }
+.h-lesson-head { margin-top: 16px; display: flex; align-items: center; gap: 14px; }
+.h-lesson-head h3 { margin-top: 2px; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.1; letter-spacing: -0.5px; }
+.h-lesson-prog { margin-top: 18px; width: 100%; }
+.h-lesson-prog small { display: block; margin-bottom: 8px; font-size: 0.82rem; font-weight: var(--fw-semi); color: var(--text-dim); }
+.h-lesson-prog .ui-bar { height: 10px; }
+.h-lesson > .ui-kicker, .h-phrase > .ui-kicker:not(:first-of-type) { margin-top: 20px; }
+.h-phrase > .ui-kicker:first-of-type { padding-right: 110px; }
+.h-next { list-style: none; margin: 10px 0 20px; padding: 0; width: 100%; display: grid; gap: 6px; }
+.h-next li, .h-next-btn { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.04); box-shadow: inset 0 0 0 1px var(--line); }
+.h-next li:has(> .h-next-btn) { padding: 0; background: none; box-shadow: none; }
+.h-next-btn { width: 100%; min-height: var(--touch); text-align: left; color: inherit; overflow: hidden; }
+@media (hover: hover) { .h-next-btn:hover { box-shadow: inset 0 0 0 1px var(--line-strong); } }
+.h-next b { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 1.05rem; }
+.h-next li > span, .h-next-btn > span { font-size: 0.86rem; color: var(--text-dim); text-align: right; }
+.h-lesson .ui-btn--block, .h-phrase .ui-btn--block { margin-top: auto; }
+.h-phrase-kk { margin-top: 16px; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.12; letter-spacing: -0.6px; }
+.h-phrase .h-mean { font-size: 1.15rem; margin-top: 12px; }
+
+/* ---------- practice: round mode badges ---------- */
+.h-modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.h-mode { padding: 22px; display: flex; flex-direction: column; align-items: flex-start; }
+.h-badge {
+  position: relative; width: 108px; height: 108px; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 62%, var(--obj-glow), transparent 66%), radial-gradient(circle at 32% 26%, #3a3d45, #1c1e23 52%, #0c0d10 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.14), inset 0 -10px 18px rgba(0, 0, 0, 0.4), 0 18px 34px -18px rgba(0, 0, 0, 0.9);
+}
+.h-badge::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.14); pointer-events: none; }
+.h-badge .ui-obj { width: 70%; transform: translateY(-6%); }
+.h-badge .ui-obj::before { display: none; }
+@media (hover: hover) { .fx-card:hover .h-badge .ui-obj { transform: translateY(-14%) rotate(-8deg) scale(1.08); } }
+.h-badge .sz-word i { width: 24px; height: 26px; font-size: 0.8rem; }
+.h-mode .ui-chip { margin-top: 18px; }
+.h-mode h3 { margin-top: 10px; min-height: 32px; display: flex; align-items: center; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.3rem; letter-spacing: -0.4px; }
+.h-mode p { margin-top: 4px; font-size: 0.88rem; color: var(--text-dim); }
+.h-mode .ui-go { margin-top: 18px; }
+
+/* ---------- first steps + just launched ---------- */
+.h-launch { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; }
+.h-steps { padding: 26px 26px 14px; }
+.h-steps h3, .h-hello h3 { font-family: var(--font-display); }
+.h-steps h3 { font-weight: var(--fw-bold); font-size: 1.15rem; }
+.h-steps > p { margin-top: 4px; font-size: 0.86rem; color: var(--text-dim); }
+.h-step { display: grid; grid-template-columns: 44px 1fr auto; gap: 14px; align-items: center; margin: 0 -10px; padding: 14px 10px; border-radius: 14px; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
+.h-step:last-child { border-bottom: 0; }
+.h-step b { display: block; font-family: var(--font-display); font-weight: var(--fw-semi); font-size: 0.95rem; }
+.h-step .ui-bar { margin-top: 8px; }
+.h-step em { font-style: normal; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 0.85rem; color: var(--text-dim); white-space: nowrap; }
+.h-step.is-done em { color: var(--text); background: var(--tint-2); padding: 5px 10px; border-radius: var(--r-pill); }
+@media (hover: hover) { .h-step:hover { background: var(--tint); } .h-step:hover .ui-tile { transform: translateY(-2px) scale(1.06); } }
+.h-hello { padding: 30px; display: flex; flex-direction: column; min-height: 330px; }
+.h-hello > .ui-obj { position: absolute; top: 22px; right: 20px; width: 120px; }
+.h-hello h3 { margin-top: 10px; max-width: 66%; font-weight: var(--fw-heavy); font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.05; letter-spacing: -0.8px; }
+.h-hello > .ui-kicker { max-width: 66%; }
+.h-hello > p { margin-top: 12px; max-width: 66%; font-size: 0.98rem; line-height: 1.55; color: var(--text-dim); }
+.h-hello > p strong { color: var(--text); }
+.h-row { margin-top: auto; padding-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+/* the site's rating (app.js renderRating): "★ 4.8 · 12 ratings", or "Rate the site" */
+.h-rating { display: inline-flex; align-items: center; gap: 8px; min-height: var(--touch); }
+.h-rating .proof-rating { display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-display); font-weight: var(--fw-bold); color: var(--silver-hi); }
+.h-rating .proof-star { width: 16px; height: 16px; color: var(--silver-hi); }
+.h-rating .proof-rate {
+  min-height: var(--touch); padding: 0 18px; border-radius: var(--r-pill); font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 0.88rem;
+  background: #0e0f12; color: #fff; box-shadow: inset 0 0 0 1px var(--line-strong), var(--sh-btn-edge-dark);
+}
+@media (hover: hover) { .h-rating .proof-rate:hover { filter: brightness(1.3); } }
+
+/* ---------- pick a topic ---------- */
+.h-cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.h-cat { padding: 22px; display: flex; flex-direction: column; }
+.h-cat-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.h-cat h3 { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.3rem; line-height: 1.12; letter-spacing: -0.4px; }
+.h-cat .h-next-k { display: block; margin-bottom: 6px; font: var(--kicker); letter-spacing: 1.2px; text-transform: uppercase; color: var(--j-hi); }
+.h-n { display: block; margin-top: 6px; font-weight: var(--fw-semi); font-size: 0.85rem; color: var(--text-dim); }
+.h-samples { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px; }
+.h-samples > span { padding: 5px 10px; border-radius: var(--r-pill); font-size: 0.8rem; font-weight: var(--fw-semi); background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px var(--line); }
+.h-cat-foot { margin-top: auto; padding-top: 18px; display: flex; align-items: center; gap: 14px; }
+.h-prog { flex: 1; }
+.h-prog small { display: block; margin-bottom: 7px; font-weight: var(--fw-semi); font-size: 0.78rem; color: var(--text-dim); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1100px) { .h-modes { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 960px) {
+  .h-hero { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 48px; }
+  .h-wotd { max-width: 600px; margin-top: 64px; }
+  .h-learn { grid-template-columns: 1fr; gap: 44px; }
+  .h-streak { grid-template-columns: 1fr; gap: 20px; }
+  .h-launch { grid-template-columns: 1fr; }
+  .h-cats { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .h-hero { padding-top: 32px; }
+  .h-cta .ui-btn { flex: 1 1 auto; }
+  .h-keyrow { justify-content: space-between; }
+  .h-keyrow .ui-key { flex: 1; max-width: 52px; height: 46px; }
+  .h-wotd-obj { width: 76px; top: -46px; right: 14px; }
+  .h-wotd .ui-card { padding: 22px 18px 18px; border-radius: 26px; }
+  .h-wotd-top { padding-right: 80px; flex-wrap: wrap; gap: 6px; }
+  .h-tr-obj { width: 54px; top: -30px; right: 10px; }
+  html.ui .h-tr .tr-langbar { padding-right: 52px; }
+  .h-lesson, .h-phrase { padding: 22px 18px; }
+  .h-lesson > .ui-obj { width: 72px; top: -30px; right: 12px; }
+  .h-phrase > .ui-obj { width: 76px; top: -28px; right: 12px; }
+  .h-tiles { gap: 8px; }
+  .h-tile { min-height: 150px; padding: 12px; border-radius: 22px; }
+  .h-tile > .ui-obj { width: 56px; top: 10px; right: 10px; }
+  .h-num { padding-top: 64px; font-size: 1.9rem; }
+  .h-tile > span:last-child { font-size: 0.74rem; }
+  .h-invite { padding-top: 62px; max-width: none; font-size: 0.92rem; }
+  .h-streak { padding: 22px 16px; text-align: center; }
+  .h-streak-main { flex-direction: column; gap: 8px; }
+  .h-streak-text small { margin-left: auto; margin-right: auto; }
+  .h-streak .ui-dot { width: 36px; height: 36px; }
+  .h-mini { text-align: left; }
+  .h-modes { gap: 10px; }
+  .h-mode { padding: 16px 14px; }
+  .h-badge { width: 84px; height: 84px; }
+  .h-mode h3 { font-size: 1.08rem; }
+  .h-mode p { font-size: 0.8rem; }
+  .h-steps { padding: 22px 18px 8px; border-radius: var(--r-lg); }
+  .h-hello { padding: 22px 20px 20px; min-height: 0; border-radius: var(--r-lg); }
+  .h-hello > .ui-obj { width: 84px; top: 16px; right: 14px; }
+  .h-hello h3 { max-width: 64%; }
+  .h-hello > p { max-width: none; }
+  .h-cats { gap: 10px; }
+  .h-cat { min-width: 0; padding: 16px 14px 14px; border-radius: var(--r-lg); }
+  .h-cat-top { flex-direction: column-reverse; gap: 14px; }
+  .h-cat .ui-tile { --s: 46px !important; }
+  .h-cat h3 { font-size: 1.04rem; }
+  .h-cat .lw { display: none; }
+  .h-cat .ui-go { width: 40px; height: 40px; }
+  .h-cat-foot { gap: 10px; padding-top: 14px; }
+  .h-samples { display: block; margin-top: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.78rem; font-weight: var(--fw-semi); color: var(--text-dim); }
+  .h-samples > span { display: inline; padding: 0; background: none; box-shadow: none; font-size: inherit; }
+  .h-samples > span + span::before { content: ' · '; opacity: 0.6; }
+}
+@media (max-width: 400px) { .h-hero .ui-h1 { font-size: 2.3rem; } .h-week ol { gap: 0; } }
+/* phones: an invitation already says it all — the small label under it would only crowd the tile */
+@media (max-width: 768px) { .h-invite + span { display: none; } }
