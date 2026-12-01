@@ -19,7 +19,7 @@ html.ui {
   --teal: var(--accent); --teal-dark: #2f4cb3; --teal-light: var(--accent-light); --teal-on-surface: var(--accent-light);
   --teal-soft: var(--accent-soft); --teal-soft-border: rgba(96, 132, 230, 0.45); --teal-shadow: rgba(61, 95, 214, 0.3); --on-teal: #fff;
   --purple: var(--accent); --purple-light: var(--accent-light); --purple-on-surface: var(--accent-light); --blue: var(--accent-light);
-  --nav-bg: rgba(10, 11, 14, 0.55); --shadow: var(--sh-float); --shadow-soft: 0 10px 28px -12px rgba(0, 0, 0, 0.7);
+  --nav-bg: var(--nav-bar); --shadow: var(--sh-float); --shadow-soft: 0 10px 28px -12px rgba(0, 0, 0, 0.7);
   --white: #fff;
   background-color: var(--bg);
   caret-color: var(--caret);
@@ -28,8 +28,13 @@ html.ui {
 /* ---------- 1. BASE ---------- */
 html.ui body {
   position: relative;
-  background: var(--vignette) bottom center / 100% 560px no-repeat, var(--bg);
+  background: var(--bg);   /* no vignette: the page must not darken as you scroll (Musa, 2026-12-01) */
   color: var(--text);
+}
+/* the ambient light: soft blue pools that stay in view (fixed), under the grain; it switches on
+   together with the studio light (same animation), otherwise it is simply there */
+html.ui body::after {
+  content: ''; position: fixed; inset: 0; z-index: var(--z-light); pointer-events: none; background: var(--ambient);
 }
 /* film grain: static noise above the light (it also dithers the light's gradient: no banding) */
 html.ui body::before {
@@ -50,9 +55,9 @@ html.ui :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
   pointer-events: none; background: var(--light); transform-origin: 50% 0;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .light-play.on-warm .studio-light { animation: mo-light-warm 1.2s cubic-bezier(0.2, 0.6, 0.3, 1) both; }
-  .light-play.on-lamp .studio-light { animation: mo-light-lamp 1.5s linear both; }
-  .light-play:not(.light-go) .studio-light { animation-play-state: paused; }   /* held at "off" until painted */
+  .light-play.on-warm .studio-light, .light-play.on-warm body::after { animation: mo-light-warm 1.2s cubic-bezier(0.2, 0.6, 0.3, 1) both; }
+  .light-play.on-lamp .studio-light, .light-play.on-lamp body::after { animation: mo-light-lamp 1.5s linear both; }
+  .light-play:not(.light-go) .studio-light, .light-play:not(.light-go) body::after { animation-play-state: paused; }   /* held at "off" until painted */
 }
 @keyframes mo-light-warm { from { opacity: 0; } to { opacity: 1; } }
 @keyframes mo-light-lamp {   /* two weak flickers (never above ~22%), then a smooth warm-up */
@@ -86,7 +91,7 @@ html.ui :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 html.ui .nav.ui-nav { position: sticky; top: 0; z-index: var(--z-nav); background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 0; }
 .ui-nav::before {
   content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: rgba(10, 11, 14, 0.55); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
+  background: var(--nav-bar); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
   border-bottom: 1px solid var(--line);
   transition: opacity 0.35s ease;
 }
@@ -202,7 +207,7 @@ html.ui .auth-btn.is-user { background: #2a2d33; color: var(--text); box-shadow:
 }
 html.ui .btn.btn-primary::before { display: none; }
 .ui-btn--ghost { background: var(--tint); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong), var(--sh-btn-edge-dark); }
-.ui-btn--ink { background: #0e0f12; color: #fff; box-shadow: inset 0 0 0 1px var(--line-strong), var(--sh-btn-edge-dark); }
+.ui-btn--ink { background: var(--ink); color: #fff; box-shadow: inset 0 0 0 1px var(--line-strong), var(--sh-btn-edge-dark); }
 .ui-btn--sm { padding: 11px 18px; font-size: 0.86rem; }
 .ui-btn--block { width: 100%; padding: 16px 24px; font-size: 1rem; }
 @media (hover: hover) { .ui-btn--primary:hover, html.ui .btn.btn-primary:hover { filter: brightness(1.06); } .ui-btn--ghost:hover, .ui-btn--ink:hover { filter: brightness(1.3); } }
@@ -377,13 +382,13 @@ html.ui .translator::before { display: none; }
 html.ui .tr-langbar { margin-bottom: 14px; padding: 0 6px; }
 html.ui .tr-lang { background: none; padding: 0; color: var(--text-dim); font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 0.74rem; letter-spacing: 1.2px; }
 html.ui .tr-swap { width: var(--touch); height: var(--touch); background: var(--tint); border-color: var(--line-strong); color: var(--text); }
-html.ui .tr-panes { background: var(--surface-sunken); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 22px; }
+html.ui .tr-panes { background: var(--surface-sunken); border: 1px solid var(--line); border-radius: 22px; }
 html.ui .tr-panes:focus-within { border-color: rgba(125, 156, 240, 0.55); }
 html.ui .tr-pane-src { border-right-color: var(--line); }
 html.ui .tr-pane, html.ui .tr-pane-src textarea, html.ui .tr-output { min-height: 190px; }
 html.ui .tr-pane-src textarea { padding: 22px 46px 22px 24px; }
 html.ui .tr-pane-src textarea::placeholder { color: var(--text-faint); font-size: 1rem; }
-html.ui .tr-output { padding: 22px 24px; background: rgba(255, 255, 255, 0.025); }
+html.ui .tr-output { padding: 22px 24px; background: rgba(255, 255, 255, 0.035); }
 html.ui .tr-output-hint { color: var(--text-dim); }
 @media (max-width: 768px) {
   html.ui .translator { --tr-size: 1.2rem; padding: 14px; border-radius: var(--r-lg); }

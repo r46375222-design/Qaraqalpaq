@@ -108,6 +108,12 @@ the real page, self-check clean (Musa's OK noted per page).
 - [x] `css/tokens.css` (the two accents: `--accent`, `--accent-warm`), `css/ui.css`, this file
 - [x] Shared: studio light (blue; lamp first visit / warm reload), grain, vignette, selection, focus, caret
 
+### Light, plan and duel (NEXT_MESSAGE_4, 2026-12-01) — one part at a time, Musa's OK after each
+- [x] Part 1 (done 2026-12-01, waiting for Musa's OK) — dark theme lifted below the hero: no page-high darkening, a fixed ambient blue light, surfaces one step lighter (--bg #0d0f14, --surface #171a21, --surface-2 #1f232b, --line .10), translator a touch lighter
+- [ ] Part 2 — light theme: `[data-theme="light"]` token set; gunmetal chrome text; silver buttons with an edge; frosted white navbar island; softer blue light, "warm" only; sun / moon toggle in the header + phone menu (system default, remembered choice, set before first paint, 200 ms switch); self-check screenshots in both themes; a "light" column in this checklist
+- [ ] Part 3 — "Today" card (after the translator): flame + streak, goal ring, up to 3 tasks (learn N words of the current topic → flashcards on that topic; review recent mistakes / a quiz round; today's Sózle), week row (perfect ✓ blue · active • · rest day zz · missed ! · today = filling ring); daily goal Casual 5 / Regular 10 / Serious 20 chosen in an inline card; one free rest day a week; the streak pop-up shows the same week row; localStorage + cloud sync; EN + RU
+- [ ] Part 4 — Duel (duel.html + "Duel" in the nav): the Supabase plan first (.sql + summary, Musa's OK; the advisor applies it). States: create + share link (Telegram, copy) · waiting for the friend · live round (same word for both, 4 options, first correct wins, wrong = out of the round; server decides who was first) · round won / lost · friend left · async play of the same 10 words + result · expired link · result screen (winner, scores, the 10 words with translations, Rematch, Share). Guests with a nickname; signed-in players see their duels in the profile; no Elo change. "Numbers" mode only if Musa approves.
+
 ### Shared (every page)
 - [x] Header (on index): sliding pill + blue line, island on scroll, flame flicker, Sign in shine, comes in with the light, "?" — each page gets it when it is redesigned
 - [x] Footer (on index)
