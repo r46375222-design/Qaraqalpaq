@@ -2,3 +2,6 @@
 # Vercel serves the repo root ("Output Directory = ."), so without this line
 # /supabase/*.sql would be downloadable.
 supabase/
+
+# Design notes and the redesign checklist (design/MASTER.md, design/pages/*.md) are for us, not the site.
+design/
