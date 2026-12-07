@@ -394,17 +394,25 @@ html.ui .auth-btn.is-user .ui-av { --s: 38px; }
 }
 .lb-num.is-gold { background: var(--pod-num-1); -webkit-background-clip: text; background-clip: text; color: #fff; }   /* #1 / the winner: bright chrome */
 /* the floor: a darker band across the whole stage, a thin highlight line on top; a reflection under the blocks */
-.lb-floor { position: relative; z-index: 1; height: 34px; margin: 0 -24px; background: var(--pod-floor); box-shadow: inset 0 1px 0 var(--pod-floor-line); }
+.lb-floor {
+  position: relative; z-index: 1; height: 34px; margin: 0 -24px; background: var(--pod-floor); box-shadow: inset 0 1px 0 var(--pod-floor-line);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);   /* fades out to the sides: no hard edge */
+}
 .lb-floor::after { content: ''; position: absolute; left: 22%; right: 22%; top: 0; height: 18px; background: radial-gradient(50% 100% at 50% 0, rgba(96, 132, 230, 0.25), transparent 80%); }
 @supports (-webkit-box-reflect: below) {
   .lb-block { -webkit-box-reflect: below 1px linear-gradient(transparent 72%, rgba(255, 255, 255, 0.16)); }
   .lb-floor::after { display: none; }
+  /* light: dark blocks reflected on a light floor read as grey boxes — the soft light pool instead */
+  [data-theme="light"] .lb-block { -webkit-box-reflect: unset; }
+  [data-theme="light"] .lb-floor::after { display: block; }
 }
 /* the winner wears the qalpaq: the small one-colour hat on the ring's top-left, tilted, with a shadow */
 .lb-hat {
-  position: absolute; left: -12%; top: -17%; width: 42%; aspect-ratio: 56 / 51; pointer-events: none; z-index: 2;   /* worn: on the ring's top-left */
+  /* WORN (NEXT_MESSAGE_10): half the avatar's width, sitting on the ring at about 11 o'clock, the brim
+     overlapping the ring by ~25% of the hat's height, a soft contact shadow on the ring under the brim */
+  position: absolute; left: 6%; top: -30%; width: 50%; aspect-ratio: 56 / 51; pointer-events: none; z-index: 2;
   background: var(--chrome); -webkit-mask: url("../public/assets/logo-mono-small.svg") center / contain no-repeat; mask: url("../public/assets/logo-mono-small.svg") center / contain no-repeat;
-  transform: rotate(-12deg); filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.55));
+  transform: rotate(-12deg); filter: drop-shadow(0 1.5px 0.5px rgba(0, 0, 0, 0.6)) drop-shadow(0 4px 5px rgba(0, 0, 0, 0.35));
 }
 [data-theme="light"] .lb-hat { background: linear-gradient(180deg, #5a626e 0%, #2b3038 55%, #12141a 100%); }
 

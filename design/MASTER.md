@@ -220,6 +220,14 @@ Reference: Yashar Rakei "Breathr — Leaderboard (Dark)" (`Claude outputs/refs/1
 - [x|x] States (`?lb=` while on sample data): loading, empty / few, error, guest, me-out; ties share a place
 - [ | ] REAL DATA: `LB_SAMPLE = false` once 03_rating.sql is applied — leaderboard() / leaderboard_week() now return `week_change` (+ the week board rating / answers), ties = equal rating
 
+### Polish of Top + Duel (NEXT_MESSAGE_10 §1, 2026-12-07)
+- [x|x] The qalpaq is WORN: 50% of the avatar, on the ring at ~11 o'clock, the brim overlapping the ring by ~25%, a contact shadow (Top #1 + the duel winner)
+- [x|x] "Me" = the blue disc + blue ring everywhere (`avatarHTML(…, 'is-me')`: navbar, Top rows / card / bar, every duel screen) — a stray backspace character in the regex had broken it
+- [x|x] Rating / places bars = BLUE (`--accent` + glow); carnelian stays the streak's
+- [x|x] ONE pop-up at a time: the rating card ("Enjoying…") comes only right after a finished activity (quiz round, duel, Sózle game — `feedbackMoment()`), after FEEDBACK.showAfterSeconds on the site, never on the first visit to a page, never with the tour note / tour on screen, never during a duel countdown / round (all pages with the card)
+- [x|x] Duel words list: one grid for every row (word | meaning | who), plain 1px dividers; game mode (countdown + rounds) hides the footer (`html.du-game`); the navbar stays (leaving is safe), "Leave the duel" is the way out
+- [x|x] Top desktop rows: the Duel pill is a quiet outline, primary on row hover / focus; phones unchanged. The floor fades out to the sides; light theme: no reflection of the dark blocks (a light pool)
+
 ### Duel — duel.html (D3 2026-12-07, NEXT_MESSAGE_9 §2 — BOT mock `DUEL_MOCK = true`, waiting for Musa's OK; css/duel.css, app.js "DUEL")
 Rules = 04_duel.sql (10 words, 15 s each, first right answer takes it, wrong = out of that word, nobody on both wrong / time, 2.5 s between words, 3 · 2 · 1 first). Ref: Abu Hossain "Quiz Battle" — BLUE = me, CARNELIAN = opponent, chrome VS. Reuses the answer tiles (ui.css 5d), the podium materials + the qalpaq (ui.css 5e), the avatars (5c; my disc is always blue). Test switch `?dstate=`.
 - [x|x] Lobby: me VS ? + "Duel" + one line; guests a nickname (2–20, = duel_nick_ok); Challenge a friend / Random opponent / Practice with a bot; Recent duels (last 5, local while mocked) with Rematch

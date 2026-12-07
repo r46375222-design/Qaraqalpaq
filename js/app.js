@@ -2769,7 +2769,8 @@
   function sozleFinish(win) {
     sozle.done = true;
     sozle.win = win;
-    sozle.doneAt = Date.now(); // the feedback card waits a moment after this (see initFeedbackWidget)
+    sozle.doneAt = Date.now();
+    feedbackMoment(FEEDBACK.afterGameMs);   // after a pause: read the answer and share the result first
     usageAdd('sozle');   // daily and practice games alike (usage stats, v137)
     if (sozle.mode === 'daily') {
       const s = loadSozleStats();
@@ -3648,6 +3649,7 @@
     const isNew = score > 0 && !state.quiz.review && (!best || score > best.score);   // a short review round sets no record
     if (isNew) PROGRESS.quizBestRound = { score, size: r.size };
     planRoundDone();   // today's plan: a quiz round finished (saves)
+    feedbackMoment();
     r.result = { score, size: r.size, isNew, tier: score === r.size ? 'perfect' : score / r.size >= 0.7 ? 'good' : 'low' };
     $('#quizStage').hidden = true;
     $('#quizResult').hidden = false;
@@ -4206,6 +4208,7 @@
     m.live = false;
     du.screen = 'result'; duRender();
     recordPractice();   // a duel is practice: it keeps the day streak
+    feedbackMoment(2600);
     try {
       const h = JSON.parse(localStorage.getItem(DUEL_HIST) || '[]');
       h.unshift({ opp: m.opp.name, my: m.score[0], their: m.score[1], at: Date.now(), bot: m.mode === 'bot' });
@@ -4220,6 +4223,7 @@
     if (!v) return;
     const s = du.screen;
     $('#duelPage').dataset.screen = s;
+    document.documentElement.classList.toggle('du-game', s === 'countdown' || s === 'round');
     if (s === 'lobby') v.innerHTML = duLobbyHtml();
     else if (s === 'invite') v.innerHTML = duInviteHtml();
     else if (s === 'join') v.innerHTML = duJoinHtml();
@@ -4541,6 +4545,7 @@
 
   // "Rate the site" on the home page opens the card on purpose (v133), see initRating
   let openFeedbackCard = () => {};
+  let feedbackMoment = () => {};   // a finished activity: the rating card may come now (initFeedbackWidget)
   function initFeedbackWidget() {
     let fb;
     try { fb = JSON.parse(localStorage.getItem(FEEDBACK.storageKey)) || {}; } catch (e) { fb = {}; }
@@ -4553,22 +4558,31 @@
     };
     if (fb.done || fb.dismissed) return;   // the card never comes by itself again
 
-    // Count time across visits/pages, pause while the tab is hidden
+    // WHEN it may come by itself (NEXT_MESSAGE_10): only right AFTER a finished activity — a quiz
+    // round, a duel, a Sózle game (feedbackMoment() is called there) — once the learner has spent
+    // FEEDBACK.showAfterSeconds on the site; never on the first visit to a page, never while the
+    // tour note / the tour is on screen (one pop-up at a time: the tour goes first), never during a
+    // duel countdown or round. Time is counted across visits, paused while the tab is hidden.
+    const page = (location.pathname.split('/').pop() || 'index.html').replace('.html', '') || 'index';
+    const seenBefore = !!(fb.pages && fb.pages[page]);
+    fb.pages = Object.assign({}, fb.pages, { [page]: 1 });
+    save();
     const tick = 5;
     const timer = setInterval(() => {
       if (document.visibilityState !== 'visible') return;
       if (fb.done || fb.dismissed || (current && current.isConnected)) { clearInterval(timer); return; }   // opened by hand meanwhile
       fb.seconds = (fb.seconds || 0) + tick;
       save();
-      if (fb.seconds >= FEEDBACK.showAfterSeconds) {
-        // Never pop up over a Sózle game in progress: on phones the card covers half
-        // the board and the keyboard. Wait until the game is over, plus a short pause
-        // so the player can read the answer and share the result first.
-        if (sozle && (!sozle.done || Date.now() - (sozle.doneAt || 0) < FEEDBACK.afterGameMs)) return;
-        clearInterval(timer);
-        showFeedbackCard();
-      }
     }, tick * 1000);
+    const busy = () => !!($('.tour-ask') || $('.nav.tour-on')
+      || ($('#duelPage') && /^(countdown|round)$/.test($('#duelPage').dataset.screen || '')));
+    feedbackMoment = (delay = 2200) => {
+      if (fb.done || fb.dismissed || !seenBefore || (fb.seconds || 0) < FEEDBACK.showAfterSeconds) return;
+      setTimeout(() => {
+        if (fb.done || fb.dismissed || (current && current.isConnected) || busy()) return;
+        showFeedbackCard();
+      }, delay);
+    };
 
     function showThanks() {
       const card = document.createElement('div');
@@ -4833,7 +4847,7 @@
     let h = 0;
     for (const c of id) h = (h * 31 + c.codePointAt(0)) >>> 0;
     const letter = name === '?' ? '?' : klHtml(upKaa(Array.from(name)[0]));
-    const tone = cls && /is-me/.test(cls) ? 0 : h % 6;   // me = always the blue disc (blue = me in the duel)
+    const tone = cls && /(^|\s)is-me(\s|$)/.test(cls) ? 0 : h % 6;   // me = always the blue disc (blue = me in the duel)
     return `<span class="ui-av${cls ? ' ' + cls : ''}" data-tone="${tone}"${size ? ` style="--s:${size}px"` : ''} aria-hidden="true">${letter}</span>`;
   }   // pages that show account data redraw when it changes (the leaderboard)
   const readJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
@@ -4960,7 +4974,7 @@
     if (prof && prof.username) {
       const letter = Array.from(prof.username)[0].toLocaleUpperCase(LANG === 'ru' ? 'ru' : 'en').replace('I', prof.username[0] === 'ı' ? 'Í' : 'I');
       b.className = 'auth-btn is-user is-ready';
-      b.innerHTML = document.documentElement.classList.contains('ui') ? avatarHTML({ name: prof.username, id: 'u_' + prof.username }) : `<span class="auth-ava" aria-hidden="true">${escapeHtml(letter)}</span>`;
+      b.innerHTML = document.documentElement.classList.contains('ui') ? avatarHTML({ name: prof.username, id: 'u_' + prof.username }, 0, 'is-me') : `<span class="auth-ava" aria-hidden="true">${escapeHtml(letter)}</span>`;
       b.setAttribute('aria-label', t('a11y.profile', { name: prof.username }));
     } else {
       b.className = 'auth-btn is-ready';
