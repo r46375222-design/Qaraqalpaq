@@ -151,35 +151,47 @@ end;
 $$;
 
 -- ---------- leaderboards (guests may look; nobody sees an e-mail or an id) ----------
+-- week_change = my rating change this week (sum of the deltas of my rated answers since Monday 00:00
+-- Tashkent) — the "+46 this week" column (NEXT_MESSAGE_9). Ties: equal rating = equal place.
+-- (drop first: the column list changed, and "create or replace" cannot change a function's columns)
+drop function if exists public.leaderboard(int);
+drop function if exists public.leaderboard_week(int);
+
 -- Tab "Rating": everybody with >= 1 rated answer, best first; the top p_limit rows plus the
 -- caller's own row when it is outside them (is_me = true).
 create or replace function public.leaderboard(p_limit int default 50)
-returns table (place bigint, username text, rating int, rated_count int, provisional boolean, streak int, is_me boolean)
+returns table (place bigint, username text, rating int, rated_count int, provisional boolean, streak int, week_change bigint, is_me boolean)
 language sql stable security definer set search_path = '' as $$
   with ranked as (
     select p.id, p.username, p.rating, p.rated_count,
-           rank() over (order by p.rating desc, p.rated_count desc) as place
+           rank() over (order by p.rating desc) as place
     from public.profiles p where p.rated_count > 0
+  ), wk as (
+    select a.user_id, sum(a.delta) as change from public.rated_answers a
+    where a.rated and a.created_at >= public.qq_week_start() group by a.user_id
   )
-  select r.place, r.username, r.rating, r.rated_count, r.rated_count < 20, public.live_streak(r.id), r.id = auth.uid()
-  from ranked r
+  select r.place, r.username, r.rating, r.rated_count, r.rated_count < 20, public.live_streak(r.id),
+         coalesce(w.change, 0), r.id = auth.uid()
+  from ranked r left join wk w on w.user_id = r.id
   where r.place <= least(greatest(coalesce(p_limit, 50), 1), 100) or r.id = auth.uid()
   order by r.place, r.username;
 $$;
 
 -- Tab "This week": correct RATED answers since Monday 00:00 Tashkent time (so a newcomer can be on top)
 create or replace function public.leaderboard_week(p_limit int default 50)
-returns table (place bigint, username text, points bigint, streak int, is_me boolean)
+returns table (place bigint, username text, points bigint, rating int, rated_count int, provisional boolean, streak int, week_change bigint, is_me boolean)
 language sql stable security definer set search_path = '' as $$
   with pts as (
-    select a.user_id, count(*) as points from public.rated_answers a
-    where a.rated and a.correct and a.created_at >= public.qq_week_start()
+    select a.user_id, count(*) filter (where a.correct) as points, sum(a.delta) as change from public.rated_answers a
+    where a.rated and a.created_at >= public.qq_week_start()
     group by a.user_id
   ), ranked as (
-    select x.user_id, p.username, x.points, rank() over (order by x.points desc) as place
+    select x.user_id, p.username, x.points, x.change, p.rating, p.rated_count, rank() over (order by x.points desc) as place
     from pts x join public.profiles p on p.id = x.user_id
+    where x.points > 0
   )
-  select r.place, r.username, r.points, public.live_streak(r.user_id), r.user_id = auth.uid()
+  select r.place, r.username, r.points, r.rating, r.rated_count, r.rated_count < 20, public.live_streak(r.user_id),
+         coalesce(r.change, 0), r.user_id = auth.uid()
   from ranked r
   where r.place <= least(greatest(coalesce(p_limit, 50), 1), 100) or r.user_id = auth.uid()
   order by r.place, r.username;
@@ -191,12 +203,12 @@ language sql stable security definer set search_path = '' as $$
   select json_build_object('username', p.username, 'rating', p.rating, 'rated_count', p.rated_count,
                            'streak', p.streak, 'streak_date', p.streak_date, 'live_streak', public.live_streak(p.id),
                            'place', (select count(*) + 1 from public.profiles q where q.rated_count > 0
-                                     and (q.rating > p.rating or (q.rating = p.rating and q.rated_count > p.rated_count))))
+                                     and q.rating > p.rating))
   from public.profiles p where p.id = auth.uid();
 $$;
 
 -- my place, for the profile page (D4) and the leaderboard's "my row" (NEXT_MESSAGE_8): the same order
--- as leaderboard() (rating, then rated answers) and leaderboard_week() (correct rated answers this week).
+-- as leaderboard() (rating; equal rating = equal place) and leaderboard_week() (correct rated answers this week).
 -- place / week_place = null while I have no rated answer / no point this week.
 create or replace function public.my_rank() returns json
 language sql stable security definer set search_path = '' as $$
@@ -206,7 +218,7 @@ language sql stable security definer set search_path = '' as $$
   select json_build_object(
     'place', case when me.rated_count > 0 then
                (select count(*) + 1 from public.profiles q where q.rated_count > 0
-                  and (q.rating > me.rating or (q.rating = me.rating and q.rated_count > me.rated_count))) end,
+                  and q.rating > me.rating) end,
     'players', (select count(*) from public.profiles q where q.rated_count > 0),
     'rating', me.rating, 'rated_count', me.rated_count, 'provisional', me.rated_count < 20,
     'week_points', coalesce((select points from wk where wk.user_id = me.id), 0),

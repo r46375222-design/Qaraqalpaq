@@ -73,12 +73,27 @@
   --ok: #357a57; --ok-hi: #7cc29d; --ok-soft: rgba(74, 146, 110, 0.16);   /* white on --ok >= 4.5:1 */
   --bad: #b24e41; --bad-hi: #eb9d8f; --bad-soft: rgba(207, 111, 96, 0.16);
 
-  /* ---------- the leaderboard podium (Breathr reference): near-black blocks on a dark floor, a blue slab ---------- */
-  --pod-face: linear-gradient(180deg, #1d2027 0%, #101216 60%, #0b0c0f 100%);
-  --pod-sh: inset 0 1px 0 rgba(255, 255, 255, 0.07), inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 26px 40px -24px rgba(0, 0, 0, 0.9);
-  --pod-slab-hi: #a9bdf7;                          /* the slab's lit top edge */
-  --pod-floor: linear-gradient(180deg, #08090b, rgba(8, 9, 11, 0));
-  --pod-pool: rgba(96, 132, 230, 0.3);             /* the blue light pooling behind the podium */
+  /* ---------- the leaderboard podium (Breathr reference, v2): solid near-black boxes seen a little from
+     above, a separate glowing blue lid, light spilling up behind the avatars and down the front,
+     a big soft blue light behind the whole podium, a dark floor with a highlight line + a reflection ---------- */
+  --pod-face: linear-gradient(180deg, #171922 0%, #101218 55%, #0b0c10 100%);
+  --pod-hl: rgba(255, 255, 255, 0.09);             /* the 1px inner top highlight */
+  --pod-edge: rgba(0, 0, 0, 0.6);                  /* the darker inner edges where blocks touch */
+  --pod-lid-top: linear-gradient(180deg, #d4defc 0%, #9db4f5 100%);   /* the lit top face of the lid */
+  --pod-lid-front: linear-gradient(180deg, #8aa5f5 0%, #3d5fd6 60%, #2c46a8 100%);
+  --pod-floor: linear-gradient(180deg, #08090c 0%, rgba(8, 9, 12, 0.6) 60%, rgba(8, 9, 12, 0) 100%);
+  --pod-floor-line: rgba(255, 255, 255, 0.09);
+  --pod-pool: rgba(96, 132, 230, 0.35);            /* the light behind the podium */
+  --pod-num-1: linear-gradient(180deg, #ffffff 0%, #eef1f5 36%, #a3aab5 50%, #e3e7ec 64%, #ffffff 100%);   /* bright chrome */
+  --pod-num-23: linear-gradient(180deg, #c7d4fb 0%, #8aa5f5 45%, #c3c8d0 100%);                           /* blue → silver */
+  /* letter avatars: 6 muted disc tones (saturation <= 45%), picked by a stable hash; chrome ring for everyone */
+  --av-0: hsl(226 42% 22%); --av-0-hi: hsl(226 40% 31%);   /* deep blue */
+  --av-1: hsl(14 40% 21%);  --av-1-hi: hsl(14 38% 30%);    /* carnelian */
+  --av-2: hsl(186 30% 19%); --av-2-hi: hsl(186 28% 28%);   /* slate-teal */
+  --av-3: hsl(292 20% 22%); --av-3-hi: hsl(292 18% 31%);   /* plum */
+  --av-4: hsl(36 38% 19%);  --av-4-hi: hsl(36 36% 28%);    /* bronze */
+  --av-5: hsl(215 14% 23%); --av-5-hi: hsl(215 12% 32%);   /* steel */
+  --av-ink: #e6e9ee;
 
   /* ---------- Sózle game states (white letters >= 4.5:1) ---------- */
   --sozle-green: #15803d;
@@ -228,11 +243,21 @@
              radial-gradient(55% 50% at 100% 100%, rgba(96, 132, 230, 0.06), transparent 70%);
   --grain-opacity: 0.035;
   --fold-c2: #edf0f6;                              /* = the light --bg */
-  --pod-face: linear-gradient(180deg, #ffffff 0%, #eef1f7 55%, #e3e8f1 100%);
-  --pod-sh: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(28, 42, 90, 0.1), 0 24px 36px -24px rgba(28, 42, 90, 0.4);
-  --pod-slab-hi: #8aa5f5;
-  --pod-floor: linear-gradient(180deg, rgba(28, 42, 90, 0.1), rgba(28, 42, 90, 0));
-  --pod-pool: rgba(61, 95, 214, 0.18);
+  /* the podium in light: GUNMETAL blocks (the same logic as the gunmetal primary button) — white
+     plastic looked flat; the blue lid + glow stay; the floor is a soft blue-grey shadow band */
+  --pod-face: linear-gradient(180deg, #2b3140 0%, #1f2431 22%, #131720 100%);
+  --pod-hl: rgba(255, 255, 255, 0.16);
+  --pod-edge: rgba(0, 0, 0, 0.55);
+  --pod-floor: linear-gradient(180deg, rgba(28, 42, 90, 0.2) 0%, rgba(28, 42, 90, 0.07) 55%, rgba(28, 42, 90, 0) 100%);
+  --pod-floor-line: rgba(255, 255, 255, 0.85);
+  --pod-pool: rgba(61, 95, 214, 0.24);
+  --av-0: hsl(226 40% 86%); --av-0-hi: hsl(226 40% 93%);
+  --av-1: hsl(14 40% 86%);  --av-1-hi: hsl(14 40% 93%);
+  --av-2: hsl(186 28% 85%); --av-2-hi: hsl(186 28% 92%);
+  --av-3: hsl(292 20% 87%); --av-3-hi: hsl(292 20% 93%);
+  --av-4: hsl(36 38% 85%);  --av-4-hi: hsl(36 38% 92%);
+  --av-5: hsl(215 16% 86%); --av-5-hi: hsl(215 16% 93%);
+  --av-ink: #1b1f2a;
   --ok: #2f7a55; --ok-hi: #276b4a; --ok-soft: rgba(47, 122, 85, 0.1);      /* -hi = the text shade: >= 4.5:1 on white */
   --bad: #b4483a; --bad-hi: #a23f32; --bad-soft: rgba(180, 72, 58, 0.09);
   --nav-bar: rgba(255, 255, 255, 0.72);

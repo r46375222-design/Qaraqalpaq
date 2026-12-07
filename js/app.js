@@ -130,6 +130,14 @@
     'lb.playQuiz': 'Play a quiz round',
     'lb.errorH': 'The board didn’t load', 'lb.errorP': 'Check the connection and try again.', 'lb.retry': 'Try again',
     'lb.loading': 'Loading the board…', 'lb.chipStreak': 'My streak: {n}', 'lb.chipRating': 'My rating: {n}',
+    'lb.ans.one': 'answer', 'lb.ans.many': 'answers', 'lb.answersN': '{n} {answers}', 'lb.thisWeek': 'this week',
+    'lb.toPass': '{n} {pts} to pass {name} (#{place})', 'lb.onTop': 'You’re on top, {n} {pts} ahead of {name}',
+    'lb.provMore': 'provisional: {n} more {answers}', 'lb.play': 'Play a rated quiz', 'lb.showMore': 'Show more',
+    'lb.howH': 'How the rating works', 'lb.how1': 'Words have a rating too — harder words win you more.',
+    'lb.how2': 'Your first 20 answers count more (a rating with “?”).', 'lb.how3': 'The same word counts once a day.',
+    'lb.resets': 'Resets Monday 00:00 Tashkent — in {t}', 'lb.dh': '{d}d {h}h', 'lb.hm': '{h}h {m}m',
+    'lb.get1': 'A rating that grows with every right answer', 'lb.get2': 'A place in the weekly race', 'lb.get3': 'Duels with friends',
+    'lb.toPlace': '{n} to #{place}', 'lb.onTopShort': 'On top', 'lb.duelWith': 'Duel with {name}',
     'tip.lb.tabs': 'Rating — everyone by their rating. This week — right answers since Monday.',
     'tip.lb.podium': 'The top three of the board.',
     'tip.lb.me': 'Your place — or how to get on the board.',
@@ -445,6 +453,14 @@
     'lb.playQuiz': 'Сыграть раунд квиза',
     'lb.errorH': 'Таблица не загрузилась', 'lb.errorP': 'Проверь интернет и попробуй ещё раз.', 'lb.retry': 'Ещё раз',
     'lb.loading': 'Загружаем таблицу…', 'lb.chipStreak': 'Моя серия: {n}', 'lb.chipRating': 'Мой рейтинг: {n}',
+    'lb.ans.one': 'ответ', 'lb.ans.few': 'ответа', 'lb.ans.many': 'ответов', 'lb.answersN': '{n} {answers}', 'lb.thisWeek': 'за неделю',
+    'lb.toPass': '{n} {pts} — и ты обгонишь {name} (№{place})', 'lb.onTop': 'Ты на вершине: на {n} {pts} впереди {name}',
+    'lb.provMore': 'временный: ещё {n} {answers}', 'lb.play': 'Сыграть рейтинговый квиз', 'lb.showMore': 'Показать ещё',
+    'lb.howH': 'Как работает рейтинг', 'lb.how1': 'У слов тоже есть рейтинг — сложные слова дают больше.',
+    'lb.how2': 'Первые 20 ответов весят больше (рейтинг с «?»).', 'lb.how3': 'Одно и то же слово засчитывается раз в день.',
+    'lb.resets': 'Обнулится в понедельник в 00:00 по Ташкенту — через {t}', 'lb.dh': '{d} д {h} ч', 'lb.hm': '{h} ч {m} мин',
+    'lb.get1': 'Рейтинг, который растёт с каждым верным ответом', 'lb.get2': 'Место в недельной гонке', 'lb.get3': 'Дуэли с друзьями',
+    'lb.toPlace': '{n} до №{place}', 'lb.onTopShort': 'На вершине', 'lb.duelWith': 'Дуэль с {name}',
     'tip.lb.tabs': 'Рейтинг — все по рейтингу. Эта неделя — верные ответы с понедельника.',
     'tip.lb.podium': 'Тройка лидеров таблицы.',
     'tip.lb.me': 'Твоё место — или как попасть в таблицу.',
@@ -1210,6 +1226,8 @@
     'rotate-clockwise': '<path d="M4.05 11a8 8 0 1 1 .5 4m-.5 5v-5h5"/>',
     'rotate': '<path d="M19.95 11a8 8 0 1 0 -.5 4m.5 5v-5h-5"/>',
     'arrow-right': '<path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/>',   // redesign: the round arrow buttons
+    'rosette': '<path d="M10.5 3h3v3h3v3h3v6h-3v3h-3v3h-3v-3h-3v-3h-3v-6h3v-3h3z"/><path d="M12 9.5l2.5 2.5l-2.5 2.5l-2.5 -2.5z"/>',   // the rating mark: our stepped rosette (the logo's small motif)
+    'users-s': '<path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"/>',   // duels (two people)
     'trophy-s': '<path d="M8 21l8 0"/><path d="M12 17l0 4"/><path d="M7 4l10 0"/><path d="M17 4v8a5 5 0 0 1 -10 0v-8"/><path d="M5 9m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M19 9m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/>',   // the leaderboard's rating chip
     'book-open': '<path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/>',   // the ghost CTA's icon (.fx-cta)
   };
@@ -3655,55 +3673,83 @@
     }).catch(() => {});
   }
 
-  // ===== LEADERBOARD (D2, 2026-12-07; leaderboard.html + css/leaderboard.css) =====
-  // Reference (Musa's pick for the PHONE board): Yashar Rakei "Breathr — Leaderboard (Dark)" — a
-  // segmented switch + my two chips on top, a podium of three near-black blocks (2 – 1 – 3) with a
-  // glowing blue slab and the place number on the front, a blue light pooling behind it, then a
-  // list card (place, letter avatar, name, flame streak · rating, a "Duel" pill), my row marked and
-  // pinned at the bottom when I am outside the list; on desktop a "My place" card on the side.
-  // DATA: until 03_rating.sql is applied (Musa says when) the page runs on SAMPLE data (LB_SAMPLE),
-  // clearly labelled as made-up; the test switch ?lb=loading|empty|few|error|guest|me-out shows every
-  // state. Then: LB_SAMPLE = false → leaderboard() / leaderboard_week() / my_rank() (opening the
-  // page loads supabase-js). The "Duel" pill stays hidden until the duel page exists (LB_DUEL).
+  // ===== LEADERBOARD (D2 v2, NEXT_MESSAGE_9; leaderboard.html + css/leaderboard.css) =====
+  // Reference (Musa's pick for the PHONE board): Yashar Rakei "Breathr — Leaderboard (Dark)".
+  // Top: the title | a 44px switch with a glassy thumb + my two chips (streak, rating). Then the HERO:
+  // a CSS-only 3D podium (2 – 1 – 3) — solid near-black boxes, a separate glowing blue lid that
+  // overhangs, light spilling up behind the avatars and down the front, a big blue light behind,
+  // a dark floor with a highlight line and a reflection; #1 wears the qalpaq (?lbhat=0 = without).
+  // Then the list (20 rows + "Show more"; desktop: place · avatar · name / streak · answers · this
+  // week's change · rating · Duel; phones: avatar · name / streak · rating · Duel), my row with a blue
+  // edge (pinned when outside the shown rows); desktop: a sticky side column "My place" (progress to
+  // the next place, Play a rated quiz) + "How the rating works"; phones: a compact bar at the bottom.
+  // Motion (once per page load, ~1.2 s): blocks rise 3 → 2 → 1, lids light up as they land, avatars
+  // drop in, the hat lands last, numbers count up, rows slide in; a tab switch slides the thumb,
+  // cross-fades the podium and moves the rows to their new places (FLIP). Reduced motion: none.
+  // DATA: SAMPLE players until 03_rating.sql is applied (LB_SAMPLE; clearly labelled), ?lb=loading|
+  // empty|few|error|guest|me-out shows every state; then leaderboard() / leaderboard_week() / my_rank().
   const LB_SAMPLE = true;
-  const LB_DUEL = false;
-  const LB_LIMIT = 50;
-  const lb = { tab: 'rating', status: 'loading', data: null };
+  const LB_DUEL = true;      // the "Duel" pill opens duel.html?vs=<name> (a bot duel while DUEL_MOCK)
+  const LB_LIMIT = 50, LB_PAGE = 20;
+  const lb = { tab: 'rating', status: 'loading', data: null, shown: LB_PAGE, entered: false, tick: 0 };
+  const lbHat = () => { try { return new URLSearchParams(location.search).get('lbhat') !== '0'; } catch (e) { return true; } };
 
   function initLeaderboardPage() {
-    $$('.lb-tab').forEach(b => b.addEventListener('click', () => { lb.tab = b.dataset.tab; renderLB(); }));
-    $('#lbPage').addEventListener('click', e => { if (e.target.closest('[data-lb-retry]')) lbLoad(); });
-    LANG_REDRAW.push(renderLB);
+    $$('.lb-tab').forEach(b => b.addEventListener('click', () => {
+      if (lb.tab === b.dataset.tab) return;
+      lb.tab = b.dataset.tab; lb.shown = LB_PAGE;
+      renderLB({ flip: true });
+    }));
+    $('#lbPage').addEventListener('click', e => {
+      if (e.target.closest('[data-lb-retry]')) lbLoad();
+      if (e.target.closest('[data-lb-more]')) { lb.shown += LB_PAGE; renderLB(); }
+      if (e.target.closest('[data-lb-me]')) {
+        const row = $('#lbList .lb-row.is-me:not(.is-pinned)');
+        if (row) { row.scrollIntoView({ block: 'center', behavior: MOTION_OK ? 'smooth' : 'instant' }); replay(row, 'is-ping'); }
+      }
+    });
+    LANG_REDRAW.push(() => renderLB());
     ACCOUNT_REDRAW.push(() => { if (LB_SAMPLE) renderLB(); else if (lb.status !== 'loading') lbLoad(); });
+    addEventListener('resize', lbThumb, { passive: true });
+    setInterval(lbCountdown, 30000);
     lbLoad();
   }
 
-  // ~25 made-up players ("player_01" …), deterministic, so the design can be judged before the SQL runs
+  // 25 made-up learners (names they might pick), MY row at #14 — clearly labelled as sample data
+  const LB_PEOPLE = [
+    // name, rating, answers, streak, week points, rating change this week
+    ['Azamat', 1748, 1840, 120, 96, 31], ['Aruzhan', 1730, 1212, 47, 132, 46], ['Dilnoza K.', 1672, 960, 12, 88, 18],
+    ['nukus_dev', 1655, 702, 3, 41, -12], ['Gulnara', 1655, 655, 0, 0, 0], ['Jasur', 1598, 540, 1, 57, 9],
+    ['Áliya', 1561, 498, 12, 104, 37], ['Madina', 1540, 430, 47, 73, 22], ['Nurlan B.', 1502, 401, 0, 12, -8],
+    ['qyzyl_qum', 1477, 388, 3, 66, 14], ['Kamila', 1450, 350, 12, 29, -3], ['Ǵayrat', 1431, 312, 1, 118, 52],
+    ['Bakhtiyar', 1398, 290, 0, 8, -15], [null, 1371, 233, 3, 64, 21], ['Zarina', 1356, 214, 12, 47, 6],
+    ['aral_wind', 1340, 198, 1, 91, 28], ['Rustam', 1302, 176, 0, 0, 0], ['Ómirbek', 1288, 9, 3, 9, 88],
+    ['Aygul', 1251, 141, 47, 35, -4], ['Timur_07', 1212, 14, 1, 14, 61], ['Daniyar', 1190, 118, 0, 22, -19],
+    ['ulpan', 1163, 97, 12, 51, 11], ['Sardor', 1120, 6, 0, 6, 74], ['Shakhzoda', 1094, 82, 3, 18, -6],
+    ['Mira', 1032, 61, 1, 27, 5],
+  ];
+  function lbMyName() { return LB_SAMPLE ? (ACCOUNT.profile && ACCOUNT.profile.username) || t('lb.you') : (ACCOUNT.profile || {}).username || ''; }
   function lbSample(variant) {
-    let seed = 11;
-    const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-    const n = variant === 'empty' ? 0 : variant === 'few' ? 2 : 25;
-    let r = 1648;
-    const rating = Array.from({ length: n }, (_, i) => {
-      r -= Math.round(6 + rnd() * 34);
-      const rc = i === 6 || i === 18 || i === 22 ? 7 + (i % 9) : 24 + Math.round(rnd() * 320);
-      return { place: i + 1, username: 'player_' + String(i + 1).padStart(2, '0'), rating: r, rated_count: rc, provisional: rc < 20, streak: rnd() > 0.25 ? 1 + Math.round(rnd() * 40) : 0, is_me: false };
-    });
-    const week = rating.map(x => ({ username: x.username, points: Math.round(rnd() * 150), streak: x.streak, is_me: false }))
-      .sort((a, b) => b.points - a.points);
-    week.forEach(x => { x.place = 1 + week.filter(y => y.points > x.points).length; });   // ties share a place, like rank() on the server
-    let myRank = null;
-    if (variant !== 'guest' && n) {
-      if (variant === 'me-out') {
-        const me = { place: 61, username: 'player_61', rating: 942, rated_count: 31, provisional: false, streak: 3, is_me: true };
-        rating.push(me); week.push({ place: 44, username: 'player_61', points: 6, streak: 3, is_me: true });
-        myRank = { place: 61, players: 85, rating: 942, provisional: false, week_place: 44, week_points: 6, week_players: 52 };
-      } else {
-        const me = rating[Math.min(13, n - 1)], wme = week.find(x => x.username === me.username);
-        me.is_me = true; wme.is_me = true;
-        myRank = { place: me.place, players: rating.length, rating: me.rating, provisional: me.provisional, week_place: wme.place, week_points: wme.points, week_players: week.length };
-      }
+    const meName = lbMyName();
+    let people = LB_PEOPLE.map(([name, rating, answers, streak, points, change]) => ({
+      id: name ? 'u_' + name : 'u_me', username: name || meName, rating, rated_count: answers, provisional: answers < 20,
+      streak, points, week_change: change, is_me: !name,
+    }));
+    if (variant === 'guest') people = people.filter(p => !p.is_me);
+    if (variant === 'empty') people = [];
+    if (variant === 'few') people = people.slice(0, 2);
+    if (variant === 'me-out') {
+      people = people.filter(p => !p.is_me);
+      people.push({ id: 'u_me', username: meName, rating: 942, rated_count: 31, provisional: false, streak: 3, points: 6, week_change: -9, is_me: true, outPlace: 61, outWeek: 44 });
     }
+    const rank = (list, key) => list.map(p => ({ ...p, place: p.outPlace && key === 'rating' ? p.outPlace : p.outWeek && key === 'points' ? p.outWeek : 1 + list.filter(q => !q.outPlace && q[key] > p[key]).length }))
+      .sort((a, b) => a.place - b.place || a.username.localeCompare(b.username));
+    const rating = rank(people, 'rating'), week = rank(people.filter(p => p.points > 0 || p.is_me), 'points');
+    const me = people.find(p => p.is_me);
+    const myRank = me ? {
+      place: rating.find(p => p.is_me).place, players: variant === 'me-out' ? 85 : rating.length, rating: me.rating, rated_count: me.rated_count, provisional: me.provisional,
+      week_place: (week.find(p => p.is_me) || {}).place || null, week_points: me.points, week_players: variant === 'me-out' ? 52 : week.length,
+    } : null;
     return { rating, week, myRank };
   }
   function lbVariant() { try { return LB_SAMPLE ? new URLSearchParams(location.search).get('lb') || '' : ''; } catch (e) { return ''; } }
@@ -3715,7 +3761,7 @@
     if (LB_SAMPLE) {
       const v = lbVariant();
       if (v === 'loading') return;   // stays a skeleton (test switch)
-      await new Promise(r => setTimeout(r, 350));
+      await new Promise(r => setTimeout(r, 300));
       if (v === 'error') { lb.status = 'error'; renderLB(); return; }
       lb.data = lbSample(v); lb.status = 'ok'; renderLB(); return;
     }
@@ -3726,90 +3772,205 @@
         ACCOUNT.user ? sb.rpc('my_rank') : Promise.resolve({ data: null }),
       ]);
       if (a.error || w.error) throw a.error || w.error;
-      lb.data = { rating: a.data || [], week: w.data || [], myRank: m.data || null };
+      const withId = r => ({ ...r, id: 'u_' + r.username });
+      lb.data = { rating: (a.data || []).map(withId), week: (w.data || []).map(withId), myRank: m.data || null };
       lb.status = 'ok';
     } catch (e) { lb.status = 'error'; }
     renderLB();
   }
 
-  const lbAv = (name, cls) => `<span class="ui-av${cls ? ' ' + cls : ''}" aria-hidden="true">${escapeHtml(upKaa(Array.from(name || '?')[0]))}</span>`;
+  const lbKey = () => lb.tab === 'week' ? 'points' : 'rating';
   const lbQ = r => r.provisional ? `<span class="lb-q" title="${escapeAttr(t('profile.provisional'))}">?</span>` : '';
-  const lbVal = r => lb.tab === 'week' ? `${fmtNum(r.points)} ${escapeHtml(plural(r.points, 'lb.pts'))}` : `${fmtNum(r.rating)}${lbQ(r)}`;
+  const lbNum = r => fmtNum(lb.tab === 'week' ? r.points : r.rating);
+  const lbChange = (v, cls) => `<span class="${cls} ${v > 0 ? 'is-up' : v < 0 ? 'is-down' : 'is-zero'}">${v ? (v > 0 ? '+' : '−') + fmtNum(Math.abs(v)) : '—'}</span>`;
+  const lbDuel = r => LB_DUEL && !r.is_me ? `<a class="ui-btn ui-btn--ghost ui-btn--sm lb-duel" href="duel.html?vs=${encodeURIComponent(r.username)}" aria-label="${escapeAttr(t('lb.duelWith', { name: r.username }))}">${escapeHtml(t('lb.duel'))}</a>` : '<span class="lb-duel-x" aria-hidden="true"></span>';
 
-  function renderLB() {
+  function renderLB(opts = {}) {
     const page = $('#lbPage');
     if (!page) return;
     $('#lbSample').hidden = !LB_SAMPLE;
     $$('.lb-tab').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === lb.tab));
+    page.dataset.tab = lb.tab;
+    lbThumb();
     $('#lbSub').textContent = t(lb.tab === 'week' ? 'lb.subWeek' : 'lb.subRating');
     const guest = lbGuest(), my = lb.data && lb.data.myRank;
-    // my two chips: the streak (this device) + my rating
     const sN = currentStreak(), lit = streakDoneToday();
     $('#lbChips').innerHTML = `<span class="lb-chip${lit ? ' is-lit' : ''}" title="${escapeAttr(t('lb.chipStreak', { n: fmtNum(sN) }))}">${icon('flame')}<b>${fmtNum(sN)}</b></span>`
-      + `<span class="lb-chip" title="${escapeAttr(t('lb.chipRating', { n: my && !guest ? fmtNum(my.rating) : '—' }))}">${icon('trophy-s')}<b>${my && !guest ? fmtNum(my.rating) + (my.provisional ? '?' : '') : '—'}</b></span>`;
+      + `<span class="lb-chip" title="${escapeAttr(t('lb.chipRating', { n: my && !guest ? fmtNum(my.rating) : '—' }))}">${icon('rosette')}<b>${my && !guest ? fmtNum(my.rating) + (my.provisional ? '?' : '') : '—'}</b></span>`;
 
-    const podium = $('#lbPodium'), list = $('#lbList'), side = $('#lbMe');
+    const podium = $('#lbPodium'), list = $('#lbList'), side = $('#lbMe'), bar = $('#lbBar');
     page.setAttribute('aria-busy', lb.status === 'loading');
-    if (lb.status === 'loading') {
-      podium.innerHTML = lbPodiumHtml([null, null, null], true);
-      list.innerHTML = `<p class="lb-list-h">${escapeHtml(t('lb.loading'))}</p><ol class="lb-rows">${Array.from({ length: 6 }, () => `<li class="lb-row is-skel"><span class="lb-skel lb-skel-n"></span><span class="lb-skel lb-skel-av"></span><span class="lb-skel lb-skel-t"></span></li>`).join('')}</ol>`;
-      side.innerHTML = '';
+    if (lb.status !== 'ok') {
+      bar.hidden = true; side.innerHTML = '';
+      if (lb.status === 'loading') {
+        podium.innerHTML = lbPodiumHtml([null, null, null], true);
+        list.innerHTML = `<p class="lb-list-h">${escapeHtml(t('lb.loading'))}</p><ol class="lb-rows">${Array.from({ length: 6 }, () => `<li class="lb-row is-skel"><span class="lb-skel lb-skel-n"></span><span class="lb-skel lb-skel-av"></span><span class="lb-skel lb-skel-t"></span></li>`).join('')}</ol>`;
+      } else {
+        podium.innerHTML = '';
+        list.innerHTML = `<div class="lb-state">${bigIcon('wrench')}<h2>${escapeHtml(t('lb.errorH'))}</h2><p>${escapeHtml(t('lb.errorP'))}</p><button type="button" class="ui-btn ui-btn--ghost fx-press" data-lb-retry>${escapeHtml(t('lb.retry'))}</button></div>`;
+      }
       return;
     }
-    if (lb.status === 'error') {
-      podium.innerHTML = '';
-      list.innerHTML = `<div class="lb-state">${bigIcon('wrench')}<h2>${escapeHtml(t('lb.errorH'))}</h2><p>${escapeHtml(t('lb.errorP'))}</p><button type="button" class="ui-btn ui-btn--ghost fx-press" data-lb-retry>${escapeHtml(t('lb.retry'))}</button></div>`;
-      side.innerHTML = '';
-      return;
-    }
+    // FLIP, part 1: where every row is now
+    const before = new Map();
+    if (opts.flip && MOTION_OK) $$('#lbList .lb-row[data-id]:not(.is-pinned)').forEach(r => before.set(r.dataset.id, r.getBoundingClientRect().top));
+
     const rows = (lb.tab === 'week' ? lb.data.week : lb.data.rating) || [];
-    const inTop = rows.filter(r => r.place <= LB_LIMIT);   // the server adds MY row when I am outside the top: it goes below a gap
-    const meOut = rows.find(r => r.is_me && r.place > LB_LIMIT) || null;
+    const inTop = rows.filter(r => r.place <= LB_LIMIT);
+    const meRow = rows.find(r => r.is_me) || null;
     podium.innerHTML = lbPodiumHtml([inTop[0] || null, inTop[1] || null, inTop[2] || null], false);
     if (inTop.length < 3) {
       list.innerHTML = `<div class="lb-state">${bigIcon('trophy')}<h2>${escapeHtml(t('lb.emptyH'))}</h2><p>${escapeHtml(t('lb.emptyP'))}</p><a class="ui-btn ui-btn--primary fx-press" href="quiz.html">${escapeHtml(t('lb.playQuiz'))} ${icon('arrow-right')}</a></div>`;
     } else {
-      const rest = inTop.slice(3);
-      list.innerHTML = `<h2 class="lb-list-h">${escapeHtml(t('lb.players'))}</h2><ol class="lb-rows">${rest.map(lbRowHtml).join('')}${meOut ? `<li class="lb-gap" aria-hidden="true">···</li>${lbRowHtml(meOut)}` : ''}</ol>`;
+      const rest = inTop.slice(3), shown = rest.slice(0, lb.shown), more = rest.length - shown.length;
+      const meShown = meRow && shown.includes(meRow);
+      list.innerHTML = `<h2 class="lb-list-h">${escapeHtml(t('lb.players'))}</h2><ol class="lb-rows">${shown.map((r, i) => lbRowHtml(r, i)).join('')}</ol>`
+        + (more > 0 ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--block fx-press lb-more" data-lb-more>${escapeHtml(t('lb.showMore'))} <span class="lb-more-n">(${fmtNum(more)})</span></button>` : '')
+        + (meRow && !meShown && meRow.place > 3 ? `<ol class="lb-rows lb-pin" aria-label="${escapeAttr(t('lb.myPlace'))}">${lbRowHtml(meRow, 0, true)}</ol>` : '');
     }
-    side.innerHTML = lbMeHtml(guest, my);
+    side.innerHTML = lbMeHtml(guest, my, rows, meRow) + lbHowHtml();
+    bar.innerHTML = lbBarHtml(guest, rows, meRow);
+    bar.hidden = false;
+    lbCountdown();
+
+    // the entrance, once per page load
+    if (!lb.entered) {
+      lb.entered = true;
+      if (MOTION_OK) {
+        page.classList.add('lb-enter');
+        $$('[data-count]', page).forEach(el => lbCount(el));
+        setTimeout(() => page.classList.remove('lb-enter'), 2200);
+      }
+    } else if (opts.flip && MOTION_OK) {
+      replay(podium, 'lb-xfade');
+      // FLIP, part 2: rows that stayed move from their old place to the new one; new rows fade in
+      $$('#lbList .lb-row[data-id]:not(.is-pinned)').forEach(r => {
+        const old = before.get(r.dataset.id);
+        if (old === undefined) { replay(r, 'is-new'); return; }
+        const dy = old - r.getBoundingClientRect().top;
+        if (!dy) return;
+        r.style.transition = 'none';
+        r.style.transform = `translateY(${dy}px)`;
+        void r.offsetWidth;
+        r.style.transition = 'transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1)';
+        r.style.transform = '';
+        r.addEventListener('transitionend', () => { r.style.transition = ''; }, { once: true });
+      });
+    }
   }
 
-  function lbRowHtml(r) {
-    return `<li class="lb-row${r.is_me ? ' is-me' : ''}"${r.is_me ? ' aria-current="true"' : ''}>
+  // numbers count up over 700 ms (tabular figures, so nothing jitters)
+  function lbCount(el) {
+    const to = +el.dataset.count, suf = el.dataset.suffix || '', t0 = performance.now();
+    if (!to) return;
+    const step = now => { const k = Math.min(1, (now - t0) / 700), e = 1 - Math.pow(1 - k, 3); el.textContent = fmtNum(Math.round(to * e)) + suf; if (k < 1) requestAnimationFrame(step); };
+    el.textContent = fmtNum(0) + suf;
+    requestAnimationFrame(step);
+  }
+  // the switch's thumb sits under the active tab (transform only: both tabs are one width)
+  function lbThumb() {
+    const seg = $('.lb-seg');
+    if (seg) seg.style.setProperty('--x', lb.tab === 'week' ? 1 : 0);
+  }
+
+  function lbRowHtml(r, i, pinned) {
+    const week = lb.tab === 'week';
+    return `<li class="lb-row${r.is_me ? ' is-me' : ''}${pinned ? ' is-pinned' : ''}" data-id="${escapeAttr(r.id)}" style="--i:${Math.min(i, 10)}"${r.is_me ? ' aria-current="true"' : ''}>
       <span class="lb-place" aria-label="${escapeAttr(t('lb.place', { n: fmtNum(r.place) }))}">${fmtNum(r.place)}</span>
-      ${lbAv(r.username, r.is_me ? 'is-me' : '')}
+      ${avatarHTML({ name: r.username, id: r.id }, 40, r.is_me ? 'is-me' : '')}
       <span class="lb-who"><b class="lb-name">${escapeHtml(r.username)}${r.is_me ? ` <span class="lb-you">${escapeHtml(t('lb.you'))}</span>` : ''}</b>
-        <span class="lb-meta"><span class="lb-st${r.streak ? ' is-on' : ''}" title="${escapeAttr(t('lb.streak', { n: fmtNum(r.streak) }))}">${icon('flame')}${fmtNum(r.streak)}</span><span class="lb-dot" aria-hidden="true">·</span><span class="lb-val">${lbVal(r)}</span></span></span>
-      ${LB_DUEL && !r.is_me ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm fx-press lb-duel" data-duel="${escapeAttr(r.username)}">${escapeHtml(t('lb.duel'))}</button>` : ''}
+        <span class="lb-meta"><span class="lb-st${r.streak ? ' is-on' : ''}" title="${escapeAttr(t('lb.streak', { n: fmtNum(r.streak) }))}">${icon('flame')}${fmtNum(r.streak)}</span><span class="lb-dot" aria-hidden="true">·</span><span class="lb-ans">${escapeHtml(t('lb.answersN', { n: fmtNum(r.rated_count), answers: plural(r.rated_count, 'lb.ans') }))}</span><span class="lb-mval">${week ? `${lbNum(r)} ${escapeHtml(plural(r.points, 'lb.pts'))}` : lbNum(r) + lbQ(r)}</span>${week ? `<span class="lb-dot lb-mchg-dot" aria-hidden="true">·</span>${lbChange(r.week_change, 'lb-mchg')}` : ''}</span></span>
+      <span class="lb-chg-w">${lbChange(r.week_change, 'lb-chg')}<small>${escapeHtml(t('lb.thisWeek'))}</small></span>
+      <span class="lb-val">${lbNum(r)}${week ? `<small>${escapeHtml(plural(r.points, 'lb.pts'))}</small>` : lbQ(r)}</span>
+      ${lbDuel(r)}
     </li>`;
   }
 
-  // the podium: seats in DOM order 1, 2, 3 (read in that order), shown 2 – 1 – 3 by CSS
+  // the 3D podium: seats in DOM order 1, 2, 3 (read in that order), shown 2 – 1 – 3 by CSS
   function lbPodiumHtml(seats, skel) {
-    return `<ol class="lb-podium${skel ? ' is-skel' : ''}" aria-label="${escapeAttr(t('lb.top3'))}">${seats.map((r, i) => {
-      const n = i + 1;
-      if (!r) return `<li class="lb-seat is-${n} is-empty">${skel ? '<span class="lb-skel lb-skel-pav"></span><span class="lb-skel lb-skel-name"></span>' : `${lbAv('?', 'lb-pav')}<b class="lb-pname">—</b>`}<div class="lb-block" aria-hidden="true"><i class="lb-slab"></i><span class="lb-num">${n}</span></div></li>`;
-      return `<li class="lb-seat is-${n}${r.is_me ? ' is-me' : ''}">${lbAv(r.username, 'lb-pav' + (r.is_me ? ' is-me' : ''))}<b class="lb-pname">${escapeHtml(r.username)}</b><span class="lb-pval">${lbVal(r)}</span><div class="lb-block" aria-hidden="true"><i class="lb-slab"></i><span class="lb-num">${n}</span></div></li>`;
+    const hat = lbHat();
+    return `<div class="lb-light" aria-hidden="true"></div><ol class="lb-podium${skel ? ' is-skel' : ''}" aria-label="${escapeAttr(t('lb.top3'))}">${seats.map((r, i) => {
+      const n = i + 1, block = `<div class="lb-block" aria-hidden="true"><i class="lb-haze"></i><i class="lb-lid"><i class="lb-lid-top"></i><i class="lb-lid-front"></i></i><i class="lb-spill"></i><span class="lb-num">${n}</span></div>`;
+      if (!r) return `<li class="lb-seat is-${n} is-empty"><div class="lb-seat-top">${skel ? '<span class="lb-skel lb-skel-pav"></span><span class="lb-skel lb-skel-name"></span>' : `<span class="lb-pav">${avatarHTML({ name: '?', id: '?' })}</span><b class="lb-pname">—</b>`}</div>${block}</li>`;
+      const val = lb.tab === 'week' ? r.points : r.rating, suf = lb.tab === 'week' ? '' : (r.provisional ? '?' : '');
+      return `<li class="lb-seat is-${n}${r.is_me ? ' is-me' : ''}"><div class="lb-seat-top">
+        <span class="lb-pav">${avatarHTML({ name: r.username, id: r.id }, 0, (n === 1 ? 'is-first' : '') + (r.is_me ? ' is-me' : ''))}${n === 1 && hat ? '<i class="lb-hat" aria-hidden="true"></i>' : ''}</span>
+        <b class="lb-pname">${escapeHtml(r.username)}</b>
+        <span class="lb-pval"><b class="lb-pn" data-count="${val}" data-suffix="${suf}">${fmtNum(val)}${suf}</b>${lb.tab === 'week' ? ` ${escapeHtml(plural(r.points, 'lb.pts'))}` : ''}</span>
+      </div>${block}</li>`;
     }).join('')}</ol><div class="lb-floor" aria-hidden="true"></div>`;
   }
 
-  // my place (signed in) or how to get on the board (guest)
-  function lbMeHtml(guest, my) {
+  // the player just above me (the one to pass) and just below me, in the current tab's order
+  function lbNeighbours(rows, me) {
+    if (!me) return {};
+    const k = lbKey(), above = rows.filter(r => !r.is_me && r[k] > me[k]).sort((a, b) => a[k] - b[k])[0] || null;
+    const below = rows.filter(r => !r.is_me && r[k] <= me[k]).sort((a, b) => b[k] - a[k])[0] || null;
+    return { above, below, k };
+  }
+
+  // card 1: my place (or how to get on the board)
+  function lbMeHtml(guest, my, rows, me) {
     if (guest) {
-      return `<div class="ui-card lb-me lb-me-guest"><span class="ui-kicker">${escapeHtml(t('lb.myPlace'))}</span><h2>${escapeHtml(t('lb.signH'))}</h2><p>${escapeHtml(t('lb.signP'))}</p>
+      return `<div class="ui-card lb-me lb-me-guest"><span class="ui-kicker">${escapeHtml(t('lb.myPlace'))}</span><h2>${escapeHtml(t('lb.signH'))}</h2>
+        <ul class="lb-gets"><li>${icon('rosette')}<span>${escapeHtml(t('lb.get1'))}</span></li><li>${icon('flame')}<span>${escapeHtml(t('lb.get2'))}</span></li><li>${icon('users-s')}<span>${escapeHtml(t('lb.get3'))}</span></li></ul>
         <button type="button" class="ui-btn ui-btn--primary ui-btn--block fx-press" data-open-auth="create">${escapeHtml(t('auth.create'))}</button>
         <button type="button" class="ui-link lb-me-in" data-open-auth="in">${escapeHtml(t('auth.signIn'))}</button></div>`;
     }
-    const prof = ACCOUNT.profile || {}, name = LB_SAMPLE ? ((lb.data.rating.find(r => r.is_me) || {}).username || 'player_14') : prof.username || '';
-    const week = lb.tab === 'week', place = my && (week ? my.week_place : my.place), total = my && (week ? my.week_players : my.players);
+    const week = lb.tab === 'week', name = lbMyName();
+    const place = my && (week ? my.week_place : my.place), total = my && (week ? my.week_players : my.players);
+    const { above, below, k } = lbNeighbours(rows, me);
+    let prog = '';
+    if (me && above) {
+      const need = above[k] - me[k] + 1, lo = below ? below[k] : Math.max(0, me[k] - (above[k] - me[k])), frac = Math.max(0.04, Math.min(1, (me[k] - lo) / Math.max(1, above[k] - lo)));
+      prog = `<div class="lb-prog"><p>${escapeHtml(t('lb.toPass', { n: fmtNum(need), pts: plural(need, 'lb.pts'), name: above.username, place: fmtNum(above.place) }))}</p><span class="ui-bar lb-bar-to is-in" aria-hidden="true"><i style="--f:${frac.toFixed(3)}"></i></span></div>`;
+    } else if (me && below) {
+      const ahead = me[k] - below[k];
+      prog = `<div class="lb-prog is-top"><p>${escapeHtml(t('lb.onTop', { n: fmtNum(ahead), pts: plural(ahead, 'lb.pts'), name: below.username }))}</p><span class="ui-bar lb-bar-to is-in" aria-hidden="true"><i style="--f:1"></i></span></div>`;
+    }
+    const prov = my && my.provisional ? `<small class="lb-prov">${escapeHtml(t('lb.provMore', { n: fmtNum(Math.max(1, 20 - (my.rated_count || 0))), answers: plural(Math.max(1, 20 - (my.rated_count || 0)), 'lb.ans') }))}</small>` : '';
     return `<div class="ui-card lb-me"><span class="ui-kicker">${escapeHtml(t('lb.myPlace'))}</span>
-      <div class="lb-me-who">${lbAv(name, 'is-me lb-me-av')}<b>${escapeHtml(name)}</b></div>
-      ${place ? `<p class="lb-me-place"><b class="lb-me-n">#${fmtNum(place)}</b><span>${escapeHtml(t('lb.of', { n: fmtNum(total) }))}</span></p>` : `<p class="lb-me-none">${escapeHtml(t('lb.noPlace'))}</p>`}
+      <div class="lb-me-who">${avatarHTML({ name, id: 'u_me' }, 48, 'is-me')}<b class="lb-me-name">${escapeHtml(name)}</b><span class="lb-you">${escapeHtml(t('lb.you'))}</span></div>
+      ${place ? `<p class="lb-me-place"><b class="lb-me-n">#<span data-count="${place}">${fmtNum(place)}</span></b><span class="lb-me-of">${escapeHtml(t('lb.of', { n: fmtNum(total) }))}</span></p>` : `<p class="lb-me-none">${escapeHtml(t('lb.noPlace'))}</p>`}
+      ${prog}
       <div class="lb-me-facts">
-        <div><b>${my ? fmtNum(my.rating) + (my.provisional ? '?' : '') : '—'}</b><span>${escapeHtml(t('lb.ratingL'))}</span></div>
-        <div><b>${my ? fmtNum(my.week_points) : '—'}</b><span>${escapeHtml(t('lb.weekL'))}</span></div>
-      </div></div>`;
+        <div class="lb-fact"><b class="lb-fact-n">${my ? `<span data-count="${my.rating}" data-suffix="${my.provisional ? '?' : ''}">${fmtNum(my.rating)}${my.provisional ? '?' : ''}</span>` : '—'}</b><span class="lb-fact-l">${escapeHtml(t('lb.ratingL'))}</span>${prov}</div>
+        <div class="lb-fact"><b class="lb-fact-n">${my ? `<span data-count="${my.week_points}">${fmtNum(my.week_points)}</span>` : '—'}</b><span class="lb-fact-l">${escapeHtml(t('lb.weekL'))}</span></div>
+      </div>
+      <a class="ui-btn ui-btn--primary ui-btn--block fx-press" href="quiz.html">${escapeHtml(t('lb.play'))} ${icon('arrow-right')}</a></div>`;
+  }
+  // card 2: how the rating works (the real rules of 03_rating.sql) + the weekly reset countdown
+  function lbHowHtml() {
+    return `<div class="ui-card lb-how"><span class="ui-kicker">${escapeHtml(t('lb.howH'))}</span><ul class="lb-how-l">
+      <li>${icon('rosette')}<span>${escapeHtml(t('lb.how1'))}</span></li><li>${icon('sparkles')}<span>${escapeHtml(t('lb.how2'))}</span></li><li>${icon('rotate-clockwise')}<span>${escapeHtml(t('lb.how3'))}</span></li></ul>
+      ${lb.tab === 'week' ? `<p class="lb-reset" id="lbReset"></p>` : ''}</div>`;
+  }
+  // "Resets Monday 00:00 Tashkent — in 2d 14h" (Tashkent = UTC+5, no daylight saving)
+  function lbCountdown() {
+    const el = $('#lbReset');
+    if (!el) return;
+    const now = Date.now(), tk = new Date(now + 5 * 3600000);   // Tashkent wall clock, read with getUTC*
+    const daysTo = ((8 - tk.getUTCDay()) % 7) || 7;
+    const next = Date.UTC(tk.getUTCFullYear(), tk.getUTCMonth(), tk.getUTCDate() + daysTo) - 5 * 3600000;
+    const m = Math.max(0, Math.round((next - now) / 60000)), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60);
+    el.textContent = t('lb.resets', { t: d ? t('lb.dh', { d: fmtNum(d), h: fmtNum(h) }) : t('lb.hm', { h: fmtNum(h), m: fmtNum(m % 60) }) });
+  }
+  function lbBarFrac(rows, me) {
+    const { above, below, k } = lbNeighbours(rows, me);
+    if (!above) return 1;
+    const lo = below ? below[k] : Math.max(0, me[k] - (above[k] - me[k]));
+    return Math.max(0.04, Math.min(1, (me[k] - lo) / Math.max(1, above[k] - lo))).toFixed(3);
+  }
+  // phones: a compact bar above the tab-bar space — my place, rating, a mini bar to the next place
+  function lbBarHtml(guest, rows, me) {
+    if (guest) return `<div class="lb-bar-in is-guest"><span class="lb-bar-t">${escapeHtml(t('lb.signH'))}</span><button type="button" class="ui-btn ui-btn--primary ui-btn--sm fx-press" data-open-auth="create">${escapeHtml(t('auth.signIn'))}</button></div>`;
+    if (!me) return '';
+    const { above, k } = lbNeighbours(rows, me), need = above ? above[k] - me[k] + 1 : 0;
+    return `<button type="button" class="lb-bar-in" data-lb-me aria-label="${escapeAttr(t('lb.myPlace'))}">
+      ${avatarHTML({ name: me.username, id: me.id }, 36, 'is-me')}
+      <span class="lb-bar-place">#${fmtNum(me.place)}</span>
+      <span class="lb-bar-mid"><span class="lb-bar-t">${above ? escapeHtml(t('lb.toPlace', { n: fmtNum(need), place: fmtNum(above.place) })) : escapeHtml(t('lb.onTopShort'))}</span><span class="ui-bar lb-bar-to is-in" aria-hidden="true"><i style="--f:${lbBarFrac(rows, me)}"></i></span></span>
+      <span class="lb-bar-val">${lbNum(me)}${lb.tab === 'week' ? '' : lbQ(me)}</span></button>`;
   }
 
   // ===== WORD REQUESTS & CORRECTIONS (own Google Form, no backend) =====
@@ -4212,7 +4373,18 @@
   }
 
   const ACCOUNT = { user: null, profile: null };
-  const ACCOUNT_REDRAW = [];   // pages that show account data redraw when it changes (the leaderboard)
+  const ACCOUNT_REDRAW = [];
+  // THE LETTER AVATAR (NEXT_MESSAGE_9): one helper for every place a person is shown (navbar,
+  // leaderboard, profile, duel), so they look the same everywhere. A stable hash of the id picks
+  // one of 6 muted disc tones (ui.css 5c); the letter is the Karakalpak capital (Í for ı) with the
+  // usual .kl highlight. size = px (0 = from the CSS), cls = 'is-me' / 'is-first'.
+  function avatarHTML(user, size, cls) {
+    const name = (user && user.name) || '?', id = (user && user.id) || name;
+    let h = 0;
+    for (const c of id) h = (h * 31 + c.codePointAt(0)) >>> 0;
+    const letter = name === '?' ? '?' : klHtml(upKaa(Array.from(name)[0]));
+    return `<span class="ui-av${cls ? ' ' + cls : ''}" data-tone="${h % 6}"${size ? ` style="--s:${size}px"` : ''} aria-hidden="true">${letter}</span>`;
+  }   // pages that show account data redraw when it changes (the leaderboard)
   const readJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
   const writeJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 
@@ -4337,7 +4509,7 @@
     if (prof && prof.username) {
       const letter = Array.from(prof.username)[0].toLocaleUpperCase(LANG === 'ru' ? 'ru' : 'en').replace('I', prof.username[0] === 'ı' ? 'Í' : 'I');
       b.className = 'auth-btn is-user is-ready';
-      b.innerHTML = `<span class="auth-ava" aria-hidden="true">${escapeHtml(letter)}</span>`;
+      b.innerHTML = document.documentElement.classList.contains('ui') ? avatarHTML({ name: prof.username, id: 'u_' + prof.username }) : `<span class="auth-ava" aria-hidden="true">${escapeHtml(letter)}</span>`;
       b.setAttribute('aria-label', t('a11y.profile', { name: prof.username }));
     } else {
       b.className = 'auth-btn is-ready';

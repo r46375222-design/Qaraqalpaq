@@ -72,17 +72,20 @@
        the podium (2 – 1 – 3) → the list (my row marked, pinned when outside) | my place.
        Everything inside is drawn by app.js. Until 03_rating.sql is applied it shows SAMPLE data. -->
   <section class="ui-wrap lb" id="lbPage">
-    <p class="lb-sample" id="lbSample" hidden data-i18n="lb.sample">Sample data — the real board opens soon</p>
     <div class="lb-top">
-      <div class="lb-seg" role="group" aria-label="Leaderboard" data-i18n-attr="aria-label:lb.h">
-        <button type="button" class="lb-tab" data-tab="rating" aria-pressed="true" data-i18n="lb.tabRating">Rating</button>
-        <button type="button" class="lb-tab" data-tab="week" aria-pressed="false" data-i18n="lb.tabWeek">This week</button>
+      <div class="lb-head">
+        <h1 class="lb-h1" data-i18n="lb.h">Leaderboard</h1>
+        <p class="lb-sub" id="lbSub"></p>
+        <p class="lb-sample" id="lbSample" hidden data-i18n="lb.sample">Sample data — the real board opens soon</p>
       </div>
-      <div class="lb-chips" id="lbChips"></div>
-    </div>
-    <div class="lb-head">
-      <h1 class="lb-h1" data-i18n="lb.h">Leaderboard</h1>
-      <p class="lb-sub" id="lbSub"></p>
+      <div class="lb-controls">
+        <div class="lb-seg" role="group" aria-label="Leaderboard" data-i18n-attr="aria-label:lb.h">
+          <span class="lb-thumb" aria-hidden="true"></span>
+          <button type="button" class="lb-tab" data-tab="rating" aria-pressed="true" data-i18n="lb.tabRating">Rating</button>
+          <button type="button" class="lb-tab" data-tab="week" aria-pressed="false" data-i18n="lb.tabWeek">This week</button>
+        </div>
+        <div class="lb-chips" id="lbChips"></div>
+      </div>
     </div>
     <div class="lb-grid">
       <div class="lb-main">
@@ -91,6 +94,7 @@
       </div>
       <aside class="lb-side" id="lbMe"></aside>
     </div>
+    <div class="lb-phonebar" id="lbBar" hidden></div>
   </section>
 </main>
 

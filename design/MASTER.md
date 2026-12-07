@@ -207,15 +207,18 @@ Entry: "My profile" at the top of the avatar menu; on phones the Profile tab (D6
 - [ | ] Guest view: the same local stats, no rating / duels, one card "Create an account to keep this on every device"
 - [ | ] States: loading (cloud not yet in), offline / error, no practice yet (invitations, not zeros)
 
-### Leaderboard — leaderboard.html (D2 built 2026-12-07 on SAMPLE data, waiting for Musa's OK; css/leaderboard.css, app.js "LEADERBOARD")
-Reference: Yashar Rakei "Breathr — Leaderboard (Dark)" (`Claude outputs/refs/10-leaderboard-breathr-phone.png`), phone first.
-- [x|x] Top: segmented Rating / This week (active = blue) + my two square chips (streak flame — carnelian when lit; my rating with "?"); h1 + one line on what the tab counts
-- [x|x] Podium 2 – 1 – 3: near-black blocks (`--pod-face`, white-to-blue-grey in light), a glowing blue slab, the number on the front (1 = chrome, 2 / 3 = blue → silver), a blue pool behind on a dark floor; letter avatars in a chrome ring (`.ui-av`, ui.css 5c; mine in blue), name + rating / points; empty seats dimmed with "?"
-- [x|x] List card: place, avatar, name (+ "You"), flame streak · rating (or points), "?" for provisional; my row blue; outside the top → "···" + my row pinned at the bottom; "Duel" pill built but hidden (`LB_DUEL`) until D3
-- [x|x] My place: side card on desktop (sticky), under the list on phones — #place of N, rating, this week's points; guest: "Sign in to get on the board" + Create an account / Sign in
-- [x|x] States (test switch `?lb=` while on sample data): loading (skeleton podium + rows, breathing opacity), empty / few ("Be one of the first on the board" + Play a quiz round), error (Try again), guest, me-out; week tab = right rated answers since Monday 00:00 Tashkent; ties share a place
-- [x|x] "Top" in the nav of the redesigned pages (fits 769–1100 in EN and RU, checked), tour (3 steps), GUIDE_PAGES + every guide-done head script include 'leaderboard'; phones keep 96px + safe area at the bottom for the tab bar (D6)
-- [ | ] REAL DATA: `LB_SAMPLE = false` once 03_rating.sql is applied (leaderboard / leaderboard_week / my_rank via supabase-js, loaded on this page) — then test signed-in, guest and outside-the-top live; the "Sample data" note disappears with the flag
+### Leaderboard — leaderboard.html (v2 2026-12-07, NEXT_MESSAGE_9 §1 — on SAMPLE data, waiting for Musa's OK; css/leaderboard.css, app.js "LEADERBOARD")
+Reference: Yashar Rakei "Breathr — Leaderboard (Dark)" (`Claude outputs/refs/10-leaderboard-breathr-phone.png`), phone first. v1 was "so long, so plain" (6.5/10).
+- [x|x] Sample: 25 varied learners (names + handles, Áliya / Ǵayrat / Ómirbek), uneven ratings, a tie (two at #4), 3 provisional, streaks 0–120, weekly points + change; MY row #14 (my name, or "You"); the "Sample data" note stays
+- [x|x] `avatarHTML(user, size, cls)` (app.js, one helper: navbar on redesigned pages, board, later profile / duel): 6 muted disc tones by a stable hash (`--av-0…5`, sat ≤ 45%, dark discs / light discs), chrome ring, `.is-first` glow, `.is-me` blue ring
+- [x|x] The winner wears the qalpaq (mask of logo-mono-small, chrome / gunmetal, -12°, worn on the ring's top-left); `?lbhat=0` = without
+- [x|x] 3D podium (CSS only): solid boxes (`--pod-face`, 1px top highlight, dark inner edges), a separate lid (lit trapezoid top + bright front edge, overhang 6px), haze up behind the avatars + spill down the front, a big blue light behind (fades below the floor), a dark floor with a highlight line, `-webkit-box-reflect` reflection (light pool elsewhere); numbers = `--pod-num-1` bright chrome / `--pod-num-23` blue → silver, embossed by 0-blur drop-shadows; desktop blocks 160 / 180 / 160 × 150 / 195 / 125, avatars 72 / 88; light = GUNMETAL blocks
+- [x|x] Motion once per load: blocks rise 3 → 2 → 1, lids light as they land, avatars drop, the hat lands last, numbers count up 700ms, rows slide in (35ms, ≤ 10); tab switch: the glassy thumb slides, podium cross-fades, rows move to their new places (FLIP); reduced motion: none
+- [x|x] Rows: desktop place · avatar · name ("You") / flame streak · answers · this week's change · rating ("?") · Duel (primary on row hover, not on my row); phones avatar · name / flame · rating (week: points · change) · Duel; 20 + "Show more"; my row = 3px blue edge + tint, pinned copy (sticky) when outside the shown rows (desktop)
+- [x|x] Side (desktop, sticky at island + 16px): My place (#14 of 25, a bar "28 points to pass X (#13)" / "on top, N ahead of Y", Rating ("provisional: N more answers") + This week, Play a rated quiz) + How the rating works (3 rules from 03_rating.sql; week tab: "Resets Monday 00:00 Tashkent — in 2d 14h", live); phones: a compact bar above the tab-bar space (avatar, #14, mini bar "27 to #13", rating; tap = scroll to my row); guests: "Sign in to get on the board" + what you get
+- [x|x] Top bar: 44px switch with a glassy thumb (lit top edge), 40px chips (flame + streak, the rosette rating mark — our logo motif, not a trophy)
+- [x|x] States (`?lb=` while on sample data): loading, empty / few, error, guest, me-out; ties share a place
+- [ | ] REAL DATA: `LB_SAMPLE = false` once 03_rating.sql is applied — leaderboard() / leaderboard_week() now return `week_change` (+ the week board rating / answers), ties = equal rating
 
 ### Other pages
 - [ | ] privacy.html (EN / RU)

@@ -53,7 +53,9 @@ begin;
       and (public.my_rank() ->> 'players')::int >= 2 and (public.my_rank() ->> 'provisional')::boolean as my_rank_place,
     (public.my_rank() ->> 'week_points')::int = 199
       and (public.my_rank() ->> 'week_place')::int = (select place from public.leaderboard_week(100) where username = 'Íssı_rate') as my_rank_week,
-    (public.my_rank() ->> 'place')::int = (public.my_profile() ->> 'place')::int                   as rank_matches_profile;
+    (public.my_rank() ->> 'place')::int = (public.my_profile() ->> 'place')::int                   as rank_matches_profile,
+    (select week_change = -1 from public.leaderboard(100) where username = 'Íssı_rate')           as week_change_plus20_minus21,
+    (select week_change = -1 and points = 199 from public.leaderboard_week(100) where username = 'Íssı_rate') as week_board_change;
 rollback;
 
 -- Also expected (run separately, each must FAIL):
