@@ -118,9 +118,8 @@
     'quiz.again': 'One more round', 'quiz.other': 'Another category',
     // the redesigned quiz page (D1, 2026-12-07)
     'qz.kicker': 'Quiz', 'qz.topic': 'Topic', 'qz.answers': 'Answers in',
-    'qz.review': 'Review my mistakes ({n})', 'qz.noBest': 'No record yet — set your first one.',
-    'qz.inTopic': '{n} {words} to play with', 'qz.exit': 'End the round',
-    'qz.keys': 'Keys 1–4 pick an answer · Enter = next', 'qz.wrongH': 'Not quite', 'qz.answerIs': 'The answer: {answer}',
+    'qz.review': 'Review my mistakes ({n})', 'qz.bestL': 'Best round', 'qz.exit': 'End the round',
+    'qz.keys': 'Keys 1–4 pick an answer · Enter = next', 'qz.wrongH': 'Not quite',
     'qz.words': 'This round’s words', 'qz.rating': 'Rating',
     'qz.rateGuest': 'Sign in — and your answers will count towards your rating',
     // Sózle
@@ -417,9 +416,8 @@
     'quiz.other': 'Другая категория',
     // новая страница квиза (D1, 2026-12-07)
     'qz.kicker': 'Квиз', 'qz.topic': 'Тема', 'qz.answers': 'Ответы на языке',
-    'qz.review': 'Повторить мои ошибки ({n})', 'qz.noBest': 'Рекорда пока нет — поставь первый.',
-    'qz.inTopic': 'Слов для игры: {n}', 'qz.exit': 'Закончить раунд',
-    'qz.keys': 'Клавиши 1–4 — ответ · Enter — дальше', 'qz.wrongH': 'Не совсем', 'qz.answerIs': 'Правильно: {answer}',
+    'qz.review': 'Повторить мои ошибки ({n})', 'qz.bestL': 'Лучший раунд', 'qz.exit': 'Закончить раунд',
+    'qz.keys': 'Клавиши 1–4 — ответ · Enter — дальше', 'qz.wrongH': 'Не совсем',
     'qz.words': 'Слова этого раунда', 'qz.rating': 'Рейтинг',
     'qz.rateGuest': 'Войди — и ответы будут влиять на твой рейтинг',
     // PORTION 3 (strings app.js builds), approved by Musa 2026-10-10 with edits (№6, №29, №47, №49, №51, №58, №66)
@@ -3294,9 +3292,11 @@
   // the intro card's two small facts + the "Review my mistakes" button (only when there are some)
   function renderQuizIntro() {
     const best = PROGRESS.quizBestRound, cat = $('#quizCategory').value;
-    $('#quizBestLine').textContent = best ? t('quiz.best', { n: fmtNum(best.score), total: fmtNum(best.size) }) : t('qz.noBest');
+    // a stat pair in the home progress-tile style: the best round ("—" before the first) + words in the topic
+    $('#quizBestNum').textContent = best ? `${fmtNum(best.score)} / ${fmtNum(best.size)}` : `— / ${fmtNum(QUIZ_ROUND)}`;
     const n = WORDS.filter(w => cat === 'All' || w.category === cat).length;
-    $('#quizTopicLine').textContent = t('qz.inTopic', { n: fmtNum(n), words: plural(n, 'h.words') });
+    $('#quizWordsNum').textContent = fmtNum(n);
+    $('#quizWordsL').textContent = plural(n, 'h.words');
     const m = recentMistakes().length, rb = $('#quizReview');
     rb.hidden = !m;
     rb.textContent = t('qz.review', { n: fmtNum(Math.min(m, QUIZ_ROUND)) });
@@ -3514,8 +3514,8 @@
     sh.classList.toggle('is-wrong', !f.ok);
     $('#quizSheetIco').innerHTML = icon(f.ok ? 'check' : 'x');
     el.innerHTML = f.ok
-      ? `<b>${escapeHtml(t('quiz.correct'))}</b><span>${klHtml(state.quiz.current.correct.kk)} — ${escapeHtml(f.answer)}</span>`
-      : `<b>${escapeHtml(t('qz.wrongH'))}</b><span>${escapeHtml(t('qz.answerIs', { answer: f.answer }))}</span>`;
+      ? `<b class="qz-sheet-title">${escapeHtml(t('quiz.correct'))}</b><span class="qz-sheet-sub"><span lang="kaa">${klHtml(state.quiz.current.correct.kk)}</span> — ${escapeHtml(f.answer)}</span>`
+      : `<b class="qz-sheet-title">${escapeHtml(t('qz.wrongH'))}</b><span class="qz-sheet-sub"><span lang="kaa">${klHtml(state.quiz.current.correct.kk)}</span> — ${escapeHtml(f.answer)}</span>`;   // names the word too, like Correct
   }
 
   // "3 / 10" + one segment per question: right / wrong / now
@@ -3539,10 +3539,11 @@
     r.result = { score, size: r.size, isNew, tier: score === r.size ? 'perfect' : score / r.size >= 0.7 ? 'good' : 'low' };
     $('#quizStage').hidden = true;
     $('#quizResult').hidden = false;
-    renderQuizResult();
-    $('#view-quiz').classList.remove('is-playing');
+    renderQuizResult();   // the heading stays aside (is-playing) on the result too
     const panel = $('#quizResult');
-    if (panel.getBoundingClientRect().top < 0 || panel.getBoundingClientRect().bottom > innerHeight) panel.scrollIntoView({ block: 'start' });
+    // the card's top just under the navbar (island or bar) + 16px — never under it
+    const navEl = $('.ui-nav .nav-inner'), navB = navEl ? navEl.getBoundingClientRect().bottom : 0, top = panel.getBoundingClientRect().top;
+    if (top < navB + 16 || top > innerHeight * 0.4) scrollTo({ top: Math.max(0, scrollY + top - navB - 16), behavior: 'instant' });
     $('#quizAgain').focus({ preventScroll: true });
     // the cheer: 10 of 10 — a burst of small tiles; 7–9 — the cup springs; less — words only.
     // Only transform / opacity move; nothing at all under prefers-reduced-motion (MOTION_OK).
@@ -3555,7 +3556,7 @@
     if (!res) return;
     const best = PROGRESS.quizBestRound;
     $('#quizResultIcon').innerHTML = obj3d(res.tier === 'low' ? 'pencil' : 'trophy', 'qz-res-obj' + (res.tier === 'low' ? '' : ' is-float'), true);
-    $('#quizResultScore').innerHTML = `<b>${fmtNum(res.score)}</b><span>/ ${fmtNum(res.size)}</span>`;
+    $('#quizResultScore').innerHTML = `<b class="qz-score-n">${fmtNum(res.score)}</b><span class="qz-score-of">/ ${fmtNum(res.size)}</span>`;
     $('#quizResultScore').setAttribute('aria-label', t('quiz.result', { n: fmtNum(res.score), total: fmtNum(res.size) }));
     $('#quizResultMsg').textContent = t(res.tier === 'perfect' ? 'quiz.perfect' : res.tier === 'good' ? 'quiz.good' : 'quiz.low');
     $('#quizResultBest').textContent = res.isNew ? t('quiz.newBest')
@@ -3564,7 +3565,7 @@
     // the round's words, so a round still teaches: the word — its meaning (both languages), right / wrong
     $('#quizLog').innerHTML = r.log.map(a => {
       const [[m1], [m2]] = meanings(a.w);
-      return `<li class="${a.ok ? 'is-ok' : 'is-bad'}"><span class="qz-log-i" aria-label="${escapeAttr(t(a.ok ? 'quiz.correct' : 'qz.wrongH'))}">${icon(a.ok ? 'check' : 'x')}</span><b lang="kaa">${klHtml(a.w.kk)}</b><span>${escapeHtml(m1)}<small>${escapeHtml(m2)}</small></span></li>`;
+      return `<li class="${a.ok ? 'is-ok' : 'is-bad'}"><span class="qz-log-i" aria-label="${escapeAttr(t(a.ok ? 'quiz.correct' : 'qz.wrongH'))}">${icon(a.ok ? 'check' : 'x')}</span><b class="qz-log-w" lang="kaa">${klHtml(a.w.kk)}</b><span class="qz-log-m">${escapeHtml(m1)}<small class="qz-log-m2">${escapeHtml(m2)}</small></span></li>`;
     }).join('');
   }
   // ~40 small tiles in the site's colours (silver, the two accents, jewel tones) fly out, 1.5 s, once
@@ -5082,7 +5083,7 @@
         card.style.setProperty('--ry', ((x / rect.width - 0.5) * 2 * max).toFixed(2) + 'deg');
       }
       let b = null;   // the pull starts 28px before a primary button's edge
-      for (const el of $$('.ui-btn--primary')) {
+      for (const el of $$('.ui-btn--primary:not(.is-still)')) {
         const r = el === btn ? brect : el.getBoundingClientRect();
         if (e.clientX > r.left - 28 && e.clientX < r.right + 28 && e.clientY > r.top - 28 && e.clientY < r.bottom + 28) { b = el; break; }
       }

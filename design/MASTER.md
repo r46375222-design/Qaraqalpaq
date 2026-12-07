@@ -180,7 +180,8 @@ on screen · ` ` old style. Musa's OK is noted per page. Light-theme sections th
 - [ | ] Category select (+ a `?cat=` link so "Continue learning" opens the right topic), progress, big word card (front / back) + part-of-speech chip, learned state
 - [ | ] Prev / Flip / Next / Shuffle / "I know it", swipe on phones, end of a category
 
-### Quiz — quiz.html (D1 done 2026-12-07, waiting for Musa's OK; css/quiz.css, app.js "QUIZ PAGE")
+### Quiz — quiz.html (D1 approved 2026-12-07 with fixes, NEXT_MESSAGE_8 §1 done; css/quiz.css, app.js "QUIZ PAGE")
+- [x|x] Fixes: every quiz selector is a class / child selector (no broad span / b / i / small — `.kl` letters broke words apart in the sheet and could shrink in the result list); both panels name the word ("Qıyın — Difficult"); the heading stays aside on the result too + the card lands at navbar bottom + 16px; Start = `.ui-btn.is-still` (no pull, lift, sweep or hover glow; small press); start card = a stat pair (best round "— / 10", words in the topic) in the progress-tile style. No quiz-page button uses `.fx-cta`
 - [x|x] Intro: kicker + h1, a card with Topic (select + chevron), "Answers in" segmented `.lang-btn` (active = blue), Start, "Review my mistakes (n)" (only with mistakes), 3D pencil + best round + words in the topic; `?cat=` / `?review=1` start a round at once
 - [x|x] Question: exit ×, one segment per question (right jade / wrong coral / now blue), "3 / 10", Score + Streak (carnelian) chips, the big word (`.kl` letters), answers A–D as chunky rows with a letter tile (hover / focus = blue outline), keys 1–4 / A–D, Enter = next; the heading steps aside during a round (screen readers keep it)
 - [x|x] Answer feedback: bottom sheet (smoked glass, a jade / coral top line, icon, "Correct! / Not quite — the answer", big Next that gets focus); the page scrolls so the answers stay above it (1536 × 770); phones: full width with safe-area

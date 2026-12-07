@@ -228,6 +228,10 @@ html.ui .btn.btn-primary::before { display: none; }
 .ui-btn--ghost { background: var(--tint); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong), var(--sh-btn-edge-dark); }
 .ui-btn--ink { background: var(--ink); color: #fff; box-shadow: inset 0 0 0 1px var(--line-strong), var(--sh-btn-edge-dark); }
 .ui-btn--sm { padding: 11px 18px; font-size: 0.86rem; }
+/* .is-still = no pull, no lift, no hover glow (Musa: "Start Quiz"); keeps the look, the focus ring and a small press */
+.ui-btn.is-still { transform: none; cursor: pointer; }
+.ui-btn.is-still:active { transform: translateY(2px); }
+@media (hover: hover) { .ui-btn.is-still:hover { filter: none; } }
 .ui-btn--block { width: 100%; padding: 16px 24px; font-size: 1rem; }
 @media (hover: hover) { .ui-btn--primary:hover, html.ui .btn.btn-primary:hover { filter: brightness(1.06); } .ui-btn--ghost:hover, .ui-btn--ink:hover { filter: brightness(1.3); } }
 html.ui .btn.btn-outline { background: var(--tint); color: var(--text); border: 0; box-shadow: inset 0 0 0 1px var(--line-strong); }

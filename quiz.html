@@ -87,15 +87,15 @@
           <button type="button" class="lang-btn" data-lang="ru" data-i18n="quiz.ansRu">Русский</button>
         </div>
         <div class="qz-go">
-          <button type="button" class="ui-btn ui-btn--primary ui-btn--block fx-press" id="quizStart"><span data-i18n="quiz.start">Start Quiz</span> <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></svg></button>
+          <button type="button" class="ui-btn ui-btn--primary ui-btn--block is-still" id="quizStart"><span data-i18n="quiz.start">Start Quiz</span> <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></svg></button>
           <button type="button" class="ui-btn ui-btn--ghost ui-btn--block fx-press" id="quizReview" hidden></button>
         </div>
       </div>
       <div class="qz-intro-r">
         <span class="ui-obj qz-obj is-float" aria-hidden="true"><img src="public/3d/pencil.webp" width="155" height="300" alt="" decoding="async"></span>
         <div class="qz-facts">
-          <p class="qz-fact" id="quizBestLine"></p>
-          <p class="qz-fact" id="quizTopicLine"></p>
+          <div class="qz-fact"><b class="qz-fact-n" id="quizBestNum">—</b><span class="qz-fact-l" data-i18n="qz.bestL">Best round</span></div>
+          <div class="qz-fact"><b class="qz-fact-n" id="quizWordsNum">0</b><span class="qz-fact-l" id="quizWordsL">words</span></div>
         </div>
       </div>
     </div>
@@ -107,9 +107,9 @@
         <span class="qz-count" id="quizCount" aria-live="polite">1 / 10</span>
       </div>
       <div class="qz-stats">
-        <span class="qz-stat"><b id="quizScoreLive">0</b> <span data-i18n="quiz.score">Score</span></span>
-        <span class="qz-stat qz-stat-streak"><b id="quizStreakLive">0</b> <span data-i18n="quiz.streak">Streak</span></span>
-        <span class="qz-stat qz-rating" id="quizRating" hidden><span data-i18n="qz.rating">Rating</span> <b id="quizRatingNum"></b><i class="qz-delta" id="quizDelta" aria-live="polite"></i></span>
+        <span class="qz-stat"><b class="qz-stat-n" id="quizScoreLive">0</b> <span data-i18n="quiz.score">Score</span></span>
+        <span class="qz-stat qz-stat-streak"><b class="qz-stat-n" id="quizStreakLive">0</b> <span data-i18n="quiz.streak">Streak</span></span>
+        <span class="qz-stat qz-rating" id="quizRating" hidden><span data-i18n="qz.rating">Rating</span> <b class="qz-stat-n" id="quizRatingNum"></b><i class="qz-delta" id="quizDelta" aria-live="polite"></i></span>
       </div>
       <div class="ui-card qz-q">
         <span class="ui-kicker" data-i18n="quiz.whatMean">What does this mean?</span>
