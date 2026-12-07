@@ -161,12 +161,14 @@ html.ui .nav-help { border-color: var(--line-strong); background: var(--tint); c
 html.ui .streak-badge { border-color: var(--line); background: var(--tint); }
 html.ui .streak-badge::before { border-color: rgba(200, 100, 63, 0.5); background: rgba(200, 100, 63, 0.12); }
 html.ui .sb-on { color: var(--accent-warm); }
+html.ui .sb-plus { color: var(--accent-warm-hi); }   /* the "+1": the theme's carnelian (the old orange was faint on the light page) */
 html.ui .streak-badge.is-lit .sb-icon::after {
   content: ''; position: absolute; inset: -6px; border-radius: 50%; pointer-events: none;
   background: radial-gradient(circle, rgba(200, 100, 63, 0.55), transparent 65%); opacity: 0.6;
 }
 @media (prefers-reduced-motion: no-preference) {
-  html.ui .streak-badge.is-lit .sb-on { transform-origin: 50% 90%; animation: mo-flame-flick 2.8s ease-in-out infinite; }
+  /* the flicker waits until the once-a-day ignition (styles.css, .is-igniting: mo-sb-flame) is over — it used to override it */
+  html.ui .streak-badge.is-lit:not(.is-igniting) .sb-on { transform-origin: 50% 90%; animation: mo-flame-flick 2.8s ease-in-out infinite; }
   html.ui .streak-badge.is-lit .sb-icon::after { animation: mo-flame-glow 2.8s ease-in-out infinite; }
 }
 @keyframes mo-flame-flick { 0%, 100% { transform: scale(1, 1); } 30% { transform: scale(0.97, 1.05) rotate(-2deg); } 55% { transform: scale(1.03, 0.98) rotate(1.5deg); } 80% { transform: scale(0.99, 1.03); } }

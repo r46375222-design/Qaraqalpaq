@@ -151,6 +151,7 @@ on screen · ` ` old style. Musa's OK is noted per page. Light-theme sections th
 
 ### Shared (every page)
 - [x|x] Header (on index): sliding pill + blue line, island on scroll, flame flicker, Sign in shine, comes in with the light, "?" — each page gets it when it is redesigned
+- [x|x] Once-a-day flame ignition (v136, NEXT_MESSAGE_8 check): it plays on redesigned pages again — the navbar flicker had overridden its grow-and-tremble; the flicker now waits (`:not(.is-igniting)`); "+1" in the theme carnelian. Fires where practice is recorded (quiz, flashcards, Sózle) — the home page has no practice action
 - [x|x] Footer (on index)
 - [ | ] Phone menu (burger dropdown) → replaced by the bottom tab bar (Home · Dictionary · Learn · Sózle · Top)
 - [ | ] Phone top bar: logo · streak · rating (signed in) · avatar / Sign in
