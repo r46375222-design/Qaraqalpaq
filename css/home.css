@@ -60,7 +60,9 @@
 .h-mini { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
 /* ---------- TODAY (Part 3): the streak + the week row | today's plan (goal ring + 3 tasks) ----------
-   One card. Blue = the plan (ring, perfect day), carnelian = the streak (number, flame, kept days). */
+   One card, ONE HUE PER HALF (both themes, NEXT_MESSAGE_5): the streak half is carnelian (flame,
+   number, the week row's kept days + today's ring), the plan half is blue (goal ring, "Done" pills,
+   task progress). Light theme: no coloured card border; the task tiles are one material. */
 .td-change { margin: 0; padding: 0 4px; border: 0; background: none; cursor: pointer; }
 .td-change u { text-decoration: none; color: var(--accent-light); }
 .td-card { padding: 28px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px; }
@@ -121,10 +123,18 @@
 .td-task-t b { display: block; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 0.98rem; line-height: 1.25; }
 .td-task-t small { display: block; margin-top: 2px; font-size: 0.8rem; color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .td-task em { font-style: normal; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 0.86rem; color: var(--text-dim); white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
+.td-task.is-going em { color: var(--accent-light); }   /* started: the count turns plan-blue */
 .td-task.is-done em { padding: 5px 10px 5px 8px; border-radius: var(--r-pill); background: var(--accent-soft); color: var(--accent-light); }
 .td-task.is-done em .ico { width: 15px; height: 15px; stroke-width: 2.6; }
 .td-task.is-done .td-task-t b { color: var(--text-dim); }
 .td-sz .sz-word { gap: 2px; }
+/* light: the three task tiles are the same light-chrome tile (a topic's jewel stays on the topic
+   cards); the colour lives only in the glyph — its duotone fill in plan-blue, the Sózle squares small */
+[data-theme="light"] .td-task .ui-tile[data-jewel] { --t-hi: var(--tile-hi); --t-base: var(--tile-base); --t-lo: var(--tile-lo); --t-glyph: var(--tile-glyph); box-shadow: var(--sh-tile); }
+[data-theme="light"] .td-task .ui-tile[data-jewel]::before { background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.02)); }
+[data-theme="light"] .td-task .ui-tile .ph-tint { fill: var(--accent); opacity: 0.4; }
+[data-theme="light"] .td-sz .sz-word i { width: 12px; height: 15px; border-radius: 3px; font-size: 0.5rem; box-shadow: none; }
+[data-theme="light"] .td-card.is-perfect { border-color: var(--line); box-shadow: var(--sh-card); }
 .td-sz .sz-word i { width: 15px; height: 18px; border-radius: 4px; font-size: 0.6rem; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.45); }
 .h-mini > div { padding: 12px 14px; border-radius: var(--r-md); background: var(--tint-1); box-shadow: inset 0 0 0 1px var(--line); }
 .h-mini b { display: block; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.5rem; line-height: 1.1; }
@@ -158,10 +168,10 @@
 .h-mode { padding: 22px; display: flex; flex-direction: column; align-items: flex-start; }
 .h-badge {
   position: relative; width: 108px; height: 108px; border-radius: 50%; display: grid; place-items: center;
-  background: radial-gradient(circle at 50% 62%, var(--obj-glow), transparent 66%), radial-gradient(circle at 32% 26%, #3a3d45, #1c1e23 52%, #0c0d10 100%);
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.14), inset 0 -10px 18px rgba(0, 0, 0, 0.4), 0 18px 34px -18px rgba(0, 0, 0, 0.9);
+  background: radial-gradient(circle at 50% 62%, var(--obj-glow), transparent 66%), var(--badge-bg);
+  box-shadow: var(--sh-badge);
 }
-.h-badge::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.14); pointer-events: none; }
+.h-badge::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--badge-ring); pointer-events: none; }
 .h-badge .ui-obj { width: 70%; transform: translateY(-6%); }
 .h-badge .ui-obj::before { display: none; }
 @media (hover: hover) { .fx-card:hover .h-badge .ui-obj { transform: translateY(-14%) rotate(-8deg) scale(1.08); } }

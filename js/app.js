@@ -5037,7 +5037,7 @@
     const apply = (theme, animate) => {
       if (animate && MOTION_OK) { d.classList.add('theme-anim'); clearTimeout(apply.t); apply.t = setTimeout(() => d.classList.remove('theme-anim'), 260); }
       d.setAttribute('data-theme', theme);
-      if (meta) meta.content = theme === 'light' ? '#eceef3' : '#0d0f14';
+      if (meta) meta.content = theme === 'light' ? '#edf0f6' : '#0d0f14';
       label();
     };
     label();
@@ -5159,7 +5159,7 @@
     const wordsW = n => plural(n, 'h.words');
     // rest day: this week's one is used (written down or pending) → say so; else the rule
     const wk = weekStates(), restUsed = wk.some(d => d.st === 'rest');
-    const task = (x, ic, title, sub, href) => `<li><a class="td-task${x.done ? ' is-done' : ''} fx-press" href="${href}">
+    const task = (x, ic, title, sub, href) => `<li><a class="td-task${x.done ? ' is-done' : x.have ? ' is-going' : ''} fx-press" href="${href}">
         ${ic}<span class="td-task-t"><b>${escapeHtml(title)}</b><small>${escapeHtml(sub)}</small></span>
         <em>${x.done ? `${icon('check')}<span>${escapeHtml(t('td.done'))}</span>` : `${fmtNum(x.have)} / ${fmtNum(x.need)}`}</em></a></li>`;
     const [tLearn, tQuiz, tSoz] = st.tasks;

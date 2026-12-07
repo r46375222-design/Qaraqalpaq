@@ -34,6 +34,9 @@ win. This folder is not deployed (`.vercelignore`). Visual reference: the approv
     (`--accent-light`), links, tinted controls; it also replaces the old indigo (`--teal`).
   - `--accent-warm` carnelian #c8643f — progress only: bars, streak days, today's circle, the live
     flame (3D + badge), the streak number.
+  - **One hue per half (both themes, NEXT_MESSAGE_5):** in the Today card the STREAK half is carnelian
+    (flame, streak number, the week row: kept days solid / tinted, today's ring) and the PLAN half is
+    blue (goal ring, "Done" pills, a started task's count). Never both hues in one half.
 - **Jewel tones** (carnelian, amber, coral, lapis, turquoise, jade) ONLY on topic icon tiles and the
   glow of a lit topic card.
 - Never: lime, the old indigo glass, rainbow / multi-colour text, filled colour cards, emoji objects.
@@ -134,6 +137,7 @@ on screen · ` ` old style. Musa's OK is noted per page. Light-theme sections th
 ### Hero, light theme, buttons, translator (NEXT_MESSAGE_5, 2026-12-07) — waiting for Musa's OK
 - [x] 1. Wider hero: `--wrap: clamp(1140px, 78vw, 1320px)` (1140 up to ~1460px, 1320 at 1920; phones / tablets unchanged); `--fs-h1` max 5rem (4.4rem at 1440, 5rem from ~1630px), `.h-sub` max-width grows with it; the Glass Fold mask keeps a 28% trace on the far left, clear 18–40% (behind the headline), full from 62%; a faint blue pool at the top-left of `--light`. Test switch `?hero=old` (head script in index.html → `html.hero-old`, block at the end of home.css) — remove after Musa's pick
 
+- [x] 2. Light-theme harmony: blue-tinted neutrals (`--bg` #edf0f6, `--surface` #fff, `--surface-2` #f5f7fb, `--surface-sunken` #e6eaf2, lines / tints / shadows in rgba(28, 42, 90, …), `--text` #0f1320, `--text-dim` #4a5163 = 7.9:1 on white, `--text-faint` #5a6273 = 5.1:1 on sunken); carnelian on light #b85a37 (text shade #a9512f); one hue per half of the Today card (rule in §2); no coloured card border in light; neutral icon tiles = tokens `--tile-*` (graphite in dark, LIGHT CHROME in light), the Today task tiles all light chrome in light (glyph tint blue, small Sózle squares); practice badges = tokens `--badge-bg / --sh-badge` (light chrome disc in light). Checked in light: hero, word card, translator, progress, Today, modes, topics, footer, sign-in, streak pop-up, tour
 ### Shared (every page)
 - [x|x] Header (on index): sliding pill + blue line, island on scroll, flame flicker, Sign in shine, comes in with the light, "?" — each page gets it when it is redesigned
 - [x|x] Footer (on index)

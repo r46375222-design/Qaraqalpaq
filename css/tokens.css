@@ -125,6 +125,10 @@
   --sh-btn-edge: 0 3px 0 #5d626a;                  /* the hard bottom edge of a primary button */
   --sh-btn-edge-dark: 0 3px 0 rgba(0, 0, 0, 0.55);
   --sh-key: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 3px 0 #050607;
+  --badge-bg: radial-gradient(circle at 32% 26%, #3a3d45, #1c1e23 52%, #0c0d10 100%);   /* the round practice-mode badges */
+  --sh-badge: inset 0 2px 0 rgba(255, 255, 255, 0.14), inset 0 -10px 18px rgba(0, 0, 0, 0.4), 0 18px 34px -18px rgba(0, 0, 0, 0.9);
+  --badge-ring: rgba(255, 255, 255, 0.14);
+  --tile-hi: #464a52; --tile-base: #24272c; --tile-lo: #0d0e11; --tile-glyph: #d9dce1;   /* the neutral icon tile: graphite + silver glyph */
   --sh-tile: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -2px 4px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 20px -12px rgba(0, 0, 0, 0.8);
   --sh-obj: drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.35)) drop-shadow(0 0 1px rgba(230, 235, 242, 0.35)) drop-shadow(0 16px 18px rgba(0, 0, 0, 0.7));
   --obj-chrome: grayscale(1) sepia(0.12) hue-rotate(180deg) saturate(0.7) brightness(1.18) contrast(1.12);   /* Premium 3D set → black + silver */
@@ -153,42 +157,47 @@
   --accent-light: #2f4cb3;                         /* accent on text / rings: >= 4.5:1 on white and --bg */
   --accent-soft: rgba(61, 95, 214, 0.12);
   --accent-glow: rgba(61, 95, 214, 0.45);
-  --accent-warm-hi: #b4532f;
+  /* carnelian a touch deeper + calmer on white, so it sits next to the blue without shouting (NEXT_MESSAGE_5) */
+  --accent-warm: #b85a37;                          /* 4.6:1 on white */
+  --accent-warm-hi: #a9512f;                       /* carnelian TEXT: >= 4.5:1 on white and --bg */
+  --accent-warm-ink: #ffffff;
+  --accent-warm-glow: rgba(184, 90, 55, 0.3);
 
-  --bg: #eceef3;
+  /* blue-tinted neutrals: the page and the blue accent belong together (NEXT_MESSAGE_5) */
+  --bg: #edf0f6;
   --surface: #ffffff;
-  --surface-2: #f4f5f8;
+  --surface-2: #f5f7fb;
   --surface-3: #f7f8fa;                            /* keycaps */
-  --surface-sunken: #e4e7ec;
+  --surface-sunken: #e6eaf2;
   --glass: linear-gradient(160deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.64));
   --glass-base: rgba(255, 255, 255, 0.4);
   --glass-smoke: linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(246, 247, 250, 0.9));   /* frosted white */
-  --scrim: rgba(20, 24, 32, 0.35);
-  --line: rgba(12, 14, 20, 0.09);
-  --line-strong: rgba(12, 14, 20, 0.16);
-  --tint-1: rgba(12, 14, 20, 0.03);
-  --tint: rgba(12, 14, 20, 0.04);
-  --tint-2: rgba(12, 14, 20, 0.07);
-  --ring: rgba(12, 14, 20, 0.16);
-  --ring-faint: rgba(12, 14, 20, 0.08);
-  --track: rgba(12, 14, 20, 0.08);
+  --scrim: rgba(15, 19, 32, 0.35);
+  --line: rgba(28, 42, 90, 0.1);
+  --line-strong: rgba(28, 42, 90, 0.17);
+  --tint-1: rgba(28, 42, 90, 0.03);
+  --tint: rgba(28, 42, 90, 0.04);
+  --tint-2: rgba(28, 42, 90, 0.07);
+  --ring: rgba(28, 42, 90, 0.16);
+  --ring-faint: rgba(28, 42, 90, 0.08);
+  --track: rgba(28, 42, 90, 0.08);
   --wash: rgba(61, 95, 214, 0.05);
   --spot: rgba(61, 95, 214, 0.08);
   --edge-light: rgba(61, 95, 214, 0.55);
-  --glass-edge: rgba(12, 14, 20, 0.08);
-  --glass-rim: rgba(12, 14, 20, 0.1);
-  --sh-deep: 0 30px 70px -28px rgba(16, 24, 40, 0.32);
+  --glass-edge: rgba(28, 42, 90, 0.08);
+  --glass-rim: rgba(28, 42, 90, 0.1);
+  --sh-deep: 0 30px 70px -28px rgba(28, 42, 90, 0.32);
 
-  --text: #111318;
-  --text-dim: #4b525e;                             /* 7.4:1 on white, 6.4:1 on --bg */
-  --text-faint: #5f6672;                           /* placeholders: >= 4.5:1 even on --surface-sunken */
+  --text: #0f1320;
+  --text-dim: #4a5163;                             /* 7.9:1 on white, 7.0:1 on --bg */
+  --text-faint: #5a6273;                           /* placeholders: 6.1:1 on white, 5.1:1 on --surface-sunken */
 
   --silver: #3a414b;
   --silver-hi: #2b3038;                            /* used as TEXT / icon colour (outline chips, the rating star) */
   --silver-lo: #5a626e;
   --chrome: linear-gradient(180deg, #5a626e 0%, #3a414b 30%, #7d8592 47%, #1b1f26 53%, #454c57 64%, #2b3038 100%);   /* gunmetal */
   --silver-text: linear-gradient(180deg, #4a515c 8%, #1d2128 92%);
-  --lit: rgba(12, 14, 20, 0.22);
+  --lit: rgba(28, 42, 90, 0.22);
   --lit-glow: rgba(20, 30, 60, 0.14);
 
   --light: radial-gradient(45% 55% at 0% 0%, rgba(96, 132, 230, 0.08), rgba(96, 132, 230, 0) 72%),
@@ -197,19 +206,25 @@
              radial-gradient(45% 55% at 0% 50%, rgba(96, 132, 230, 0.035), transparent 70%),
              radial-gradient(55% 50% at 100% 100%, rgba(96, 132, 230, 0.06), transparent 70%);
   --grain-opacity: 0.035;
-  --fold-c2: #eceef3;                              /* = the light --bg */
+  --fold-c2: #edf0f6;                              /* = the light --bg */
   --nav-bar: rgba(255, 255, 255, 0.72);
 
   --focus: var(--accent-light);
   --selection: rgba(61, 95, 214, 0.22);
-  --selection-text: #111318;
+  --selection-text: #0f1320;
   --caret: #3d5fd6;
 
-  --sh-card: 0 1px 2px rgba(16, 24, 40, 0.05), 0 10px 26px -14px rgba(16, 24, 40, 0.16);
-  --sh-float: 0 24px 60px -28px rgba(16, 24, 40, 0.28);
-  --sh-btn-edge: inset 0 0 0 1px rgba(12, 14, 20, 0.14), 0 3px 0 #a3a9b3;   /* silver on white needs an edge */
-  --sh-btn-edge-dark: inset 0 0 0 1px rgba(12, 14, 20, 0.1), 0 3px 0 rgba(12, 14, 20, 0.16);
-  --sh-key: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(12, 14, 20, 0.12), 0 3px 0 #c3c8d0;
-  --sh-obj: drop-shadow(0 14px 16px rgba(16, 24, 40, 0.3));
+  --sh-card: 0 1px 2px rgba(28, 42, 90, 0.05), 0 10px 26px -14px rgba(28, 42, 90, 0.16);
+  --sh-float: 0 24px 60px -28px rgba(28, 42, 90, 0.28);
+  --sh-btn-edge: inset 0 0 0 1px rgba(28, 42, 90, 0.14), 0 3px 0 #a3a9b3;   /* silver on white needs an edge */
+  --sh-btn-edge-dark: inset 0 0 0 1px rgba(28, 42, 90, 0.1), 0 3px 0 rgba(28, 42, 90, 0.16);
+  --sh-key: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(28, 42, 90, 0.12), 0 3px 0 #c3c8d0;
+  --sh-obj: drop-shadow(0 14px 16px rgba(28, 42, 90, 0.3));
+  /* the neutral icon tile in light: LIGHT CHROME (one material everywhere; colour only in the glyph) */
+  --badge-bg: radial-gradient(circle at 32% 26%, #ffffff, #eef1f7 52%, #d3d9e6 100%);
+  --sh-badge: inset 0 2px 0 #fff, inset 0 -10px 18px rgba(28, 42, 90, 0.08), 0 0 0 1px rgba(28, 42, 90, 0.08), 0 18px 34px -18px rgba(28, 42, 90, 0.4);
+  --badge-ring: rgba(28, 42, 90, 0.1);
+  --tile-hi: #ffffff; --tile-base: #eef1f7; --tile-lo: #d6dce8; --tile-glyph: #3a414b;
+  --sh-tile: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(28, 42, 90, 0.09), 0 1px 2px rgba(28, 42, 90, 0.12), 0 8px 16px -10px rgba(28, 42, 90, 0.35);
   --obj-glow: rgba(61, 95, 214, 0.08);
 }

@@ -3351,8 +3351,10 @@ html.hero-b[lang="ru"] .hero-title { font-size: clamp(2rem, 5.9vw, 5rem); font-s
 }
 .tw-dot .ico { width: 15px; height: 15px; stroke-width: 3; }
 .tw-pip { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-.tw-day.is-perfect .tw-dot { background: var(--accent, #3d5fd6); box-shadow: none; color: #fff; }
-.tw-day.is-active .tw-dot { background: var(--accent-warm, #c8643f); box-shadow: none; color: var(--accent-warm-ink, #fff4ef); }
+/* the week row is the STREAK's: one hue, carnelian (NEXT_MESSAGE_5) — a perfect day = solid + check,
+   an active day = tinted ring + pip, today = a filling carnelian ring */
+.tw-day.is-perfect .tw-dot { background: var(--accent-warm, #c8643f); box-shadow: none; color: var(--accent-warm-ink, #fff4ef); }
+.tw-day.is-active .tw-dot { background: color-mix(in srgb, var(--accent-warm, #c8643f) 18%, transparent); box-shadow: inset 0 0 0 2px var(--accent-warm, #c8643f); color: var(--accent-warm-hi, #e48d6a); }
 .tw-day.is-rest .tw-dot { background: var(--tint-2, rgba(255, 255, 255, 0.1)); box-shadow: none; color: var(--text-dim); letter-spacing: -0.5px; }
 .tw-day.is-rest .tw-dot b { font-size: 0.68rem; transform: translateY(-1px); }
 .tw-day.is-missed .tw-dot { box-shadow: inset 0 0 0 2px var(--line-strong, rgba(255, 255, 255, 0.17)); color: var(--accent-warm-hi, #e48d6a); font-size: 0.9rem; }
@@ -3361,8 +3363,8 @@ html.hero-b[lang="ru"] .hero-title { font-size: clamp(2rem, 5.9vw, 5rem); font-s
 .tw-ring { position: absolute; inset: 0; width: 100%; height: 100%; }
 .tw-ring circle { fill: none; stroke-width: 3; }
 .tw-ring-bg { stroke: var(--ring, rgba(255, 255, 255, 0.14)); }
-.tw-ring-fg { stroke: var(--accent-light, #7d9cf0); stroke-linecap: round; }
-.tw-day.is-now.is-perfect .tw-dot { box-shadow: 0 0 0 2px var(--bg, #0d0f14), 0 0 0 4px var(--accent, #3d5fd6); }
+.tw-ring-fg { stroke: var(--accent-warm, #c8643f); stroke-linecap: round; }
+.tw-day.is-now.is-perfect .tw-dot { box-shadow: 0 0 0 2px var(--bg, #0d0f14), 0 0 0 4px var(--accent-warm, #c8643f); }
 .tw-wd { font-size: 0.68rem; font-weight: 600; color: var(--text-faint); }
 .tw-day.is-now .tw-wd { color: var(--text); }
 .tw-day.is-future .tw-wd, .tw-day.is-before .tw-wd { opacity: 0.7; }
