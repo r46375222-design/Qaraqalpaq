@@ -1164,6 +1164,7 @@
     'rotate-clockwise': '<path d="M4.05 11a8 8 0 1 1 .5 4m-.5 5v-5h5"/>',
     'rotate': '<path d="M19.95 11a8 8 0 1 0 -.5 4m.5 5v-5h-5"/>',
     'arrow-right': '<path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/>',   // redesign: the round arrow buttons
+    'book-open': '<path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/>',   // the ghost CTA's icon (.fx-cta)
   };
   const ICON_ATTRS = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"';
   function icon(name, cls) {
@@ -5052,8 +5053,42 @@
     if (sys.addEventListener) sys.addEventListener('change', follow);
   }
 
+  // CTA buttons (.fx-cta, css/ui.css 5b): the cursor's place inside the button for the "spot" look
+  // (--px / --py, mouse only; keyboard focus = the centre). "Try the Translator" (data-cta="translator"):
+  // a smooth scroll to the translator, the input gets focus, ONE blue pulse on the panel's border;
+  // reduced motion: jump, focus, no pulse.
+  function uiCta() {
+    const put = (el, x, y) => { el.style.setProperty('--px', x.toFixed(1) + 'px'); el.style.setProperty('--py', y.toFixed(1) + 'px'); };
+    if (FINE_POINTER && MOTION_OK) {
+      let ev = null, raf = 0;
+      document.addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse' || !e.target.closest || !e.target.closest('.fx-cta')) return;
+        ev = e;
+        if (!raf) raf = requestAnimationFrame(() => { raf = 0; const b = ev.target.closest('.fx-cta'); if (!b) return; const r = b.getBoundingClientRect(); put(b, ev.clientX - r.left, ev.clientY - r.top); });
+      }, { passive: true });
+    }
+    document.addEventListener('focusin', e => { const b = e.target.closest && e.target.closest('.fx-cta'); if (b) put(b, b.offsetWidth / 2, b.offsetHeight / 2); });
+    document.addEventListener('click', e => {
+      const b = e.target.closest && e.target.closest('[data-cta="translator"]');
+      const panel = $('#translator'), input = $('#translatorInput');
+      if (!b || !panel || !input) return;
+      e.preventDefault();
+      input.focus({ preventScroll: true });
+      const r = panel.getBoundingClientRect(), seen = r.top >= 64 && r.bottom <= innerHeight;
+      if (!seen) panel.scrollIntoView({ behavior: MOTION_OK ? 'smooth' : 'instant', block: 'center' });
+      if (!MOTION_OK) return;
+      const box = panel;
+      let done = false;
+      const pulse = () => { if (done) return; done = true; box.classList.remove('is-pulse'); void box.offsetWidth; box.classList.add('is-pulse'); setTimeout(() => box.classList.remove('is-pulse'), 900); };
+      if (seen) { pulse(); return; }
+      if ('onscrollend' in window) addEventListener('scrollend', pulse, { once: true });
+      setTimeout(pulse, 900);   // no scrollend (Safari) or nothing to scroll
+    });
+  }
+
   function initUiLayer() {
     uiTheme();
+    uiCta();
     if (MOTION_OK) document.documentElement.classList.add('fx-on');
     uiNavIndicator();
     uiNavIsland();
@@ -5082,6 +5117,9 @@
   const obj3d = (name, cls, eager) => `<span class="ui-obj${cls ? ' ' + cls : ''}" aria-hidden="true"><img src="public/3d/${name}.webp" width="${OBJ_SIZE[name][0]}" height="${OBJ_SIZE[name][1]}" alt="" decoding="async"${eager ? '' : ' loading="lazy"'}></span>`;
   const FX_LAYERS = '<span class="fx-clip" aria-hidden="true"><i class="fx-spot"></i><i class="fx-edge"><i></i></i></span>';
   const arrowGo = () => `<span class="ui-go" aria-hidden="true">${icon('arrow-right', 'ui-arrow')}</span>`;
+  // a CTA button (css/ui.css 5b, the same markup as the hero's two buttons in index.html)
+  const CTA_FX = '<span class="cta-fx" aria-hidden="true"><i class="cta-wash"></i><i class="cta-spot"></i><i class="cta-sweep"></i></span><span class="cta-ring" aria-hidden="true"><i class="cta-comet"></i><i class="cta-spot"></i></span>';
+  const ctaHtml = (kind, href, label, ico) => `<a class="ui-btn ui-btn--${kind} fx-press fx-cta" href="${escapeAttr(href)}">${CTA_FX}${icon(ico, 'cta-ico')}<span class="cta-l">${escapeHtml(label)}</span></a>`;
   const uiTile = (name, size, jewel) => `<span class="ui-tile"${jewel ? ` data-jewel="${jewel}"` : ''}${size ? ` style="--s:${size}px"` : ''} aria-hidden="true">${bigIcon(name)}</span>`;
   // the six Karakalpak letters in a word: ONLY their colour changes (css .kl)
   const klHtml = s => escapeHtml(s).replace(/[áǵıńóúÁǴÍŃÓÚ]/g, m => `<span class="kl">${m}</span>`);
@@ -5119,7 +5157,7 @@
         <p class="h-word" lang="kaa">${klHtml(w.kk)}</p>
         <div class="h-chips">${pos ? `<span class="ui-chip ui-chip--outline">${escapeHtml(t('h.pos.' + pos))}</span>` : ''}<span class="ui-chip">${escapeHtml(catLabel(w.category))}</span></div>
         <p class="h-mean" lang="${l1}">${escapeHtml(m1)}</p><p class="h-mean2" lang="${l2}">${escapeHtml(m2)}</p>
-        <div class="h-actions"><a class="ui-btn ui-btn--primary ui-btn--sm fx-press" href="flashcards.html">${escapeHtml(t('h.learnIt'))}</a><a class="ui-btn ui-btn--ghost ui-btn--sm fx-press" href="dictionary.html?q=${encodeURIComponent(w.kk)}">${escapeHtml(t('h.inDict'))}</a></div>
+        <div class="h-actions">${ctaHtml('primary ui-btn--sm', 'flashcards.html', t('h.learnIt'), 'arrow-right')}${ctaHtml('ghost ui-btn--sm', 'dictionary.html?q=' + encodeURIComponent(w.kk), t('h.inDict'), 'book-open')}</div>
         <div class="h-week"><span class="ui-kicker">${escapeHtml(t('h.weekWords'))}</span><ol>${days}</ol></div>
       </div>
       ${obj3d('bookmark', 'h-wotd-obj is-float', true)}`;
