@@ -75,7 +75,9 @@
   --sozle-grey: #2b2e35;
 
   /* ---------- the studio light (blue, Musa's pick) ---------- */
-  --light: radial-gradient(70% 60% at 50% -8%, rgba(96, 132, 230, 0.26) 0%, rgba(96, 132, 230, 0.07) 45%, rgba(96, 132, 230, 0) 80%);
+  /* + a faint pool at the top-left, so the corner left of the headline is not flat on wide screens */
+  --light: radial-gradient(45% 55% at 0% 0%, rgba(96, 132, 230, 0.12), rgba(96, 132, 230, 0) 72%),
+           radial-gradient(70% 60% at 50% -8%, rgba(96, 132, 230, 0.26) 0%, rgba(96, 132, 230, 0.07) 45%, rgba(96, 132, 230, 0) 80%);
   --light-height: 1100px;
   /* the hero's Glass Fold (js/bg-fold.js, GradFlow, MIT): its three colours + how strongly it shows */
   --fold-c1: #3d5fd6;   /* = --accent (hex here: the shader reads it) */
@@ -101,7 +103,7 @@
   --font-body: 'Inter', sans-serif;
   --fs-xs: 0.72rem;   --fs-sm: 0.86rem;   --fs-md: 1rem;   --fs-lg: 1.15rem;   --fs-xl: 1.4rem;
   --fs-h2: clamp(1.5rem, 3vw, 2rem);
-  --fs-h1: clamp(2.4rem, 4.9vw, 4.4rem);
+  --fs-h1: clamp(2.4rem, 4.9vw, 5rem);              /* 4.4rem at 1440px, 5rem from ~1630px (NEXT_MESSAGE_5) */
   --fs-word: clamp(2.4rem, 3.9vw, 3.7rem);         /* a big Karakalpak word */
   --fs-num: clamp(2.3rem, 4vw, 3.1rem);            /* big chunky numbers */
   --fw-heavy: 900; --fw-bold: 800; --fw-semi: 700;
@@ -113,7 +115,7 @@
 
   /* ---------- spacing (4 / 8 rhythm) ---------- */
   --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-7: 32px; --sp-8: 48px; --sp-9: 72px;
-  --wrap: 1140px;                                  /* content width */
+  --wrap: clamp(1140px, 78vw, 1320px);             /* content width: 1140 up to 1460px, then wider (1320 at 1920) */
   --gutter: 24px;                                  /* 16px on phones (ui.css) */
   --touch: 44px;                                   /* minimum touch target */
 
@@ -189,7 +191,8 @@
   --lit: rgba(12, 14, 20, 0.22);
   --lit-glow: rgba(20, 30, 60, 0.14);
 
-  --light: radial-gradient(70% 60% at 50% -8%, rgba(96, 132, 230, 0.16) 0%, rgba(96, 132, 230, 0.05) 45%, rgba(96, 132, 230, 0) 80%);
+  --light: radial-gradient(45% 55% at 0% 0%, rgba(96, 132, 230, 0.08), rgba(96, 132, 230, 0) 72%),
+           radial-gradient(70% 60% at 50% -8%, rgba(96, 132, 230, 0.16) 0%, rgba(96, 132, 230, 0.05) 45%, rgba(96, 132, 230, 0) 80%);
   --ambient: radial-gradient(60% 45% at 50% 0%, rgba(96, 132, 230, 0.05), transparent 70%),
              radial-gradient(45% 55% at 0% 50%, rgba(96, 132, 230, 0.035), transparent 70%),
              radial-gradient(55% 50% at 100% 100%, rgba(96, 132, 230, 0.06), transparent 70%);
