@@ -190,13 +190,35 @@ create or replace function public.my_profile() returns json
 language sql stable security definer set search_path = '' as $$
   select json_build_object('username', p.username, 'rating', p.rating, 'rated_count', p.rated_count,
                            'streak', p.streak, 'streak_date', p.streak_date, 'live_streak', public.live_streak(p.id),
-                           'place', (select count(*) + 1 from public.profiles q where q.rated_count > 0 and q.rating > p.rating))
+                           'place', (select count(*) + 1 from public.profiles q where q.rated_count > 0
+                                     and (q.rating > p.rating or (q.rating = p.rating and q.rated_count > p.rated_count))))
   from public.profiles p where p.id = auth.uid();
 $$;
 
+-- my place, for the profile page (D4) and the leaderboard's "my row" (NEXT_MESSAGE_8): the same order
+-- as leaderboard() (rating, then rated answers) and leaderboard_week() (correct rated answers this week).
+-- place / week_place = null while I have no rated answer / no point this week.
+create or replace function public.my_rank() returns json
+language sql stable security definer set search_path = '' as $$
+  with me as (select id, rating, rated_count from public.profiles where id = auth.uid()),
+  wk as (select a.user_id, count(*) as points from public.rated_answers a
+         where a.rated and a.correct and a.created_at >= public.qq_week_start() group by a.user_id)
+  select json_build_object(
+    'place', case when me.rated_count > 0 then
+               (select count(*) + 1 from public.profiles q where q.rated_count > 0
+                  and (q.rating > me.rating or (q.rating = me.rating and q.rated_count > me.rated_count))) end,
+    'players', (select count(*) from public.profiles q where q.rated_count > 0),
+    'rating', me.rating, 'rated_count', me.rated_count, 'provisional', me.rated_count < 20,
+    'week_points', coalesce((select points from wk where wk.user_id = me.id), 0),
+    'week_place', case when exists (select 1 from wk where wk.user_id = me.id) then
+                    (select count(*) + 1 from wk where wk.points > (select w2.points from wk w2 where w2.user_id = me.id)) end,
+    'week_players', (select count(*) from wk))
+  from me;
+$$;
+
 revoke all on function public.qq_today(), public.qq_week_start(), public.live_streak(uuid),
-  public.submit_answer(text, text, text), public.leaderboard(int), public.leaderboard_week(int), public.my_profile() from public;
+  public.submit_answer(text, text, text), public.leaderboard(int), public.leaderboard_week(int), public.my_profile(), public.my_rank() from public;
 grant execute on function public.qq_today(), public.qq_week_start() to anon, authenticated;
-grant execute on function public.submit_answer(text, text, text), public.my_profile() to authenticated;
+grant execute on function public.submit_answer(text, text, text), public.my_profile(), public.my_rank() to authenticated;
 grant execute on function public.leaderboard(int), public.leaderboard_week(int) to anon, authenticated;
 -- live_streak() is only called inside the functions above (security definer), never by the browser

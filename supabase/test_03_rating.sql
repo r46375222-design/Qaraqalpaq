@@ -48,7 +48,12 @@ begin;
     (select streak = 7 from public.leaderboard(50) where username = 'Íssı_rate')                   as leaderboard_live_streak,
     (select points = 199 from public.leaderboard_week(50) where username = 'Íssı_rate')            as week_counts_right_rated,
     (select bool_and(not (row_to_json(l)::jsonb ?| array['email', 'id', 'user_id'])) from public.leaderboard(50) l) as no_email_no_id,
-    (public.my_profile() ->> 'live_streak')::int = 7                                               as my_profile_live_streak;
+    (public.my_profile() ->> 'live_streak')::int = 7                                               as my_profile_live_streak,
+    (public.my_rank() ->> 'place')::int = (select place from public.leaderboard(100) where username = 'Íssı_rate')
+      and (public.my_rank() ->> 'players')::int >= 2 and (public.my_rank() ->> 'provisional')::boolean as my_rank_place,
+    (public.my_rank() ->> 'week_points')::int = 199
+      and (public.my_rank() ->> 'week_place')::int = (select place from public.leaderboard_week(100) where username = 'Íssı_rate') as my_rank_week,
+    (public.my_rank() ->> 'place')::int = (public.my_profile() ->> 'place')::int                   as rank_matches_profile;
 rollback;
 
 -- Also expected (run separately, each must FAIL):
