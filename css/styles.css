@@ -142,14 +142,16 @@ input, select { font-family: inherit; }
   gap: 20px;
 }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
-.brand-mark {
-  width: 38px;
-  height: 38px;
-  object-fit: contain;
-  flex-shrink: 0;
-  filter: brightness(0) invert(1);
-}
-.brand-mark.small { width: 30px; height: 30px; }
+.brand { padding: 11px; margin: -11px; }   /* a >= 44px tap area around the small logo; the negative margin keeps every layout (and --sozle-chrome) as it was */
+/* LOGO (2026-12-07): the qara qalpaq. Two marks per place — .logo-d (chrome hat, blue rosette) and
+   .logo-l (near-black hat, blue rosette) — exactly one shown by the theme; both the same size, so a
+   theme flip never moves anything. Pages without a theme are dark. Lock-up: the hat's height = the
+   wordmark's cap height (Montserrat 0.70 em) × 2.2, centred with it (the box is the hat: tight viewBox).
+   Sources: .tmp/logo/build.py; old marks in brand_assets/. */
+.brand-mark { display: block; flex-shrink: 0; width: auto; height: calc(0.92rem * 0.7 * 2.2); aspect-ratio: 56 / 51; }
+.footer-brand .brand-mark, .brand-mark.small { height: calc(1em * 0.7 * 2.2); }   /* the footer's own text size */
+.brand-mark.logo-l, [data-theme="light"] .brand-mark.logo-d { display: none; }
+[data-theme="light"] .brand-mark.logo-l { display: block; }
 .brand-name {
   white-space: nowrap;
   font-family: var(--font-display);
