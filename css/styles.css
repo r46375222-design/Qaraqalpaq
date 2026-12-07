@@ -3336,17 +3336,36 @@ html.hero-b[lang="ru"] .hero-title { font-size: clamp(2rem, 5.9vw, 5rem); font-s
 .sp-head.is-lit .sp-fire .ph-tint { opacity: 0.55; }
 .sp-today { margin: 2px 0 14px 40px; font-size: 0.8rem; color: var(--text-dim); }
 .sp-today.is-lit { color: #fdba74; }
-.sp-week { list-style: none; display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin: 0; padding: 0; }
-.sp-day { display: flex; flex-direction: column; align-items: center; gap: 5px; }
-.sp-dot {
-  width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
-  border: 2px solid var(--border-strong); color: var(--white);
+/* THE WEEK ROW (Part 3, 2026-12-07) — the streak pop-up here and the home "Today" card (sizes in
+   home.css). One circle per day, Mon–Sun: perfect ✓ (blue = the whole plan done) · active • (the
+   streak kept, carnelian) · rest zz (the free rest day of the week) · missed ! · today = a ring that
+   fills with today's plan · future / before the first practice = empty. Colours from the tokens
+   where the page has them (redesigned pages), else the old site's values. */
+.tw-week { list-style: none; display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin: 0; padding: 0; }
+.tw-day { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; }
+.tw-dot {
+  --tw-s: 30px;
+  position: relative; width: var(--tw-s); height: var(--tw-s); border-radius: 50%; display: grid; place-items: center;
+  box-shadow: inset 0 0 0 2px var(--ring, rgba(255, 255, 255, 0.14));
+  font-family: var(--font-display); font-weight: 800; font-size: 0.72rem; line-height: 1; color: var(--text-dim);
 }
-.sp-day.is-done .sp-dot { background: #ea580c; border-color: #fb923c; }
-.sp-day.is-today .sp-dot { border-color: #fb923c; }
-.sp-day.is-future { opacity: 0.45; }
-.sp-wd { font-size: 0.68rem; font-weight: 600; color: var(--text-faint); }
-.sp-day.is-today .sp-wd { color: var(--text); }
+.tw-dot .ico { width: 15px; height: 15px; stroke-width: 3; }
+.tw-pip { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.tw-day.is-perfect .tw-dot { background: var(--accent, #3d5fd6); box-shadow: none; color: #fff; }
+.tw-day.is-active .tw-dot { background: var(--accent-warm, #c8643f); box-shadow: none; color: var(--accent-warm-ink, #fff4ef); }
+.tw-day.is-rest .tw-dot { background: var(--tint-2, rgba(255, 255, 255, 0.1)); box-shadow: none; color: var(--text-dim); letter-spacing: -0.5px; }
+.tw-day.is-rest .tw-dot b { font-size: 0.68rem; transform: translateY(-1px); }
+.tw-day.is-missed .tw-dot { box-shadow: inset 0 0 0 2px var(--line-strong, rgba(255, 255, 255, 0.17)); color: var(--accent-warm-hi, #e48d6a); font-size: 0.9rem; }
+.tw-day.is-future .tw-dot { box-shadow: inset 0 0 0 2px var(--ring-faint, rgba(255, 255, 255, 0.07)); }
+.tw-day.is-today .tw-dot { box-shadow: none; }
+.tw-ring { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tw-ring circle { fill: none; stroke-width: 3; }
+.tw-ring-bg { stroke: var(--ring, rgba(255, 255, 255, 0.14)); }
+.tw-ring-fg { stroke: var(--accent-light, #7d9cf0); stroke-linecap: round; }
+.tw-day.is-now.is-perfect .tw-dot { box-shadow: 0 0 0 2px var(--bg, #0d0f14), 0 0 0 4px var(--accent, #3d5fd6); }
+.tw-wd { font-size: 0.68rem; font-weight: 600; color: var(--text-faint); }
+.tw-day.is-now .tw-wd { color: var(--text); }
+.tw-day.is-future .tw-wd, .tw-day.is-before .tw-wd { opacity: 0.7; }
 .sp-how { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--border); font-size: 0.8rem; line-height: 1.45; color: var(--text-dim); }
 @media (prefers-reduced-motion: reduce) {
   .streak-pop, .streak-badge, .streak-badge::before, .sb-icon .ph, .sb-num { transition: none; }

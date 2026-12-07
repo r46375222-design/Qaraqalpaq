@@ -438,8 +438,7 @@ html.ui .pp-stats div { background: var(--tint); }
 html.ui .pp-btn { border-color: var(--line-strong); }
 html.ui .sp-auth { background: var(--accent-soft); color: var(--accent-light); }
 @media (hover: hover) { html.ui .sp-auth:hover { background: var(--accent); color: #fff; } }
-html.ui .sp-day.is-done .sp-dot { background: var(--accent-warm); border-color: var(--accent-warm); }
-html.ui .sp-day.is-today .sp-dot, html.ui .sp-head.is-lit .sp-fire { border-color: var(--accent-warm); color: var(--accent-warm); }
+html.ui .sp-head.is-lit .sp-fire { color: var(--accent-warm); }   /* the week row: .tw-week in styles.css */
 html.ui .sp-today.is-lit { color: var(--accent-warm-hi); }
 html.ui .feedback-star.is-on, html.ui .feedback-star:hover { color: var(--silver-hi); }
 

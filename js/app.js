@@ -174,7 +174,7 @@
     'priv.title': 'Privacy',
     'priv.lead': 'Qaraqalpaq Tili is a free, non-commercial project. Here is exactly what it keeps — and what it doesn\'t.',
     'priv.storeH': 'What is stored',
-    'priv.store': '<li><strong>Your e-mail and password</strong> — only if you create an account. The password is kept by Supabase, our database host, as a one-way hash: nobody can read it.</li><li><strong>Your name on the leaderboard</strong> — the one you choose. A real name is not needed.</li><li><strong>Your progress</strong> — learned words, quiz results, rating, streak and Sózle stats, so they follow you to other devices. Without an account they stay only in this browser.</li><li><strong>Anonymous visit counters</strong> — a random device number and, for each day, how many pages, quiz answers, Sózle games and learned words. This shows how many people come back. If you are signed in, the day is linked to your account.</li><li><strong>Words the translator could not find</strong> — saved without anything about you, so we know which words to add.</li><li><strong>What you send in the feedback and “missing word” forms</strong> — it goes to Google Forms.</li>',
+    'priv.store': '<li><strong>Your e-mail and password</strong> — only if you create an account. The password is kept by Supabase, our database host, as a one-way hash: nobody can read it.</li><li><strong>Your name on the leaderboard</strong> — the one you choose. A real name is not needed.</li><li><strong>Your progress</strong> — learned words, quiz results and the words you got wrong (to review them), your daily goal, rating, streak and Sózle stats, so they follow you to other devices. Without an account they stay only in this browser.</li><li><strong>Anonymous visit counters</strong> — a random device number and, for each day, how many pages, quiz answers, Sózle games and learned words. This shows how many people come back. If you are signed in, the day is linked to your account.</li><li><strong>Words the translator could not find</strong> — saved without anything about you, so we know which words to add.</li><li><strong>What you send in the feedback and “missing word” forms</strong> — it goes to Google Forms.</li>',
     'priv.notH': 'What is not stored',
     'priv.not': 'Our database keeps no IP addresses, no browser details, no location and no contacts. There are no ads and no advertising cookies, and no data is sold or shared. Our hosts (Vercel and Supabase) see IP addresses in short-lived technical logs, as every website host does. If your browser sends “Do Not Track” or Global Privacy Control, no visit counters are sent at all.',
     'priv.deleteH': 'How to delete your account',
@@ -235,6 +235,21 @@
     'h.launchK': 'Just launched', 'h.launchH': 'Be among the first learners', 'h.launchP': 'Qaraqalpaq online, from the very first word. Every word is checked by a native speaker from Nukus.',
     'h.words.one': 'word', 'h.words.many': 'words', 'h.wordsN': '{n} {words}',
     'h.topics': 'Pick a topic', 'h.allTopics': 'All {n} topics', 'h.upNext': 'Up next', 'h.learnedLw': 'learned',
+    // the "Today" card: today's plan + the streak (Part 3, 2026-12-07)
+    'td.h': 'Today', 'td.plan': 'Today’s plan',
+    'td.goal': 'Goal: {n} {words} a day', 'td.change': 'Change', 'td.goalAria': 'Change the daily goal',
+    'td.pickH': 'Pick your daily goal', 'td.pickP': 'How many new words a day? You can change it any time.',
+    'td.g.casual': 'Casual', 'td.g.regular': 'Regular', 'td.g.serious': 'Serious', 'td.gN': '{n} {words} a day',
+    'td.t1.one': 'Learn {n} new word', 'td.t1.many': 'Learn {n} new words', 'td.topic': 'Topic: {cat}',
+    'td.t2r': 'Review your mistakes', 'td.t2rP.one': '{n} word to put right', 'td.t2rP.many': '{n} words to put right',
+    'td.t2q': 'Finish a quiz round', 'td.t3': 'Play today’s Sózle', 'td.t3P': 'One word a day, six tries',
+    'td.done': 'Done', 'td.ringOf': '{a} of {b}', 'td.ringL': 'tasks done',
+    'td.perfect': 'Perfect day!', 'td.perfectP': 'The whole plan is done. Come back tomorrow for a new one.',
+    'td.keep': 'Any one task keeps your streak alive. The whole plan makes a perfect day.',
+    'td.rest': 'One free rest day a week: miss a day and your streak survives.',
+    'td.restUsed': 'This week’s rest day is used. Don’t miss another day.',
+    'tw.perfect': 'perfect day', 'tw.active': 'streak kept', 'tw.rest': 'rest day', 'tw.missed': 'missed', 'tw.today': 'today', 'tw.future': 'not yet', 'tw.before': 'before your first day',
+    'tip.index.today': 'Your plan for today. Any one task keeps the streak; all three make a perfect day.',
     'tip.index.keys': 'The six Karakalpak letters English has no key for — tap one to type it into the translator.',
     'tip.dict.search': 'Search in any of the 3 languages — plain letters work too: salem finds Sálem.',
     'tip.dict.card': 'Click a card to see the translation.', 'tip.dict.cardTouch': 'Tap a card to see the translation.',
@@ -461,7 +476,7 @@
     'priv.title': 'Приватность',
     'priv.lead': 'Qaraqalpaq Tili — бесплатный некоммерческий проект. Вот что именно он хранит, а что нет.',
     'priv.storeH': 'Что хранится',
-    'priv.store': '<li><strong>Твой e-mail и пароль</strong> — только если ты создаёшь аккаунт. Пароль хранит Supabase (наша база данных) в виде необратимого хэша: прочитать его не может никто.</li><li><strong>Имя в таблице лидеров</strong> — то, которое ты выберешь. Настоящее имя не нужно.</li><li><strong>Твой прогресс</strong> — выученные слова, результаты квиза, рейтинг, стрик и статистика Sózle, чтобы они были с тобой на любом устройстве. Без аккаунта всё это остаётся только в этом браузере.</li><li><strong>Анонимные счётчики посещений</strong> — случайный номер устройства и за каждый день: сколько страниц, ответов в квизе, игр Sózle и выученных слов. Так видно, сколько людей возвращается. Если ты в аккаунте, день привязывается к нему.</li><li><strong>Слова, которые не нашёл переводчик</strong> — сохраняются без каких-либо данных о тебе, чтобы мы знали, что добавить.</li><li><strong>То, что ты отправляешь в формах отзыва и «нет слова»</strong> — уходит в Google Forms.</li>',
+    'priv.store': '<li><strong>Твой e-mail и пароль</strong> — только если ты создаёшь аккаунт. Пароль хранит Supabase (наша база данных) в виде необратимого хэша: прочитать его не может никто.</li><li><strong>Имя в таблице лидеров</strong> — то, которое ты выберешь. Настоящее имя не нужно.</li><li><strong>Твой прогресс</strong> — выученные слова, результаты квиза и слова с ошибками (чтобы их повторить), цель на день, рейтинг, стрик и статистика Sózle, чтобы они были с тобой на любом устройстве. Без аккаунта всё это остаётся только в этом браузере.</li><li><strong>Анонимные счётчики посещений</strong> — случайный номер устройства и за каждый день: сколько страниц, ответов в квизе, игр Sózle и выученных слов. Так видно, сколько людей возвращается. Если ты в аккаунте, день привязывается к нему.</li><li><strong>Слова, которые не нашёл переводчик</strong> — сохраняются без каких-либо данных о тебе, чтобы мы знали, что добавить.</li><li><strong>То, что ты отправляешь в формах отзыва и «нет слова»</strong> — уходит в Google Forms.</li>',
     'priv.notH': 'Что не хранится',
     'priv.not': 'Наша база не хранит IP-адреса, данные о браузере, местоположение и контакты. Здесь нет рекламы и рекламных cookie, данные никому не продаются и не передаются. Хостинги (Vercel и Supabase) видят IP-адреса в коротких технических журналах — как у любого сайта. Если браузер отправляет «Do Not Track» или Global Privacy Control, счётчики посещений не отправляются вовсе.',
     'priv.deleteH': 'Как удалить аккаунт',
@@ -545,6 +560,20 @@
     'h.launchK': 'Мы только запустились', 'h.launchH': 'Будь среди первых', 'h.launchP': 'Каракалпакский онлайн — с самого первого слова. Каждое слово проверил носитель языка из Нукуса.',
     'h.words.one': 'слово', 'h.words.few': 'слова', 'h.words.many': 'слов', 'h.wordsN': '{n} {words}',
     'h.topics': 'Выбери тему', 'h.allTopics': 'Все темы ({n})', 'h.upNext': 'Дальше', 'h.learnedLw': 'выучено',
+    'td.h': 'Сегодня', 'td.plan': 'План на сегодня',
+    'td.goal': 'Цель: {n} {words} в день', 'td.change': 'Изменить', 'td.goalAria': 'Изменить цель на день',
+    'td.pickH': 'Выбери цель на день', 'td.pickP': 'Сколько новых слов в день? Поменять можно в любой момент.',
+    'td.g.casual': 'Легко', 'td.g.regular': 'Обычно', 'td.g.serious': 'Серьёзно', 'td.gN': '{n} {words} в день',
+    'td.t1.one': 'Выучи {n} новое слово', 'td.t1.few': 'Выучи {n} новых слова', 'td.t1.many': 'Выучи {n} новых слов', 'td.topic': 'Тема: {cat}',
+    'td.t2r': 'Повтори свои ошибки', 'td.t2rP.one': '{n} слово, которое стоит исправить', 'td.t2rP.few': '{n} слова, которые стоит исправить', 'td.t2rP.many': '{n} слов, которые стоит исправить',
+    'td.t2q': 'Пройди раунд квиза', 'td.t3': 'Сыграй в Sózle дня', 'td.t3P': 'Одно слово в день, шесть попыток',
+    'td.done': 'Готово', 'td.ringOf': '{a} из {b}', 'td.ringL': 'задач готово',
+    'td.perfect': 'Идеальный день!', 'td.perfectP': 'Весь план выполнен. Завтра будет новый.',
+    'td.keep': 'Любая задача сохраняет серию. Весь план — идеальный день.',
+    'td.rest': 'Один выходной в неделю: пропустишь день — серия не сгорит.',
+    'td.restUsed': 'Выходной на этой неделе уже был. Не пропускай больше.',
+    'tw.perfect': 'идеальный день', 'tw.active': 'серия сохранена', 'tw.rest': 'выходной', 'tw.missed': 'пропуск', 'tw.today': 'сегодня', 'tw.future': 'ещё впереди', 'tw.before': 'до твоего первого дня',
+    'tip.index.today': 'Твой план на сегодня. Любая задача сохраняет серию, все три — идеальный день.',
     'tip.index.keys': 'Шесть каракалпакских букв, которых нет на английской клавиатуре: нажми — и буква появится в переводчике.',
     'tip.dict.search': 'Ищи на любом из 3 языков — можно и простыми буквами: salem найдёт Sálem.',
     'tip.dict.card': 'Кликни по карточке — увидишь перевод.',
@@ -751,7 +780,11 @@
   function defaultProgress() {
     // quizBestRound {score, size} (v133) replaced quizBestScore (the best score of the old endless quiz, no longer read)
     // practiceDays (v136): the LOCAL dates with practice, oldest first, the last PRACTICE_DAYS_MAX
-    return { learned: {}, quizCorrect: {}, quizBestRound: null, streak: 0, lastPracticeDate: null, practiceDays: [] };
+    // TODAY'S PLAN (Part 3, 2026-12-07): goal = words a day (5 / 10 / 20; null = not picked yet,
+    // the plan uses 10), mistakes = {wordId: time of the last wrong quiz answer} (a right answer
+    // removes it), restDays / perfectDays = local dates (the last PRACTICE_DAYS_MAX), dayLog =
+    // {d: local date, rounds: quiz rounds finished that day}
+    return { learned: {}, quizCorrect: {}, quizBestRound: null, streak: 0, lastPracticeDate: null, practiceDays: [], goal: null, mistakes: {}, restDays: [], perfectDays: [], dayLog: null };
   }
 
   function loadProgress() {
@@ -887,13 +920,44 @@
     return localDateStr(y);
   }
 
-  // The streak shown on screen: alive only if the last practice was today or
-  // yesterday. The stored number itself is reset by recordPractice() on the next practice.
-  function currentStreak() {
-    const last = PROGRESS.lastPracticeDate;
-    if (!last || last < yesterdayStr()) return 0;
-    return PROGRESS.streak || 0;
+  // REST DAYS (Part 3, 2026-12-07): one free rest day per week (Mon–Sun). A day missed between
+  // the last practice and today is covered by its week's rest day, if that week has not used it
+  // yet; the streak then survives (it does not grow on a rest day). restCover() returns the
+  // missed days it covers, or null if some missed day cannot be covered (the streak is over).
+  // The rest days are written down (restDays) on the next practice; until then they are shown
+  // as "pending" from this same function.
+  const parseDay = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
+  function mondayOf(s) {
+    const d = parseDay(s);
+    d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+    return localDateStr(d);
   }
+  function restCover(p, today) {
+    const d = parseDay(p.lastPracticeDate);
+    if (!d) return null;
+    const rest = new Set(p.restDays || []);
+    const usedWeeks = new Set([...rest].map(mondayOf));
+    const out = [];
+    for (d.setDate(d.getDate() + 1); localDateStr(d) < today; d.setDate(d.getDate() + 1)) {
+      const s = localDateStr(d);
+      if (rest.has(s)) continue;   // already written down (another device, a sync)
+      const wk = mondayOf(s);
+      if (usedWeeks.has(wk) || out.length >= 2) return null;   // two missed days in a row can only both be covered across a week boundary
+      usedWeeks.add(wk);
+      out.push(s);
+    }
+    return out;
+  }
+  // the streak of a progress copy as it stands today: alive if the last practice was today or
+  // yesterday, or the days in between are rest days
+  function liveStreak(p) {
+    const last = p && p.lastPracticeDate;
+    if (!last) return 0;
+    if (last >= yesterdayStr()) return p.streak || 0;
+    return restCover(p, todayStr()) ? (p.streak || 0) : 0;
+  }
+  // The streak shown on screen. The stored number itself is reset by recordPractice() on the next practice.
+  function currentStreak() { return liveStreak(PROGRESS); }
 
   function wordId(w) { return `${w.category}::${w.kk}`; }
 
@@ -904,7 +968,9 @@
     let lit = false;
     if (PROGRESS.lastPracticeDate !== today) {
       lit = true;   // the first practice of the day: the streak grows (or starts again at 1)
-      PROGRESS.streak = PROGRESS.lastPracticeDate === yesterdayStr() ? (PROGRESS.streak || 0) + 1 : 1;
+      const cover = PROGRESS.lastPracticeDate && PROGRESS.lastPracticeDate !== yesterdayStr() ? restCover(PROGRESS, today) : null;
+      if (cover && cover.length) PROGRESS.restDays = trimDays([...(PROGRESS.restDays || []), ...cover]);
+      PROGRESS.streak = PROGRESS.lastPracticeDate === yesterdayStr() || cover ? (PROGRESS.streak || 0) + 1 : 1;
       PROGRESS.lastPracticeDate = today;
     }
     const days = Array.isArray(PROGRESS.practiceDays) ? PROGRESS.practiceDays : (PROGRESS.practiceDays = []);
@@ -913,8 +979,82 @@
       days.sort();
       if (days.length > PRACTICE_DAYS_MAX) days.splice(0, days.length - PRACTICE_DAYS_MAX);
     }
+    planCheck();
     saveProgress();
     if (lit) streakLit();
+  }
+  const trimDays = arr => Array.from(new Set(arr)).sort().slice(-PRACTICE_DAYS_MAX);
+
+  // ---- TODAY'S PLAN (Part 3) ----
+  // Up to three tasks a day, from the learner's own data: (1) learn GOAL new words (the topic
+  // they are on), (2) finish a quiz round (on their recent mistakes, or on that topic), (3) play
+  // today's Sózle. The streak rule does not change (any practice keeps it); the whole plan done =
+  // a "perfect day" (perfectDays, blue in the week row).
+  const PLAN_GOALS = { casual: 5, regular: 10, serious: 20 };
+  const MISTAKE_DAYS = 14, MISTAKES_MAX = 60;
+  const planGoal = () => (Object.values(PLAN_GOALS).includes(PROGRESS.goal) ? PROGRESS.goal : PLAN_GOALS.regular);
+  function recentMistakes() {
+    const since = Date.now() - MISTAKE_DAYS * 86400000;
+    return Object.entries(PROGRESS.mistakes || {}).filter(([id, at]) => at >= since && countsAsWord(id)).sort((a, b) => b[1] - a[1]).map(([id]) => id);
+  }
+  function roundsToday() { const l = PROGRESS.dayLog; return l && l.d === todayStr() ? l.rounds || 0 : 0; }
+  function sozleDoneToday() {
+    try { return loadSozleStats().lastPlayedNum === sozleDayNum(); } catch (e) { return false; }
+  }
+  function planStatus() {
+    const goal = planGoal();
+    const learned = wordsLearnedToday(), rounds = roundsToday(), soz = sozleDoneToday();
+    const tasks = [
+      { id: 'learn', have: Math.min(learned, goal), need: goal },
+      { id: 'quiz', have: Math.min(rounds, 1), need: 1 },
+      { id: 'sozle', have: soz ? 1 : 0, need: 1 },
+    ];
+    tasks.forEach(x => { x.done = x.have >= x.need; });
+    const done = tasks.filter(x => x.done).length;
+    return { goal, tasks, done, frac: tasks.reduce((s, x) => s + x.have / x.need, 0) / tasks.length, perfect: done === tasks.length };
+  }
+  // writes today down as perfect once the plan is done (the caller saves)
+  function planCheck() {
+    const today = todayStr();
+    if ((PROGRESS.perfectDays || []).includes(today) || !planStatus().perfect) return false;
+    PROGRESS.perfectDays = trimDays([...(PROGRESS.perfectDays || []), today]);
+    return true;
+  }
+  function planRoundDone() {
+    const today = todayStr();
+    PROGRESS.dayLog = { d: today, rounds: roundsToday() + 1 };
+    planCheck();
+    saveProgress();
+  }
+
+  // ---- the week row (Mon–Sun): the home "Today" card and the streak pop-up draw the same ----
+  // perfect ✓ (blue) · active • (streak kept, plan not finished) · rest zz · missed ! · today =
+  // a ring that fills with the plan · future / before the first practice = an empty circle
+  function weekStates() {
+    const now = new Date(), today = todayStr();
+    const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
+    const practiced = new Set(PROGRESS.practiceDays || []), perfect = new Set(PROGRESS.perfectDays || []);
+    const rest = new Set([...(PROGRESS.restDays || []), ...(liveStreak(PROGRESS) && PROGRESS.lastPracticeDate < yesterdayStr() ? restCover(PROGRESS, today) || [] : [])]);
+    const first = (PROGRESS.practiceDays || []).reduce((m, s) => (s < m ? s : m), today);   // the first practice day we know of
+    const out = [];
+    for (let i = 0; i < 7; i++) {
+      const s = localDateStr(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i));
+      const st = s > today ? 'future' : perfect.has(s) ? 'perfect' : s === today ? 'today' : practiced.has(s) ? 'active' : rest.has(s) ? 'rest' : s > first ? 'missed' : 'before';
+      out.push({ s, st, today: s === today });
+    }
+    return out;
+  }
+  // the little ring of today (r = 15 in a 36 × 36 box)
+  const ringSvg = (frac, r = 15, box = 36, cls = 'tw-ring') => {
+    const c = 2 * Math.PI * r;
+    return `<svg class="${cls}" viewBox="0 0 ${box} ${box}" aria-hidden="true" focusable="false"><circle class="tw-ring-bg" cx="${box / 2}" cy="${box / 2}" r="${r}"/><circle class="tw-ring-fg" cx="${box / 2}" cy="${box / 2}" r="${r}" stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${(c * (1 - Math.max(0, Math.min(1, frac)))).toFixed(2)}" transform="rotate(-90 ${box / 2} ${box / 2})"/></svg>`;
+  };
+  function weekRowHtml(extraCls) {
+    const names = t('streak.wd').split(','), frac = planStatus().frac;
+    return `<ol class="tw-week${extraCls ? ' ' + extraCls : ''}" aria-label="${escapeAttr(t('streak.week'))}">${weekStates().map((d, i) => {
+      const glyph = d.st === 'perfect' ? icon('check') : d.st === 'active' ? '<i class="tw-pip"></i>' : d.st === 'rest' ? '<b>zz</b>' : d.st === 'missed' ? '<b>!</b>' : d.st === 'today' ? ringSvg(frac) : '';
+      return `<li class="tw-day is-${d.st}${d.today ? ' is-now' : ''}" aria-label="${escapeAttr((names[i] || '') + ': ' + t('tw.' + d.st))}"><span class="tw-dot" aria-hidden="true">${glyph}</span><span class="tw-wd" aria-hidden="true">${escapeHtml(names[i] || '')}</span></li>`;
+    }).join('')}</ol>`;
   }
 
   function setLearned(id, learned) {
@@ -938,6 +1078,12 @@
         PROGRESS.learned[id] = { at: Date.now() };
         usageAdd('learned');
       }
+      if (PROGRESS.mistakes) delete PROGRESS.mistakes[id];   // put right: no longer to review
+    } else {
+      const m = PROGRESS.mistakes || (PROGRESS.mistakes = {});
+      m[id] = Date.now();
+      const ids = Object.keys(m);
+      if (ids.length > MISTAKES_MAX) ids.sort((a, b) => m[a] - m[b]).slice(0, ids.length - MISTAKES_MAX).forEach(k => delete m[k]);
     }
     usageAdd('quiz');
     recordPractice();
@@ -2944,8 +3090,13 @@
     if (keep) select.value = keep;
   }
 
+  // flashcards.html?cat=<category key> (home "Continue learning", the topic cards, today's plan):
+  // opens that topic at its first word not learned yet
+  const urlCat = () => { try { const c = new URLSearchParams(location.search).get('cat'); return c && CATEGORIES.includes(c) ? c : null; } catch (e) { return null; } };
   function initFlashcardsPage() {
     buildSelectOptions($('#flashCategory'));
+    const startCat = urlCat();
+    if (startCat) { state.flash.category = startCat; $('#flashCategory').value = startCat; }
     $('#flashCategory').addEventListener('change', e => {
       state.flash.category = e.target.value;
       refreshFlashList();
@@ -3010,6 +3161,10 @@
     });
     renderProgressBar();
     refreshFlashList();
+    if (startCat) {
+      const i = state.flash.list.findIndex(w => !isLearned(wordId(w)));
+      if (i > 0) { state.flash.index = i; showFlashcard(); }
+    }
     LANG_REDRAW.push(() => {
       buildSelectOptions($('#flashCategory'));
       const w = state.flash.list[state.flash.index];
@@ -3101,6 +3256,12 @@
       $('#quizCategory').focus({ preventScroll: true });
     });
     setupQuizLangToggle();
+    // quiz.html?review=1 (today's plan: your recent mistakes) or ?cat=<key> (a round on a topic)
+    // starts a round straight away
+    const q = new URLSearchParams(location.search), qCat = urlCat();
+    if (qCat) $('#quizCategory').value = qCat;
+    if (q.get('review') === '1' && recentMistakes().length) startQuiz({ review: true });
+    else if (qCat) startQuiz();
     LANG_REDRAW.push(() => { buildSelectOptions($('#quizCategory')); renderQuizFeedback(); if (!$('#quizResult').hidden) renderQuizResult(); });
   }
 
@@ -3134,19 +3295,30 @@
   // After the last answer "See results" opens the end screen (score, a cheer that fits it,
   // the best round). "Quiz Best" on the progress tiles = the best round (PROGRESS.quizBestRound).
   const QUIZ_ROUND = 10;
-  function startQuiz() {
+  // review = a round on the learner's recent mistakes (quiz.html?review=1, from today's plan): the
+  // asked words are those, the wrong options come from their topics (or the whole dictionary)
+  function startQuiz(e) {
+    const review = !!(e && e.review);
+    state.quiz.review = review;
     const cat = $('#quizCategory').value;
     state.quiz.category = cat;
-    state.quiz.pool = WORDS.filter(w => cat === 'All' || w.category === cat);
+    let order = null;
+    if (review) {
+      const ids = new Set(recentMistakes().slice(0, QUIZ_ROUND));
+      order = shuffle(WORDS.filter(w => ids.has(wordId(w))));
+      const cats = new Set(order.map(w => w.category));
+      state.quiz.pool = WORDS.filter(w => cats.has(w.category));
+      if (state.quiz.pool.length < 8) state.quiz.pool = WORDS.slice();
+    } else state.quiz.pool = WORDS.filter(w => cat === 'All' || w.category === cat);
     state.quiz.score = 0;
     state.quiz.streak = 0;
     state.quiz.answered = 0;
-    if (state.quiz.pool.length < 4) {
-      alert(t('quiz.tooFew'));
+    if (state.quiz.pool.length < 4 || (order && !order.length)) {
+      if (!review) alert(t('quiz.tooFew'));
       return;
     }
-    const size = Math.min(QUIZ_ROUND, state.quiz.pool.length);
-    state.quiz.round = { size, order: shuffle(state.quiz.pool.slice()).slice(0, size), index: -1, result: null };
+    const size = order ? order.length : Math.min(QUIZ_ROUND, state.quiz.pool.length);
+    state.quiz.round = { size, order: order || shuffle(state.quiz.pool.slice()).slice(0, size), index: -1, result: null };
     updateQuizScoreboard.last = null;   // a new round: nothing to bump from
     $('#quizIntro').hidden = true;
     $('#quizResult').hidden = true;
@@ -3271,8 +3443,9 @@
   function showQuizResult() {
     const r = state.quiz.round, score = state.quiz.score;
     const best = PROGRESS.quizBestRound;
-    const isNew = score > 0 && (!best || score > best.score);
-    if (isNew) { PROGRESS.quizBestRound = { score, size: r.size }; saveProgress(); }
+    const isNew = score > 0 && !state.quiz.review && (!best || score > best.score);   // a short review round sets no record
+    if (isNew) PROGRESS.quizBestRound = { score, size: r.size };
+    planRoundDone();   // today's plan: a quiz round finished (saves)
     r.result = { score, size: r.size, isNew, tier: score === r.size ? 'perfect' : score / r.size >= 0.7 ? 'good' : 'low' };
     $('#quizStage').hidden = true;
     $('#quizResult').hidden = false;
@@ -3733,10 +3906,7 @@
   const writeJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 
   // ---- merging two copies of the progress ----
-  function effStreak(p) {
-    const last = p && p.lastPracticeDate;
-    return last && last >= yesterdayStr() ? (p.streak || 0) : 0;
-  }
+  const effStreak = liveStreak;   // rest days included (Part 3)
   function mergeProgress(a, b) {
     a = Object.assign(defaultProgress(), a || {}); b = Object.assign(defaultProgress(), b || {});
     const out = defaultProgress();
@@ -3754,6 +3924,15 @@
     const win = ea > eb || (ea === eb && (a.lastPracticeDate || '') >= (b.lastPracticeDate || '')) ? a : b;
     out.streak = win.streak || 0; out.lastPracticeDate = win.lastPracticeDate || null;
     out.practiceDays = Array.from(new Set([...(a.practiceDays || []), ...(b.practiceDays || [])])).sort().slice(-PRACTICE_DAYS_MAX);
+    // today's plan (Part 3): the goal this device picked (else the other's), mistakes by the
+    // latest time, rest / perfect days united, the day log of the later day (same day: more rounds)
+    out.goal = a.goal || b.goal || null;
+    out.mistakes = Object.assign({}, b.mistakes);
+    for (const [id, at] of Object.entries(a.mistakes || {})) out.mistakes[id] = Math.max(out.mistakes[id] || 0, at || 0);
+    out.restDays = trimDays([...(a.restDays || []), ...(b.restDays || [])]);
+    out.perfectDays = trimDays([...(a.perfectDays || []), ...(b.perfectDays || [])]);
+    const la = a.dayLog, lb = b.dayLog;
+    out.dayLog = !la ? lb : !lb ? la : la.d !== lb.d ? (la.d > lb.d ? la : lb) : { d: la.d, rounds: Math.max(la.rounds || 0, lb.rounds || 0) };
     return out;
   }
   function mergeSozle(a, b) {
@@ -4135,24 +4314,13 @@
     const pop = $('#streakPop');
     if (!pop) return;
     const n = currentStreak();
-    const done = new Set(PROGRESS.practiceDays || []);
-    const today = new Date();
-    const monday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - ((today.getDay() + 6) % 7));
-    const names = t('streak.wd').split(',');
-    const todayS = todayStr();
-    let week = '';
-    for (let i = 0; i < 7; i++) {
-      const d = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i);
-      const s = localDateStr(d);
-      const cls = ['sp-day', done.has(s) ? 'is-done' : '', s === todayS ? 'is-today' : '', s > todayS ? 'is-future' : ''].filter(Boolean).join(' ');
-      week += `<li class="${cls}"><span class="sp-dot">${done.has(s) ? icon('check') : ''}</span><span class="sp-wd">${escapeHtml(names[i] || '')}</span></li>`;
-    }
     const lit = streakDoneToday();
     pop.setAttribute('aria-label', t('pw.streak'));
+    // the same week row as the home "Today" card (Part 3): perfect / active / rest / missed / today
     pop.innerHTML = `
       <div class="sp-head${lit ? ' is-lit' : ''}">${sbSvg('sp-fire')}<span class="sp-days">${escapeHtml(streakDaysText(n))}</span></div>
       <p class="sp-today${lit ? ' is-lit' : ''}">${escapeHtml(t(lit ? 'streak.todayDone' : 'streak.todayNot'))}</p>
-      <ol class="sp-week" aria-label="${escapeHtml(t('streak.week'))}">${week}</ol>
+      ${weekRowHtml('sp-week')}
       <p class="sp-how">${escapeHtml(t('streak.how'))}</p>${QQ.supabaseUrl && !ACCOUNT.user && !hasStoredSession() ? `
       <button type="button" class="sp-auth" data-open-auth="create">${escapeHtml(t('streak.signHint'))}</button>` : ''}`;
   }
@@ -4242,8 +4410,9 @@
   const HELP_TIPS = {
     index: [
       ['#translator .tr-pane-src', 'tip.index.tr'],
-      ['#streakBadge', 'tip.index.streak'],   // v136
+      ['#homeToday .td-card', 'tip.index.today'],   // Part 3: the plan + the streak in one card
       ['.h-keys', 'tip.index.keys'],   // redesign 2026-12-01: the Sózle banner is gone
+      ['#streakBadge', 'tip.index.streak'],   // v136 (4th: shown only if a step above is missing)
       ['#wordReq .wordreq', 'tip.index.req'],
     ],
     dictionary: [
@@ -4956,8 +5125,81 @@
       ${obj3d('bookmark', 'h-wotd-obj is-float', true)}`;
   }
 
+  const jewelOf = k => (HOME_CATS.find(c => c[0] === k) || [0, 'carnelian'])[1];
+  const flashHref = cat => 'flashcards.html?cat=' + encodeURIComponent(cat);
+  // counts per topic + the recommended topic ("the topic you are on"): started and unfinished
+  // with the most learned; nothing started yet → Basic Phrases
+  function homeTopics() {
+    const learned = PROGRESS.learned || {};
+    const count = {}, learnedIn = {}, samples = {}, byCat = {};
+    WORDS.forEach(w => {
+      count[w.category] = (count[w.category] || 0) + 1;
+      (byCat[w.category] = byCat[w.category] || []).push(w);
+      if (learned[wordId(w)]) learnedIn[w.category] = (learnedIn[w.category] || 0) + 1;
+      const s = (samples[w.category] = samples[w.category] || []);
+      if (s.length < 3 && w.kk.length <= 11 && !/[!?.,]/.test(w.kk)) s.push(w);
+    });
+    let rec = count['Basic Phrases'] ? 'Basic Phrases' : CATEGORIES[0], recL = 0;
+    Object.keys(count).forEach(k => { const l = learnedIn[k] || 0; if (l > recL && l < count[k]) { rec = k; recL = l; } });
+    return { count, learnedIn, samples, byCat, rec };
+  }
+
+  // ---- TODAY (Part 3): the streak + today's plan + the week row, right after the translator ----
+  // The daily goal is asked once, inline, in this card (never a pop-up); "Change" opens the same
+  // three choices again. Tasks link to: flashcards on the current topic · a quiz round on the
+  // recent mistakes (or on that topic) · today's Sózle.
+  let todayPicking = false;
+  function renderHomeToday() {
+    const box = $('#homeToday');
+    if (!box || !WORDS.length) return;
+    const streak = currentStreak(), lit = streakDoneToday();
+    const st = planStatus(), { rec } = homeTopics();
+    const goalSet = !!PROGRESS.goal, picking = !goalSet || todayPicking;
+    const mistakes = recentMistakes().length;
+    const wordsW = n => plural(n, 'h.words');
+    // rest day: this week's one is used (written down or pending) → say so; else the rule
+    const wk = weekStates(), restUsed = wk.some(d => d.st === 'rest');
+    const task = (x, ic, title, sub, href) => `<li><a class="td-task${x.done ? ' is-done' : ''} fx-press" href="${href}">
+        ${ic}<span class="td-task-t"><b>${escapeHtml(title)}</b><small>${escapeHtml(sub)}</small></span>
+        <em>${x.done ? `${icon('check')}<span>${escapeHtml(t('td.done'))}</span>` : `${fmtNum(x.have)} / ${fmtNum(x.need)}`}</em></a></li>`;
+    const [tLearn, tQuiz, tSoz] = st.tasks;
+    const tasks = `<ol class="td-tasks">
+      ${task(tLearn, uiTile(categoryIcon(rec), 44, jewelOf(rec)), plural(st.goal, 'td.t1').replace('{n}', fmtNum(st.goal)), t('td.topic', { cat: catLabel(rec) }), flashHref(rec))}
+      ${task(tQuiz, uiTile('lightbulb', 44), mistakes ? t('td.t2r') : t('td.t2q'), mistakes ? plural(mistakes, 'td.t2rP').replace('{n}', fmtNum(mistakes)) : t('td.topic', { cat: catLabel(rec) }), mistakes ? 'quiz.html?review=1' : 'quiz.html?cat=' + encodeURIComponent(rec))}
+      ${task(tSoz, '<span class="ui-tile td-sz" aria-hidden="true"><span class="sz-word"><i class="g">S</i><i class="y">Ó</i></span></span>', t('td.t3'), t('td.t3P'), 'game.html')}
+    </ol>`;
+    const picker = `<div class="td-pick" role="group" aria-labelledby="tdPickH">
+      <b id="tdPickH">${escapeHtml(t('td.pickH'))}</b><p>${escapeHtml(t('td.pickP'))}</p>
+      <div class="td-pick-row">${Object.entries(PLAN_GOALS).map(([k, n]) => `<button type="button" class="td-goal fx-press" data-goal="${n}" aria-pressed="${st.goal === n && goalSet}"><b>${escapeHtml(t('td.g.' + k))}</b><span>${escapeHtml(t('td.gN', { n: fmtNum(n), words: wordsW(n) }))}</span></button>`).join('')}</div>
+    </div>`;
+    const ringC = 2 * Math.PI * 52;
+    box.innerHTML = `<div class="ui-head fx-rv"><h2>${escapeHtml(t('td.h'))}</h2>${goalSet && !todayPicking ? `<button type="button" class="ui-link td-change" data-goal-change aria-label="${escapeAttr(t('td.goalAria'))}">${escapeHtml(t('td.goal', { n: fmtNum(st.goal), words: wordsW(st.goal) }))} · <u>${escapeHtml(t('td.change'))}</u></button>` : ''}</div>
+      <div class="ui-card td-card${st.perfect ? ' is-perfect' : ''} fx-card fx-rv">${FX_LAYERS}
+        <div class="td-left">
+          <div class="td-streak">${obj3d('fire', 'td-fire is-float' + (lit ? ' is-warm' : ''))}
+            <div class="td-streak-t">${streak ? `<b class="td-num${lit ? ' is-lit' : ''}" data-to="${streak}">${fmtNum(streak)}</b><span class="td-num-l">${escapeHtml(plural(streak, 'h.streakN'))}</span>` : `<span class="td-start">${escapeHtml(t('h.streakStart'))}</span>`}
+              <small>${escapeHtml(t('td.keep'))}</small></div></div>
+          ${weekRowHtml('td-week')}
+          <p class="td-rest"><b aria-hidden="true">zz</b><span>${escapeHtml(t(restUsed ? 'td.restUsed' : 'td.rest'))}</span></p>
+        </div>
+        <div class="td-right">
+          ${picking ? picker : ''}
+          <div class="td-plan">
+            <div class="td-ring" role="img" aria-label="${escapeAttr(t('td.plan') + ': ' + t('td.ringOf', { a: st.done, b: st.tasks.length }) + ' ' + t('td.ringL'))}">
+              <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle class="td-ring-bg" cx="60" cy="60" r="52"/><circle class="td-ring-fg" cx="60" cy="60" r="52" stroke-dasharray="${ringC.toFixed(1)}" style="--off:${(ringC * (1 - st.frac)).toFixed(1)}" transform="rotate(-90 60 60)"/></svg>
+              <span class="td-ring-in">${st.perfect ? icon('check') : `<b>${fmtNum(st.done)}<small>/${fmtNum(st.tasks.length)}</small></b>`}<span>${escapeHtml(st.perfect ? t('td.done') : t('td.ringL'))}</span></span>
+            </div>
+            <div class="td-plan-t"><span class="ui-kicker">${escapeHtml(t('td.plan'))}</span>
+              ${st.perfect ? `<b class="td-perfect">${escapeHtml(t('td.perfect'))}</b><p>${escapeHtml(t('td.perfectP'))}</p>` : ''}
+              ${tasks}</div>
+          </div>
+        </div>
+      </div>`;
+  }
+
   function renderHome() {
     if (!$('#homeProgress') || !WORDS.length) return;
+    renderHomeToday();
     const soz = loadSozleStats();
     const learned = PROGRESS.learned || {};
     const now = new Date(), today = localDateStr(now);
@@ -4976,34 +5218,12 @@
     // 1. your progress — three tiles (a first-time visitor sees invitations) + the streak card
     const tile = (o, n, suffix, label, href, key, invite) => `<a class="ui-card h-tile${key ? ' is-key' : ''} fx-card fx-press fx-rv" href="${href}">${FX_LAYERS}
       ${obj3d(o)}${n ? num(n, suffix) : `<b class="h-invite">${escapeHtml(invite)}</b>`}<span>${escapeHtml(label)}</span></a>`;
-    const wd = t('streak.wd').split(',');
-    let week = '';
-    for (let i = 0; i < 7; i++) {
-      const s = localDateStr(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i));
-      week += `<li class="${[days.has(s) ? 'done' : '', s === today ? 'today' : '', s > today ? 'future' : ''].join(' ')}"><span class="ui-dot">${days.has(s) ? bigIcon('flame') : ''}</span><span>${escapeHtml(wd[i] || '')}</span></li>`;
-    }
+    // (the streak card that stood here is now part of the "Today" card above, renderHomeToday)
     $('#homeProgress').innerHTML = `<div class="ui-head fx-rv"><h2>${escapeHtml(t('h.progress'))}</h2></div>
       <div class="h-tiles">${tile('bulb', total, '', t('h.total'), total ? 'dictionary.html' : 'flashcards.html', true, t('h.firstWord'))}${tile('calendar', learnedToday, '', t('h.today'), 'flashcards.html', false, t('h.startToday'))}${tile('trophy', qb ? qb.score : 0, qb ? '/' + qb.size : '', t('h.best'), 'quiz.html', false, t('h.firstRecord'))}</div>
-      <div class="ui-card h-streak fx-card fx-rv">${FX_LAYERS}
-        <div class="h-streak-main">${obj3d('fire', 'h-fire is-float' + (streak ? ' is-warm' : ''))}
-          <div class="h-streak-text">${streak ? `<b class="h-streak-num" data-to="${streak}">${fmtNum(streak)}</b><span class="h-streak-n">${escapeHtml(plural(streak, 'h.streakN'))}</span>` : `<span class="h-streak-n h-streak-start">${escapeHtml(t('h.streakStart'))}</span>`}<small>${escapeHtml(t('h.streakSub'))}</small></div></div>
-        <div><ol class="ui-days">${week}</ol>
-          ${days30 ? `<div class="h-mini"><div><b data-to="${days30}">${fmtNum(days30)}</b><span>${escapeHtml(t('h.days30'))}</span></div><div><b data-to="${weekLearned}">${fmtNum(weekLearned)}</b><span>${escapeHtml(t('h.weekLearned'))}</span></div></div>` : ''}</div>
-      </div>`;
+      ${days30 ? `<div class="h-mini fx-rv"><div><b data-to="${days30}">${fmtNum(days30)}</b><span>${escapeHtml(t('h.days30'))}</span></div><div><b data-to="${weekLearned}">${fmtNum(weekLearned)}</b><span>${escapeHtml(t('h.weekLearned'))}</span></div></div>` : ''}`;
 
-    // counts per topic + the recommended topic: started and unfinished with the most learned;
-    // nothing started yet → Basic Phrases
-    const count = {}, learnedIn = {}, samples = {}, byCat = {};
-    WORDS.forEach(w => {
-      count[w.category] = (count[w.category] || 0) + 1;
-      (byCat[w.category] = byCat[w.category] || []).push(w);
-      if (learned[wordId(w)]) learnedIn[w.category] = (learnedIn[w.category] || 0) + 1;
-      const s = (samples[w.category] = samples[w.category] || []);
-      if (s.length < 3 && w.kk.length <= 11 && !/[!?.,]/.test(w.kk)) s.push(w);
-    });
-    let rec = count['Basic Phrases'] ? 'Basic Phrases' : CATEGORIES[0], recL = 0;
-    Object.keys(count).forEach(k => { const l = learnedIn[k] || 0; if (l > recL && l < count[k]) { rec = k; recL = l; } });
-    const jewelOf = k => (HOME_CATS.find(c => c[0] === k) || [0, 'carnelian'])[1];
+    const { count, learnedIn, byCat, samples, rec } = homeTopics();
 
     // 2. continue learning (a lesson card) + phrase of the day (a whole sentence; the same
     //    part of the phrasebook fills the card, so the two cards stand equally tall)
@@ -5021,7 +5241,7 @@
         <div class="h-lesson-head">${uiTile(categoryIcon(rec), 52, jewelOf(rec))}<div><span class="ui-kicker">${escapeHtml(t('h.cont'))}</span><h3>${escapeHtml(catLabel(rec))}</h3></div></div>
         <div class="h-lesson-prog"><small>${escapeHtml(t('h.ofWords', { a: fmtNum(recLearned), b: fmtNum(recN) }))}</small><div class="ui-bar"><i style="--f:${recN ? recLearned / recN : 0}"></i></div></div>
         ${nextW.length ? `<span class="ui-kicker">${escapeHtml(t('h.nextWords'))}</span><ul class="h-next">${nextW.map(w => `<li><b lang="kaa">${klHtml(w.kk)}</b><span>${escapeHtml(meanings(w)[0][0])}</span></li>`).join('')}</ul>` : ''}
-        <a class="ui-btn ui-btn--primary ui-btn--block fx-press" href="flashcards.html">${escapeHtml(t('h.go'))} ${icon('arrow-right', 'ui-arrow')}</a>
+        <a class="ui-btn ui-btn--primary ui-btn--block fx-press" href="${flashHref(rec)}">${escapeHtml(t('h.go'))} ${icon('arrow-right', 'ui-arrow')}</a>
       </div>
       ${ph1 ? `<div class="ui-card h-phrase fx-card fx-rv">${FX_LAYERS}${obj3d('chat-bubble', 'is-float')}
         <span class="ui-kicker">${escapeHtml(t('h.phrase'))}</span>
@@ -5065,7 +5285,7 @@
     $('#homeCats').innerHTML = `<div class="ui-head fx-rv"><h2>${escapeHtml(t('h.topics'))}</h2><a href="dictionary.html">${escapeHtml(t('h.allTopics', { n: fmtNum(CATEGORIES.length) }))} ${icon('arrow-right', 'ui-arrow')}</a></div>
       <div class="h-cats">${HOME_CATS.filter(([k]) => count[k]).map(([key, jewel]) => {
         const n = count[key], l = learnedIn[key] || 0, isRec = key === rec;
-        return `<a class="ui-card h-cat${isRec ? ' is-rec' : ''} fx-card fx-press fx-rv" data-jewel="${jewel}" href="flashcards.html">${FX_LAYERS}
+        return `<a class="ui-card h-cat${isRec ? ' is-rec' : ''} fx-card fx-press fx-rv" data-jewel="${jewel}" href="${flashHref(key)}">${FX_LAYERS}
           <div class="h-cat-top"><div>${isRec ? `<span class="h-next-k">${escapeHtml(t('h.upNext'))}</span>` : ''}<h3>${escapeHtml(catLabel(key))}</h3><span class="h-n">${escapeHtml(wordsN(n))}</span></div>${uiTile(categoryIcon(key), 56, jewel)}</div>
           <div class="h-samples" lang="kaa">${(samples[key] || []).map(w => `<span title="${escapeAttr(meanings(w)[0][0])}">${klHtml(w.kk)}</span>`).join('')}</div>
           <div class="h-cat-foot"><div class="h-prog"><small>${fmtNum(l)} / ${fmtNum(n)}<span class="lw"> ${escapeHtml(t('h.learnedLw'))}</span></small><div class="ui-bar"><i style="--f:${n ? l / n : 0}"></i></div></div>${arrowGo()}</div></a>`;
@@ -5096,6 +5316,8 @@
     // the phrases may arrive after the words: draw the phrase of the day then
     const prev = onPhrases;
     onPhrases = () => { if (prev) prev(); renderHome(); };
+    // a day may have passed while the tab was in the background
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { renderHomeToday(); uiScan(); } });
     // keys: a mouse click keeps the caret in the translator
     document.addEventListener('mousedown', e => { if (e.target.closest('.ui-key[data-key]')) e.preventDefault(); });
     document.addEventListener('click', e => {
@@ -5103,6 +5325,23 @@
       if (key) { homeTypeInto(key.dataset.key); return; }
       const tr = e.target.closest('[data-try]');
       if (tr) { homeTypeInto(tr.dataset.try, true); return; }
+      // today's plan: pick / change the daily goal (saved in the progress → synced to the account)
+      const goal = e.target.closest('.td-goal[data-goal]');
+      if (goal) {
+        PROGRESS.goal = +goal.dataset.goal;
+        todayPicking = false;
+        planCheck();
+        saveProgress();
+        renderHomeToday(); uiScan();
+        const ch = $('#homeToday [data-goal-change]'); if (ch) ch.focus();
+        return;
+      }
+      if (e.target.closest('[data-goal-change]')) {
+        todayPicking = true;
+        renderHomeToday(); uiScan();
+        const b = $('#homeToday .td-goal[aria-pressed="true"]') || $('#homeToday .td-goal'); if (b) b.focus();
+        return;
+      }
       const day = e.target.closest('.ui-hit[data-off]');
       if (day) { homeWotdPick = +day.dataset.off; renderHomeWotd(); const b = $(`.ui-hit[data-off="${homeWotdPick}"]`); if (b) b.focus(); }
     });

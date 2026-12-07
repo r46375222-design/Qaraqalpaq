@@ -56,15 +56,75 @@
 .h-invite { display: block; margin-top: auto; padding-top: 92px; max-width: 70%; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: var(--fs-lg); line-height: 1.2; color: var(--text); }
 .h-invite::after { content: '\00a0→'; color: var(--accent-light); }   /* a no-break space: the arrow never sits alone */
 
-.h-streak { margin-top: 14px; padding: 24px 28px; display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: center; }
-.h-streak-main { display: flex; align-items: center; gap: 18px; }
-.h-streak .h-fire { width: 108px; flex-shrink: 0; }
-.h-streak-num { display: block; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 4.2rem; line-height: 0.95; letter-spacing: -2px; color: var(--accent-warm); }
-.h-streak-n { display: block; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 1.25rem; }
-.h-streak-start { font-size: 1.5rem; max-width: 220px; line-height: 1.15; }
-.h-streak-text small { display: block; margin-top: 6px; max-width: 260px; font-size: 0.82rem; color: var(--text-dim); }
-.h-streak .ui-dot { width: 42px; height: 42px; }
-.h-mini { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.h-mini { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* ---------- TODAY (Part 3): the streak + the week row | today's plan (goal ring + 3 tasks) ----------
+   One card. Blue = the plan (ring, perfect day), carnelian = the streak (number, flame, kept days). */
+.td-change { margin: 0; padding: 0 4px; border: 0; background: none; cursor: pointer; }
+.td-change u { text-decoration: none; color: var(--accent-light); }
+.td-card { padding: 28px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px; }
+.td-card.is-perfect { border-color: color-mix(in srgb, var(--accent) 55%, transparent); box-shadow: var(--sh-card), 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent), 0 24px 60px -30px var(--accent-glow); }
+.td-left { display: flex; flex-direction: column; gap: 22px; padding-right: 36px; border-right: 1px solid var(--line); }
+.td-streak { display: flex; align-items: center; gap: 18px; }
+.td-fire { width: 96px; flex-shrink: 0; }
+.td-num { display: block; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 4rem; line-height: 0.95; letter-spacing: -2px; color: var(--accent-warm); }
+.td-num-l { display: block; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 1.2rem; }
+.td-start { display: block; max-width: 230px; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 1.45rem; line-height: 1.15; }
+.td-streak-t small { display: block; margin-top: 8px; max-width: 280px; font-size: 0.82rem; line-height: 1.45; color: var(--text-dim); }
+.td-week .tw-dot { --tw-s: 40px; font-size: 0.8rem; }
+.td-week .tw-dot .ico { width: 18px; height: 18px; }
+.td-week .tw-pip { width: 9px; height: 9px; }
+.td-week .tw-wd { font-size: var(--fs-xs); color: var(--text-dim); }
+.td-week .tw-day.is-now .tw-wd { color: var(--text); }
+.td-rest { margin-top: auto; display: flex; align-items: center; gap: 10px; font-size: 0.82rem; line-height: 1.4; color: var(--text-dim); }
+.td-rest b { flex-shrink: 0; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--tint-2); font-family: var(--font-display); font-size: 0.66rem; letter-spacing: -0.5px; color: var(--text-dim); }
+
+/* the goal picker: asked once, inline (never a pop-up) */
+.td-pick { margin-bottom: 20px; padding: 16px; border-radius: 20px; background: var(--tint-1); box-shadow: inset 0 0 0 1px var(--line); }
+.td-pick > b { display: block; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 1.05rem; }
+.td-pick > p { margin-top: 2px; font-size: 0.84rem; color: var(--text-dim); }
+.td-pick-row { margin-top: 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.td-goal {
+  min-height: 64px; padding: 10px 12px; display: grid; align-content: center; gap: 2px; text-align: left; cursor: pointer;
+  border: 0; border-radius: 16px; background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line);
+  font: inherit;
+}
+.td-goal b { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 0.95rem; }
+.td-goal span { font-size: 0.78rem; color: var(--text-dim); }
+.td-goal[aria-pressed="true"] { background: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--accent-light); }
+@media (hover: hover) { .td-goal:hover { box-shadow: inset 0 0 0 1px var(--line-strong); } .td-goal[aria-pressed="true"]:hover { box-shadow: inset 0 0 0 2px var(--accent-light); } }
+
+/* the plan: the goal ring + the tasks */
+.td-plan { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 26px; align-items: start; }
+.td-ring { position: relative; width: 132px; height: 132px; }
+.td-ring svg { width: 100%; height: 100%; display: block; }
+.td-ring circle { fill: none; stroke-width: 10; }
+.td-ring-bg { stroke: var(--track); }
+.td-ring-fg { stroke: var(--accent); stroke-linecap: round; stroke-dashoffset: var(--off); filter: drop-shadow(0 0 6px var(--accent-glow)); }
+[data-theme="light"] .td-ring-fg { filter: none; }
+.td-ring-in { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; }
+.td-ring-in b { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 2.3rem; line-height: 1; letter-spacing: -1px; }
+.td-ring-in b small { font-size: 1.1rem; color: var(--text-dim); letter-spacing: 0; }
+.td-ring-in > span { margin-top: 4px; max-width: 84px; font-size: 0.72rem; font-weight: var(--fw-semi); line-height: 1.2; color: var(--text-dim); }
+.td-ring-in .ico { width: 40px; height: 40px; stroke-width: 2.4; color: var(--accent-light); }
+.td-plan-t > .ui-kicker { margin-bottom: 10px; }
+.td-perfect { display: block; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.5rem; letter-spacing: -0.4px; }
+.td-plan-t > p { margin: 2px 0 12px; font-size: 0.86rem; color: var(--text-dim); }
+.td-tasks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.td-task {
+  min-height: 64px; padding: 10px 14px 10px 10px; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 14px; align-items: center;
+  border-radius: 18px; background: var(--tint-1); box-shadow: inset 0 0 0 1px var(--line); color: inherit; text-decoration: none;
+}
+@media (hover: hover) { .td-task:hover { box-shadow: inset 0 0 0 1px var(--line-strong); background: var(--tint); } .td-task:hover .ui-tile { transform: translateY(-2px) scale(1.06); } }
+.td-task-t { min-width: 0; }
+.td-task-t b { display: block; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 0.98rem; line-height: 1.25; }
+.td-task-t small { display: block; margin-top: 2px; font-size: 0.8rem; color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.td-task em { font-style: normal; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 0.86rem; color: var(--text-dim); white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
+.td-task.is-done em { padding: 5px 10px 5px 8px; border-radius: var(--r-pill); background: var(--accent-soft); color: var(--accent-light); }
+.td-task.is-done em .ico { width: 15px; height: 15px; stroke-width: 2.6; }
+.td-task.is-done .td-task-t b { color: var(--text-dim); }
+.td-sz .sz-word { gap: 2px; }
+.td-sz .sz-word i { width: 15px; height: 18px; border-radius: 4px; font-size: 0.6rem; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.45); }
 .h-mini > div { padding: 12px 14px; border-radius: var(--r-md); background: var(--tint-1); box-shadow: inset 0 0 0 1px var(--line); }
 .h-mini b { display: block; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.5rem; line-height: 1.1; }
 .h-mini span { font-size: 0.76rem; font-weight: 600; color: var(--text-dim); }
@@ -159,7 +219,8 @@
   .h-hero { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 48px; }
   .h-wotd { max-width: 600px; margin-top: 64px; }
   .h-learn { grid-template-columns: 1fr; gap: 44px; }
-  .h-streak { grid-template-columns: 1fr; gap: 20px; }
+  .td-card { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .td-left { padding: 0 0 24px; border-right: 0; border-bottom: 1px solid var(--line); }
   .h-launch { grid-template-columns: 1fr; }
   .h-cats { grid-template-columns: repeat(2, 1fr); }
 }
@@ -182,11 +243,29 @@
   .h-num { padding-top: 64px; font-size: 1.9rem; }
   .h-tile > span:last-child { font-size: 0.74rem; }
   .h-invite { padding-top: 62px; max-width: none; font-size: 0.92rem; }
-  .h-streak { padding: 22px 16px; text-align: center; }
-  .h-streak-main { flex-direction: column; gap: 8px; }
-  .h-streak-text small { margin-left: auto; margin-right: auto; }
-  .h-streak .ui-dot { width: 36px; height: 36px; }
-  .h-mini { text-align: left; }
+  .td-card { padding: 20px 16px; border-radius: var(--r-lg); }
+  .td-fire { width: 72px; }
+  .td-num { font-size: 3.2rem; }
+  .td-start { font-size: 1.2rem; }
+  .td-week .tw-dot { --tw-s: 36px; }
+  .td-pick { padding: 14px 12px; }
+  .td-pick-row { gap: 6px; }
+  .td-goal { padding: 10px 8px; }
+  .td-goal span { font-size: 0.72rem; }
+  /* the ring and the label side by side, the tasks full width under them */
+  .td-plan { grid-template-columns: 92px minmax(0, 1fr); gap: 14px 16px; align-items: center; }
+  .td-ring { width: 92px; height: 92px; }
+  .td-ring-in b { font-size: 1.7rem; }
+  .td-ring-in b small { font-size: 0.85rem; }
+  .td-ring-in > span { font-size: 0.64rem; max-width: 64px; }
+  .td-ring-in .ico { width: 30px; height: 30px; }
+  .td-plan-t { display: contents; }
+  .td-plan-t > .ui-kicker { margin: 0; }
+  .td-tasks, .td-perfect, .td-plan-t > p { grid-column: 1 / -1; }
+  .td-perfect + p { margin-top: -8px; }
+  .td-task { padding: 8px 10px 8px 8px; gap: 12px; grid-template-columns: 40px minmax(0, 1fr) auto; }
+  .td-task .ui-tile { --s: 40px !important; }
+  .td-task-t b { font-size: 0.92rem; }
   .h-modes { gap: 10px; }
   .h-mode { padding: 16px 14px; }
   .h-badge { width: 84px; height: 84px; }
