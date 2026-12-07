@@ -472,8 +472,10 @@ span.ui-hit { cursor: default; }
 @media (max-width: 768px) { .ui-input, html.ui .wordreq-form input, html.ui .wordreq-form textarea, html.ui .auth-field input, html.ui .feedback-comment { font-size: 16px; } }
 
 /* ---------- 13. THE TRANSLATOR (site markup + app.js), restyled: two big panes ---------- */
+/* bigger (NEXT_MESSAGE_5): typed word 2rem, the translated word 2.6rem heavy (--tr-out-size), meaning
+   line --fs-lg, labels .84rem, panes 260px; phones 1.4rem / 1.75rem, panes 150px (input >= 16px) */
 html.ui .translator {
-  --tr-size: 1.55rem; max-width: none; margin: 0; padding: 22px; border-radius: var(--r-xl);
+  --tr-size: 2rem; --tr-out-size: 2.6rem; max-width: none; margin: 0; padding: 28px; border-radius: var(--r-xl);
   background: var(--surface); border: 1px solid var(--line); box-shadow: var(--sh-card), 0 30px 70px -40px rgba(0, 0, 0, 0.9);
 }
 html.ui .translator::before { display: none; }
@@ -486,23 +488,33 @@ html.ui .translator::after {
 @media (prefers-reduced-motion: no-preference) { html.ui .translator.is-pulse::after { animation: mo-pulse 0.8s ease-out; } }
 @keyframes mo-pulse { 0% { opacity: 0; } 25% { opacity: 1; } 100% { opacity: 0; } }
 html.ui .tr-langbar { margin-bottom: 14px; padding: 0 6px; }
-html.ui .tr-lang { background: none; padding: 0; color: var(--text-dim); font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 0.74rem; letter-spacing: 1.2px; }
+html.ui .tr-lang { background: none; padding: 0; color: var(--text-dim); font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 0.84rem; letter-spacing: 1.2px; }
 html.ui .tr-swap { width: var(--touch); height: var(--touch); background: var(--tint); border-color: var(--line-strong); color: var(--text); }
 html.ui .tr-panes { background: var(--surface-sunken); border: 1px solid var(--line); border-radius: 22px; }
 html.ui .tr-panes:focus-within { border-color: rgba(125, 156, 240, 0.55); }
 html.ui .tr-pane-src { border-right-color: var(--line); }
-html.ui .tr-pane, html.ui .tr-pane-src textarea, html.ui .tr-output { min-height: 190px; }
-html.ui .tr-pane-src textarea { padding: 22px 46px 22px 24px; }
-html.ui .tr-pane-src textarea::placeholder { color: var(--text-faint); font-size: 1rem; }
-html.ui .tr-output { padding: 22px 24px; background: var(--tint-1); }
-html.ui .tr-output-hint { color: var(--text-dim); }
+html.ui .tr-pane, html.ui .tr-pane-src textarea, html.ui .tr-output { min-height: 260px; }
+html.ui .tr-pane-src textarea { padding: 26px 52px 26px 28px; line-height: 1.3; }
+html.ui .tr-pane-src textarea::placeholder { color: var(--text-faint); font-size: 1.15rem; }
+html.ui .tr-output { padding: 26px 28px; background: var(--tint-1); }
+html.ui .tr-output-hint { color: var(--text-dim); font-size: 1.15rem; }
+html.ui .tr-output-big { font-weight: var(--fw-heavy); line-height: 1.12; letter-spacing: -0.02em; }
+html.ui .tr-output-sub { font-size: var(--fs-lg); }
+html.ui .tr-output-note { --tr-out-size: 1.45rem; font-weight: var(--fw-bold); }   /* a note ("Full sentences aren't translated yet."), not a translation */
+html.ui .tr-output-sent { --tr-out-size: var(--tr-size); }                       /* a whole engine sentence: as big as the typed text */
+html.ui .tr-pane-src .translator-clear { top: 20px; right: 14px; }
 @media (max-width: 768px) {
-  html.ui .translator { --tr-size: 1.2rem; padding: 14px; border-radius: var(--r-lg); }
+  html.ui .translator { --tr-size: 1.4rem; --tr-out-size: 1.75rem; padding: 14px; border-radius: var(--r-lg); }
+  html.ui .tr-lang { font-size: 0.74rem; }
   html.ui .tr-panes { grid-template-columns: 1fr; }
   html.ui .tr-pane-src { border-right: 0; border-bottom: 1px solid var(--line); }
-  html.ui .tr-pane, html.ui .tr-pane-src textarea, html.ui .tr-output { min-height: 110px; }
-  html.ui .tr-pane-src textarea { font-size: 16px; padding: 16px 40px 16px 16px; }
+  html.ui .tr-pane, html.ui .tr-pane-src textarea, html.ui .tr-output { min-height: 150px; }
+  html.ui .tr-pane-src textarea { padding: 16px 44px 16px 16px; }   /* --tr-size 1.4rem = 22px: no iOS zoom */
+  html.ui .tr-pane-src textarea::placeholder, html.ui .tr-output-hint { font-size: 1rem; }
   html.ui .tr-output { padding: 16px; }
+  html.ui .tr-output-sub { font-size: 1rem; }
+  html.ui .tr-output-note { --tr-out-size: 1.15rem; }
+  html.ui .tr-pane-src .translator-clear { top: 12px; right: 8px; }
 }
 
 /* ---------- 14. MODALS + POP-UPS: smoked glass over a dimmed page, a warm glow from below

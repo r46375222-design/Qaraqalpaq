@@ -43,7 +43,7 @@
 
 /* ---------- translator ---------- */
 .h-tr { position: relative; }
-.h-tr-obj { position: absolute; z-index: 3; top: -78px; right: 26px; width: 108px; }
+.h-tr-obj { position: absolute; z-index: 3; top: -94px; right: 30px; width: 132px; }   /* scales with the bigger panel */
 .h-more { margin-top: 10px; }
 
 /* ---------- your progress: three tiles with a 3D object + the streak card ---------- */
@@ -243,8 +243,8 @@
   .h-wotd-obj { width: 76px; top: -46px; right: 14px; }
   .h-wotd .ui-card { padding: 22px 18px 18px; border-radius: 26px; }
   .h-wotd-top { padding-right: 80px; flex-wrap: wrap; gap: 6px; }
-  .h-tr-obj { width: 54px; top: -30px; right: 10px; }
-  html.ui .h-tr .tr-langbar { padding-right: 52px; }
+  .h-tr-obj { width: 64px; top: -36px; right: 10px; }
+  html.ui .h-tr .tr-langbar { padding-right: 62px; }
   .h-lesson, .h-phrase { padding: 22px 18px; }
   .h-lesson > .ui-obj { width: 72px; top: -30px; right: 12px; }
   .h-phrase > .ui-obj { width: 76px; top: -28px; right: 12px; }
