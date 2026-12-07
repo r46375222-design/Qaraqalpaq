@@ -72,6 +72,7 @@ win. This folder is not deployed (`.vercelignore`). Visual reference: the approv
 | `.studio-light` | the light layer; html `light-play on-lamp/on-warm light-go` from the head script |
 | `.ui-btn` `--primary` `--ghost` `--ink` `--sm` `--block` | chunky pill buttons that press down; primary = silver, magnetic |
 | `.fx-cta` on a `.ui-btn` (markup: index.html hero / app.js `ctaHtml()`) | CTA buttons: edge = drop-shadow filter (3px → 5px with a 2px lift on hover / focus, 0 + scale .97 when pressed); primary: one chrome sweep + an arrow slides in; ghost: a blue comet traces the ring, then a blue ring + `--accent-soft` wash + a book tilts in; icon + label (`.cta-pair`) stay centred. Hero buttons + the word card's two |
+| `.ui-av` (+ `.is-me`) | the letter avatar in a chrome ring (blue ring = me); size `--s` |
 | `.ui-go` | the round arrow button at a card's foot |
 | `.ui-chip` `--outline` `--lg` | chips (part of speech = outline) |
 | `.ui-card` `--glass` + `.fx-card` (+ `.fx-clip` layers) | cards; lit on hover / focus / tap, spotlight + tilt on desktop; `.is-rec` = lit permanently; `[data-jewel]` = lights up in its jewel tone |
@@ -206,9 +207,15 @@ Entry: "My profile" at the top of the avatar menu; on phones the Profile tab (D6
 - [ | ] Guest view: the same local stats, no rating / duels, one card "Create an account to keep this on every device"
 - [ | ] States: loading (cloud not yet in), offline / error, no practice yet (invitations, not zeros)
 
-### Leaderboard — leaderboard.html (Part 4, new)
-- [ | ] Tabs Rating / This week, podium top 3, list, own row, provisional "?", streak flame
-- [ | ] Loading, empty ("few players yet"), signed-out view, error
+### Leaderboard — leaderboard.html (D2 built 2026-12-07 on SAMPLE data, waiting for Musa's OK; css/leaderboard.css, app.js "LEADERBOARD")
+Reference: Yashar Rakei "Breathr — Leaderboard (Dark)" (`Claude outputs/refs/10-leaderboard-breathr-phone.png`), phone first.
+- [x|x] Top: segmented Rating / This week (active = blue) + my two square chips (streak flame — carnelian when lit; my rating with "?"); h1 + one line on what the tab counts
+- [x|x] Podium 2 – 1 – 3: near-black blocks (`--pod-face`, white-to-blue-grey in light), a glowing blue slab, the number on the front (1 = chrome, 2 / 3 = blue → silver), a blue pool behind on a dark floor; letter avatars in a chrome ring (`.ui-av`, ui.css 5c; mine in blue), name + rating / points; empty seats dimmed with "?"
+- [x|x] List card: place, avatar, name (+ "You"), flame streak · rating (or points), "?" for provisional; my row blue; outside the top → "···" + my row pinned at the bottom; "Duel" pill built but hidden (`LB_DUEL`) until D3
+- [x|x] My place: side card on desktop (sticky), under the list on phones — #place of N, rating, this week's points; guest: "Sign in to get on the board" + Create an account / Sign in
+- [x|x] States (test switch `?lb=` while on sample data): loading (skeleton podium + rows, breathing opacity), empty / few ("Be one of the first on the board" + Play a quiz round), error (Try again), guest, me-out; week tab = right rated answers since Monday 00:00 Tashkent; ties share a place
+- [x|x] "Top" in the nav of the redesigned pages (fits 769–1100 in EN and RU, checked), tour (3 steps), GUIDE_PAGES + every guide-done head script include 'leaderboard'; phones keep 96px + safe area at the bottom for the tab bar (D6)
+- [ | ] REAL DATA: `LB_SAMPLE = false` once 03_rating.sql is applied (leaderboard / leaderboard_week / my_rank via supabase-js, loaded on this page) — then test signed-in, guest and outside-the-top live; the "Sample data" note disappears with the flag
 
 ### Other pages
 - [ | ] privacy.html (EN / RU)

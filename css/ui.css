@@ -305,6 +305,15 @@ html.ui .btn.btn-outline { background: var(--tint); color: var(--text); border: 
 .fx-cta.ui-btn--ghost:active { filter: brightness(1) drop-shadow(0 0 0 var(--btn-edge-ghost)); }
 .fx-cta.fx-press:active { scale: none; }   /* the scale is in the transform above */
 
+/* ---------- 5c. LETTER AVATAR (leaderboard, profile): the first letter in a chrome ring (Í for ı: upKaa) ---------- */
+.ui-av {
+  --s: 40px; flex-shrink: 0; width: var(--s); height: var(--s); border-radius: 50%; display: grid; place-items: center;
+  border: max(2px, calc(var(--s) * 0.05)) solid transparent; background: linear-gradient(var(--surface-2), var(--surface-2)) padding-box, var(--chrome) border-box;
+  font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: calc(var(--s) * 0.4); line-height: 1; color: var(--text);
+  box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.6);
+}
+.ui-av.is-me { background: linear-gradient(var(--surface-2), var(--surface-2)) padding-box, linear-gradient(160deg, var(--accent-light), var(--accent)) border-box; box-shadow: 0 0 16px -4px var(--accent-glow); }
+
 /* ---------- 6. CHIPS ---------- */
 .ui-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--r-pill); font-size: 0.74rem; font-weight: var(--fw-semi); background: var(--tint); color: var(--text); }
 .ui-chip--outline { background: transparent; box-shadow: inset 0 0 0 1px var(--chip-ring, rgba(195, 200, 208, 0.5)); color: var(--silver-hi); }

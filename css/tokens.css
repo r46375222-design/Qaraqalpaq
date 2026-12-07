@@ -73,6 +73,13 @@
   --ok: #357a57; --ok-hi: #7cc29d; --ok-soft: rgba(74, 146, 110, 0.16);   /* white on --ok >= 4.5:1 */
   --bad: #b24e41; --bad-hi: #eb9d8f; --bad-soft: rgba(207, 111, 96, 0.16);
 
+  /* ---------- the leaderboard podium (Breathr reference): near-black blocks on a dark floor, a blue slab ---------- */
+  --pod-face: linear-gradient(180deg, #1d2027 0%, #101216 60%, #0b0c0f 100%);
+  --pod-sh: inset 0 1px 0 rgba(255, 255, 255, 0.07), inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 26px 40px -24px rgba(0, 0, 0, 0.9);
+  --pod-slab-hi: #a9bdf7;                          /* the slab's lit top edge */
+  --pod-floor: linear-gradient(180deg, #08090b, rgba(8, 9, 11, 0));
+  --pod-pool: rgba(96, 132, 230, 0.3);             /* the blue light pooling behind the podium */
+
   /* ---------- Sózle game states (white letters >= 4.5:1) ---------- */
   --sozle-green: #15803d;
   --sozle-yellow: #a16207;
@@ -221,6 +228,11 @@
              radial-gradient(55% 50% at 100% 100%, rgba(96, 132, 230, 0.06), transparent 70%);
   --grain-opacity: 0.035;
   --fold-c2: #edf0f6;                              /* = the light --bg */
+  --pod-face: linear-gradient(180deg, #ffffff 0%, #eef1f7 55%, #e3e8f1 100%);
+  --pod-sh: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(28, 42, 90, 0.1), 0 24px 36px -24px rgba(28, 42, 90, 0.4);
+  --pod-slab-hi: #8aa5f5;
+  --pod-floor: linear-gradient(180deg, rgba(28, 42, 90, 0.1), rgba(28, 42, 90, 0));
+  --pod-pool: rgba(61, 95, 214, 0.18);
   --ok: #2f7a55; --ok-hi: #276b4a; --ok-soft: rgba(47, 122, 85, 0.1);      /* -hi = the text shade: >= 4.5:1 on white */
   --bad: #b4483a; --bad-hi: #a23f32; --bad-soft: rgba(180, 72, 58, 0.09);
   --nav-bar: rgba(255, 255, 255, 0.72);
