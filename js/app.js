@@ -5053,21 +5053,9 @@
     if (sys.addEventListener) sys.addEventListener('change', follow);
   }
 
-  // CTA buttons (.fx-cta, css/ui.css 5b): the cursor's place inside the button for the "spot" look
-  // (--px / --py, mouse only; keyboard focus = the centre). "Try the Translator" (data-cta="translator"):
-  // a smooth scroll to the translator, the input gets focus, ONE blue pulse on the panel's border;
-  // reduced motion: jump, focus, no pulse.
+  // "Try the Translator" (data-cta="translator", css/ui.css 5b): a smooth scroll to the translator,
+  // the input gets focus, ONE blue pulse on the panel's border; reduced motion: jump, focus, no pulse.
   function uiCta() {
-    const put = (el, x, y) => { el.style.setProperty('--px', x.toFixed(1) + 'px'); el.style.setProperty('--py', y.toFixed(1) + 'px'); };
-    if (FINE_POINTER && MOTION_OK) {
-      let ev = null, raf = 0;
-      document.addEventListener('pointermove', e => {
-        if (e.pointerType !== 'mouse' || !e.target.closest || !e.target.closest('.fx-cta')) return;
-        ev = e;
-        if (!raf) raf = requestAnimationFrame(() => { raf = 0; const b = ev.target.closest('.fx-cta'); if (!b) return; const r = b.getBoundingClientRect(); put(b, ev.clientX - r.left, ev.clientY - r.top); });
-      }, { passive: true });
-    }
-    document.addEventListener('focusin', e => { const b = e.target.closest && e.target.closest('.fx-cta'); if (b) put(b, b.offsetWidth / 2, b.offsetHeight / 2); });
     document.addEventListener('click', e => {
       const b = e.target.closest && e.target.closest('[data-cta="translator"]');
       const panel = $('#translator'), input = $('#translatorInput');
@@ -5118,8 +5106,8 @@
   const FX_LAYERS = '<span class="fx-clip" aria-hidden="true"><i class="fx-spot"></i><i class="fx-edge"><i></i></i></span>';
   const arrowGo = () => `<span class="ui-go" aria-hidden="true">${icon('arrow-right', 'ui-arrow')}</span>`;
   // a CTA button (css/ui.css 5b, the same markup as the hero's two buttons in index.html)
-  const CTA_FX = '<span class="cta-fx" aria-hidden="true"><i class="cta-wash"></i><i class="cta-spot"></i><i class="cta-sweep"></i></span><span class="cta-ring" aria-hidden="true"><i class="cta-comet"></i><i class="cta-spot"></i></span>';
-  const ctaHtml = (kind, href, label, ico) => `<a class="ui-btn ui-btn--${kind} fx-press fx-cta" href="${escapeAttr(href)}">${CTA_FX}${icon(ico, 'cta-ico')}<span class="cta-l">${escapeHtml(label)}</span></a>`;
+  const CTA_FX = '<span class="cta-fx" aria-hidden="true"><i class="cta-wash"></i><i class="cta-sweep"></i></span><span class="cta-ring" aria-hidden="true"><i class="cta-comet"></i></span>';
+  const ctaHtml = (kind, href, label, ico) => `<a class="ui-btn ui-btn--${kind} fx-press fx-cta" href="${escapeAttr(href)}">${CTA_FX}<span class="cta-pair">${icon(ico, 'cta-ico')}<span class="cta-l">${escapeHtml(label)}</span></span></a>`;
   const uiTile = (name, size, jewel) => `<span class="ui-tile"${jewel ? ` data-jewel="${jewel}"` : ''}${size ? ` style="--s:${size}px"` : ''} aria-hidden="true">${bigIcon(name)}</span>`;
   // the six Karakalpak letters in a word: ONLY their colour changes (css .kl)
   const klHtml = s => escapeHtml(s).replace(/[áǵıńóúÁǴÍŃÓÚ]/g, m => `<span class="kl">${m}</span>`);
@@ -5202,8 +5190,8 @@
         <em>${x.done ? `${icon('check')}<span>${escapeHtml(t('td.done'))}</span>` : `${fmtNum(x.have)} / ${fmtNum(x.need)}`}</em></a></li>`;
     const [tLearn, tQuiz, tSoz] = st.tasks;
     const tasks = `<ol class="td-tasks">
-      ${task(tLearn, uiTile(categoryIcon(rec), 44, jewelOf(rec)), plural(st.goal, 'td.t1').replace('{n}', fmtNum(st.goal)), t('td.topic', { cat: catLabel(rec) }), flashHref(rec))}
-      ${task(tQuiz, uiTile('lightbulb', 44), mistakes ? t('td.t2r') : t('td.t2q'), mistakes ? plural(mistakes, 'td.t2rP').replace('{n}', fmtNum(mistakes)) : t('td.topic', { cat: catLabel(rec) }), mistakes ? 'quiz.html?review=1' : 'quiz.html?cat=' + encodeURIComponent(rec))}
+      ${task(tLearn, `<span class="ui-tile td-obj" aria-hidden="true">${obj3d('copy')}</span>`, plural(st.goal, 'td.t1').replace('{n}', fmtNum(st.goal)), t('td.topic', { cat: catLabel(rec) }), flashHref(rec))}
+      ${task(tQuiz, `<span class="ui-tile td-obj" aria-hidden="true">${obj3d('pencil')}</span>`, mistakes ? t('td.t2r') : t('td.t2q'), mistakes ? plural(mistakes, 'td.t2rP').replace('{n}', fmtNum(mistakes)) : t('td.topic', { cat: catLabel(rec) }), mistakes ? 'quiz.html?review=1' : 'quiz.html?cat=' + encodeURIComponent(rec))}
       ${task(tSoz, '<span class="ui-tile td-sz" aria-hidden="true"><span class="sz-word"><i class="g">S</i><i class="y">Ó</i></span></span>', t('td.t3'), t('td.t3P'), 'game.html')}
     </ol>`;
     const picker = `<div class="td-pick" role="group" aria-labelledby="tdPickH">

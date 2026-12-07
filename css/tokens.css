@@ -103,7 +103,7 @@
   --font-body: 'Inter', sans-serif;
   --fs-xs: 0.72rem;   --fs-sm: 0.86rem;   --fs-md: 1rem;   --fs-lg: 1.15rem;   --fs-xl: 1.4rem;
   --fs-h2: clamp(1.5rem, 3vw, 2rem);
-  --fs-h1: clamp(2.4rem, 4.9vw, 5rem);              /* 4.4rem at 1440px, 5rem from ~1630px (NEXT_MESSAGE_5) */
+  --fs-h1: clamp(2.4rem, 4.9vw, 4.4rem);           /* from 1280px it grows faster: see the media query at the end */
   --fs-word: clamp(2.4rem, 3.9vw, 3.7rem);         /* a big Karakalpak word */
   --fs-num: clamp(2.3rem, 4vw, 3.1rem);            /* big chunky numbers */
   --fw-heavy: 900; --fw-bold: 800; --fw-semi: 700;
@@ -115,20 +115,24 @@
 
   /* ---------- spacing (4 / 8 rhythm) ---------- */
   --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-7: 32px; --sp-8: 48px; --sp-9: 72px;
-  --wrap: clamp(1140px, 78vw, 1320px);             /* content width: 1140 up to 1460px, then wider (1320 at 1920) */
+  --wrap: clamp(1140px, 45vw + 564px, 1320px);     /* content width: 1140 up to 1280px, ~1255 at 1536 (Musa's screen), 1320 from 1680 */
   --gutter: 24px;                                  /* 16px on phones (ui.css) */
   --touch: 44px;                                   /* minimum touch target */
 
   /* ---------- shadows ---------- */
   --sh-card: inset 0 1px 0 rgba(255, 255, 255, 0.04);
   --sh-float: 0 30px 70px -30px rgba(0, 0, 0, 0.8);
-  --sh-btn-edge: 0 3px 0 #5d626a;
+  --sh-btn-edge: 0 3px 0 #5d626a;                  /* the hard bottom edge of a primary button */
   /* .fx-cta buttons (hero + word card): the hard edge is a drop-shadow FILTER (it can grow / collapse smoothly) */
   --btn-edge: #5d626a;                             /* the silver button's edge */
   --btn-edge-ghost: rgba(0, 0, 0, 0.8);            /* the ghost button's edge (shown through its face's alpha) */
   --btn-rim: rgba(0, 0, 0, 0);                     /* a 1px rim around a silver button (light theme only) */
   --cta-ghost-face: rgba(23, 26, 33, 0.6);         /* a ghost CTA's face: solid enough to carry its edge */
-  --cta-spot: rgba(255, 255, 255, 0.85);           /* the specular spot on silver (?cta=spot) */                  /* the hard bottom edge of a primary button */
+  /* the PRIMARY button: silver with dark text in dark, gunmetal chrome with white text in light */
+  --btn-primary-bg: var(--silver-grad);
+  --btn-primary-ink: var(--text-on-silver);
+  --btn-primary-hl: rgba(255, 255, 255, 0.75);     /* its thin top highlight */
+  --btn-sweep: rgba(255, 255, 255, 0.9);           /* the one chrome sweep on hover */
   --sh-btn-edge-dark: 0 3px 0 rgba(0, 0, 0, 0.55);
   --sh-key: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 3px 0 #050607;
   --badge-bg: radial-gradient(circle at 32% 26%, #3a3d45, #1c1e23 52%, #0c0d10 100%);   /* the round practice-mode badges */
@@ -222,15 +226,19 @@
 
   --sh-card: 0 1px 2px rgba(28, 42, 90, 0.05), 0 10px 26px -14px rgba(28, 42, 90, 0.16);
   --sh-float: 0 24px 60px -28px rgba(28, 42, 90, 0.28);
-  --sh-btn-edge: inset 0 0 0 1px rgba(28, 42, 90, 0.14), 0 3px 0 #a3a9b3;
-  --btn-edge: #a3a9b3;
+  /* the primary button turns GUNMETAL CHROME with white text (silver read as disabled on the pale page; NEXT_MESSAGE_6) */
+  --btn-primary-bg: linear-gradient(180deg, #4b535f 0%, #3a414b 46%, #262b33 54%, #1b1f26 100%);
+  --btn-primary-ink: #ffffff;                      /* >= 10:1 on every stop */
+  --btn-primary-hl: rgba(255, 255, 255, 0.2);
+  --btn-sweep: rgba(255, 255, 255, 0.32);
+  --sh-btn-edge: 0 3px 0 #0f1320;                  /* the gunmetal button's hard edge */
+  --btn-edge: #0f1320;
   --btn-edge-ghost: rgba(28, 42, 90, 0.26);
-  --btn-rim: rgba(28, 42, 90, 0.14);
+  --btn-rim: rgba(15, 19, 32, 0.5);
   --cta-ghost-face: rgba(255, 255, 255, 0.72);
-  --cta-spot: rgba(255, 255, 255, 0.95);   /* silver on white needs an edge */
   --sh-btn-edge-dark: inset 0 0 0 1px rgba(28, 42, 90, 0.1), 0 3px 0 rgba(28, 42, 90, 0.16);
   --sh-key: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(28, 42, 90, 0.12), 0 3px 0 #c3c8d0;
-  --sh-obj: drop-shadow(0 14px 16px rgba(28, 42, 90, 0.3));
+  --sh-obj: drop-shadow(0 8px 12px rgba(28, 42, 90, 0.14));   /* softer, blue-tinted: the dark objects sat heavy on the pale page */
   /* the neutral icon tile in light: LIGHT CHROME (one material everywhere; colour only in the glyph) */
   --badge-bg: radial-gradient(circle at 32% 26%, #ffffff, #eef1f7 52%, #d3d9e6 100%);
   --sh-badge: inset 0 2px 0 #fff, inset 0 -10px 18px rgba(28, 42, 90, 0.08), 0 0 0 1px rgba(28, 42, 90, 0.08), 0 18px 34px -18px rgba(28, 42, 90, 0.4);
@@ -239,3 +247,7 @@
   --sh-tile: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(28, 42, 90, 0.09), 0 1px 2px rgba(28, 42, 90, 0.12), 0 8px 16px -10px rgba(28, 42, 90, 0.35);
   --obj-glow: rgba(61, 95, 214, 0.08);
 }
+
+/* wide screens (NEXT_MESSAGE_6): the headline grows from 1280px — ~4.9rem at 1536px (Musa's screen),
+   5rem max; continuous with 4.9vw at 1280px, so nothing changes below */
+@media (min-width: 1280px) { :root { --fs-h1: clamp(2.4rem, 6.125vw - 0.98rem, 5rem); } }
