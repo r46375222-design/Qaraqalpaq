@@ -44,7 +44,7 @@
 .lb-grid { margin-top: 8px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
 .lb-main { min-width: 0; }
 
-/* ---------- the podium (the hero) ---------- */
+/* ---------- the podium (the hero) — its materials (block, lid, haze, spill, number, floor, hat) are shared: ui.css 5e ---------- */
 .lb-stage { --w1: 30%; --w23: 27%; position: relative; isolation: isolate; padding-top: 18px; }
 .lb-light {   /* the big soft blue light behind the whole podium, centred on #1 */
   position: absolute; z-index: -1; left: -10%; right: -10%; top: -10px; bottom: -70px; pointer-events: none;   /* reaches below the floor: it fades, never cut */
@@ -57,49 +57,13 @@
 .lb-pav { position: relative; display: block; }
 .lb-pav .ui-av { --s: 54px; }
 .is-1 .lb-pav .ui-av { --s: 66px; }
-/* the winner wears the qalpaq: the small one-colour hat on the ring's top-left, tilted, with a shadow */
-.lb-hat {
-  position: absolute; left: -12%; top: -17%; width: 42%; aspect-ratio: 56 / 51; pointer-events: none; z-index: 2;   /* worn: on the ring's top-left */
-  background: var(--chrome); -webkit-mask: url("../public/assets/logo-mono-small.svg") center / contain no-repeat; mask: url("../public/assets/logo-mono-small.svg") center / contain no-repeat;
-  transform: rotate(-12deg); filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.55));
-}
-[data-theme="light"] .lb-hat { background: linear-gradient(180deg, #5a626e 0%, #2b3038 55%, #12141a 100%); }
 .lb-pname { margin-top: 8px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 0.9rem; color: var(--text); }
 .lb-pval { margin-top: 1px; font-family: var(--font-display); font-weight: var(--fw-semi); font-size: 0.78rem; color: var(--text-dim); white-space: nowrap; }
 .lb-pn { font-weight: var(--fw-heavy); color: var(--text); font-variant-numeric: tabular-nums; }
 
-/* a block: a solid box (front face gradient, a 1px top highlight, darker inner edges), a lid on top */
-.lb-block {
-  position: relative; width: 100%; display: grid; place-items: center; transform-origin: 50% 100%;
-  background: var(--pod-face);
-  box-shadow: inset 0 1px 0 var(--pod-hl), inset 1px 0 0 var(--pod-edge), inset -1px 0 0 var(--pod-edge), inset 0 -12px 22px -12px rgba(0, 0, 0, 0.6);
-}
 .is-1 .lb-block { height: 112px; } .is-2 .lb-block { height: 86px; } .is-3 .lb-block { height: 70px; }
-.lb-lid { position: absolute; left: -6px; right: -6px; bottom: 100%; display: block; }
-.lb-lid-top { display: block; height: 9px; background: var(--pod-lid-top); clip-path: polygon(5% 0, 95% 0, 100% 100%, 0 100%); }   /* the lit top face, seen from above */
-.lb-lid-front { display: block; height: 7px; background: var(--pod-lid-front); box-shadow: 0 0 18px 2px var(--accent-glow), 0 1px 0 rgba(255, 255, 255, 0.25) inset; }
-.lb-haze {   /* the lid's light going up behind the avatars */
-  position: absolute; left: -10%; right: -10%; bottom: 100%; height: 120px; pointer-events: none; z-index: -1;
-  background: radial-gradient(50% 70% at 50% 100%, var(--accent-glow), transparent 75%); opacity: 0.55;
-}
-.lb-spill {   /* …and down the front of the block */
-  position: absolute; left: 0; right: 0; top: 0; height: 62%; pointer-events: none;
-  background: linear-gradient(180deg, rgba(96, 132, 230, 0.28), rgba(96, 132, 230, 0) 100%);
-}
-.lb-num {
-  position: relative; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 2.7rem; line-height: 1; letter-spacing: -0.04em;
-  background: var(--pod-num-23); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: #b9c8fa;
-  filter: drop-shadow(0 -1px 0 rgba(0, 0, 0, 0.8)) drop-shadow(0 1px 0 rgba(255, 255, 255, 0.18));   /* embossed: 0 blur, crisp */
-}
-.is-1 .lb-num { font-size: 3.4rem; background: var(--pod-num-1); -webkit-background-clip: text; background-clip: text; color: #fff; }
+.is-1 .lb-num { font-size: 3.4rem; }
 .lb-seat.is-empty .lb-seat-top { opacity: 0.45; }
-/* the floor: a darker band across the whole stage, a thin highlight line on top; a reflection under the blocks */
-.lb-floor { position: relative; z-index: 1; height: 34px; margin: 0 -24px; background: var(--pod-floor); box-shadow: inset 0 1px 0 var(--pod-floor-line); }
-.lb-floor::after { content: ''; position: absolute; left: 22%; right: 22%; top: 0; height: 18px; background: radial-gradient(50% 100% at 50% 0, rgba(96, 132, 230, 0.25), transparent 80%); }
-@supports (-webkit-box-reflect: below) {
-  .lb-block { -webkit-box-reflect: below 1px linear-gradient(transparent 72%, rgba(255, 255, 255, 0.16)); }
-  .lb-floor::after { display: none; }
-}
 
 /* ---------- the list ---------- */
 .lb-list { margin-top: 12px; padding: 10px; }

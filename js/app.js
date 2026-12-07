@@ -41,7 +41,7 @@
   const LANG_KEY = 'qaraqalpaq_lang';
   const STRINGS_EN = {
     // nav and footer (every page)
-    'nav.home': 'Home', 'nav.dictionary': 'Dictionary', 'nav.flashcards': 'Flashcards', 'nav.quiz': 'Quiz', 'nav.top': 'Top',
+    'nav.home': 'Home', 'nav.dictionary': 'Dictionary', 'nav.flashcards': 'Flashcards', 'nav.quiz': 'Quiz', 'nav.top': 'Top', 'nav.duel': 'Duel',
     'a11y.logo': 'Qaraqalpaq Tili logo', 'a11y.help': 'How to use this site', 'a11y.menu': 'Menu',
     'a11y.toRu': 'Switch to Russian', 'a11y.toEn': 'Switch to English',
     'a11y.toLight': 'Switch to the light theme', 'a11y.toDark': 'Switch to the dark theme',   // redesign: the sun / moon button
@@ -116,6 +116,33 @@
     'quiz.low': 'Every round makes the words stick — one more?',
     'quiz.best': 'Best round: {n} of {total}', 'quiz.newBest': 'New record!',
     'quiz.again': 'One more round', 'quiz.other': 'Another category',
+    // the duel (D3, 2026-12-07)
+    'duel.h': 'Duel', 'duel.sub': 'Same 10 words. First right answer takes the point.',
+    'duel.friend': 'Challenge a friend', 'duel.friendP': 'Send a link — play now or later.',
+    'duel.random': 'Random opponent', 'duel.randomP': 'Whoever is online right now.',
+    'duel.bot': 'Practice with a bot', 'duel.botP': 'No account needed. The bot plays at a learner’s pace.',
+    'duel.nick': 'Your nickname', 'duel.nickHint': '2–20 letters, digits, spaces or _', 'duel.nickBad': 'Use 2–20 letters, digits, spaces or _.',
+    'duel.recent': 'Recent duels', 'duel.rematch': 'Rematch', 'duel.won': 'Won', 'duel.lost': 'Lost', 'duel.draw': 'Draw',
+    'duel.inviteH': 'Your duel link', 'duel.copy': 'Copy', 'duel.copied': 'Copied', 'duel.share': 'Share',
+    'duel.shareText': 'Duel me in Karakalpak words — the same 10 words, the first right answer takes the point.',
+    'duel.waiting': 'Waiting for {name}…', 'duel.waitingFriend': 'Waiting for your friend…', 'duel.cancel': 'Cancel',
+    'duel.botInstead': 'Play a bot while you wait', 'duel.linkKeeps': 'The link works for 14 days — your friend can also play later.',
+    'duel.friendName': 'Your friend', 'duel.join': 'Join the duel', 'duel.joinP': 'Your friend challenged you: the same 10 words, first right answer wins.',
+    'duel.searching': 'Looking for an opponent…', 'duel.noOne': 'No one is free right now.', 'duel.playBot': 'Play a bot', 'duel.keepLooking': 'Keep looking',
+    'duel.ready': 'Get ready', 'duel.of': '{n} / {total}', 'duel.you': 'You', 'duel.botTag': 'bot',
+    'duel.got': '{name} got it', 'duel.missed': '{name} missed', 'duel.out': 'Wrong — you’re out of this word',
+    'duel.timeUp': 'Time’s up', 'duel.nobodyGot': 'Nobody got it', 'duel.plusYou': '+1 You', 'duel.plusThem': '+1 {name}', 'duel.nobody': 'Nobody',
+    'duel.exit': 'Leave the duel', 'duel.winH': 'You win!', 'duel.loseH': 'You lose', 'duel.drawH': 'Draw',
+    'duel.words': 'The 10 words', 'duel.backTop': 'Back to Top',
+    'duel.leftH': '{name} left the duel', 'duel.leftP': 'You win by walkover.',
+    'duel.offlineH': 'Connection lost.', 'duel.offlineP': 'Reconnecting… your answers are kept.',
+    'duel.expiredH': 'This invite has expired', 'duel.expiredP': 'Duel links work for 14 days. Start a new one.',
+    'duel.usedH': 'This duel already has two players', 'duel.usedP': 'Someone else took this link. Start your own duel.',
+    'duel.tabH': 'You’re already in a duel in another tab', 'duel.tabP': 'Finish it there — or play here instead.',
+    'duel.playHere': 'Play here', 'duel.newDuel': 'New duel',
+    'tip.duel.modes': 'Three ways to play: a friend by link, a random opponent, or a bot.',
+    'tip.duel.nick': 'The name your opponent sees.',
+    'tip.duel.recent': 'Your last duels — play a rematch.',
     // the leaderboard (D2, 2026-12-07)
     'lb.h': 'Leaderboard', 'lb.tabRating': 'Rating', 'lb.tabWeek': 'This week',
     'lb.subRating': 'Every quiz answer is a match against the word. Win to climb.',
@@ -307,7 +334,7 @@
     'nav.home': 'Главная',
     'nav.dictionary': 'Словарь',
     'nav.flashcards': 'Карточки',
-    'nav.quiz': 'Квиз', 'nav.top': 'Топ',
+    'nav.quiz': 'Квиз', 'nav.top': 'Топ', 'nav.duel': 'Дуэль',
     'a11y.logo': 'Логотип Qaraqalpaq Tili',
     'a11y.help': 'Как пользоваться сайтом',
     'a11y.menu': 'Меню',
@@ -439,6 +466,33 @@
     'quiz.newBest': 'Новый рекорд!',
     'quiz.again': 'Ещё раунд',
     'quiz.other': 'Другая категория',
+    // дуэль (D3, 2026-12-07)
+    'duel.h': 'Дуэль', 'duel.sub': 'Одни и те же 10 слов. Кто первым ответит верно — тот берёт очко.',
+    'duel.friend': 'Вызвать друга', 'duel.friendP': 'Отправь ссылку — играйте сейчас или позже.',
+    'duel.random': 'Случайный соперник', 'duel.randomP': 'Тот, кто сейчас в сети.',
+    'duel.bot': 'Тренировка с ботом', 'duel.botP': 'Без аккаунта. Бот играет в темпе обычного ученика.',
+    'duel.nick': 'Твой ник', 'duel.nickHint': '2–20 букв, цифр, пробелов или _', 'duel.nickBad': 'Нужно 2–20 букв, цифр, пробелов или _.',
+    'duel.recent': 'Недавние дуэли', 'duel.rematch': 'Реванш', 'duel.won': 'Победа', 'duel.lost': 'Поражение', 'duel.draw': 'Ничья',
+    'duel.inviteH': 'Ссылка на дуэль', 'duel.copy': 'Копировать', 'duel.copied': 'Скопировано', 'duel.share': 'Поделиться',
+    'duel.shareText': 'Сразимся в каракалпакских словах — 10 одинаковых слов, кто первым ответит верно, берёт очко.',
+    'duel.waiting': 'Ждём: {name}…', 'duel.waitingFriend': 'Ждём твоего друга…', 'duel.cancel': 'Отмена',
+    'duel.botInstead': 'Сыграть с ботом, пока ждёшь', 'duel.linkKeeps': 'Ссылка работает 14 дней — друг может сыграть и позже.',
+    'duel.friendName': 'Твой друг', 'duel.join': 'Принять вызов', 'duel.joinP': 'Тебя вызвали на дуэль: 10 одинаковых слов, кто первым ответит верно — побеждает.',
+    'duel.searching': 'Ищем соперника…', 'duel.noOne': 'Сейчас никого нет.', 'duel.playBot': 'Играть с ботом', 'duel.keepLooking': 'Искать дальше',
+    'duel.ready': 'Приготовься', 'duel.of': '{n} / {total}', 'duel.you': 'Ты', 'duel.botTag': 'бот',
+    'duel.got': '{name} — верно!', 'duel.missed': '{name} — мимо', 'duel.out': 'Мимо — это слово уже не твоё',
+    'duel.timeUp': 'Время вышло', 'duel.nobodyGot': 'Никто не угадал', 'duel.plusYou': '+1 тебе', 'duel.plusThem': '+1 — {name}', 'duel.nobody': 'Никто',
+    'duel.exit': 'Выйти из дуэли', 'duel.winH': 'Победа!', 'duel.loseH': 'Поражение', 'duel.drawH': 'Ничья',
+    'duel.words': '10 слов', 'duel.backTop': 'К таблице лидеров',
+    'duel.leftH': '{name} покидает дуэль', 'duel.leftP': 'Победа без боя.',
+    'duel.offlineH': 'Нет связи.', 'duel.offlineP': 'Переподключаемся… ответы сохранятся.',
+    'duel.expiredH': 'Срок приглашения истёк', 'duel.expiredP': 'Ссылки на дуэль работают 14 дней. Начни новую.',
+    'duel.usedH': 'В этой дуэли уже двое', 'duel.usedP': 'Эту ссылку уже занял кто-то другой. Начни свою дуэль.',
+    'duel.tabH': 'Ты уже в дуэли в другой вкладке', 'duel.tabP': 'Доиграй там — или продолжи здесь.',
+    'duel.playHere': 'Играть здесь', 'duel.newDuel': 'Новая дуэль',
+    'tip.duel.modes': 'Три способа: друг по ссылке, случайный соперник или бот.',
+    'tip.duel.nick': 'Имя, которое видит соперник.',
+    'tip.duel.recent': 'Твои последние дуэли — сыграй реванш.',
     // таблица лидеров (D2, 2026-12-07)
     'lb.h': 'Таблица лидеров', 'lb.tabRating': 'Рейтинг', 'lb.tabWeek': 'Эта неделя',
     'lb.subRating': 'Каждый ответ в квизе — матч со словом. Побеждай и поднимайся.',
@@ -1228,6 +1282,9 @@
     'arrow-right': '<path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/>',   // redesign: the round arrow buttons
     'rosette': '<path d="M10.5 3h3v3h3v3h3v6h-3v3h-3v3h-3v-3h-3v-3h-3v-6h3v-3h3z"/><path d="M12 9.5l2.5 2.5l-2.5 2.5l-2.5 -2.5z"/>',   // the rating mark: our stepped rosette (the logo's small motif)
     'users-s': '<path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"/>',   // duels (two people)
+    'link': '<path d="M9 15l6 -6"/><path d="M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464"/><path d="M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463"/>',   // the duel invite link
+    'robot': '<path d="M6 6a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2z"/><path d="M12 2v2"/><path d="M9 12v9"/><path d="M15 12v9"/><path d="M5 16l4 -2"/><path d="M15 14l4 2"/><path d="M9 18h6"/><path d="M10 8v.01"/><path d="M14 8v.01"/>',   // practice with a bot
+    'clock': '<path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 7v5l3 3"/>',
     'trophy-s': '<path d="M8 21l8 0"/><path d="M12 17l0 4"/><path d="M7 4l10 0"/><path d="M17 4v8a5 5 0 0 1 -10 0v-8"/><path d="M5 9m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M19 9m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/>',   // the leaderboard's rating chip
     'book-open': '<path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/>',   // the ghost CTA's icon (.fx-cta)
   };
@@ -1391,6 +1448,7 @@
     if ($('#flashcard')) initFlashcardsPage();
     if ($('#quizIntro')) initQuizPage();
     if ($('#lbPage')) initLeaderboardPage();
+    if ($('#duelPage')) initDuelPage();
     if ($('#sozleBoard')) initSozle();
     if ($('#progressWidget')) renderProgressWidget();
     // numbers and labels drawn here follow a language switch (1,305 ↔ 1 305); the dictionary
@@ -3890,7 +3948,7 @@
   function lbPodiumHtml(seats, skel) {
     const hat = lbHat();
     return `<div class="lb-light" aria-hidden="true"></div><ol class="lb-podium${skel ? ' is-skel' : ''}" aria-label="${escapeAttr(t('lb.top3'))}">${seats.map((r, i) => {
-      const n = i + 1, block = `<div class="lb-block" aria-hidden="true"><i class="lb-haze"></i><i class="lb-lid"><i class="lb-lid-top"></i><i class="lb-lid-front"></i></i><i class="lb-spill"></i><span class="lb-num">${n}</span></div>`;
+      const n = i + 1, block = `<div class="lb-block" aria-hidden="true"><i class="lb-haze"></i><i class="lb-lid"><i class="lb-lid-top"></i><i class="lb-lid-front"></i></i><i class="lb-spill"></i><span class="lb-num${n === 1 ? ' is-gold' : ''}">${n}</span></div>`;
       if (!r) return `<li class="lb-seat is-${n} is-empty"><div class="lb-seat-top">${skel ? '<span class="lb-skel lb-skel-pav"></span><span class="lb-skel lb-skel-name"></span>' : `<span class="lb-pav">${avatarHTML({ name: '?', id: '?' })}</span><b class="lb-pname">—</b>`}</div>${block}</li>`;
       const val = lb.tab === 'week' ? r.points : r.rating, suf = lb.tab === 'week' ? '' : (r.provisional ? '?' : '');
       return `<li class="lb-seat is-${n}${r.is_me ? ' is-me' : ''}"><div class="lb-seat-top">
@@ -3972,6 +4030,398 @@
       <span class="lb-bar-mid"><span class="lb-bar-t">${above ? escapeHtml(t('lb.toPlace', { n: fmtNum(need), place: fmtNum(above.place) })) : escapeHtml(t('lb.onTopShort'))}</span><span class="ui-bar lb-bar-to is-in" aria-hidden="true"><i style="--f:${lbBarFrac(rows, me)}"></i></span></span>
       <span class="lb-bar-val">${lbNum(me)}${lb.tab === 'week' ? '' : lbQ(me)}</span></button>`;
   }
+
+  // ===== DUEL (D3, NEXT_MESSAGE_9; duel.html + css/duel.css) =====
+  // Rules = supabase/04_duel.sql: the same 10 words for both, 4 options, 15 s a word; the FIRST right
+  // answer takes the word, a wrong answer is out of that word only, nobody when both miss or time
+  // runs out; 2.5 s between words (the result strip shows ~900 ms); a 3 · 2 · 1 countdown first.
+  // Screens: lobby (Challenge a friend / Random opponent / Practice with a bot; guests type a
+  // nickname; recent duels) → invite (link + Copy / Share, two avatars + a chrome VS, waiting) or
+  // search (after 20 s: play a bot) → countdown → round (me | 4 / 10 + a draining time bar | them,
+  // one segment per word, the word card + the quiz's answer tiles) → result (Win / Lose / Draw, the
+  // two avatars on podium blocks, the winner wears the qalpaq, the 10 words and who took each,
+  // Rematch, Back to Top). Edge states: they left (walkover), connection lost, invite expired,
+  // link already used, already in a duel in another tab.
+  // DATA: until 04_duel.sql is applied the opponent is a BOT (DUEL_MOCK): a sample player's name and
+  // avatar, answers after 1.8–5 s (slower on harder words), ~70 % right — it stays as "Practice with
+  // a bot" (guests too, no account). The REAL path (DuelNet: duel_create / duel_join / duel_state /
+  // duel_answer + the Realtime ping channel) is separate; switching = DUEL_MOCK = false.
+  // Test switch (for screenshots): ?dstate=lobby|invite|search|search-timeout|countdown|round|
+  // result-win|result-lose|result-draw|left|offline|expired|used|othertab.
+  const DUEL_MOCK = true;
+  const DUEL_N = 10, DUEL_WORD_MS = 15000, DUEL_PAUSE_MS = 2500, DUEL_COUNT_MS = 600, DUEL_SEARCH_MS = 20000;
+  const DUEL_NICK = 'qaraqalpaq_duel_nick', DUEL_HIST = 'qaraqalpaq_duels';
+  const du = { screen: 'lobby', match: null, timers: [], chan: null, busyElsewhere: false };
+
+  function duClear() { du.timers.forEach(clearTimeout); du.timers = []; }
+  function duLater(fn, ms) { du.timers.push(setTimeout(fn, ms)); }
+  function duMe() {
+    const p = ACCOUNT.profile;
+    let nick = ''; try { nick = localStorage.getItem(DUEL_NICK) || ''; } catch (e) {}
+    const name = (p && p.username) || nick || t('duel.you');
+    return { name, id: 'u_' + name };
+  }
+  const duNickOk = s => /^[A-Za-zÁáǴǵÍıŃńÓóÚúА-Яа-яЁё0-9_ ]{2,20}$/.test((s || '').trim());   // = duel_nick_ok() in 04
+  const duOpp = name => ({ name, id: 'u_' + name });
+  function duRandomPerson(not) { const ps = LB_PEOPLE.filter(p => p[0] && p[0] !== not); return ps[Math.floor(Math.random() * ps.length)][0]; }
+
+  function initDuelPage() {
+    const q = new URLSearchParams(location.search);
+    $('#duelPage').addEventListener('click', duClick);
+    $('#duelPage').addEventListener('submit', e => e.preventDefault());
+    document.addEventListener('keydown', duKeys);
+    addEventListener('offline', () => duNet(true));
+    addEventListener('online', () => duNet(false));
+    LANG_REDRAW.push(() => duRender());
+    ACCOUNT_REDRAW.push(() => { if (du.screen === 'lobby') duRender(); });
+    duTabGuard();
+    const pre = q.get('dstate');
+    if (pre) { duPreview(pre); return; }
+    const vs = q.get('vs'), code = q.get('d');
+    if (vs) { duStartBot(duOpp(vs.slice(0, 24))); return; }        // from the leaderboard's "Duel" pill
+    if (code) { du.screen = 'join'; du.joinCode = code; duRender(); return; }
+    du.screen = 'lobby'; duRender();
+  }
+
+  // one duel at a time per browser: a tab in a match answers "busy" to a new tab
+  function duTabGuard() {
+    if (!('BroadcastChannel' in window)) return;
+    du.chan = new BroadcastChannel('qq-duel');
+    du.chan.onmessage = e => {
+      if (e.data === 'ping' && du.match && du.match.live) du.chan.postMessage('busy');
+      if (e.data === 'busy') du.busyElsewhere = true;
+      if (e.data === 'take' && du.match && du.match.live) { duClear(); du.match.live = false; du.screen = 'othertab'; duRender(); }
+    };
+    du.chan.postMessage('ping');
+  }
+  function duNet(off) {
+    const el = $('#duelNet');
+    el.hidden = !off;
+    el.innerHTML = off ? `${icon('rotate-clockwise')}<b>${escapeHtml(t('duel.offlineH'))}</b> <span>${escapeHtml(t('duel.offlineP'))}</span>` : '';
+  }
+
+  function duClick(e) {
+    const a = e.target.closest('[data-du]');
+    if (!a) return;
+    const act = a.dataset.du;
+    if (act === 'friend' || act === 'random' || act === 'bot') {
+      const me = duMe();
+      if (!ACCOUNT.user) {   // guests: the nickname (04: duel_nick_ok)
+        const inp = $('#duNick'), v = inp ? inp.value.trim() : '';
+        if (v && !duNickOk(v)) { $('#duNickErr').hidden = false; inp.focus(); return; }
+        if (!v && act !== 'bot') { $('#duNickErr').hidden = false; inp.focus(); return; }
+        try { if (v) localStorage.setItem(DUEL_NICK, v); } catch (er) {}
+      }
+      if (du.busyElsewhere) { du.screen = 'othertab'; duRender(); return; }
+      if (act === 'friend') { du.code = Math.random().toString(36).slice(2, 12); du.screen = 'invite'; duRender(); }
+      if (act === 'random') { du.screen = 'search'; du.searchAt = Date.now(); duRender(); duLater(() => { if (du.screen === 'search') { du.screen = 'search-timeout'; duRender(); } }, DUEL_SEARCH_MS); }
+      if (act === 'bot') duStartBot(duOpp(duRandomPerson(me.name)));
+      return;
+    }
+    if (act === 'cancel' || act === 'lobby') { duClear(); if (du.match) du.match.live = false; du.match = null; du.screen = 'lobby'; duRender(); history.replaceState(null, '', 'duel.html'); return; }
+    if (act === 'play-bot') { duClear(); duStartBot(duOpp(duRandomPerson(duMe().name))); return; }
+    if (act === 'keep') { du.screen = 'search'; du.searchAt = Date.now(); duRender(); duLater(() => { if (du.screen === 'search') { du.screen = 'search-timeout'; duRender(); } }, DUEL_SEARCH_MS); return; }
+    if (act === 'join') { duStartBot(duOpp(t('duel.friendName'))); return; }
+    if (act === 'rematch') { const o = a.dataset.opp ? duOpp(a.dataset.opp) : du.match && du.match.opp; duStartBot(o || duOpp(duRandomPerson(duMe().name))); return; }
+    if (act === 'here') { if (du.chan) du.chan.postMessage('take'); du.busyElsewhere = false; du.screen = 'lobby'; duRender(); return; }
+    if (act === 'copy') {
+      const link = $('#duLink').value;
+      (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(() => { a.textContent = t('duel.copied'); }).catch(() => { $('#duLink').select(); });
+      return;
+    }
+    if (act === 'share' && navigator.share) { navigator.share({ title: t('duel.h'), text: t('duel.shareText'), url: $('#duLink').value }).catch(() => {}); return; }
+    if (act === 'exit') { duClear(); if (du.match) du.match.live = false; du.match = null; du.screen = 'lobby'; duRender(); return; }
+    if (act === 'opt') duAnswer('me', +a.dataset.i);
+  }
+  function duKeys(e) {
+    if (du.screen !== 'round' || !du.match || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '')) return;
+    const k = e.key.toLowerCase(), i = '1234'.indexOf(k) >= 0 ? '1234'.indexOf(k) : 'abcd'.indexOf(k);
+    if (i >= 0) { e.preventDefault(); duAnswer('me', i); }
+  }
+
+  // ---- the match (the same flow for the bot and, later, the server) ----
+  function duPickWords(lang) {
+    const pool = WORDS.filter(w => w.kk.length <= 16 && !/[!?]/.test(w.kk)), out = [], seen = new Set();
+    while (out.length < DUEL_N && seen.size < pool.length) {
+      const w = pool[Math.floor(Math.random() * pool.length)];
+      if (seen.has(w.kk)) continue;
+      seen.add(w.kk);
+      const right = w[lang], opts = new Set([right]);
+      let guard = 0;
+      while (opts.size < 4 && guard++ < 200) opts.add(pool[Math.floor(Math.random() * pool.length)][lang]);
+      const list = shuffle([...opts]);
+      out.push({ w, opts: list, right: list.indexOf(right) });
+    }
+    return out;
+  }
+  function duStartBot(opp) {
+    duClear();
+    const lang = quizLangPicked() || LANG;
+    du.match = { mode: 'bot', live: true, me: duMe(), opp, lang, words: duPickWords(lang), n: 0, score: [0, 0], log: [], round: null };
+    if (du.chan) du.chan.postMessage('busy');
+    duCountdown(3);
+  }
+  function duCountdown(k) {
+    du.screen = 'countdown'; du.count = k; duRender();
+    if (k > 1) duLater(() => duCountdown(k - 1), DUEL_COUNT_MS);
+    else duLater(duNextWord, DUEL_COUNT_MS);
+  }
+  function duNextWord() {
+    const m = du.match;
+    if (!m || !m.live) return;
+    if (m.n >= DUEL_N) { duFinish(); return; }
+    m.n++;
+    m.round = { at: Date.now(), me: null, opp: null, closed: false, winner: null };
+    du.screen = 'round'; duRender();
+    // the bot: 1.8–5 s, slower on harder (longer) words, ~70 % right (a bit less on hard ones)
+    const word = m.words[m.n - 1], hard = Math.min(1, Math.max(0, (word.w.kk.length - 3) / 9));
+    const delay = 1800 + (Math.random() * 0.62 + hard * 0.38) * 3200, right = Math.random() < 0.76 - hard * 0.14;
+    duLater(() => duAnswer('opp', right ? word.right : (word.right + 1 + Math.floor(Math.random() * 3)) % 4), delay);
+    duLater(() => duClose(null, 'time'), DUEL_WORD_MS);
+  }
+  function duAnswer(who, i) {
+    const m = du.match, r = m && m.round;
+    if (!r || r.closed || r[who] !== null || du.screen !== 'round') return;
+    const word = m.words[m.n - 1], ok = i === word.right;
+    r[who] = { i, ok };
+    if (ok) { duClose(who); return; }
+    // a wrong answer is out of this word only; both out → nobody
+    if (who === 'me') duPaint({ meWrong: i });
+    else duPaint({ oppMissed: true });
+    if (r.me && r.opp) duClose(null, 'both');
+  }
+  function duClose(winner, why) {
+    const m = du.match, r = m && m.round;
+    if (!r || r.closed) return;
+    duClear();
+    r.closed = true; r.winner = winner;
+    if (winner === 'me') m.score[0]++;
+    if (winner === 'opp') m.score[1]++;
+    m.log.push({ word: m.words[m.n - 1], winner, why });
+    duPaint({ reveal: true, winner, why });
+    duLater(duNextWord, DUEL_PAUSE_MS);
+  }
+  function duFinish() {
+    const m = du.match;
+    m.live = false;
+    du.screen = 'result'; duRender();
+    recordPractice();   // a duel is practice: it keeps the day streak
+    try {
+      const h = JSON.parse(localStorage.getItem(DUEL_HIST) || '[]');
+      h.unshift({ opp: m.opp.name, my: m.score[0], their: m.score[1], at: Date.now(), bot: m.mode === 'bot' });
+      localStorage.setItem(DUEL_HIST, JSON.stringify(h.slice(0, 5)));
+    } catch (e) {}
+  }
+
+  // ---- drawing ----
+  const duAv = (u, size, cls) => avatarHTML({ name: u.name, id: u.id }, size, cls);
+  function duRender() {
+    const v = $('#duelView');
+    if (!v) return;
+    const s = du.screen;
+    $('#duelPage').dataset.screen = s;
+    if (s === 'lobby') v.innerHTML = duLobbyHtml();
+    else if (s === 'invite') v.innerHTML = duInviteHtml();
+    else if (s === 'join') v.innerHTML = duJoinHtml();
+    else if (s === 'search' || s === 'search-timeout') v.innerHTML = duSearchHtml(s === 'search-timeout');
+    else if (s === 'countdown') v.innerHTML = duCountHtml();
+    else if (s === 'round') { v.innerHTML = duRoundHtml(); duTimeBar(); }
+    else if (s === 'result') v.innerHTML = duResultHtml();
+    else v.innerHTML = duEdgeHtml(s);
+    if (s === 'round') { const f = $('#duelView .qz-opt'); if (f && document.activeElement && document.activeElement.closest('#duelView')) f.focus({ preventScroll: true }); }
+  }
+
+  function duLobbyHtml() {
+    const me = duMe(), signed = !!ACCOUNT.user;
+    let hist = []; try { hist = JSON.parse(localStorage.getItem(DUEL_HIST) || '[]'); } catch (e) {}
+    let nick = ''; try { nick = localStorage.getItem(DUEL_NICK) || ''; } catch (e) {}
+    const mode = (act, ic, h, p, cls) => `<button type="button" class="ui-card fx-card du-mode${cls ? ' ' + cls : ''}" data-du="${act}">${FX_LAYERS}<span class="ui-tile du-mode-ic" aria-hidden="true">${icon(ic)}</span><span class="du-mode-t"><b class="du-mode-h">${escapeHtml(t(h))}</b><span class="du-mode-p">${escapeHtml(t(p))}</span></span>${icon('arrow-right', 'du-mode-go')}</button>`;
+    return `<div class="du-lobby">
+      <div class="du-hero">
+        <div class="du-vs-row" aria-hidden="true">${duAv(me, 0, 'is-me du-av-me')}<span class="du-vs">VS</span><span class="du-av-q">${avatarHTML({ name: '?', id: '?' })}</span></div>
+        <h1 class="du-h1">${escapeHtml(t('duel.h'))}</h1>
+        <p class="du-sub">${escapeHtml(t('duel.sub'))}</p>
+      </div>
+      ${signed ? '' : `<label class="du-nick"><span class="du-nick-l">${escapeHtml(t('duel.nick'))}</span><input class="ui-input" id="duNick" maxlength="20" autocomplete="nickname" value="${escapeAttr(nick)}" placeholder="${escapeAttr(t('duel.nickHint'))}"><span class="du-nick-err" id="duNickErr" hidden>${escapeHtml(t('duel.nickBad'))}</span></label>`}
+      <div class="du-modes">
+        ${mode('friend', 'link', 'duel.friend', 'duel.friendP')}
+        ${mode('random', 'users-s', 'duel.random', 'duel.randomP')}
+        ${mode('bot', 'robot', 'duel.bot', 'duel.botP', 'is-bot')}
+      </div>
+      ${hist.length ? `<div class="ui-card du-recent"><h2 class="du-recent-h">${escapeHtml(t('duel.recent'))}</h2><ol class="du-recent-l">${hist.map(h => {
+        const res = h.my > h.their ? 'won' : h.my < h.their ? 'lost' : 'draw';
+        return `<li class="du-rec">${avatarHTML({ name: h.opp, id: 'u_' + h.opp }, 36)}<span class="du-rec-t"><b class="du-rec-n">${escapeHtml(h.opp)}${h.bot ? ` <span class="du-bot-tag">${escapeHtml(t('duel.botTag'))}</span>` : ''}</b><span class="du-rec-s is-${res}">${escapeHtml(t('duel.' + res))} · ${fmtNum(h.my)} – ${fmtNum(h.their)}</span></span><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm fx-press" data-du="rematch" data-opp="${escapeAttr(h.opp)}">${escapeHtml(t('duel.rematch'))}</button></li>`;
+      }).join('')}</ol></div>` : ''}
+    </div>`;
+  }
+
+  function duVsHtml(left, right, waiting) {
+    return `<div class="du-face" aria-hidden="true"><span class="du-side is-me">${duAv(left, 0, 'is-me')}<b class="du-side-n">${escapeHtml(left.name)}</b></span><span class="du-vs is-big">VS</span><span class="du-side is-opp${waiting ? ' is-waiting' : ''}">${right ? duAv(right, 0) : avatarHTML({ name: '?', id: '?' })}<b class="du-side-n">${escapeHtml(right ? right.name : '…')}</b><i class="du-dot"></i></span></div>`;
+  }
+  function duInviteHtml() {
+    const link = `${location.origin}${location.pathname.replace(/[^/]*$/, '')}duel.html?d=${du.code}`, vs = new URLSearchParams(location.search).get('vs');
+    return `<div class="du-panel">
+      ${duVsHtml(duMe(), vs ? duOpp(vs) : null, true)}
+      <p class="du-wait"><i class="du-dot is-wait" aria-hidden="true"></i>${escapeHtml(vs ? t('duel.waiting', { name: vs }) : t('duel.waitingFriend'))}</p>
+      <div class="ui-card du-link"><span class="ui-kicker">${escapeHtml(t('duel.inviteH'))}</span>
+        <div class="du-link-row"><input class="ui-input du-link-in" id="duLink" readonly value="${escapeAttr(link)}" aria-label="${escapeAttr(t('duel.inviteH'))}">
+          <button type="button" class="ui-btn ui-btn--primary ui-btn--sm fx-press" data-du="copy">${escapeHtml(t('duel.copy'))}</button>
+          ${navigator.share ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm fx-press" data-du="share">${escapeHtml(t('duel.share'))}</button>` : ''}</div>
+        <p class="du-note">${escapeHtml(t('duel.linkKeeps'))}</p></div>
+      <div class="du-actions"><button type="button" class="ui-btn ui-btn--ghost fx-press" data-du="cancel">${escapeHtml(t('duel.cancel'))}</button><button type="button" class="ui-link du-alt" data-du="play-bot">${escapeHtml(t('duel.botInstead'))}</button></div>
+    </div>`;
+  }
+  function duJoinHtml() {
+    return `<div class="du-panel">${duVsHtml(duMe(), duOpp(t('duel.friendName')))}
+      <p class="du-wait">${escapeHtml(t('duel.joinP'))}</p>
+      <div class="du-actions"><button type="button" class="ui-btn ui-btn--primary fx-press" data-du="join">${escapeHtml(t('duel.join'))} ${icon('arrow-right')}</button><button type="button" class="ui-btn ui-btn--ghost fx-press" data-du="lobby">${escapeHtml(t('duel.cancel'))}</button></div></div>`;
+  }
+  function duSearchHtml(timeout) {
+    return `<div class="du-panel du-search">
+      <div class="du-radar" aria-hidden="true"><i></i><i></i><i></i>${duAv(duMe(), 0, 'is-me')}</div>
+      <h2 class="du-h2">${escapeHtml(t(timeout ? 'duel.noOne' : 'duel.searching'))}</h2>
+      ${timeout ? `<div class="du-actions"><button type="button" class="ui-btn ui-btn--primary fx-press" data-du="play-bot">${escapeHtml(t('duel.playBot'))} ${icon('arrow-right')}</button><button type="button" class="ui-btn ui-btn--ghost fx-press" data-du="keep">${escapeHtml(t('duel.keepLooking'))}</button></div>` : ''}
+      <button type="button" class="ui-link du-alt" data-du="cancel">${escapeHtml(t('duel.cancel'))}</button></div>`;
+  }
+  function duCountHtml() {
+    const m = du.match;
+    return `<div class="du-panel du-count">${duVsHtml(m.me, m.opp)}<p class="du-ready">${escapeHtml(t('duel.ready'))}</p><b class="du-count-n" aria-live="assertive">${fmtNum(du.count)}</b></div>`;
+  }
+
+  function duPill(u, score, side) {
+    return `<div class="du-pill is-${side}" id="duPill-${side}">${duAv(u, 40, side === 'me' ? 'is-me' : '')}<span class="du-pill-t"><b class="du-pill-n">${escapeHtml(u.name)}</b>${side === 'opp' && du.match.mode === 'bot' ? `<span class="du-bot-tag">${escapeHtml(t('duel.botTag'))}</span>` : ''}</span><b class="du-pill-s">${fmtNum(score)}</b></div>`;
+  }
+  function duSegs() {
+    const m = du.match;
+    return `<ol class="du-segs" aria-hidden="true">${Array.from({ length: DUEL_N }, (_, i) => {
+      const l = m.log[i];
+      return `<li class="${l ? (l.winner === 'me' ? 'is-me' : l.winner === 'opp' ? 'is-opp' : 'is-none') : i === m.n - 1 ? 'is-now' : ''}"></li>`;
+    }).join('')}</ol>`;
+  }
+  function duRoundHtml() {
+    const m = du.match, word = m.words[m.n - 1];
+    return `<div class="du-round">
+      <div class="du-top">
+        ${duPill(m.me, m.score[0], 'me')}
+        <div class="du-mid"><span class="du-n">${escapeHtml(t('duel.of', { n: fmtNum(m.n), total: fmtNum(DUEL_N) }))}</span><span class="du-time" aria-hidden="true"><i id="duTime"></i></span></div>
+        ${duPill(m.opp, m.score[1], 'opp')}
+      </div>
+      ${duSegs()}
+      <div class="ui-card qz-q du-q"><span class="ui-kicker">${escapeHtml(t('quiz.whatMean'))}</span><span class="qz-word" lang="kaa">${klHtml(word.w.kk)}</span><span class="du-strip" id="duStrip" aria-hidden="true"></span></div>
+      <div class="qz-opts du-opts" role="group" aria-label="${escapeAttr(t('quiz.whatMean'))}">${word.opts.map((o, i) => `<button type="button" class="qz-opt fx-press${MOTION_OK ? ' opt-in' : ''}" style="--i:${i}" data-du="opt" data-i="${i}"><span class="qz-l" aria-hidden="true">${'ABCD'[i]}</span><span class="qz-t">${escapeHtml(o)}</span></button>`).join('')}</div>
+      <p class="du-status" id="duStatus" role="status"></p>
+      <button type="button" class="ui-link du-exit" data-du="exit">${icon('x')} ${escapeHtml(t('duel.exit'))}</button>
+    </div>`;
+  }
+  // the time bar drains (transform only) from what is left of the 15 s
+  function duTimeBar() {
+    const bar = $('#duTime'), m = du.match;
+    if (!bar || !m || !m.round) return;
+    const left = Math.max(0, DUEL_WORD_MS - (Date.now() - m.round.at));
+    bar.style.transition = 'none'; bar.style.transform = `scaleX(${left / DUEL_WORD_MS})`;
+    void bar.offsetWidth;
+    if (MOTION_OK) { bar.style.transition = `transform ${left}ms linear`; bar.style.transform = 'scaleX(0)'; }
+  }
+  // one change inside the round, without redrawing it
+  function duPaint(ev) {
+    const m = du.match, word = m.words[m.n - 1], st = $('#duStatus');
+    if (!st) return;
+    if (ev.meWrong !== undefined) {
+      $$('#duelView .qz-opt').forEach(b => { b.disabled = true; if (+b.dataset.i === ev.meWrong) { b.classList.add('is-wrong'); $('.qz-l', b).innerHTML = icon('x'); } else b.classList.add('is-other'); });
+      st.textContent = t('duel.out'); st.className = 'du-status is-bad';
+    }
+    if (ev.oppMissed) { st.textContent = t('duel.missed', { name: m.opp.name }); st.className = 'du-status'; }
+    if (ev.reveal) {
+      $$('#duelView .qz-opt').forEach(b => {
+        b.disabled = true;
+        const i = +b.dataset.i;
+        if (i === word.right) { b.classList.add('is-right'); b.classList.remove('is-other'); $('.qz-l', b).innerHTML = icon('check'); if (ev.winner === 'me') b.classList.add('is-picked'); }
+        else if (!b.classList.contains('is-wrong')) b.classList.add('is-other');
+      });
+      const bar = $('#duTime'); if (bar) { bar.style.transition = 'none'; bar.style.transform = `scaleX(${bar.getBoundingClientRect().width / bar.parentElement.getBoundingClientRect().width})`; }
+      if (ev.winner === 'opp') { st.textContent = t('duel.got', { name: m.opp.name }); st.className = 'du-status is-opp'; replay($('#duPill-opp'), 'is-pulse'); }
+      else if (ev.winner === 'me') { st.textContent = t('quiz.correct'); st.className = 'du-status is-ok'; replay($('#duPill-me'), 'is-pulse'); }
+      else { st.textContent = t(ev.why === 'time' ? 'duel.timeUp' : 'duel.nobodyGot'); st.className = 'du-status'; }
+      $('#duPill-me .du-pill-s').textContent = fmtNum(m.score[0]);
+      $('#duPill-opp .du-pill-s').textContent = fmtNum(m.score[1]);
+      const segs = $('#duelView .du-segs'); if (segs) segs.outerHTML = duSegs();
+      const strip = $('#duStrip');
+      strip.className = 'du-strip is-on is-' + (ev.winner || 'none');
+      strip.textContent = ev.winner === 'me' ? t('duel.plusYou') : ev.winner === 'opp' ? t('duel.plusThem', { name: m.opp.name }) : t('duel.nobody');
+      duLater(() => { strip.className = 'du-strip'; }, 900);
+    }
+  }
+
+  function duResultHtml() {
+    const m = du.match, [a, b] = m.score, res = a > b ? 'win' : a < b ? 'lose' : 'draw';
+    const seat = (u, score, win, side) => `<div class="du-seat is-${side}${win ? ' is-win' : ''}"><span class="du-seat-av">${duAv(u, 0, (side === 'me' ? 'is-me' : '') + (win ? ' is-first' : ''))}${win ? '<i class="lb-hat" aria-hidden="true"></i>' : ''}</span><b class="du-seat-n">${escapeHtml(u.name)}</b>
+      <div class="lb-block du-block" aria-hidden="true"><i class="lb-haze"></i><i class="lb-lid"><i class="lb-lid-top"></i><i class="lb-lid-front"></i></i><i class="lb-spill"></i><span class="lb-num${win ? ' is-gold' : ''}">${fmtNum(score)}</span></div></div>`;
+    return `<div class="du-result is-${res}">
+      <h1 class="du-res-h">${escapeHtml(t('duel.' + res + 'H'))}</h1>
+      <p class="du-res-s" aria-label="${escapeAttr(`${a} – ${b}`)}">${fmtNum(a)} – ${fmtNum(b)}</p>
+      <div class="du-stage"><div class="du-seats">${seat(m.me, a, res === 'win', 'me')}${seat(m.opp, b, res === 'lose', 'opp')}</div><div class="lb-floor" aria-hidden="true"></div></div>
+      <div class="du-actions"><button type="button" class="ui-btn ui-btn--primary fx-press" data-du="rematch">${escapeHtml(t('duel.rematch'))} ${icon('arrow-right')}</button><a class="ui-btn ui-btn--ghost fx-press" href="leaderboard.html">${escapeHtml(t('duel.backTop'))}</a></div>
+      <div class="ui-card du-words"><h2 class="du-words-h">${escapeHtml(t('duel.words'))}</h2><ol class="du-words-l">${m.log.map(l => {
+        const [[m1]] = meanings(l.word.w), who = l.winner === 'me' ? m.me : l.winner === 'opp' ? m.opp : null;
+        return `<li class="du-w is-${l.winner || 'none'}"><b class="du-w-kk" lang="kaa">${klHtml(l.word.w.kk)}</b><span class="du-w-m">${escapeHtml(m1)}</span><span class="du-w-who">${who ? duAv(who, 28, l.winner === 'me' ? 'is-me' : '') + `<span class="du-w-name">${escapeHtml(l.winner === 'me' ? t('duel.you') : who.name)}</span>` : `<span class="du-w-name">${escapeHtml(t('duel.nobody'))}</span>`}</span></li>`;
+      }).join('')}</ol></div>
+    </div>`;
+  }
+
+  function duEdgeHtml(kind) {
+    const opp = (du.match && du.match.opp) || duOpp('Aruzhan');
+    const E = {
+      left: ['users-s', t('duel.leftH', { name: opp.name }), t('duel.leftP'), 'lobby', 'duel.newDuel'],
+      expired: ['clock', t('duel.expiredH'), t('duel.expiredP'), 'lobby', 'duel.newDuel'],
+      used: ['link', t('duel.usedH'), t('duel.usedP'), 'lobby', 'duel.newDuel'],
+      othertab: ['rotate-clockwise', t('duel.tabH'), t('duel.tabP'), 'here', 'duel.playHere'],
+    }[kind] || ['link', t('duel.expiredH'), t('duel.expiredP'), 'lobby', 'duel.newDuel'];
+    return `<div class="du-panel du-edge"><span class="ui-tile du-edge-ic" aria-hidden="true">${icon(E[0])}</span><h2 class="du-h2">${escapeHtml(E[1])}</h2><p class="du-edge-p">${escapeHtml(E[2])}</p>
+      <div class="du-actions"><button type="button" class="ui-btn ui-btn--primary fx-press" data-du="${E[3]}">${escapeHtml(t(E[4]))}</button><a class="ui-btn ui-btn--ghost fx-press" href="leaderboard.html">${escapeHtml(t('duel.backTop'))}</a></div></div>`;
+  }
+
+  // the test switch: show any state at once (screenshots); a fake match where one is needed
+  function duPreview(s) {
+    const fake = () => {
+      const lang = quizLangPicked() || LANG, opp = duOpp('Aruzhan');
+      const m = { mode: 'bot', live: false, me: duMe(), opp, lang, words: duPickWords(lang), n: 4, score: [2, 1], log: [], round: { at: Date.now() - 5200, me: null, opp: null, closed: false } };
+      const who = ['me', 'opp', 'me', null, 'me', 'opp', 'me', 'opp', 'me', 'opp'];
+      return { m, who };
+    };
+    if (s === 'round') { const { m, who } = fake(); m.log = who.slice(0, 3).map((w, i) => ({ word: m.words[i], winner: w })); du.match = m; du.screen = 'round'; duRender(); return; }
+    if (s.startsWith('result')) {
+      const { m, who } = fake(), res = s.split('-')[1];
+      const seq = res === 'win' ? who : res === 'lose' ? who.map(w => w === 'me' ? 'opp' : w === 'opp' ? 'me' : w) : ['me', 'opp', 'me', 'opp', null, 'me', 'opp', 'me', 'opp', null];
+      m.log = seq.map((w, i) => ({ word: m.words[i], winner: w })); m.n = DUEL_N;
+      m.score = [seq.filter(w => w === 'me').length, seq.filter(w => w === 'opp').length];
+      du.match = m; du.screen = 'result'; duRender(); return;
+    }
+    if (s === 'countdown') { du.match = fake().m; du.count = 2; du.screen = 'countdown'; duRender(); return; }
+    if (s === 'invite') { du.code = 'k7m2qp9xwz'; }
+    if (s === 'offline') { du.screen = 'lobby'; duRender(); duNet(true); return; }
+    du.screen = s; duRender();
+  }
+
+  // ---- the REAL path (04_duel.sql): off until the SQL is applied (DUEL_MOCK = false) ----
+  // The same screens; the server decides everything. duel_create / duel_join → a seat token (kept
+  // in sessionStorage per code); "duel:<code>" Realtime broadcast = only a "something changed" ping →
+  // duel_state() is the truth (a broadcast is never trusted); presence = "is my friend here".
+  const DuelNet = {
+    tokenKey: code => 'qaraqalpaq_duel_' + code,
+    async rpc(fn, args) { const sb = await loadSupabase(); const { data, error } = await sb.rpc(fn, args); if (error) throw error; return data; },
+    async create(nick, lang) { const d = await this.rpc('duel_create', { p_nick: nick, p_lang: lang, p_category: null }); sessionStorage.setItem(this.tokenKey(d.code), d.token); return d; },
+    async join(code, nick) { const d = await this.rpc('duel_join', { p_code: code, p_nick: nick }); sessionStorage.setItem(this.tokenKey(code), d.token); return d; },
+    state(code) { return this.rpc('duel_state', { p_code: code, p_token: sessionStorage.getItem(this.tokenKey(code)) }); },
+    start(code) { return this.rpc('duel_start', { p_code: code, p_token: sessionStorage.getItem(this.tokenKey(code)) }); },
+    answer(code, n, choice) { return this.rpc('duel_answer', { p_code: code, p_token: sessionStorage.getItem(this.tokenKey(code)), p_n: n, p_choice: choice }); },
+    async listen(code, onPing, me) {
+      const sb = await loadSupabase();
+      const ch = sb.channel('duel:' + code, { config: { presence: { key: me } } });
+      ch.on('broadcast', { event: '*' }, () => onPing()).on('presence', { event: 'sync' }, () => onPing(ch.presenceState()));
+      ch.subscribe(st => { if (st === 'SUBSCRIBED') ch.track({ at: Date.now() }); });
+      return ch;
+    },
+  };
 
   // ===== WORD REQUESTS & CORRECTIONS (own Google Form, no backend) =====
   const WORDREQ = {
@@ -4383,7 +4833,8 @@
     let h = 0;
     for (const c of id) h = (h * 31 + c.codePointAt(0)) >>> 0;
     const letter = name === '?' ? '?' : klHtml(upKaa(Array.from(name)[0]));
-    return `<span class="ui-av${cls ? ' ' + cls : ''}" data-tone="${h % 6}"${size ? ` style="--s:${size}px"` : ''} aria-hidden="true">${letter}</span>`;
+    const tone = cls && /is-me/.test(cls) ? 0 : h % 6;   // me = always the blue disc (blue = me in the duel)
+    return `<span class="ui-av${cls ? ' ' + cls : ''}" data-tone="${tone}"${size ? ` style="--s:${size}px"` : ''} aria-hidden="true">${letter}</span>`;
   }   // pages that show account data redraw when it changes (the leaderboard)
   const readJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
   const writeJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
@@ -4881,7 +5332,7 @@
   //   (nothing) never offered here · 'asked' the note was shown · 'seen' the tour was opened
   // The same five page names are listed in the small <script> in the <head> of every
   // html file (it hides "?" before the first paint) — keep the two lists the same.
-  const GUIDE_PAGES = ['index', 'dictionary', 'flashcards', 'quiz', 'game', 'leaderboard'];
+  const GUIDE_PAGES = ['index', 'dictionary', 'flashcards', 'quiz', 'game', 'leaderboard', 'duel'];
   const HELP_MAX_STEPS = 3;
   // The words of the guide are in STRINGS (keys tour.* for the buttons and the note, tip.*
   // for the captions); they are read when the tour opens, so they follow the language.
@@ -4892,6 +5343,11 @@
   //   HELP_MAX_STEPS of what is left are shown. So a page may list the steps of several
   //   of its states (quiz: start screen / a question; Sózle: playing / finished).
   const HELP_TIPS = {
+    duel: [
+      ['.du-modes', 'tip.duel.modes'],
+      ['#duNick', 'tip.duel.nick'],
+      ['.du-recent', 'tip.duel.recent'],
+    ],
     leaderboard: [
       ['.lb-seg', 'tip.lb.tabs'],
       ['#lbPodium', 'tip.lb.podium'],

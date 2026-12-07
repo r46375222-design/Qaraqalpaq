@@ -327,6 +327,87 @@ html.ui .btn.btn-outline { background: var(--tint); color: var(--text); border: 
 html.ui .auth-btn.is-user { padding: 0; background: none; box-shadow: none; }   /* the navbar avatar is .ui-av itself */
 html.ui .auth-btn.is-user .ui-av { --s: 38px; }
 
+/* ---------- 5d. ANSWER TILES (quiz, duel): the word card + four chunky rows with a letter tile ----------
+   Keitoto reference. .qz-q (card) > .qz-word; .qz-opts > button.qz-opt > .qz-l (A–D / ✓ / ✕) + .qz-t;
+   states .is-right / .is-wrong / .is-other / .is-picked; keys and logic live with each page. */
+.qz-q { margin-top: 16px; padding: 34px 28px 38px; display: grid; justify-items: center; gap: 14px; text-align: center; }
+.qz-word { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: var(--fs-word); line-height: 1.05; letter-spacing: var(--tracking-tight); overflow-wrap: anywhere; color: var(--text); }
+
+.qz-opts { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.qz-opt {
+  position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: center; min-height: 68px;
+  padding: 12px 18px 12px 12px; border: 0; border-radius: 20px; text-align: left; cursor: pointer;
+  background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong), var(--sh-btn-edge-dark);
+  font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 1.02rem; line-height: 1.3;
+  transition: transform var(--t-fast) ease, opacity 0.25s ease, box-shadow 0.2s ease;
+}
+.qz-opt:active:not(:disabled) { transform: translateY(2px); }
+.qz-opt:disabled { cursor: default; }
+.qz-l { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--tint-2); font-weight: var(--fw-heavy); font-size: 0.95rem; color: var(--text-dim); transition: background-color 0.2s ease, color 0.2s ease; }
+.qz-l .ico { width: 20px; height: 20px; stroke-width: 2.6; }
+.qz-t { min-width: 0; overflow-wrap: anywhere; }
+@media (hover: hover) {
+  .qz-opt:not(:disabled):hover { box-shadow: inset 0 0 0 1.5px var(--accent-light), var(--sh-btn-edge-dark); }
+  .qz-opt:not(:disabled):hover .qz-l { background: var(--accent-soft); color: var(--accent-light); }
+}
+.qz-opt:focus-visible .qz-l { background: var(--accent-soft); color: var(--accent-light); }
+.qz-opt.is-right { background: linear-gradient(var(--ok-soft), var(--ok-soft)), var(--surface); box-shadow: inset 0 0 0 2px var(--ok), var(--sh-btn-edge-dark); }
+.qz-opt.is-right .qz-l { background: var(--ok); color: #fff; }
+.qz-opt.is-wrong { background: linear-gradient(var(--bad-soft), var(--bad-soft)), var(--surface); box-shadow: inset 0 0 0 2px var(--bad), var(--sh-btn-edge-dark); }
+.qz-opt.is-wrong .qz-l { background: var(--bad); color: #fff; }
+.qz-opt.is-other { opacity: 0.45; }
+@media (prefers-reduced-motion: no-preference) {
+  .qz-word.q-in { animation: mo-q-in 0.22s ease-out; }
+  .qz-opt.opt-in { animation: mo-opt-in 0.16s ease-out calc(var(--i, 0) * 30ms) backwards; }
+  .qz-opt.is-right.is-picked { animation: mo-pop 0.35s ease-out; }
+}
+@media (max-width: 768px) {
+  .qz-opts { grid-template-columns: minmax(0, 1fr); }
+  .qz-opt { min-height: 60px; }
+  .qz-q { padding: 26px 16px 30px; border-radius: var(--r-lg); }
+}
+
+/* ---------- 5e. PODIUM MATERIALS (leaderboard, duel result): a solid near-black box with a glowing blue lid ----------
+   .lb-block > i.lb-haze + i.lb-lid (> i.lb-lid-top + i.lb-lid-front) + i.lb-spill + span.lb-num (.is-gold
+   = bright chrome); .lb-floor under the blocks; .lb-hat = the winner's qalpaq on an avatar. Sizes: each page. */
+/* a block: a solid box (front face gradient, a 1px top highlight, darker inner edges), a lid on top */
+.lb-block {
+  position: relative; width: 100%; display: grid; place-items: center; transform-origin: 50% 100%;
+  background: var(--pod-face);
+  box-shadow: inset 0 1px 0 var(--pod-hl), inset 1px 0 0 var(--pod-edge), inset -1px 0 0 var(--pod-edge), inset 0 -12px 22px -12px rgba(0, 0, 0, 0.6);
+}
+.lb-lid { position: absolute; left: -6px; right: -6px; bottom: 100%; display: block; }
+.lb-lid-top { display: block; height: 9px; background: var(--pod-lid-top); clip-path: polygon(5% 0, 95% 0, 100% 100%, 0 100%); }   /* the lit top face, seen from above */
+.lb-lid-front { display: block; height: 7px; background: var(--pod-lid-front); box-shadow: 0 0 18px 2px var(--accent-glow), 0 1px 0 rgba(255, 255, 255, 0.25) inset; }
+.lb-haze {   /* the lid's light going up behind the avatars */
+  position: absolute; left: -10%; right: -10%; bottom: 100%; height: 120px; pointer-events: none; z-index: -1;
+  background: radial-gradient(50% 70% at 50% 100%, var(--accent-glow), transparent 75%); opacity: 0.55;
+}
+.lb-spill {   /* …and down the front of the block */
+  position: absolute; left: 0; right: 0; top: 0; height: 62%; pointer-events: none;
+  background: linear-gradient(180deg, rgba(96, 132, 230, 0.28), rgba(96, 132, 230, 0) 100%);
+}
+.lb-num {
+  position: relative; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 2.7rem; line-height: 1; letter-spacing: -0.04em;
+  background: var(--pod-num-23); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: #b9c8fa;
+  filter: drop-shadow(0 -1px 0 rgba(0, 0, 0, 0.8)) drop-shadow(0 1px 0 rgba(255, 255, 255, 0.18));   /* embossed: 0 blur, crisp */
+}
+.lb-num.is-gold { background: var(--pod-num-1); -webkit-background-clip: text; background-clip: text; color: #fff; }   /* #1 / the winner: bright chrome */
+/* the floor: a darker band across the whole stage, a thin highlight line on top; a reflection under the blocks */
+.lb-floor { position: relative; z-index: 1; height: 34px; margin: 0 -24px; background: var(--pod-floor); box-shadow: inset 0 1px 0 var(--pod-floor-line); }
+.lb-floor::after { content: ''; position: absolute; left: 22%; right: 22%; top: 0; height: 18px; background: radial-gradient(50% 100% at 50% 0, rgba(96, 132, 230, 0.25), transparent 80%); }
+@supports (-webkit-box-reflect: below) {
+  .lb-block { -webkit-box-reflect: below 1px linear-gradient(transparent 72%, rgba(255, 255, 255, 0.16)); }
+  .lb-floor::after { display: none; }
+}
+/* the winner wears the qalpaq: the small one-colour hat on the ring's top-left, tilted, with a shadow */
+.lb-hat {
+  position: absolute; left: -12%; top: -17%; width: 42%; aspect-ratio: 56 / 51; pointer-events: none; z-index: 2;   /* worn: on the ring's top-left */
+  background: var(--chrome); -webkit-mask: url("../public/assets/logo-mono-small.svg") center / contain no-repeat; mask: url("../public/assets/logo-mono-small.svg") center / contain no-repeat;
+  transform: rotate(-12deg); filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.55));
+}
+[data-theme="light"] .lb-hat { background: linear-gradient(180deg, #5a626e 0%, #2b3038 55%, #12141a 100%); }
+
 /* ---------- 6. CHIPS ---------- */
 .ui-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--r-pill); font-size: 0.74rem; font-weight: var(--fw-semi); background: var(--tint); color: var(--text); }
 .ui-chip--outline { background: transparent; box-shadow: inset 0 0 0 1px var(--chip-ring, rgba(195, 200, 208, 0.5)); color: var(--silver-hi); }
@@ -654,7 +735,11 @@ html.ui .nav.menu-open .nav-links { opacity: 1; pointer-events: auto; }
   html.ui .ui-nav .nav-inner { gap: 10px; }
 }
 @media (max-width: 900px) and (min-width: 769px) {
-  html.ui .nav-link { padding-left: 6px; padding-right: 6px; font-size: 0.82rem; }
+  html.ui .nav-link { padding-left: 5px; padding-right: 5px; font-size: 0.8rem; }
   html.ui .ui-theme { margin-left: 4px; width: 34px; height: 34px; }
   html.ui .ui-lang { margin-left: 6px; }
+}
+/* 7 links since Top + Duel (NEXT_MESSAGE_9): the wordmark steps aside up to 1279px (the hat stays) */
+@media (max-width: 1279px) and (min-width: 769px) {
+  html.ui .ui-nav .brand-name { display: none; }
 }
