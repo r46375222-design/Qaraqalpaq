@@ -69,6 +69,10 @@
   --jewel-turquoise: #2f9a93; --jewel-turquoise-hi: #62c7bf; --jewel-turquoise-lo: #11595a;
   --jewel-jade: #4a926e;      --jewel-jade-hi: #7cc29d;      --jewel-jade-lo: #22573e;
 
+  /* ---------- right / wrong (quiz answers, duel rounds): jade + coral from the jewel set ---------- */
+  --ok: #357a57; --ok-hi: #7cc29d; --ok-soft: rgba(74, 146, 110, 0.16);   /* white on --ok >= 4.5:1 */
+  --bad: #b24e41; --bad-hi: #eb9d8f; --bad-soft: rgba(207, 111, 96, 0.16);
+
   /* ---------- Sózle game states (white letters >= 4.5:1) ---------- */
   --sozle-green: #15803d;
   --sozle-yellow: #a16207;
@@ -217,6 +221,8 @@
              radial-gradient(55% 50% at 100% 100%, rgba(96, 132, 230, 0.06), transparent 70%);
   --grain-opacity: 0.035;
   --fold-c2: #edf0f6;                              /* = the light --bg */
+  --ok: #2f7a55; --ok-hi: #276b4a; --ok-soft: rgba(47, 122, 85, 0.1);      /* -hi = the text shade: >= 4.5:1 on white */
+  --bad: #b4483a; --bad-hi: #a23f32; --bad-soft: rgba(180, 72, 58, 0.09);
   --nav-bar: rgba(255, 255, 255, 0.72);
 
   --focus: var(--accent-light);

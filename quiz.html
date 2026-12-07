@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="ui">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#07090d">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0d0f14">
 <title>Quiz — Qaraqalpaq Tili</title>
 <meta name="description" content="Test your Karakalpak vocabulary with a quick multiple-choice quiz.">
 <link rel="icon" type="image/svg+xml" href="public/assets/favicon.svg">
@@ -28,14 +28,22 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css?v=137">
+<!-- the redesign (2026-12-01): tokens → shared components → this page's layout (design/MASTER.md) -->
+<link rel="stylesheet" href="css/tokens.css?v=138">
+<link rel="stylesheet" href="css/ui.css?v=138">
+<link rel="stylesheet" href="css/quiz.css?v=138">
 <script>/* the tours of all five pages have been opened → no "?" in the nav (before the first paint; same list as GUIDE_PAGES in app.js) */try{if(['index','dictionary','flashcards','quiz','game'].every(function(p){return localStorage.getItem('qaraqalpaq_guide_'+p)==='seen'}))document.documentElement.className+=' guide-done'}catch(e){}/* the interface language, before the first paint (the EN / RU switch is drawn on the right side at once) */try{if(localStorage.getItem('qaraqalpaq_lang')==='ru')document.documentElement.lang='ru'}catch(e){}</script>
+<script>/* THE THEME, before the first paint (no flash): the visitor's remembered choice (sun / moon button), otherwise their system setting. Same script on every redesigned page. */(function(){var d=document.documentElement,t;try{t=localStorage.getItem('qaraqalpaq_theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#edf0f6':'#0d0f14'})();</script>
+<script>/* THE STUDIO LIGHT switches on (css/ui.css §2): "lamp" on the first visit of a browser session, "warm" on a reload and always in the light theme; moving between pages in a session it is already on; reduced motion: simply on. Held at "off" until the page has painted and the fonts are in (max 0.6 s), so it is SEEN switching on; a 2.5 s safety net. Only the light animates, never the text. Same script on every redesigned page. */(function(){var d=document.documentElement;try{var n=performance.getEntriesByType('navigation')[0],again=!!n&&n.type==='reload',seen=sessionStorage.getItem('qaraqalpaq_light'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!still&&(again||!seen)){d.className+=' light-play on-'+(again||d.getAttribute('data-theme')==='light'?'warm':'lamp');var go=function(){d.classList.add('light-go')};document.addEventListener('DOMContentLoaded',function(){Promise.race([document.fonts?document.fonts.ready:0,new Promise(function(r){setTimeout(r,600)})]).then(function(){requestAnimationFrame(function(){requestAnimationFrame(go)})})});setTimeout(go,2500)}sessionStorage.setItem('qaraqalpaq_light','1')}catch(e){}})();</script>
 <!-- Vercel Web Analytics: visitors, pages, where people come from. Loads only on the real site, never on localhost or preview links -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};if(location.hostname==='qaraqalpaq.vercel.app')(function(){var s=document.createElement('script');s.defer=true;s.src='/_vercel/insights/script.js';document.head.appendChild(s)})();</script>
 </head>
-<body>
+<body class="page-quiz">
+<div class="studio-light" aria-hidden="true"></div>
 
-<header class="nav">
+<header class="nav ui-nav">
   <div class="nav-inner">
+    <span class="nv-island" aria-hidden="true"></span>
     <a href="index.html" class="brand">
       <img src="public/assets/logo-dark-small.svg" alt="Qaraqalpaq Tili logo" data-i18n-attr="alt:a11y.logo" class="brand-mark logo-d" width="25" height="23"><img src="public/assets/logo-light-small.svg" alt="Qaraqalpaq Tili logo" data-i18n-attr="alt:a11y.logo" class="brand-mark logo-l" width="25" height="23">
       <span class="brand-name">QARAQALPAQ <strong>TILI</strong></span>
@@ -47,6 +55,7 @@
       <a href="quiz.html" class="nav-link" data-page="quiz" data-i18n="nav.quiz">Quiz</a>
       <a href="game.html" class="nav-link" data-page="game">Sózle</a>
       <button type="button" class="ui-lang" id="uiLang" aria-label="Switch to Russian"><span class="ui-lang-thumb" aria-hidden="true"></span><span class="ui-lang-opt ui-lang-en" lang="en">EN</span><span class="ui-lang-opt ui-lang-ru" lang="ru">RU</span></button>
+      <button type="button" class="ui-theme" id="uiTheme" aria-label="Switch to light theme"><svg class="ico ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7"/></svg><svg class="ico ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/></svg></button>
     </nav>
     <button type="button" class="streak-badge" id="streakBadge" aria-label="Day streak"></button>
     <button type="button" class="auth-btn" id="authBtn" aria-haspopup="dialog"></button>
@@ -58,72 +67,81 @@
 </header>
 
 <main>
-  <section class="view view-active" id="view-quiz">
-    <div class="container container-narrow">
-      <div class="section-head">
-        <h1 data-i18n="quiz.title">Quiz Mode</h1>
-        <p data-i18n="quiz.sub">Pick the right translation. Four options, one correct answer.</p>
-      </div>
+  <!-- QUIZ (redesign, D1 2026-12-07; css/quiz.css, app.js "QUIZ PAGE"): intro card → a round of 10
+       (exit ×, 10 segments, the word, answers A–D, a bottom sheet after each answer) → the result -->
+  <section class="ui-wrap qz" id="view-quiz">
+    <div class="qz-head">
+      <span class="ui-kicker" data-i18n="qz.kicker">Quiz</span>
+      <h1 class="qz-h1" data-i18n="quiz.title">Quiz Mode</h1>
+      <p data-i18n="quiz.sub">Pick the right translation. Four options, one correct answer.</p>
+    </div>
 
-      <div class="quiz-lang-toggle" id="quizLangToggle" role="group" aria-label="Quiz answer language" data-i18n-attr="aria-label:a11y.quizLang">
-        <button class="lang-btn active" data-lang="en" data-i18n="quiz.ansEn">English</button>
-        <button class="lang-btn" data-lang="ru" data-i18n="quiz.ansRu">Русский</button>
-      </div>
-
-      <div class="quiz-panel" id="quizIntro">
-        <select id="quizCategory" class="select"></select>
-        <div class="quiz-score-preview">
-          <div class="score-box">
-            <span class="score-num" id="quizScore">0</span>
-            <span class="score-label" data-i18n="quiz.score">Score</span>
-          </div>
-          <div class="score-box">
-            <span class="score-num" id="quizStreak">0</span>
-            <span class="score-label" data-i18n="quiz.streak">Streak</span>
-          </div>
-          <div class="score-box">
-            <span class="score-num" id="quizTotal">0</span>
-            <span class="score-label" data-i18n="quiz.answered">Answered</span>
-          </div>
+    <div class="ui-card qz-intro fx-card fx-flat" id="quizIntro">
+      <span class="fx-clip" aria-hidden="true"><i class="fx-spot"></i><i class="fx-edge"><i></i></i></span>
+      <div class="qz-intro-l">
+        <label class="qz-label" for="quizCategory" data-i18n="qz.topic">Topic</label>
+        <span class="qz-sel"><select id="quizCategory" class="ui-input qz-select"></select><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6l6 -6"/></svg></span>
+        <span class="qz-label" id="quizLangL" data-i18n="qz.answers">Answers in</span>
+        <div class="qz-seg" id="quizLangToggle" role="group" aria-labelledby="quizLangL">
+          <button type="button" class="lang-btn active" data-lang="en" data-i18n="quiz.ansEn">English</button>
+          <button type="button" class="lang-btn" data-lang="ru" data-i18n="quiz.ansRu">Русский</button>
         </div>
-        <button class="btn btn-primary btn-lg" id="quizStart"><span data-i18n="quiz.start">Start Quiz</span> <span class="btn-arrow" aria-hidden="true">→</span></button>
-      </div>
-
-      <div class="quiz-stage" id="quizStage" hidden>
-        <!-- a round of 10 questions (v133): which question it is, score, streak; a thin bar under them -->
-        <div class="quiz-top">
-          <div class="score-box mini quiz-count-box">
-            <span class="score-num" id="quizCount">1 / 10</span><span class="score-label" data-i18n="quiz.question">Question</span>
-          </div>
-          <div class="score-box mini">
-            <span class="score-num" id="quizScoreLive">0</span><span class="score-label" data-i18n="quiz.score">Score</span>
-          </div>
-          <div class="score-box mini">
-            <span class="score-num" id="quizStreakLive">0</span><span class="score-label" data-i18n="quiz.streak">Streak</span>
-          </div>
-        </div>
-        <div class="quiz-round-bar" aria-hidden="true"><div class="quiz-round-fill" id="quizRoundFill"></div></div>
-        <div class="quiz-question-card">
-          <span class="quiz-q-label" data-i18n="quiz.whatMean">What does this mean?</span>
-          <span class="quiz-q-word" id="quizQuestionWord">Word</span>
-        </div>
-        <div class="quiz-options" id="quizOptions"></div>
-        <p class="quiz-feedback" id="quizFeedback" role="status" aria-live="polite" hidden></p>
-        <button class="btn btn-primary btn-lg" id="quizNext" hidden><span data-i18n="quiz.next">Next Question</span> <span class="btn-arrow" aria-hidden="true">→</span></button>
-      </div>
-
-      <!-- the end of a round (v133): the score, a cheer that fits it, the best round, two ways on -->
-      <div class="quiz-panel quiz-result" id="quizResult" hidden>
-        <div class="quiz-burst" id="quizBurst" aria-hidden="true"></div>
-        <span class="quiz-result-icon" id="quizResultIcon" aria-hidden="true"></span>
-        <p class="quiz-result-score" id="quizResultScore" role="status"></p>
-        <p class="quiz-result-msg" id="quizResultMsg"></p>
-        <p class="quiz-result-best" id="quizResultBest"></p>
-        <div class="quiz-result-actions">
-          <button class="btn btn-primary btn-lg" id="quizAgain"><span data-i18n="quiz.again">One more round</span> <span class="btn-arrow" aria-hidden="true">→</span></button>
-          <button class="btn btn-outline btn-lg" id="quizOther" data-i18n="quiz.other">Another category</button>
+        <div class="qz-go">
+          <button type="button" class="ui-btn ui-btn--primary ui-btn--block fx-press" id="quizStart"><span data-i18n="quiz.start">Start Quiz</span> <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></svg></button>
+          <button type="button" class="ui-btn ui-btn--ghost ui-btn--block fx-press" id="quizReview" hidden></button>
         </div>
       </div>
+      <div class="qz-intro-r">
+        <span class="ui-obj qz-obj is-float" aria-hidden="true"><img src="public/3d/pencil.webp" width="155" height="300" alt="" decoding="async"></span>
+        <div class="qz-facts">
+          <p class="qz-fact" id="quizBestLine"></p>
+          <p class="qz-fact" id="quizTopicLine"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="qz-stage" id="quizStage" hidden>
+      <div class="qz-top">
+        <button type="button" class="qz-exit fx-press" id="quizExit" aria-label="End the round" data-i18n-attr="aria-label:qz.exit"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg></button>
+        <ol class="qz-segs" id="quizSegs" aria-hidden="true"></ol>
+        <span class="qz-count" id="quizCount" aria-live="polite">1 / 10</span>
+      </div>
+      <div class="qz-stats">
+        <span class="qz-stat"><b id="quizScoreLive">0</b> <span data-i18n="quiz.score">Score</span></span>
+        <span class="qz-stat qz-stat-streak"><b id="quizStreakLive">0</b> <span data-i18n="quiz.streak">Streak</span></span>
+        <span class="qz-stat qz-rating" id="quizRating" hidden><span data-i18n="qz.rating">Rating</span> <b id="quizRatingNum"></b><i class="qz-delta" id="quizDelta" aria-live="polite"></i></span>
+      </div>
+      <div class="ui-card qz-q">
+        <span class="ui-kicker" data-i18n="quiz.whatMean">What does this mean?</span>
+        <span class="qz-word" id="quizQuestionWord" lang="kaa">Word</span>
+      </div>
+      <div class="qz-opts" id="quizOptions" role="group" aria-labelledby="quizQuestionWord"></div>
+      <p class="qz-hint" data-i18n="qz.keys">Keys 1–4 pick an answer · Enter = next</p>
+      <p class="qz-guest" id="quizRateGuest" hidden data-i18n="qz.rateGuest">Sign in — and your answers will count towards your rating</p>
+    </div>
+
+    <!-- after each answer: slides up from the bottom (the page keeps its place) -->
+    <div class="qz-sheet" id="quizSheet" role="region" aria-labelledby="quizFeedback" hidden>
+      <div class="qz-sheet-in">
+        <span class="qz-sheet-ico" id="quizSheetIco" aria-hidden="true"></span>
+        <div class="qz-sheet-t" id="quizFeedback" aria-live="polite"></div>
+        <button type="button" class="ui-btn ui-btn--primary fx-press qz-next" id="quizNext"><span data-i18n="quiz.next">Next Question</span> <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></svg></button>
+      </div>
+    </div>
+
+    <!-- the end of a round: the score, a cheer that fits it, the best round, the round's words -->
+    <div class="ui-card qz-result" id="quizResult" hidden>
+      <div class="qz-burst" id="quizBurst" aria-hidden="true"></div>
+      <span class="qz-result-obj" id="quizResultIcon" aria-hidden="true"></span>
+      <p class="qz-score" id="quizResultScore" role="status"></p>
+      <p class="qz-msg" id="quizResultMsg"></p>
+      <p class="qz-best" id="quizResultBest"></p>
+      <div class="qz-actions">
+        <button type="button" class="ui-btn ui-btn--primary fx-press" id="quizAgain"><span data-i18n="quiz.again">One more round</span> <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></svg></button>
+        <button type="button" class="ui-btn ui-btn--ghost fx-press" id="quizOther" data-i18n="quiz.other">Another category</button>
+      </div>
+      <h2 class="qz-log-h" data-i18n="qz.words">This round’s words</h2>
+      <ol class="qz-log" id="quizLog"></ol>
     </div>
   </section>
 </main>
@@ -139,7 +157,7 @@
   </div>
 </footer>
 
-<script src="js/config.js?v=137"></script>
-<script src="js/app.js"></script>
+<script defer src="js/config.js?v=137"></script>
+<script defer src="js/app.js"></script>
 </body>
 </html>

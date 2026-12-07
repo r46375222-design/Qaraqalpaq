@@ -39,6 +39,7 @@ win. This folder is not deployed (`.vercelignore`). Visual reference: the approv
     blue (goal ring, "Done" pills, a started task's count). Never both hues in one half.
 - **Jewel tones** (carnelian, amber, coral, lapis, turquoise, jade) ONLY on topic icon tiles and the
   glow of a lit topic card.
+- **Right / wrong** (`--ok` jade, `--bad` coral, `-hi` text shades, `-soft` fills): only for answer states (quiz, duel).
 - Never: lime, the old indigo glass, rainbow / multi-colour text, filled colour cards, emoji objects.
 - The light: blue (`--light`), from the top, fades out by 1100px; grain over it; a dark vignette at
   the bottom.
@@ -179,12 +180,12 @@ on screen · ` ` old style. Musa's OK is noted per page. Light-theme sections th
 - [ | ] Category select (+ a `?cat=` link so "Continue learning" opens the right topic), progress, big word card (front / back) + part-of-speech chip, learned state
 - [ | ] Prev / Flip / Next / Shuffle / "I know it", swipe on phones, end of a category
 
-### Quiz — quiz.html
-- [ | ] Intro: category, answer language toggle (`.lang-btn`), Start
-- [ | ] Question: counter + round progress, big word, answer tiles A–D (chosen one outlined), live score / streak
-- [ | ] Answer feedback: correct / wrong bottom sheet with a big Next, the "burst"
-- [ | ] Result: score, best round, again; (Part 4) rating "+12 / −8", guest line "Sign in — your answers count"
-
+### Quiz — quiz.html (D1 done 2026-12-07, waiting for Musa's OK; css/quiz.css, app.js "QUIZ PAGE")
+- [x|x] Intro: kicker + h1, a card with Topic (select + chevron), "Answers in" segmented `.lang-btn` (active = blue), Start, "Review my mistakes (n)" (only with mistakes), 3D pencil + best round + words in the topic; `?cat=` / `?review=1` start a round at once
+- [x|x] Question: exit ×, one segment per question (right jade / wrong coral / now blue), "3 / 10", Score + Streak (carnelian) chips, the big word (`.kl` letters), answers A–D as chunky rows with a letter tile (hover / focus = blue outline), keys 1–4 / A–D, Enter = next; the heading steps aside during a round (screen readers keep it)
+- [x|x] Answer feedback: bottom sheet (smoked glass, a jade / coral top line, icon, "Correct! / Not quite — the answer", big Next that gets focus); the page scrolls so the answers stay above it (1536 × 770); phones: full width with safe-area
+- [x|x] Result: 3D trophy (7+) / pencil, chrome score "8 / 10", cheer, record (carnelian), One more round / Another category, the round's 10 words with both meanings; confetti in the site's colours only at 10 / 10
+- [~|~] Rating "+12 / −8" by the rating chip + the guest line "Sign in — your answers count": BUILT but OFF (`RATING_ON = false` in app.js) until 03_rating.sql is applied — then switch on and test live
 ### Sózle — game.html
 - [ | ] Board: dark bevelled keycap tiles; green / yellow only for game states; still fits one phone screen (`--sozle-chrome`)
 - [ | ] Keyboard (same keycaps, á ǵ ı ń ó ú), message toasts ("too short", "not in list")

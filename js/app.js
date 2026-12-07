@@ -116,6 +116,13 @@
     'quiz.low': 'Every round makes the words stick — one more?',
     'quiz.best': 'Best round: {n} of {total}', 'quiz.newBest': 'New record!',
     'quiz.again': 'One more round', 'quiz.other': 'Another category',
+    // the redesigned quiz page (D1, 2026-12-07)
+    'qz.kicker': 'Quiz', 'qz.topic': 'Topic', 'qz.answers': 'Answers in',
+    'qz.review': 'Review my mistakes ({n})', 'qz.noBest': 'No record yet — set your first one.',
+    'qz.inTopic': '{n} {words} to play with', 'qz.exit': 'End the round',
+    'qz.keys': 'Keys 1–4 pick an answer · Enter = next', 'qz.wrongH': 'Not quite', 'qz.answerIs': 'The answer: {answer}',
+    'qz.words': 'This round’s words', 'qz.rating': 'Rating',
+    'qz.rateGuest': 'Sign in — and your answers will count towards your rating',
     // Sózle
     'game.how': "Guess the Karakalpak word in 6 tries. Green = right spot, yellow = wrong spot. New word every day — and you learn its meaning when you're done.",
     'sozle.hint': 'Hint', 'sozle.random': 'Random word', 'a11y.board': 'Game board', 'a11y.keyboard': 'Keyboard',
@@ -408,6 +415,13 @@
     'quiz.newBest': 'Новый рекорд!',
     'quiz.again': 'Ещё раунд',
     'quiz.other': 'Другая категория',
+    // новая страница квиза (D1, 2026-12-07)
+    'qz.kicker': 'Квиз', 'qz.topic': 'Тема', 'qz.answers': 'Ответы на языке',
+    'qz.review': 'Повторить мои ошибки ({n})', 'qz.noBest': 'Рекорда пока нет — поставь первый.',
+    'qz.inTopic': 'Слов для игры: {n}', 'qz.exit': 'Закончить раунд',
+    'qz.keys': 'Клавиши 1–4 — ответ · Enter — дальше', 'qz.wrongH': 'Не совсем', 'qz.answerIs': 'Правильно: {answer}',
+    'qz.words': 'Слова этого раунда', 'qz.rating': 'Рейтинг',
+    'qz.rateGuest': 'Войди — и ответы будут влиять на твой рейтинг',
     // PORTION 3 (strings app.js builds), approved by Musa 2026-10-10 with edits (№6, №29, №47, №49, №51, №58, №66)
     'tr.lang.kk': 'Каракалпакский',
     'tr.lang.en': 'Английский',
@@ -761,7 +775,7 @@
   }
   // one-shot classes leave again when their animation ends (keyed by keyframes name, so a
   // button's sheen ending never cuts a pop short) — keep in step with the mo- names in the CSS
-  const ONE_SHOT = { 'mo-bump': 'bump', 'mo-pop': 'pop', 'mo-badge': 'pop', 'mo-q-in': 'q-in', 'mo-opt-in': 'opt-in', 'mo-card-in': 'card-in', 'mo-in-next': 'in-next', 'mo-in-prev': 'in-prev', 'mo-shuffle': 'shuffled', 'mo-typed': 'just-typed', 'mo-shake': 'shake', 'mo-msg-in': 'msg-in', 'mo-panel-in': 'panel-in', 'mo-tr-new': 'tr-new', 'mo-spring': 'spring' };
+  const ONE_SHOT = { 'mo-bump': 'bump', 'mo-pop': 'pop', 'mo-badge': 'pop', 'mo-q-in': 'q-in', 'mo-opt-in': 'opt-in', 'mo-card-in': 'card-in', 'mo-in-next': 'in-next', 'mo-in-prev': 'in-prev', 'mo-shuffle': 'shuffled', 'mo-typed': 'just-typed', 'mo-shake': 'shake', 'mo-msg-in': 'msg-in', 'mo-panel-in': 'panel-in', 'mo-tr-new': 'tr-new', 'mo-spring': 'spring', 'mo-delta': 'is-flash' };
   document.addEventListener('animationend', e => {
     const cls = ONE_SHOT[e.animationName];
     if (cls && !e.pseudoElement && e.target.classList) e.target.classList.remove(cls);
@@ -3244,26 +3258,72 @@
     replay(card, dir > 0 ? 'in-next' : 'in-prev');
   }
 
-  // ===== QUIZ PAGE =====
+  // ===== QUIZ PAGE (redesign D1, 2026-12-07; quiz.html + css/quiz.css) =====
+  // Intro card (topic, answer language, Start, "Review my mistakes", the best round) → a round of
+  // QUIZ_ROUND questions: exit ×, one segment per question (right / wrong / now), the word, answers
+  // A–D (keys 1–4 or A–D) → after each answer a bottom sheet "Correct! / Not quite" with a big Next
+  // (Enter) → the result: score, a cheer that fits it, the record, the round's words with their
+  // translations. The ELO RATING (Part 4) hooks in here but stays OFF until 03_rating.sql is applied
+  // in Supabase (RATING_ON; Musa says when): then a signed-in learner's answers go to submit_answer
+  // and "+12" / "−8" flashes by the rating; a guest sees one quiet line under the answers.
+  const RATING_ON = false;
   function initQuizPage() {
     buildSelectOptions($('#quizCategory'));
     $('#quizStart').addEventListener('click', startQuiz);
     $('#quizNext').addEventListener('click', nextQuizQuestion);
     $('#quizAgain').addEventListener('click', startQuiz);          // the same category again
-    $('#quizOther').addEventListener('click', () => {              // back to the start screen
-      $('#quizResult').hidden = true;
-      $('#quizIntro').hidden = false;
-      $('#quizIntro').scrollIntoView({ block: 'nearest' });
-      $('#quizCategory').focus({ preventScroll: true });
-    });
+    $('#quizOther').addEventListener('click', () => quizToIntro());
+    $('#quizExit').addEventListener('click', () => quizToIntro());
+    $('#quizReview').addEventListener('click', () => startQuiz({ review: true }));
+    $('#quizCategory').addEventListener('change', renderQuizIntro);
+    document.addEventListener('keydown', quizKeys);
     setupQuizLangToggle();
+    renderQuizIntro();
     // quiz.html?review=1 (today's plan: your recent mistakes) or ?cat=<key> (a round on a topic)
     // starts a round straight away
     const q = new URLSearchParams(location.search), qCat = urlCat();
     if (qCat) $('#quizCategory').value = qCat;
     if (q.get('review') === '1' && recentMistakes().length) startQuiz({ review: true });
     else if (qCat) startQuiz();
-    LANG_REDRAW.push(() => { buildSelectOptions($('#quizCategory')); renderQuizFeedback(); if (!$('#quizResult').hidden) renderQuizResult(); });
+    LANG_REDRAW.push(() => {
+      buildSelectOptions($('#quizCategory')); renderQuizIntro(); renderQuizFeedback(); renderQuizCount();
+      if (!$('#quizResult').hidden) renderQuizResult();
+    });
+  }
+
+  // the intro card's two small facts + the "Review my mistakes" button (only when there are some)
+  function renderQuizIntro() {
+    const best = PROGRESS.quizBestRound, cat = $('#quizCategory').value;
+    $('#quizBestLine').textContent = best ? t('quiz.best', { n: fmtNum(best.score), total: fmtNum(best.size) }) : t('qz.noBest');
+    const n = WORDS.filter(w => cat === 'All' || w.category === cat).length;
+    $('#quizTopicLine').textContent = t('qz.inTopic', { n: fmtNum(n), words: plural(n, 'h.words') });
+    const m = recentMistakes().length, rb = $('#quizReview');
+    rb.hidden = !m;
+    rb.textContent = t('qz.review', { n: fmtNum(Math.min(m, QUIZ_ROUND)) });
+  }
+  function quizToIntro() {
+    quizSheet(false);
+    $('#quizStage').hidden = true;
+    $('#quizResult').hidden = true;
+    $('#quizIntro').hidden = false;
+    state.quiz.round = null;
+    $('#view-quiz').classList.remove('is-playing');
+    renderQuizIntro();
+    $('#quizIntro').scrollIntoView({ block: 'nearest' });
+    $('#quizCategory').focus({ preventScroll: true });
+  }
+
+  // keys: 1–4 / A–D pick an answer, Enter / → next (never while typing in a field)
+  function quizKeys(e) {
+    if (e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '')) return;
+    if ($('#quizStage').hidden) return;
+    if (!state.quiz.locked) {
+      const k = e.key.toLowerCase(), i = '1234'.indexOf(k) >= 0 ? '1234'.indexOf(k) : 'abcd'.indexOf(k);
+      const btn = i >= 0 && $$('#quizOptions .qz-opt')[i];
+      if (btn) { e.preventDefault(); handleQuizAnswer(btn); }
+    } else if ((e.key === 'Enter' || e.key === 'ArrowRight') && !$('#quizSheet').hidden && document.activeElement !== $('#quizNext')) {
+      e.preventDefault(); nextQuizQuestion();
+    }
   }
 
   // The language of the ANSWERS (not of the interface). Musa, 2026-10-09: with the Russian
@@ -3273,7 +3333,7 @@
   function quizLangPicked() { try { const v = localStorage.getItem(QUIZ_LANG_KEY); return v === 'en' || v === 'ru' ? v : null; } catch (e) { return null; } }
   function setQuizLang(lang) {
     state.quiz.lang = lang;
-    $$('#quizLangToggle .lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+    $$('#quizLangToggle .lang-btn').forEach(b => { b.classList.toggle('active', b.dataset.lang === lang); b.setAttribute('aria-pressed', b.dataset.lang === lang); });
     if (!$('#quizStage').hidden && state.quiz.current && !state.quiz.locked) renderQuizOptions(state.quiz.current.correct);
   }
   function setupQuizLangToggle() {
@@ -3293,8 +3353,7 @@
 
   // ROUNDS (v133, the advisor): a round is QUIZ_ROUND questions, each word at most once; a
   // category with fewer words gives a shorter round (4 at least — four options are needed).
-  // After the last answer "See results" opens the end screen (score, a cheer that fits it,
-  // the best round). "Quiz Best" on the progress tiles = the best round (PROGRESS.quizBestRound).
+  // "Quiz Best" on the progress tiles = the best round (PROGRESS.quizBestRound).
   const QUIZ_ROUND = 10;
   // review = a round on the learner's recent mistakes (quiz.html?review=1, from today's plan): the
   // asked words are those, the wrong options come from their topics (or the whole dictionary)
@@ -3319,18 +3378,24 @@
       return;
     }
     const size = order ? order.length : Math.min(QUIZ_ROUND, state.quiz.pool.length);
-    state.quiz.round = { size, order: order || shuffle(state.quiz.pool.slice()).slice(0, size), index: -1, result: null };
+    state.quiz.round = { size, order: order || shuffle(state.quiz.pool.slice()).slice(0, size), index: -1, result: null, log: [] };
     updateQuizScoreboard.last = null;   // a new round: nothing to bump from
     $('#quizIntro').hidden = true;
     $('#quizResult').hidden = true;
     $('#quizBurst').replaceChildren();
     $('#quizStage').hidden = false;
+    $('#view-quiz').classList.add('is-playing');
+    $('#quizRateGuest').hidden = !(RATING_ON && !ACCOUNT.user);
+    renderQuizRating();
     updateQuizScoreboard();
     nextQuizQuestion();
+    $('#quizStage').scrollIntoView({ block: 'nearest' });
   }
 
   function nextQuizQuestion() {
     const round = state.quiz.round;
+    if (!round) return;
+    quizSheet(false);
     if (round.index + 1 >= round.size) { showQuizResult(); return; }
     round.index++;
     const correct = round.order[round.index];
@@ -3339,12 +3404,13 @@
     const label = $('#quizNext [data-i18n]');
     label.dataset.i18n = round.index === round.size - 1 ? 'quiz.toResult' : 'quiz.next';
     label.textContent = t(label.dataset.i18n);
-    $('#quizQuestionWord').textContent = correct.kk;
+    $('#quizQuestionWord').innerHTML = klHtml(correct.kk);
     replay($('#quizQuestionWord'), 'q-in');
-    $('#quizNext').hidden = true;
     state.quiz.feedback = null;
     renderQuizFeedback();
     renderQuizOptions(correct);
+    const first = $('#quizOptions .qz-opt');
+    if (first && document.activeElement === $('#quizNext')) first.focus({ preventScroll: true });   // keyboard users stay in the round
   }
 
   function renderQuizOptions(correct) {
@@ -3370,10 +3436,10 @@
 
     const optWrap = $('#quizOptions');
     optWrap.innerHTML = options.map((opt, i) =>
-      `<button class="quiz-option${MOTION_OK ? ' opt-in' : ''}" style="--i:${i}" data-val="${escapeAttr(opt)}">${escapeHtml(opt)}</button>`
+      `<button type="button" class="qz-opt fx-press${MOTION_OK ? ' opt-in' : ''}" style="--i:${i}" data-val="${escapeAttr(opt)}"><span class="qz-l" aria-hidden="true">${'ABCD'[i]}</span><span class="qz-t">${escapeHtml(opt)}</span></button>`
     ).join('');
 
-    $$('.quiz-option', optWrap).forEach(btn => {
+    $$('.qz-opt', optWrap).forEach(btn => {
       btn.addEventListener('click', () => handleQuizAnswer(btn));
     });
   }
@@ -3386,19 +3452,22 @@
     const chosen = btn.dataset.val;
     const isCorrect = chosen === correctVal;
 
-    // Musa, 2026-10-09: an answer must READ as an answer. The right option turns green with a
-    // tick (and plays a short pop, see .quiz-option.correct), a wrong pick turns red with a
-    // cross, the right one is shown green anyway, the other two step back; a line under the
-    // options says it in words.
-    $$('.quiz-option').forEach(b => {
+    // Musa, 2026-10-09: an answer must READ as an answer: the right option is marked right (a
+    // tick in its letter tile), a wrong pick wrong (a cross), the other two step back; the sheet
+    // says it in words.
+    $$('.qz-opt').forEach(b => {
       b.disabled = true;
-      b.classList.remove('opt-in'); // a quick answer must not keep the entrance over the green pop
-      if (b.dataset.val === correctVal) { b.classList.add('correct'); b.insertAdjacentHTML('afterbegin', icon('check') + ' '); }
-      else if (b === btn) { b.classList.add('wrong'); b.insertAdjacentHTML('afterbegin', icon('x') + ' '); }
+      b.classList.remove('opt-in'); // a quick answer must not keep the entrance over the pop
+      const l = $('.qz-l', b);
+      if (b.dataset.val === correctVal) { b.classList.add('is-right'); l.innerHTML = icon('check'); }
+      else if (b === btn) { b.classList.add('is-wrong'); l.innerHTML = icon('x'); }
       else b.classList.add('is-other');
     });
+    btn.classList.add('is-picked');
     state.quiz.feedback = { ok: isCorrect, answer: correctVal };
+    state.quiz.round.log.push({ w: correct, ok: isCorrect });
     renderQuizFeedback();
+    renderQuizCount();
 
     state.quiz.answered++;
     if (isCorrect) {
@@ -3408,36 +3477,56 @@
       state.quiz.streak = 0;
     }
     recordQuizAnswer(wordId(correct), isCorrect);
+    quizRate(correct, state.quiz.lang, chosen);
     updateQuizScoreboard();
-    $('#quizNext').hidden = false;
-    // on a phone the line and "Next Question" can sit under the fold: bring them up, but only
-    // as far as needed, and only right after the tap (never by itself)
-    const next = $('#quizNext');
-    if (next.getBoundingClientRect().bottom > innerHeight) {
-      next.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    quizSheet(true);
+  }
+
+  // the bottom sheet: in with a slide (transform), Next gets the focus; the stage keeps room for it
+  function quizSheet(open) {
+    const sh = $('#quizSheet');
+    if (!sh) return;
+    clearTimeout(quizSheet.t);
+    if (open) {
+      sh.hidden = false;
+      $('#quizStage').classList.add('has-sheet');
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        sh.classList.add('is-open');
+        // the answers must stay visible above the sheet (short screens: 1536 × 770): scroll just enough
+        const top = innerHeight - $('.qz-sheet-in').offsetHeight - 28, over = $('#quizOptions').getBoundingClientRect().bottom - top;
+        if (over > 0) scrollBy({ top: over, behavior: MOTION_OK ? 'smooth' : 'instant' });
+      }));
+      $('#quizNext').focus({ preventScroll: true });
+    } else {
+      sh.classList.remove('is-open');
+      $('#quizStage').classList.remove('has-sheet');
+      quizSheet.t = setTimeout(() => { if (!sh.classList.contains('is-open')) sh.hidden = true; }, MOTION_OK ? 260 : 0);
     }
   }
 
-  // "Correct!" or "Not quite — the answer is Tie" under the options
+  // "Correct!" or "Not quite — the answer: Tie" in the sheet
   function renderQuizFeedback() {
-    const el = $('#quizFeedback');
+    const el = $('#quizFeedback'), sh = $('#quizSheet');
     if (!el) return;
     const f = state.quiz.feedback;
-    if (!f) { el.hidden = true; el.innerHTML = ''; return; }
-    const [before, after = ''] = t('quiz.wrong').split('{answer}');
-    el.className = 'quiz-feedback ' + (f.ok ? 'is-ok' : 'is-wrong');
+    if (!f) { el.innerHTML = ''; return; }
+    sh.classList.toggle('is-ok', f.ok);
+    sh.classList.toggle('is-wrong', !f.ok);
+    $('#quizSheetIco').innerHTML = icon(f.ok ? 'check' : 'x');
     el.innerHTML = f.ok
-      ? `${icon('check')} <span>${escapeHtml(t('quiz.correct'))}</span>`
-      : `${icon('x')} <span>${escapeHtml(before)}<strong>${escapeHtml(f.answer)}</strong>${escapeHtml(after)}</span>`;
-    el.hidden = false;
+      ? `<b>${escapeHtml(t('quiz.correct'))}</b><span>${klHtml(state.quiz.current.correct.kk)} — ${escapeHtml(f.answer)}</span>`
+      : `<b>${escapeHtml(t('qz.wrongH'))}</b><span>${escapeHtml(t('qz.answerIs', { answer: f.answer }))}</span>`;
   }
 
-  // "3 / 10" and the thin bar under it (the bar is scaled, so it slides)
+  // "3 / 10" + one segment per question: right / wrong / now
   function renderQuizCount() {
     const r = state.quiz.round;
     if (!r) return;
-    $('#quizCount').textContent = `${Math.max(1, r.index + 1)} / ${r.size}`;
-    $('#quizRoundFill').style.transform = `scaleX(${(r.index + 1) / r.size})`;
+    $('#quizCount').textContent = `${fmtNum(Math.max(1, r.index + 1))} / ${fmtNum(r.size)}`;
+    $('#quizSegs').innerHTML = Array.from({ length: r.size }, (_, i) => {
+      const a = r.log[i];
+      return `<li class="${a ? (a.ok ? 'is-ok' : 'is-bad') : i === r.index ? 'is-now' : ''}"></li>`;
+    }).join('');
   }
 
   // the end of a round
@@ -3451,8 +3540,10 @@
     $('#quizStage').hidden = true;
     $('#quizResult').hidden = false;
     renderQuizResult();
+    $('#view-quiz').classList.remove('is-playing');
     const panel = $('#quizResult');
-    if (panel.getBoundingClientRect().top < 0 || panel.getBoundingClientRect().bottom > innerHeight) panel.scrollIntoView({ block: 'nearest' });
+    if (panel.getBoundingClientRect().top < 0 || panel.getBoundingClientRect().bottom > innerHeight) panel.scrollIntoView({ block: 'start' });
+    $('#quizAgain').focus({ preventScroll: true });
     // the cheer: 10 of 10 — a burst of small tiles; 7–9 — the cup springs; less — words only.
     // Only transform / opacity move; nothing at all under prefers-reduced-motion (MOTION_OK).
     if (r.result.tier === 'perfect') quizConfetti($('#quizBurst'));
@@ -3460,20 +3551,24 @@
     replay(panel, 'panel-in');
   }
   function renderQuizResult() {
-    const res = state.quiz.round && state.quiz.round.result;
+    const r = state.quiz.round, res = r && r.result;
     if (!res) return;
     const best = PROGRESS.quizBestRound;
-    const icon = $('#quizResultIcon');
-    icon.className = 'quiz-result-icon is-' + res.tier;
-    icon.innerHTML = res.tier === 'low' ? bigIcon('rocket') : TILE_ICONS.trophy;
-    $('#quizResultScore').textContent = t('quiz.result', { n: fmtNum(res.score), total: fmtNum(res.size) });
+    $('#quizResultIcon').innerHTML = obj3d(res.tier === 'low' ? 'pencil' : 'trophy', 'qz-res-obj' + (res.tier === 'low' ? '' : ' is-float'), true);
+    $('#quizResultScore').innerHTML = `<b>${fmtNum(res.score)}</b><span>/ ${fmtNum(res.size)}</span>`;
+    $('#quizResultScore').setAttribute('aria-label', t('quiz.result', { n: fmtNum(res.score), total: fmtNum(res.size) }));
     $('#quizResultMsg').textContent = t(res.tier === 'perfect' ? 'quiz.perfect' : res.tier === 'good' ? 'quiz.good' : 'quiz.low');
     $('#quizResultBest').textContent = res.isNew ? t('quiz.newBest')
       : best ? t('quiz.best', { n: fmtNum(best.score), total: fmtNum(best.size) }) : '';
     $('#quizResultBest').classList.toggle('is-new', res.isNew);
+    // the round's words, so a round still teaches: the word — its meaning (both languages), right / wrong
+    $('#quizLog').innerHTML = r.log.map(a => {
+      const [[m1], [m2]] = meanings(a.w);
+      return `<li class="${a.ok ? 'is-ok' : 'is-bad'}"><span class="qz-log-i" aria-label="${escapeAttr(t(a.ok ? 'quiz.correct' : 'qz.wrongH'))}">${icon(a.ok ? 'check' : 'x')}</span><b lang="kaa">${klHtml(a.w.kk)}</b><span>${escapeHtml(m1)}<small>${escapeHtml(m2)}</small></span></li>`;
+    }).join('');
   }
-  // ~40 small tiles in the colours of the site fly out from the score and fall, 1.5 s, once
-  const CONFETTI_COLORS = ['#6366F1', '#818CF8', '#8b7af2', '#ab9bf5', '#34d399', '#fbbf24', '#5b9df0', '#c084fc'];
+  // ~40 small tiles in the site's colours (silver, the two accents, jewel tones) fly out, 1.5 s, once
+  const CONFETTI_COLORS = ['#e6e9ee', '#c3c8d0', '#3d5fd6', '#7d9cf0', '#c8643f', '#e48d6a', '#c58b2c', '#2f9a93'];
   function quizConfetti(host) {
     if (!host || !MOTION_OK) return;
     host.replaceChildren();
@@ -3491,16 +3586,36 @@
   }
 
   function updateQuizScoreboard() {
-    $('#quizScore').textContent = state.quiz.score;
-    $('#quizStreak').textContent = state.quiz.streak;
-    $('#quizTotal').textContent = state.quiz.answered;
-    $('#quizScoreLive').textContent = state.quiz.score;
-    $('#quizStreakLive').textContent = state.quiz.streak;
+    $('#quizScoreLive').textContent = fmtNum(state.quiz.score);
+    $('#quizStreakLive').textContent = fmtNum(state.quiz.streak);
     // a point / a longer streak: the number bumps
     const prev = updateQuizScoreboard.last;
     if (prev && state.quiz.score > prev.score) replay($('#quizScoreLive'), 'bump');
     if (prev && state.quiz.streak > prev.streak) replay($('#quizStreakLive'), 'bump');
     updateQuizScoreboard.last = { score: state.quiz.score, streak: state.quiz.streak };
+  }
+
+  // ---- the Elo rating in the quiz (Part 4) — OFF until 03_rating.sql is applied (RATING_ON) ----
+  function renderQuizRating() {
+    const box = $('#quizRating'), p = ACCOUNT.profile;
+    if (!box) return;
+    box.hidden = !(RATING_ON && ACCOUNT.user && p);
+    if (box.hidden) return;
+    $('#quizRatingNum').textContent = fmtNum(p.rating) + (p.rated_count < 20 ? '?' : '');
+  }
+  function quizRate(word, lang, chosen) {
+    if (!RATING_ON || !ACCOUNT.user || !sbClient) return;
+    sbClient.rpc('submit_answer', { p_word_id: wordId(word), p_lang: lang, p_chosen: chosen }).then(({ data, error }) => {
+      if (error || !data || !ACCOUNT.profile) return;
+      ACCOUNT.profile.rating = data.rating;
+      ACCOUNT.profile.rated_count = data.rated_count;
+      renderQuizRating();
+      if (!data.rated || !data.delta) return;   // the same word within 24 h / the hourly cap: plain practice
+      const d = $('#quizDelta');
+      d.textContent = (data.delta > 0 ? '+' : '−') + fmtNum(Math.abs(data.delta));
+      d.className = 'qz-delta ' + (data.delta > 0 ? 'is-up' : 'is-down');
+      replay(d, 'is-flash');
+    }).catch(() => {});
   }
 
   // ===== WORD REQUESTS & CORRECTIONS (own Google Form, no backend) =====
@@ -4432,8 +4547,8 @@
       ['#quizCategory', 'tip.quiz.cat'],
       ['#quizStart', 'tip.quiz.start'],
       ['#quizOptions', 'tip.quiz.options'],
-      ['.quiz-top', 'tip.quiz.top'],
-      ['#quizResult .quiz-result-actions', 'tip.quiz.result'],   // the end of a round (v133)
+      ['.qz-top', 'tip.quiz.top'],
+      ['#quizResult .qz-actions', 'tip.quiz.result'],   // the end of a round (v133)
     ],
     game: [
       ['#sozleBoard', 'tip.game.board'],
