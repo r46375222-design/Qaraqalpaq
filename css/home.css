@@ -47,15 +47,7 @@
 .h-more { margin-top: 10px; }
 
 /* ---------- your progress: three tiles with a 3D object + the streak card ---------- */
-.h-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.h-tile { min-height: 196px; padding: 18px; display: flex; flex-direction: column; border-radius: 26px; color: var(--text); }
-.h-tile > .ui-obj { position: absolute; top: 14px; right: 16px; width: 92px; }
-.h-num { display: block; margin-top: auto; padding-top: 96px; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: var(--fs-num); line-height: 1; letter-spacing: -1.5px; color: var(--text); }
-.h-tile.is-key .h-num { background: var(--chrome); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-.h-tile > span:last-child { margin-top: 6px; font-family: var(--font-display); font-weight: var(--fw-semi); font-size: 0.86rem; color: var(--text-dim); }
-/* a first-time visitor sees an invitation instead of a zero */
-.h-invite { display: block; margin-top: auto; padding-top: 92px; max-width: 70%; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: var(--fs-lg); line-height: 1.2; color: var(--text); }
-.h-invite::after { content: '\00a0→'; color: var(--accent-light); }   /* a no-break space: the arrow never sits alone */
+/* the three progress tiles: the shared STAT TILES (ui.css 5f) */
 
 .h-mini { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
@@ -249,12 +241,6 @@
   .h-lesson, .h-phrase { padding: 22px 18px; }
   .h-lesson > .ui-obj { width: 72px; top: -30px; right: 12px; }
   .h-phrase > .ui-obj { width: 76px; top: -28px; right: 12px; }
-  .h-tiles { gap: 8px; }
-  .h-tile { min-height: 150px; padding: 12px; border-radius: 22px; }
-  .h-tile > .ui-obj { width: 56px; top: 10px; right: 10px; }
-  .h-num { padding-top: 64px; font-size: 1.9rem; }
-  .h-tile > span:last-child { font-size: 0.74rem; }
-  .h-invite { padding-top: 62px; max-width: none; font-size: 0.92rem; }
   .td-card { padding: 20px 16px; border-radius: var(--r-lg); }
   .td-fire { width: 72px; }
   .td-num { font-size: 3.2rem; }
@@ -302,7 +288,6 @@
 }
 @media (max-width: 400px) { .h-hero .ui-h1 { font-size: 2.3rem; } .h-week ol { gap: 0; } }
 /* phones: an invitation already says it all — the small label under it would only crowd the tile */
-@media (max-width: 768px) { .h-invite + span { display: none; } }
 
 /* light theme: the light jewel shade is too pale on white — "Up next" takes the deep one */
 [data-theme="light"] .h-cat .h-next-k { color: var(--j-lo); }

@@ -3476,3 +3476,11 @@ html.auth-open { overflow: hidden; }
 .priv strong { color: var(--text); }
 .priv a { color: var(--teal-light); }
 .priv-date { margin-top: 40px; font-size: 0.82rem; color: var(--text-faint); }
+/* ===== MY PROFILE entry points (D4, 2026-12-11): the avatar menu's first row + the streak pop-up's link ===== */
+.pp-profile { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: -4px -6px 8px; padding: 8px 10px; border-radius: 12px; color: var(--text, #fff); text-decoration: none; font-weight: 700; font-size: 0.92rem; box-shadow: inset 0 -1px 0 var(--border, rgba(255, 255, 255, 0.1)); }
+.pp-profile .ico { width: 18px; height: 18px; color: var(--accent-light, #7d9cf0); }
+.pp-profile span { flex: 1; }
+.pp-profile .pp-go { color: var(--text-dim, #a3a9b4); }
+@media (hover: hover) { .pp-profile:hover { background: var(--overlay-soft, rgba(255, 255, 255, 0.06)); } }
+.sp-progress { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 4px; font-weight: 700; font-size: 0.88rem; color: var(--accent-light, #7d9cf0); text-decoration: none; }
+.sp-progress .ico { width: 16px; height: 16px; }

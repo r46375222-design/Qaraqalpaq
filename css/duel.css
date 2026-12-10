@@ -26,7 +26,6 @@
 .du-sub { margin-top: 8px; font-size: 1rem; color: var(--text-dim); }
 .du-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .du-alt { justify-self: center; border: 0; background: none; cursor: pointer; }
-.du-bot-tag { margin-left: 6px; padding: 1px 7px; border-radius: var(--r-pill); background: var(--tint-2); font-family: var(--font-display); font-size: 0.64rem; font-weight: var(--fw-heavy); letter-spacing: 0.4px; color: var(--text-dim); vertical-align: 2px; }
 
 /* ---------- lobby ---------- */
 .du-lobby { display: grid; gap: 18px; }
@@ -80,13 +79,6 @@
 .du-sheet { width: 100%; max-width: 440px; padding: 22px; display: grid; gap: 12px; text-align: left; }
 .du-sheet .du-actions { justify-content: flex-start; }
 .du-recent { padding: 18px; }
-.du-recent-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-.du-rec { min-height: 56px; display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 6px 0; }
-.du-rec + .du-rec { box-shadow: inset 0 1px 0 var(--line); }
-.du-rec-t { min-width: 0; display: grid; }
-.du-rec-n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 0.95rem; }
-.du-rec-s { font-size: 0.8rem; font-weight: 600; color: var(--text-dim); }
-.du-rec-s.is-won { color: var(--ok-hi); } .du-rec-s.is-lost { color: var(--bad-hi); }
 
 /* ---------- invite / join / search / countdown / edge: one centred panel ---------- */
 .du-panel { display: grid; justify-items: center; gap: 18px; text-align: center; padding-top: 12px; }

@@ -116,6 +116,22 @@
     'quiz.low': 'Every round makes the words stick — one more?',
     'quiz.best': 'Best round: {n} of {total}', 'quiz.newBest': 'New record!',
     'quiz.again': 'One more round', 'quiz.other': 'Another category',
+    // my profile (D4, 2026-12-11)
+    'pf.title': 'My profile', 'pf.yourProgress': 'Your progress', 'pf.since': 'Learning since {date}', 'pf.guestName': 'Guest', 'pf.guestTag': 'Guest',
+    'pf.ratingH': 'Rating', 'pf.openTop': 'Open Top', 'pf.sample': 'Sample rating — the real board opens soon.', 'pf.best': 'Best: {n}',
+    'pf.prev': 'Previous month', 'pf.next': 'Next month',
+    'pf.ratedL': 'Rated answers · {p}% right', 'pf.ratedL0': 'Rated answers', 'pf.firstRated': 'Play a rated quiz',
+    'pf.sozleL': 'Sózle wins · {p} played · best run {s}', 'pf.firstSozle': 'Play your first Sózle',
+    'pf.duelsL': 'Duels won · {l} lost', 'pf.firstDuel': 'Play your first duel',
+    'pf.firstH': 'Your first steps', 'pf.step1': 'Learn your first words with flashcards', 'pf.step2': 'Play a quiz round', 'pf.step3': 'Try a duel with the bot',
+    'pf.mistakesH': 'My mistakes', 'pf.mistakesP': '{words} to review from the last two weeks', 'pf.review': 'Review them', 'pf.noMistakes': 'No mistakes to review — nice.',
+    'pf.duelsH': 'Duels', 'pf.wld': 'won {w} · lost {l} · draws {d}', 'pf.botLevel': 'bot level {n}', 'pf.noDuels': 'No duels yet.',
+    'pf.duelWords': 'Words to review from duels ({n})',
+    'pf.settingsH': 'Settings', 'pf.goal': 'Daily goal', 'pf.ansLang': 'Quiz answers in', 'pf.theme': 'Theme', 'pf.dark': 'Dark', 'pf.light': 'Light', 'pf.uiLang': 'Interface',
+    'pf.accountH': 'Account', 'pf.rename': 'Change name',
+    'pf.guestH': 'Create an account to keep this on every device', 'pf.guestP': 'Your progress lives only in this browser for now. With an account you also get a rating and a place on Top.',
+    'pf.loading': 'Loading your account…', 'pf.errorH': 'Couldn’t load your account.', 'pf.errorP': 'Your progress on this device is below.',
+    'tip.pf.streak': 'Your streak and every day you practised this month.', 'tip.pf.tiles': 'Your numbers — tap one to go and practise.', 'tip.pf.settings': 'Daily goal, answer language, theme and interface language.',
     // the duel (D3, 2026-12-07)
     'duel.h': 'Duel', 'duel.sub': 'Same 10 words. First right answer takes the point.',
     'duel.friend': 'Challenge a friend', 'duel.friendP': 'Send a link — play now or later.',
@@ -471,6 +487,22 @@
     'quiz.newBest': 'Новый рекорд!',
     'quiz.again': 'Ещё раунд',
     'quiz.other': 'Другая категория',
+    // мой профиль (D4, 2026-12-11)
+    'pf.title': 'Мой профиль', 'pf.yourProgress': 'Твой прогресс', 'pf.since': 'Учишь с {date}', 'pf.guestName': 'Гость', 'pf.guestTag': 'Гость',
+    'pf.ratingH': 'Рейтинг', 'pf.openTop': 'Открыть Топ', 'pf.sample': 'Пример рейтинга — настоящая таблица скоро.', 'pf.best': 'Рекорд: {n}',
+    'pf.prev': 'Предыдущий месяц', 'pf.next': 'Следующий месяц',
+    'pf.ratedL': 'Рейтинговых ответов · {p}% верно', 'pf.ratedL0': 'Рейтинговых ответов', 'pf.firstRated': 'Сыграй рейтинговый квиз',
+    'pf.sozleL': 'Побед в Sózle · сыграно {p} · лучшая серия {s}', 'pf.firstSozle': 'Сыграй первый Sózle',
+    'pf.duelsL': 'Побед в дуэлях · поражений {l}', 'pf.firstDuel': 'Сыграй первую дуэль',
+    'pf.firstH': 'Первые шаги', 'pf.step1': 'Выучи первые слова на карточках', 'pf.step2': 'Сыграй раунд квиза', 'pf.step3': 'Попробуй дуэль с ботом',
+    'pf.mistakesH': 'Мои ошибки', 'pf.mistakesP': '{words} на повторение за две недели', 'pf.review': 'Повторить', 'pf.noMistakes': 'Ошибок для повторения нет — отлично.',
+    'pf.duelsH': 'Дуэли', 'pf.wld': 'побед {w} · поражений {l} · ничьих {d}', 'pf.botLevel': 'уровень бота {n}', 'pf.noDuels': 'Дуэлей пока не было.',
+    'pf.duelWords': 'Слова из дуэлей на повторение ({n})',
+    'pf.settingsH': 'Настройки', 'pf.goal': 'Цель на день', 'pf.ansLang': 'Ответы в квизе на', 'pf.theme': 'Тема', 'pf.dark': 'Тёмная', 'pf.light': 'Светлая', 'pf.uiLang': 'Интерфейс',
+    'pf.accountH': 'Аккаунт', 'pf.rename': 'Сменить имя',
+    'pf.guestH': 'Создай аккаунт — и всё это будет с тобой на любом устройстве', 'pf.guestP': 'Пока прогресс хранится только в этом браузере. С аккаунтом у тебя будет ещё рейтинг и место в Топе.',
+    'pf.loading': 'Загружаем аккаунт…', 'pf.errorH': 'Не удалось загрузить аккаунт.', 'pf.errorP': 'Ниже — прогресс на этом устройстве.',
+    'tip.pf.streak': 'Твоя серия и все дни занятий в этом месяце.', 'tip.pf.tiles': 'Твои цифры — нажми, чтобы пойти позаниматься.', 'tip.pf.settings': 'Цель на день, язык ответов, тема и язык интерфейса.',
     // дуэль (D3, 2026-12-07)
     'duel.h': 'Дуэль', 'duel.sub': 'Одни и те же 10 слов. Кто первым ответит верно — тот берёт очко.',
     'duel.friend': 'Вызвать друга', 'duel.friendP': 'Отправь ссылку — играйте сейчас или позже.',
@@ -1462,6 +1494,7 @@
     if ($('#quizIntro')) initQuizPage();
     if ($('#lbPage')) initLeaderboardPage();
     if ($('#duelPage')) initDuelPage();
+    if ($('#pfPage')) initProfilePage();
     if ($('#sozleBoard')) initSozle();
     if ($('#progressWidget')) renderProgressWidget();
     // numbers and labels drawn here follow a language switch (1,305 ↔ 1 305); the dictionary
@@ -3822,7 +3855,7 @@
     const rating = rank(people, 'rating'), week = rank(people.filter(p => p.points > 0 || p.is_me), 'points');
     const me = people.find(p => p.is_me);
     const myRank = me ? {
-      place: rating.find(p => p.is_me).place, players: variant === 'me-out' ? 85 : rating.length, rating: me.rating, rated_count: me.rated_count, provisional: me.provisional,
+      place: rating.find(p => p.is_me).place, players: variant === 'me-out' ? 85 : rating.length, rating: me.rating, rated_count: me.rated_count, provisional: me.provisional, accuracy: 71,
       week_place: (week.find(p => p.is_me) || {}).place || null, week_points: me.points, week_players: variant === 'me-out' ? 52 : week.length,
     } : null;
     return { rating, week, myRank };
@@ -4237,7 +4270,7 @@
     if (m.mode === 'bot') {   // the bot's level follows the learner: +1 after a win, −1 after a loss by 3 or more
       const bot = duBot();
       m.levelFrom = bot.level;
-      bot.games++; if (a > b) bot.wins++;
+      bot.games++; if (a > b) bot.wins++; if (a === b) bot.draws = (bot.draws || 0) + 1;
       if (a > b) bot.level = Math.min(5, bot.level + 1);
       else if (b - a >= 3) bot.level = Math.max(1, bot.level - 1);
       m.levelTo = bot.level;
@@ -4519,6 +4552,232 @@
       return ch;
     },
   };
+
+  // ===== MY PROFILE (D4, NEXT_MESSAGE_10 §3; profile.html + css/profile.css) =====
+  // Phone first. Header: me on a small podium block (ui.css 5e; the qalpaq if I am #1 on Top), name,
+  // "learning since", rating + place. Then: Rating (signed in: "#14 of 25" + the blue bar to the next
+  // place, Open Top), Streak (current / best, a month calendar with the week-row states — perfect,
+  // active, rest, missed, today; months swipe on phones), stat tiles (the home tiles, ui.css 5f),
+  // My mistakes, Duels (won / lost / draws, the bot's level, the last 5 with Rematch, words to review),
+  // Settings (daily goal, quiz answer language, theme, interface language) and the account (sign out,
+  // delete; change name once 05_profile.sql is applied — RENAME_ON). Guests: the same local numbers +
+  // one "Create an account" card. A brand-new learner sees first steps, not zeros.
+  // DATA: local PROGRESS / Sózle / duel stats; the rating is SAMPLE data while LB_SAMPLE is on (said
+  // on the card), then my_rank() + leaderboard(). Test switch: ?pstate=guest|signed|empty|loading|error.
+  const RENAME_ON = false;
+  const pf = { y: 0, m: 0, confirmDel: false, pstate: '' };
+
+  function initProfilePage() {
+    const now = new Date();
+    pf.y = now.getFullYear(); pf.m = now.getMonth();
+    try { pf.pstate = new URLSearchParams(location.search).get('pstate') || ''; } catch (e) {}
+    const page = $('#pfPage');
+    page.addEventListener('click', pfClick);
+    // months swipe on phones (and with a mouse drag)
+    let x0 = null;
+    page.addEventListener('pointerdown', e => { if (e.target.closest('.pf-cal')) x0 = e.clientX; });
+    page.addEventListener('pointerup', e => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) pfMonth(dx < 0 ? 1 : -1);
+    });
+    LANG_REDRAW.push(renderProfile);
+    ACCOUNT_REDRAW.push(renderProfile);
+    renderProfile();
+  }
+
+  function pfMode() {
+    if (pf.pstate) return pf.pstate;
+    return ACCOUNT.user || hasStoredSession() ? 'signed' : 'guest';
+  }
+  function pfFirstDay() {
+    const days = (PROGRESS.practiceDays || []).slice().sort();
+    const learnedAt = Object.values(PROGRESS.learned || {}).map(e => e && e.at).filter(Boolean);
+    const fromLearned = learnedAt.length ? localDateStr(new Date(Math.min(...learnedAt))) : null;
+    return [days[0], fromLearned].filter(Boolean).sort()[0] || null;
+  }
+  // the longest run of days kept (practice or a rest day), at least the live streak
+  function pfBestStreak() {
+    const set = new Set([...(PROGRESS.practiceDays || []), ...(PROGRESS.restDays || [])]);
+    const days = [...set].sort();
+    let best = 0, run = 0, prev = null;
+    days.forEach(s => {
+      const d = new Date(s + 'T12:00:00');
+      run = prev && Math.round((d - prev) / 86400000) === 1 ? run + 1 : 1;
+      best = Math.max(best, run); prev = d;
+    });
+    return Math.max(best, currentStreak());
+  }
+  function pfMonth(step) {
+    const now = new Date(), first = pfFirstDay();
+    let y = pf.y, m = pf.m + step;
+    if (m < 0) { m = 11; y--; } if (m > 11) { m = 0; y++; }
+    if (y > now.getFullYear() || (y === now.getFullYear() && m > now.getMonth())) return;
+    const fd = first ? new Date(first + 'T12:00:00') : now;
+    if (y < fd.getFullYear() || (y === fd.getFullYear() && m < fd.getMonth())) return;
+    pf.y = y; pf.m = m;
+    const cal = $('#pfCal');
+    if (cal) { cal.outerHTML = pfCalHtml(); if (MOTION_OK) replay($('#pfCal .pf-cal-grid'), step > 0 ? 'is-next' : 'is-prev'); }
+  }
+  // a month of practice days in the week-row states (styles.css .tw-*): perfect ✓ · active • · rest zz · missed ! · today = the filling ring
+  function pfCalHtml() {
+    const today = todayStr(), y = pf.y, m = pf.m, first = pfFirstDay() || today;
+    const practiced = new Set(PROGRESS.practiceDays || []), perfect = new Set(PROGRESS.perfectDays || []), rest = new Set(PROGRESS.restDays || []);
+    const lead = (new Date(y, m, 1).getDay() + 6) % 7, n = new Date(y, m + 1, 0).getDate();
+    const names = t('streak.wd').split(','), frac = planStatus().frac;
+    const now = new Date(), isNow = y === now.getFullYear() && m === now.getMonth();
+    const fd = new Date(first + 'T12:00:00'), isFirst = y === fd.getFullYear() && m === fd.getMonth();
+    let cells = '';
+    for (let i = 0; i < lead; i++) cells += '<li class="pf-blank" aria-hidden="true"></li>';
+    for (let d = 1; d <= n; d++) {
+      const s = localDateStr(new Date(y, m, d));
+      const st = s > today ? 'future' : perfect.has(s) ? 'perfect' : s === today ? 'today' : practiced.has(s) ? 'active' : rest.has(s) ? 'rest' : s > first ? 'missed' : 'before';
+      const glyph = st === 'perfect' ? icon('check') : st === 'active' ? '<i class="tw-pip"></i>' : st === 'rest' ? '<b>zz</b>' : st === 'missed' ? '<b>!</b>' : st === 'today' ? ringSvg(frac) : '';
+      cells += `<li class="tw-day is-${st}${s === today ? ' is-now' : ''}" aria-label="${escapeAttr(fmtNum(d) + ': ' + t('tw.' + st))}"><span class="tw-dot" aria-hidden="true">${glyph}</span><span class="tw-wd" aria-hidden="true">${fmtNum(d)}</span></li>`;
+    }
+    const title = new Date(y, m, 15).toLocaleDateString(LANG === 'ru' ? 'ru-RU' : 'en-GB', { month: 'long', year: 'numeric' });
+    return `<div class="pf-cal" id="pfCal">
+      <div class="pf-cal-top"><button type="button" class="pf-cal-nav fx-press" data-pf="prev" aria-label="${escapeAttr(t('pf.prev'))}"${isFirst ? ' disabled' : ''}>${icon('arrow-right', 'pf-flip')}</button>
+        <b class="pf-cal-t">${escapeHtml(title)}</b>
+        <button type="button" class="pf-cal-nav fx-press" data-pf="next" aria-label="${escapeAttr(t('pf.next'))}"${isNow ? ' disabled' : ''}>${icon('arrow-right')}</button></div>
+      <ol class="pf-cal-wd" aria-hidden="true">${names.map(w => `<li>${escapeHtml(w)}</li>`).join('')}</ol>
+      <ol class="tw-week pf-cal-grid" aria-label="${escapeAttr(title)}">${cells}</ol>
+    </div>`;
+  }
+
+  function renderProfile() {
+    const v = $('#pfView');
+    if (!v) return;
+    const mode = pfMode(), guest = mode === 'guest', empty = mode === 'empty';
+    const signed = !guest && mode !== 'empty' ? true : false;
+    // me + the rating (sample data while LB_SAMPLE)
+    let nick = ''; try { nick = localStorage.getItem(DUEL_NICK) || ''; } catch (e) {}
+    const name = (ACCOUNT.profile && ACCOUNT.profile.username) || (guest || empty ? nick : '') || (guest || empty ? t('pf.guestName') : t('lb.you'));
+    const me = { name, id: 'u_me' };
+    const sample = LB_SAMPLE && signed ? lbSample('') : null;
+    const myRow = sample ? sample.rating.find(r => r.is_me) : null, rank = sample ? sample.myRank : null;
+    const top1 = rank && rank.place === 1;
+    const first = pfFirstDay(), since = first ? new Date(first + 'T12:00:00').toLocaleDateString(LANG === 'ru' ? 'ru-RU' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+    // local numbers
+    const learned = empty ? 0 : Object.keys(PROGRESS.learned || {}).filter(id => WORD_IDS.has(id)).length;
+    const qb = empty ? null : PROGRESS.quizBestRound;
+    const sz = empty ? { played: 0, won: 0, maxStreak: 0 } : loadSozleStats();
+    const bot = duBot(), duelGames = empty ? 0 : bot.games, duelWins = empty ? 0 : bot.wins, duelDraws = empty ? 0 : (bot.draws || 0);
+    const streak = empty ? 0 : currentStreak(), best = empty ? 0 : pfBestStreak(), lit = !empty && streakDoneToday();
+    const mistakes = empty ? 0 : recentMistakes().length;
+    let hist = []; try { hist = empty ? [] : JSON.parse(localStorage.getItem(DUEL_HIST) || '[]'); } catch (e) {}
+    let duelReview = []; try { duelReview = empty ? [] : JSON.parse(localStorage.getItem(DUEL_REVIEW) || '[]'); } catch (e) {}
+    const loading = mode === 'loading', error = mode === 'error';
+
+    const block = `<div class="lb-block pf-block" aria-hidden="true"><i class="lb-haze"></i><i class="lb-lid"><i class="lb-lid-top"></i><i class="lb-lid-front"></i></i><i class="lb-spill"></i>${rank ? `<span class="lb-num${top1 ? ' is-gold' : ''}">${fmtNum(rank.place)}</span>` : ''}</div>`;
+    const head = `<div class="ui-card pf-head">
+      <div class="pf-stage"><span class="pf-av">${avatarHTML(me, 0, 'is-me' + (top1 ? ' is-first' : ''))}${top1 && lbHat() ? '<i class="lb-hat" aria-hidden="true"></i>' : ''}</span>${block}<div class="lb-floor pf-floor" aria-hidden="true"></div></div>
+      <div class="pf-who">
+        <span class="ui-kicker">${escapeHtml(t('pf.title'))}</span>
+        <h1 class="pf-name">${loading ? '<span class="lb-skel pf-skel-name"></span>' : escapeHtml(name)}</h1>
+        ${since ? `<p class="pf-since">${escapeHtml(t('pf.since', { date: since }))}</p>` : ''}
+        <div class="pf-chips">${rank ? `<span class="pf-chip">${icon('rosette')}<b>${fmtNum(rank.rating)}${rank.provisional ? '?' : ''}</b></span><span class="pf-chip">#${fmtNum(rank.place)} ${escapeHtml(t('lb.of', { n: fmtNum(rank.players) }))}</span>` : ''}<span class="pf-chip${lit ? ' is-lit' : ''}">${icon('flame')}<b>${fmtNum(streak)}</b></span>${guest ? `<span class="pf-chip">${escapeHtml(t('pf.guestTag'))}</span>` : ''}</div>
+      </div></div>`;
+
+    const note = error ? `<div class="ui-card pf-note is-error" role="status">${icon('rotate-clockwise')}<span><b>${escapeHtml(t('pf.errorH'))}</b> ${escapeHtml(t('pf.errorP'))}</span><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm fx-press" data-pf="retry">${escapeHtml(t('lb.retry'))}</button></div>`
+      : loading ? `<div class="ui-card pf-note" role="status"><span class="lb-skel pf-skel-dot"></span><span>${escapeHtml(t('pf.loading'))}</span></div>` : '';
+    const guestCard = guest || empty ? `<div class="ui-card pf-guest"><div><h2 class="pf-h2">${escapeHtml(t('pf.guestH'))}</h2><p class="pf-p">${escapeHtml(t('pf.guestP'))}</p></div><div class="pf-guest-go"><button type="button" class="ui-btn ui-btn--primary fx-press" data-open-auth="create">${escapeHtml(t('auth.create'))}</button><button type="button" class="ui-link" data-open-auth="in">${escapeHtml(t('auth.signIn'))}</button></div></div>` : '';
+
+    // the rating (signed in)
+    let ratingCard = '';
+    if (signed) {
+      if (loading) ratingCard = `<div class="ui-card pf-card"><span class="ui-kicker">${escapeHtml(t('pf.ratingH'))}</span><span class="lb-skel pf-skel-big"></span><span class="lb-skel pf-skel-bar"></span></div>`;
+      else if (rank && myRow) {
+        lb.tab = 'rating';
+        const { above, k } = lbNeighbours(sample.rating, myRow);
+        const need = above ? above[k] - myRow[k] + 1 : 0;
+        ratingCard = `<div class="ui-card pf-card pf-rating"><div class="pf-card-top"><span class="ui-kicker">${escapeHtml(t('pf.ratingH'))}</span><a class="ui-link" href="leaderboard.html">${escapeHtml(t('pf.openTop'))} ${icon('arrow-right')}</a></div>
+          <p class="pf-big"><b class="pf-big-n">${fmtNum(rank.rating)}${rank.provisional ? '?' : ''}</b><span class="pf-big-l">#${fmtNum(rank.place)} ${escapeHtml(t('lb.of', { n: fmtNum(rank.players) }))}</span></p>
+          ${above ? `<p class="pf-p">${escapeHtml(t('lb.toPass', { n: fmtNum(need), pts: plural(need, 'lb.pts'), name: above.username, place: fmtNum(above.place) }))}</p><span class="ui-bar lb-bar-to is-in" aria-hidden="true"><i style="--f:${lbBarFrac(sample.rating, myRow)}"></i></span>` : ''}
+          ${LB_SAMPLE ? `<p class="pf-sample">${escapeHtml(t('pf.sample'))}</p>` : ''}</div>`;
+      }
+    }
+    // the streak: Odama-style block + the month calendar (carnelian is allowed here: it is the streak)
+    const streakCard = `<div class="ui-card pf-card pf-streak"><div class="pf-streak-top">${obj3d('fire', 'pf-fire is-float' + (lit ? ' is-warm' : ''), true)}
+        <div class="pf-streak-t">${streak ? `<b class="pf-streak-n">${fmtNum(streak)}</b><span class="pf-streak-l">${escapeHtml(plural(streak, 'h.streakN'))}</span>` : `<b class="pf-streak-start">${escapeHtml(t('h.streakStart'))}</b>`}
+          <span class="pf-best">${escapeHtml(t('pf.best', { n: fmtNum(best) }))}</span></div></div>
+      ${pfCalHtml()}</div>`;
+    // the stat tiles (ui.css 5f)
+    const tile = (o, n, suffix, label, href, invite) => `<a class="ui-card h-tile fx-card fx-press" href="${href}">${FX_LAYERS}${o.startsWith('<') ? o : obj3d(o)}${n ? `<b class="h-num">${fmtNum(n)}${suffix}</b>` : `<b class="h-invite">${escapeHtml(invite)}</b>`}<span>${escapeHtml(label)}</span></a>`;
+    const szMini = '<span class="ui-obj pf-sz" aria-hidden="true"><span class="sz-word"><i class="g">S</i><i class="y">Ó</i><i>Z</i></span></span>';
+    const tiles = `<div class="pf-tiles">
+      ${tile('bulb', learned, '', t('h.total'), learned ? 'dictionary.html' : 'flashcards.html', t('h.firstWord'))}
+      ${tile('trophy', qb ? qb.score : 0, qb ? '/' + qb.size : '', t('h.best'), 'quiz.html', t('h.firstRecord'))}
+      ${signed && rank ? tile('notebook', rank.rated_count || 0, '', (rank.accuracy != null ? t('pf.ratedL', { p: fmtNum(rank.accuracy) }) : t('pf.ratedL0')), 'quiz.html', t('pf.firstRated')) : ''}
+      ${tile(szMini, sz.won, '', t('pf.sozleL', { p: fmtNum(sz.played), s: fmtNum(sz.maxStreak || 0) }), 'game.html', t('pf.firstSozle'))}
+      ${tile('chat-bubble', duelWins, '', t('pf.duelsL', { l: fmtNum(Math.max(0, duelGames - duelWins - duelDraws)) }), 'duel.html', t('pf.firstDuel'))}
+    </div>`;
+    const firstSteps = empty || (!learned && !qb && !sz.played && !duelGames) ? `<div class="ui-card pf-card pf-first"><span class="ui-kicker">${escapeHtml(t('pf.firstH'))}</span><ol class="pf-steps">
+        <li><a class="pf-step" href="flashcards.html">${icon('sparkles')}<span>${escapeHtml(t('pf.step1'))}</span>${icon('arrow-right', 'pf-go')}</a></li>
+        <li><a class="pf-step" href="quiz.html">${icon('bulb')}<span>${escapeHtml(t('pf.step2'))}</span>${icon('arrow-right', 'pf-go')}</a></li>
+        <li><a class="pf-step" href="duel.html">${icon('robot')}<span>${escapeHtml(t('pf.step3'))}</span>${icon('arrow-right', 'pf-go')}</a></li></ol></div>` : '';
+    // my mistakes
+    const mistakesCard = `<div class="ui-card pf-card"><span class="ui-kicker">${escapeHtml(t('pf.mistakesH'))}</span>
+      ${mistakes ? `<p class="pf-big"><b class="pf-big-n">${fmtNum(mistakes)}</b><span class="pf-big-l">${escapeHtml(t('pf.mistakesP', { words: plural(mistakes, 'h.words') }))}</span></p><a class="ui-btn ui-btn--primary fx-press" href="quiz.html?review=1">${escapeHtml(t('pf.review'))} ${icon('arrow-right')}</a>`
+        : `<p class="pf-p">${escapeHtml(t('pf.noMistakes'))}</p>`}</div>`;
+    // duels
+    const duelsCard = `<div class="ui-card pf-card pf-duels"><div class="pf-card-top"><span class="ui-kicker">${escapeHtml(t('pf.duelsH'))}</span><a class="ui-link" href="duel.html">${escapeHtml(t('duel.h'))} ${icon('arrow-right')}</a></div>
+      ${duelGames ? `<p class="pf-p">${escapeHtml(t('pf.wld', { w: fmtNum(duelWins), l: fmtNum(Math.max(0, duelGames - duelWins - duelDraws)), d: fmtNum(duelDraws) }))} · <span class="pf-level">${escapeHtml(t('pf.botLevel', { n: fmtNum(bot.level) }))}</span></p>` : `<p class="pf-p">${escapeHtml(t('pf.noDuels'))}</p><a class="ui-btn ui-btn--primary fx-press" href="duel.html">${escapeHtml(t('pf.firstDuel'))} ${icon('arrow-right')}</a>`}
+      ${hist.length ? `<ol class="du-recent-l pf-recent">${hist.map(h => {
+        const res = h.my > h.their ? 'won' : h.my < h.their ? 'lost' : 'draw';
+        return `<li class="du-rec">${avatarHTML({ name: h.opp, id: 'u_' + h.opp }, 36)}<span class="du-rec-t"><b class="du-rec-n">${escapeHtml(h.opp)}${h.bot ? ` <span class="du-bot-tag">${escapeHtml(t('duel.botTag'))}</span>` : ''}</b><span class="du-rec-s is-${res}">${escapeHtml(t('duel.' + res))} · ${fmtNum(h.my)} – ${fmtNum(h.their)}</span></span><a class="ui-btn ui-btn--ghost ui-btn--sm fx-press" href="duel.html?vs=${encodeURIComponent(h.opp)}">${escapeHtml(t('duel.rematch'))}</a></li>`;
+      }).join('')}</ol>` : ''}
+      ${duelReview.length ? `<a class="ui-btn ui-btn--ghost ui-btn--block fx-press" href="quiz.html?review=duel">${icon('rotate-clockwise')} ${escapeHtml(t('pf.duelWords', { n: fmtNum(duelReview.length) }))}</a>` : ''}</div>`;
+    // settings
+    const seg = (key, cur, opts) => `<div class="pf-seg" role="group">${opts.map(([val, label]) => `<button type="button" class="pf-seg-b" data-pf="${key}" data-val="${val}" aria-pressed="${String(cur) === String(val)}">${escapeHtml(label)}</button>`).join('')}</div>`;
+    const theme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+    const settings = `<div class="ui-card pf-card pf-settings"><span class="ui-kicker">${escapeHtml(t('pf.settingsH'))}</span>
+      <div class="pf-set"><span class="pf-set-l">${escapeHtml(t('pf.goal'))}</span>${seg('goal', PROGRESS.goal || PLAN_GOALS.regular, Object.entries(PLAN_GOALS).map(([k, n]) => [n, t('td.g.' + k)]))}</div>
+      <div class="pf-set"><span class="pf-set-l">${escapeHtml(t('pf.ansLang'))}</span>${seg('alang', quizLangPicked() || LANG, [['en', t('quiz.ansEn')], ['ru', t('quiz.ansRu')]])}</div>
+      <div class="pf-set"><span class="pf-set-l">${escapeHtml(t('pf.theme'))}</span>${seg('theme', theme, [['dark', t('pf.dark')], ['light', t('pf.light')]])}</div>
+      <div class="pf-set"><span class="pf-set-l">${escapeHtml(t('pf.uiLang'))}</span>${seg('ulang', LANG, [['en', 'English'], ['ru', 'Русский']])}</div>
+      ${signed && !loading ? `<div class="pf-account"><span class="pf-set-l">${escapeHtml(t('pf.accountH'))}</span>
+        ${pf.confirmDel ? `<p class="pf-warn">${escapeHtml(t('profile.deleteConfirm'))}</p><div class="pf-row"><button type="button" class="ui-btn ui-btn--sm fx-press pf-danger" data-pf="delete-yes">${escapeHtml(t('profile.deleteYes'))}</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm fx-press" data-pf="delete-no">${escapeHtml(t('profile.cancel'))}</button></div>`
+          : `<div class="pf-row">${RENAME_ON ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm fx-press" data-pf="rename">${escapeHtml(t('pf.rename'))}</button>` : ''}<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm fx-press" data-pf="signout">${escapeHtml(t('profile.signOut'))}</button><button type="button" class="ui-link pf-del" data-pf="delete">${escapeHtml(t('profile.delete'))}</button></div>`}</div>` : ''}
+    </div>`;
+    v.innerHTML = `${head}${note}${guestCard}<div class="pf-grid"><div class="pf-main">${ratingCard}${streakCard}${firstSteps}${tiles}</div><aside class="pf-side">${mistakesCard}${duelsCard}${settings}</aside></div>`;
+  }
+
+  async function pfClick(e) {
+    const b = e.target.closest('[data-pf]');
+    if (!b) return;
+    const act = b.dataset.pf, val = b.dataset.val;
+    if (act === 'prev') pfMonth(-1);
+    if (act === 'next') pfMonth(1);
+    if (act === 'retry') { pf.pstate = ''; renderProfile(); }
+    if (act === 'goal') { PROGRESS.goal = +val; saveProgress(); renderProfile(); }
+    if (act === 'alang') { try { localStorage.setItem(QUIZ_LANG_KEY, val); } catch (er) {} renderProfile(); }
+    if (act === 'theme' && document.documentElement.dataset.theme !== val && $('#uiTheme')) { $('#uiTheme').click(); renderProfile(); }
+    if (act === 'ulang' && LANG !== val) setLang(val);
+    if (act === 'delete') { pf.confirmDel = true; renderProfile(); }
+    if (act === 'delete-no') { pf.confirmDel = false; renderProfile(); }
+    if (act === 'signout' || act === 'delete-yes') {
+      b.disabled = true;
+      try {
+        const sb = await loadSupabase();
+        if (act === 'delete-yes') { const { error } = await sb.rpc('delete_account'); if (error) throw error; }
+        await sb.auth.signOut({ scope: 'local' });
+      } catch (err) {
+        b.disabled = false;
+        if (act === 'delete-yes') { b.textContent = authError(err); return; }
+        try { localStorage.removeItem(SB_STORE); } catch (e2) {}
+      }
+      pf.confirmDel = false;
+      onSignedOut();
+      renderProfile();
+    }
+    if (act === 'rename' && RENAME_ON) {
+      const nameNow = (ACCOUNT.profile || {}).username || '', next = (prompt(t('pf.rename'), nameNow) || '').trim();
+      if (!next || next === nameNow) return;
+      try { const sb = await loadSupabase(); const { error } = await sb.rpc('set_username', { p_name: next }); if (error) throw error; await loadProfile(); renderProfile(); }
+      catch (err) { alert(authError(err)); }
+    }
+  }
 
   // ===== WORD REQUESTS & CORRECTIONS (own Google Form, no backend) =====
   const WORDREQ = {
@@ -5207,6 +5466,7 @@
     const p = ACCOUNT.profile || readJSON(PROFILE_CACHE, {}) || {};
     const provisional = (p.rated_count || 0) < 20;
     profilePop.innerHTML = `
+      <a class="pp-profile" href="profile.html">${icon('users-s')}<span>${escapeHtml(t('pf.title'))}</span>${icon('arrow-right', 'pp-go')}</a>
       <p class="pp-name">${escapeHtml(p.username || '')}</p>
       <div class="pp-stats">
         <div><b>${fmtNum(p.rating || 1000)}${provisional ? '<span class="pp-q" title="' + escapeHtml(t('profile.provisional')) + '">?</span>' : ''}</b><span>${escapeHtml(t('profile.rating'))}</span></div>
@@ -5363,7 +5623,8 @@
       <div class="sp-head${lit ? ' is-lit' : ''}">${sbSvg('sp-fire')}<span class="sp-days">${escapeHtml(streakDaysText(n))}</span></div>
       <p class="sp-today${lit ? ' is-lit' : ''}">${escapeHtml(t(lit ? 'streak.todayDone' : 'streak.todayNot'))}</p>
       ${weekRowHtml('sp-week')}
-      <p class="sp-how">${escapeHtml(t('streak.how'))}</p>${QQ.supabaseUrl && !ACCOUNT.user && !hasStoredSession() ? `
+      <p class="sp-how">${escapeHtml(t('streak.how'))}</p>
+      <a class="sp-progress" href="profile.html">${escapeHtml(t('pf.yourProgress'))} ${icon('arrow-right')}</a>${QQ.supabaseUrl && !ACCOUNT.user && !hasStoredSession() ? `
       <button type="button" class="sp-auth" data-open-auth="create">${escapeHtml(t('streak.signHint'))}</button>` : ''}`;
   }
   function initStreakBadge() {
@@ -5439,7 +5700,7 @@
   //   (nothing) never offered here · 'asked' the note was shown · 'seen' the tour was opened
   // The same five page names are listed in the small <script> in the <head> of every
   // html file (it hides "?" before the first paint) — keep the two lists the same.
-  const GUIDE_PAGES = ['index', 'dictionary', 'flashcards', 'quiz', 'game', 'leaderboard', 'duel'];
+  const GUIDE_PAGES = ['index', 'dictionary', 'flashcards', 'quiz', 'game', 'leaderboard', 'duel', 'profile'];
   const HELP_MAX_STEPS = 3;
   // The words of the guide are in STRINGS (keys tour.* for the buttons and the note, tip.*
   // for the captions); they are read when the tour opens, so they follow the language.
@@ -5450,6 +5711,11 @@
   //   HELP_MAX_STEPS of what is left are shown. So a page may list the steps of several
   //   of its states (quiz: start screen / a question; Sózle: playing / finished).
   const HELP_TIPS = {
+    profile: [
+      ['.pf-streak', 'tip.pf.streak'],
+      ['.pf-tiles', 'tip.pf.tiles'],
+      ['.pf-settings', 'tip.pf.settings'],
+    ],
     duel: [
       ['.du-modes', 'tip.duel.modes'],
       ['.du-main', 'tip.duel.bot'],

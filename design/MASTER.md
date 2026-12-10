@@ -196,16 +196,18 @@ on screen · ` ` old style. Musa's OK is noted per page. Light-theme sections th
 - [ | ] End panel: win / lose, share text (emoji kept), next-word countdown
 - [ | ] Tab bar hides during a game, exit "×"
 
-### My profile — profile.html (D4, NEXT_MESSAGE_8; plan only — build after the Duel)
-Entry: "My profile" at the top of the avatar menu; on phones the Profile tab (D6); guests from the streak pop-up ("Your progress"). Refs: UIX Maruf Hossen "AI Security Learning App" (dribbble 27726093, `Claude outputs/refs/11-profile-maruf-hossen-phone.png` — structure only: avatar, name, grouped rows, activity bars), Odama (phone streak block). Data: local PROGRESS + `my_profile()` + `my_rank()` (in 03_rating.sql); nothing new stored → privacy.html unchanged.
-- [ | ] Header: letter avatar in a chrome ring, name, "learning since" date, rating ("?" while provisional), place "#12 of 85"
-- [ | ] Streak: flame + current / best, this week's row, a month calendar of practice days (perfect / active / rest / missed — the week-row states)
-- [ | ] Stats tiles (progress-tile style + 3D objects): words learned, quiz record, rated answers + accuracy, Sózle played / won / best streak, duels won / lost
-- [ | ] My mistakes: count + "Review them" → quiz.html?review=1
-- [ | ] Recent duels (signed in): last 5, opponent, score, "Rematch"
-- [ | ] Settings: daily goal (Casual / Regular / Serious), default answer language, theme, interface language; account: change name, sign out, delete account (existing confirm)
-- [ | ] Guest view: the same local stats, no rating / duels, one card "Create an account to keep this on every device"
-- [ | ] States: loading (cloud not yet in), offline / error, no practice yet (invitations, not zeros)
+### My profile — profile.html (D4, built 2026-12-11, NEXT_MESSAGE_10 §3 — waiting for Musa's OK; css/profile.css, app.js "PROFILE")
+Entry: "My profile" at the top of the avatar menu (`.pp-profile`); on phones the Profile tab (D6); everyone from the streak pop-up ("Your progress →", `.sp-progress`). Refs: UIX Maruf Hossen (structure only), Odama (streak block). Data: local PROGRESS + Sózle stats + duel record + `my_profile()` + `my_rank()` (sample while `LB_SAMPLE`); nothing new stored → privacy.html unchanged. Test switch `?pstate=guest|signed|empty|loading|error`.
+- [x|x] Header: letter avatar (`is-me`, blue) on a small podium block with my place, the hat if I am #1, name, "Learning since" (first practice day), chips: rating ("?" while provisional), "#14 of 25", streak
+- [x|x] Rating card (signed): number, place, "N points to pass X (#n)" bar, "Open Top"; sample note while LB_SAMPLE
+- [x|x] Streak: flame + current / best, a month calendar (prev / next month) of practice days with the week-row states (perfect / active / rest / missed / today) — the calendar replaces a separate week row
+- [x|x] Stats tiles (ui.css 5f, shared with home): words learned, quiz record, rated answers + accuracy (signed), Sózle wins / played / best run, duels won / lost; empty tiles = invitations; desktop 3 columns with a 64px object above the number
+- [x|x] My mistakes: count + "Review them" → quiz.html?review=1 (hidden when 0)
+- [x|x] Duels: won / lost / draws + bot level, last 5 (local record, also for guests), "Rematch", "Words to review from duels (N)" → quiz.html?review=duel
+- [x|x] Settings: daily goal (Casual / Regular / Serious), quiz answer language, theme (Dark / Light, via #uiTheme), interface language; account: sign out, delete account (confirm); change name ONLY with `RENAME_ON = true` after supabase/05_profile.sql (`set_username`, ≤ 5 a day) is applied
+- [x|x] Guest view: the same local stats, "Create an account to keep this on every device" card, no rating
+- [x|x] States: loading (cloud not yet in), error (local data shown + "Try again"), no practice yet ("Your first steps": flashcards, quiz, duel with the bot)
+- [ | ] REAL DATA: rating / place / accuracy from `my_rank()` once 03_rating.sql is applied; rename once 05_profile.sql is applied
 
 ### Leaderboard — leaderboard.html (v2 2026-12-07, NEXT_MESSAGE_9 §1 — on SAMPLE data, waiting for Musa's OK; css/leaderboard.css, app.js "LEADERBOARD")
 Reference: Yashar Rakei "Breathr — Leaderboard (Dark)" (`Claude outputs/refs/10-leaderboard-breathr-phone.png`), phone first. v1 was "so long, so plain" (6.5/10).

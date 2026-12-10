@@ -221,6 +221,8 @@ language sql stable security definer set search_path = '' as $$
                   and q.rating > me.rating) end,
     'players', (select count(*) from public.profiles q where q.rated_count > 0),
     'rating', me.rating, 'rated_count', me.rated_count, 'provisional', me.rated_count < 20,
+    'accuracy', (select round(100.0 * count(*) filter (where a.correct) / nullif(count(*), 0))::int
+                 from public.rated_answers a where a.user_id = me.id and a.rated),
     'week_points', coalesce((select points from wk where wk.user_id = me.id), 0),
     'week_place', case when exists (select 1 from wk where wk.user_id = me.id) then
                     (select count(*) + 1 from wk where wk.points > (select w2.points from wk w2 where w2.user_id = me.id)) end,
