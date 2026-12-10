@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="ui">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#07090d">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0d0f14">
 <title>Sózle — The Karakalpak Word Game | Qaraqalpaq Tili</title>
 <meta name="description" content="Sózle — a daily Wordle-style game in Karakalpak. Guess the 5-letter word in 6 tries and learn the language while playing.">
 <link rel="icon" type="image/svg+xml" href="public/assets/favicon.svg">
@@ -28,14 +28,22 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css?v=137">
+<!-- the redesign (2026-12-01): tokens → shared components → this page's layout (design/MASTER.md) -->
+<link rel="stylesheet" href="css/tokens.css?v=138">
+<link rel="stylesheet" href="css/ui.css?v=138">
+<link rel="stylesheet" href="css/game.css?v=138">
 <script>/* the tours of all five pages have been opened → no "?" in the nav (before the first paint; same list as GUIDE_PAGES in app.js) */try{if(['index','dictionary','flashcards','quiz','game','leaderboard','duel','profile'].every(function(p){return localStorage.getItem('qaraqalpaq_guide_'+p)==='seen'}))document.documentElement.className+=' guide-done'}catch(e){}/* the interface language, before the first paint (the EN / RU switch is drawn on the right side at once) */try{if(localStorage.getItem('qaraqalpaq_lang')==='ru')document.documentElement.lang='ru'}catch(e){}</script>
+<script>/* THE THEME, before the first paint (no flash): the visitor's remembered choice (sun / moon button), otherwise their system setting. Same script on every redesigned page. */(function(){var d=document.documentElement,t;try{t=localStorage.getItem('qaraqalpaq_theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#edf0f6':'#0d0f14'})();</script>
+<script>/* THE STUDIO LIGHT switches on (css/ui.css §2): "lamp" on the first visit of a browser session, "warm" on a reload and always in the light theme; moving between pages in a session it is already on; reduced motion: simply on. Held at "off" until the page has painted and the fonts are in (max 0.6 s), so it is SEEN switching on; a 2.5 s safety net. Only the light animates, never the text. Same script on every redesigned page. */(function(){var d=document.documentElement;try{var n=performance.getEntriesByType('navigation')[0],again=!!n&&n.type==='reload',seen=sessionStorage.getItem('qaraqalpaq_light'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!still&&(again||!seen)){d.className+=' light-play on-'+(again||d.getAttribute('data-theme')==='light'?'warm':'lamp');var go=function(){d.classList.add('light-go')};document.addEventListener('DOMContentLoaded',function(){Promise.race([document.fonts?document.fonts.ready:0,new Promise(function(r){setTimeout(r,600)})]).then(function(){requestAnimationFrame(function(){requestAnimationFrame(go)})})});setTimeout(go,2500)}sessionStorage.setItem('qaraqalpaq_light','1')}catch(e){}})();</script>
 <!-- Vercel Web Analytics: visitors, pages, where people come from. Loads only on the real site, never on localhost or preview links -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};if(location.hostname==='qaraqalpaq.vercel.app')(function(){var s=document.createElement('script');s.defer=true;s.src='/_vercel/insights/script.js';document.head.appendChild(s)})();</script>
 </head>
 <body class="page-game">
+<div class="studio-light" aria-hidden="true"></div>
 
-<header class="nav">
+<header class="nav ui-nav">
   <div class="nav-inner">
+    <span class="nv-island" aria-hidden="true"></span>
     <a href="index.html" class="brand">
       <img src="public/assets/logo-dark-small.svg" alt="Qaraqalpaq Tili logo" data-i18n-attr="alt:a11y.logo" class="brand-mark logo-d" width="25" height="23"><img src="public/assets/logo-light-small.svg" alt="Qaraqalpaq Tili logo" data-i18n-attr="alt:a11y.logo" class="brand-mark logo-l" width="25" height="23">
       <span class="brand-name">QARAQALPAQ <strong>TILI</strong></span>
@@ -46,7 +54,10 @@
       <a href="flashcards.html" class="nav-link" data-page="flashcards" data-i18n="nav.flashcards">Flashcards</a>
       <a href="quiz.html" class="nav-link" data-page="quiz" data-i18n="nav.quiz">Quiz</a>
       <a href="game.html" class="nav-link" data-page="game">Sózle</a>
+      <a href="leaderboard.html" class="nav-link" data-page="leaderboard" data-i18n="nav.top">Top</a>
+      <a href="duel.html" class="nav-link" data-page="duel" data-i18n="nav.duel">Duel</a>
       <button type="button" class="ui-lang" id="uiLang" aria-label="Switch to Russian"><span class="ui-lang-thumb" aria-hidden="true"></span><span class="ui-lang-opt ui-lang-en" lang="en">EN</span><span class="ui-lang-opt ui-lang-ru" lang="ru">RU</span></button>
+      <button type="button" class="ui-theme" id="uiTheme" aria-label="Switch to light theme"><svg class="ico ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7"/></svg><svg class="ico ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/></svg></button>
     </nav>
     <button type="button" class="streak-badge" id="streakBadge" aria-label="Day streak"></button>
     <button type="button" class="auth-btn" id="authBtn" aria-haspopup="dialog"></button>
@@ -58,28 +69,34 @@
 </header>
 
 <main>
-  <section class="view view-active" id="view-game">
+  <!-- SÓZLE (redesign, D5 2026-12-11; css/game.css, app.js "SÓZLE"): kicker + title + exit ×, a stat trio,
+       Hint / Random word, the board (dark bevelled keycap tiles; jade / amber only for game states), a glass
+       toast over the board, the end panel (meaning, flashcards, share, the next-word countdown), the keycap
+       keyboard. Phones: one screen (--sozle-chrome in styles.css + game.css) -->
+  <section class="view view-active sz" id="view-game">
     <div class="container container-narrow">
-      <div class="section-head">
-        <h1>Sózle<span class="sozle-daily-num" id="sozleNum"></span></h1>
+      <div class="section-head sz-head">
+        <span class="ui-kicker sz-kicker" data-i18n="sz.kicker">Word game</span>
+        <div class="sz-title"><h1 class="sz-h1">Sózle<span class="sozle-daily-num" id="sozleNum"></span></h1><a class="sz-exit fx-press" href="index.html" aria-label="Leave the game" data-i18n-attr="aria-label:sz.exit"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg></a></div>
         <p data-i18n="game.how">Guess the Karakalpak word in 6 tries. Green = right spot, yellow = wrong spot. New word every day — and you learn its meaning when you're done.</p>
       </div>
 
       <div class="sozle-topbar">
         <div class="sozle-stats" id="sozleStats"></div>
         <div class="sozle-actions">
-          <button class="btn btn-outline btn-sm" id="sozleHint"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/></svg> <span data-i18n="sozle.hint">Hint</span></button>
-          <button class="btn btn-outline btn-sm" id="sozleFree" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14"/><path d="M8 8.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0" fill="currentColor"/><path d="M15 8.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0" fill="currentColor"/><path d="M15 15.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0" fill="currentColor"/><path d="M8 15.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0" fill="currentColor"/><path d="M11.5 12a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0" fill="currentColor"/></svg> <span data-i18n="sozle.random">Random word</span></button>
+          <button class="ui-btn ui-btn--ghost ui-btn--sm fx-press" id="sozleHint"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/></svg> <span data-i18n="sozle.hint">Hint</span></button>
+          <button class="ui-btn ui-btn--ghost ui-btn--sm fx-press" id="sozleFree" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14"/><path d="M8 8.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0" fill="currentColor"/><path d="M15 8.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0" fill="currentColor"/><path d="M15 15.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0" fill="currentColor"/><path d="M8 15.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0" fill="currentColor"/><path d="M11.5 12a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0" fill="currentColor"/></svg> <span data-i18n="sozle.random">Random word</span></button>
         </div>
       </div>
 
       <p class="sozle-hint-text" id="sozleHintText" hidden></p>
 
-      <div class="sozle-board" id="sozleBoard" aria-label="Game board" data-i18n-attr="aria-label:a11y.board"></div>
+      <div class="sz-boardwrap">
+        <div class="sozle-board" id="sozleBoard" aria-label="Game board" data-i18n-attr="aria-label:a11y.board"></div>
+        <p class="sozle-msg sz-toast" id="sozleMsg" role="status"></p>
+      </div>
 
-      <p class="sozle-msg" id="sozleMsg" role="status"></p>
-
-      <div class="sozle-panel" id="sozlePanel" hidden></div>
+      <div class="ui-card sozle-panel sz-end" id="sozlePanel" hidden></div>
 
       <div class="sozle-keys" id="sozleKeys" aria-label="Keyboard" data-i18n-attr="aria-label:a11y.keyboard"></div>
 
@@ -100,7 +117,7 @@
   </div>
 </footer>
 
-<script src="js/config.js?v=137"></script>
-<script src="js/app.js"></script>
+<script defer src="js/config.js?v=137"></script>
+<script defer src="js/app.js"></script>
 </body>
 </html>

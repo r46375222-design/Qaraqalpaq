@@ -291,6 +291,8 @@
     'sozle.wordWas': 'The word was:', 'sozle.learned': 'You just learned a Karakalpak word',
     'sozle.copy': 'Copy result', 'sozle.copied': 'Copied', 'sozle.tg': 'Share on Telegram',
     'sozle.sharePractice': '(practice)',   // in the copied result instead of "#123"
+    'sz.kicker': 'Word game', 'sz.exit': 'Leave the game', 'sz.played': 'Played', 'sz.won': 'Won', 'sz.streak': 'Streak',
+    'sz.solved': 'Solved in {n} of 6', 'sz.lost': 'Not this time', 'sz.flash': 'Practise in flashcards', 'sz.next': 'Next word in',
     // word request
     'req.empty': 'Please type the word first.', 'req.thanks': "Raxmet! Got it — we'll review this word soon.",
     // feedback card
@@ -696,6 +698,8 @@
     'sozle.copied': 'Скопировано',
     'sozle.tg': 'Поделиться в Telegram',
     'sozle.sharePractice': '(тренировка)',
+    'sz.kicker': 'Игра в слова', 'sz.exit': 'Выйти из игры', 'sz.played': 'Сыграно', 'sz.won': 'Побед', 'sz.streak': 'Серия',
+    'sz.solved': 'Угадано за {n} из 6', 'sz.lost': 'В этот раз не вышло', 'sz.flash': 'Учить в карточках', 'sz.next': 'Новое слово через',
     'req.empty': 'Сначала напиши слово.',
     'req.thanks': 'Raxmet! Получили — скоро посмотрим это слово.',
     'fb.title': 'Нравится Qaraqalpaq Tili?',
@@ -2758,7 +2762,7 @@
           if (ch) cls = ' is-filled';
           if (ch && anim === 'type' && c === sozle.cur.length - 1) cls += ' just-typed';
         }
-        html += `<div class="sozle-tile${cls}"${style}>${escapeHtml(ch)}</div>`;
+        html += `<div class="sozle-tile${cls}"${style}>${cls.includes(' is-correct') || cls.includes(' is-present') || cls.includes(' is-absent') ? escapeHtml(ch) : klHtml(ch)}</div>`;
       }
       html += '</div>';
     }
@@ -2779,7 +2783,7 @@
         if (k === 'enter') return `<button class="sozle-key sozle-key-wide" data-key="enter">${escapeHtml(t('sozle.enter'))}</button>`;
         if (k === 'back') return `<button class="sozle-key sozle-key-wide" data-key="back" aria-label="${escapeAttr(t('a11y.backspace'))}">${icon('backspace')}</button>`;
         const s = status[k] ? ' is-' + status[k] : '';
-        return `<button class="sozle-key${s}" data-key="${k}">${k}</button>`;
+        return `<button class="sozle-key${s}" data-key="${k}">${s ? k : klHtml(k)}</button>`;
       }).join('') + '</div>'
     ).join('');
   }
@@ -2790,18 +2794,20 @@
     // A streak is alive only if the last win was today's or yesterday's puzzle —
     // otherwise show 0 instead of a number from weeks ago
     const streak = s.lastWonNum >= sozleDayNum() - 1 ? s.streak : 0;
+    // the stat trio (redesign D5): number over a small label; the streak number carnelian when alive
     $('#sozleStats').innerHTML = `
-      <span class="sozle-stat">${tHtml('sozle.played', { n: `<strong>${fmtNum(s.played)}</strong>` })}</span>
-      <span class="sozle-stat">${tHtml('sozle.won', { n: `<strong>${winPct}%</strong>` })}</span>
-      <span class="sozle-stat sozle-stat-streak">${icon('flame')} ${tHtml('sozle.streak', { n: `<strong>${fmtNum(streak)}</strong>` })}</span>`;
+      <span class="sz-stat"><b>${fmtNum(s.played)}</b><small>${escapeHtml(t('sz.played'))}</small></span>
+      <span class="sz-stat"><b>${winPct}%</b><small>${escapeHtml(t('sz.won'))}</small></span>
+      <span class="sz-stat${streak ? ' is-lit' : ''}"><b>${icon('flame')}${fmtNum(streak)}</b><small>${escapeHtml(t('sz.streak'))}</small></span>`;
   }
 
   function sozleMsg(text, sticky) {
-    const el = $('#sozleMsg');
+    const el = $('#sozleMsg');   // a smoked-glass toast over the board (takes no height of its own)
     el.textContent = text;
+    el.classList.toggle('is-on', !!text);
     if (text) replay(el, 'msg-in');
     clearTimeout(sozleMsg._t);
-    if (!sticky && text) sozleMsg._t = setTimeout(() => { el.textContent = ''; }, 2200);
+    if (!sticky && text) sozleMsg._t = setTimeout(() => { el.textContent = ''; el.classList.remove('is-on'); }, 2200);
   }
 
   function sozleShareText() {
@@ -2814,27 +2820,25 @@
     return `Sózle ${n} ${score}/6${hint}\n${grid}\nhttps://qaraqalpaq.vercel.app/game.html`;
   }
 
+  // the end panel (redesign D5): win / lose, the word with its meaning (learning value first), practise
+  // it in flashcards, the share text (emoji kept), the countdown to the next daily word
   function sozleEndPanel() {
-    const w = sozle.entry.w;
-    // the cheer and its icon by the number of guesses it took (keys sozle.cheer1 … 6)
-    const n = sozle.guesses.length;
-    const cheerIcon = [null, 'mood-crazy-happy', 'confetti', 'confetti', 'thumb-up', 'mood-smile', 'mood-nervous'][n];
-    const head = sozle.win ? `${escapeHtml(t('sozle.cheer' + n))} ${icon(cheerIcon)}` : escapeHtml(t('sozle.wordWas'));
+    const w = sozle.entry.w, n = sozle.guesses.length, [[m1, l1], [m2, l2]] = meanings(w), daily = sozle.mode === 'daily';
     $('#sozlePanel').innerHTML = `
-      <p class="sozle-panel-head">${head}</p>
-      <div class="sozle-answer">
-        <span class="sozle-answer-kk">${escapeHtml(w.kk)}</span>
-        <span class="sozle-answer-en">${escapeHtml(w.en)}</span>
-        <span class="sozle-answer-ru">${escapeHtml(w.ru)}</span>
-        <span class="tr-cat">${escapeHtml(catLabel(w.category))}</span>
+      <div class="sz-end-top"><span class="sz-end-badge is-${sozle.win ? 'win' : 'lose'}" aria-hidden="true">${icon(sozle.win ? 'check' : 'x')}</span>
+        <div><p class="sz-end-h">${escapeHtml(sozle.win ? t('sozle.cheer' + n) : t('sz.lost'))}</p><p class="sz-end-sub">${escapeHtml(sozle.win ? t('sz.solved', { n: fmtNum(n) }) : t('sozle.wordWas'))}</p></div></div>
+      <div class="sz-end-word"><span class="sz-end-kk" lang="kaa">${klHtml(w.kk)}</span><span class="ui-chip">${escapeHtml(catLabel(w.category))}</span></div>
+      <p class="sz-end-mean" lang="${l1}">${escapeHtml(m1)}</p><p class="sz-end-mean2" lang="${l2}">${escapeHtml(m2)}</p>
+      <div class="sz-end-act">
+        <a class="ui-btn ui-btn--primary ui-btn--sm fx-press" href="flashcards.html?cat=${encodeURIComponent(w.category)}&w=${encodeURIComponent(w.kk)}">${icon('school')} ${escapeHtml(t('sz.flash'))}</a>
+        <a class="ui-btn ui-btn--ghost ui-btn--sm fx-press" href="dictionary.html?q=${encodeURIComponent(w.kk)}">${escapeHtml(t('tr.find'))}</a>
       </div>
-      <p class="sozle-learned">${escapeHtml(t('sozle.learned'))} ${icon('school')}</p>
-      <div class="sozle-share">
-        <button class="btn btn-primary btn-sm" id="sozleCopy">${escapeHtml(t('sozle.copy'))}</button>
-        <a class="btn btn-outline btn-sm" id="sozleTg" target="_blank" rel="noopener"
+      <div class="sz-end-share">
+        <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm fx-press" id="sozleCopy">${escapeHtml(t('sozle.copy'))}</button>
+        <a class="ui-btn ui-btn--ghost ui-btn--sm fx-press" id="sozleTg" target="_blank" rel="noopener"
            href="https://t.me/share/url?url=${encodeURIComponent('https://qaraqalpaq.vercel.app/game.html')}&text=${encodeURIComponent(sozleShareText())}">${escapeHtml(t('sozle.tg'))}</a>
-        <a class="btn btn-outline btn-sm" href="dictionary.html?q=${encodeURIComponent(w.kk)}">${escapeHtml(t('tr.find'))}</a>
-      </div>`;
+      </div>
+      ${daily ? `<p class="sz-next">${icon('clock')} ${escapeHtml(t('sz.next'))} <b id="sozleCountdown"></b></p>` : ''}`;
     $('#sozlePanel').hidden = false;
     $('#sozleFree').hidden = false;
     $('#sozleHint').hidden = true;
@@ -2844,6 +2848,24 @@
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(sozleShareText()).then(done, done);
       else done();
     });
+    sozleCountdown();
+  }
+
+  // the next daily word comes at local midnight (sozleDayNum is the local date)
+  function sozleCountdown() {
+    clearInterval(sozleCountdown._t);
+    const el = $('#sozleCountdown');
+    if (!el) return;
+    const tick = () => {
+      const now = new Date(), next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      const sec = Math.max(0, Math.round((next - now) / 1000));
+      if (!document.body.contains(el)) { clearInterval(sozleCountdown._t); return; }
+      if (sec === 0) { clearInterval(sozleCountdown._t); sozleStart('daily'); return; }
+      const pad = v => String(v).padStart(2, '0');
+      el.textContent = `${pad(Math.floor(sec / 3600))}:${pad(Math.floor(sec / 60) % 60)}:${pad(sec % 60)}`;
+    };
+    tick();
+    sozleCountdown._t = setInterval(tick, 1000);
   }
 
   // a language switch on the Sózle page: the stats, the keys, the "· practice" label, an open
@@ -3340,8 +3362,10 @@
       else if (e.key === ' ' && !/^(button|a)$/i.test(tag)) { e.preventDefault(); flipFlashcard(); }   // Space would scroll
     });
     refreshFlashList();
-    if (startCat) {
-      const i = state.flash.list.findIndex(w => !isLearned(wordId(w)));
+    if (startCat) {   // ?w=<kk> (from the Sózle end panel) opens that word, else the first one not learned yet
+      const want = new URLSearchParams(location.search).get('w');
+      let i = want ? state.flash.list.findIndex(w => w.kk === want) : -1;
+      if (i < 0) i = state.flash.list.findIndex(w => !isLearned(wordId(w)));
       if (i > 0) { state.flash.index = i; showFlashcard(); }
     }
     LANG_REDRAW.push(() => {
