@@ -15,7 +15,6 @@
 .dc-prog-t { font-size: 0.9rem; font-weight: 600; color: var(--text-dim); }
 .dc-prog-t b { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.15rem; color: var(--text); }
 .dc-prog .ui-bar { margin-top: 8px; height: 6px; }
-.ui-bar.is-blue i { background: var(--accent); }
 
 /* the search: a big glass field + the result-count chip */
 .dc-search {

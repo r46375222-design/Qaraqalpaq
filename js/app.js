@@ -1502,6 +1502,11 @@
         st.hidden = false;
         st.innerHTML = `<h2 class="dc-state-h">${escapeHtml(t('dc.failH'))}</h2><p class="dc-state-p">${escapeHtml(t('data.failed'))}</p><div class="dc-state-act"><button type="button" class="ui-btn ui-btn--primary fx-press" id="dcRetry">${icon('rotate-clockwise')} ${escapeHtml(t('dc.retry'))}</button></div>`;
         $('#dcRetry').addEventListener('click', () => location.reload());
+      } else if ($('#fcEnd')) {   // the redesigned flashcards: the same card in place of the play area
+        const end = $('#fcEnd');
+        $('#fcPlay').hidden = true; end.hidden = false;
+        end.innerHTML = `<h2 class="fc-end-h">${escapeHtml(t('dc.failH'))}</h2><p class="fc-end-p">${escapeHtml(t('data.failed'))}</p><div class="fc-end-act"><button type="button" class="ui-btn ui-btn--primary fx-press" id="dcRetry">${icon('rotate-clockwise')} ${escapeHtml(t('dc.retry'))}</button></div>`;
+        $('#dcRetry').addEventListener('click', () => location.reload());
       } else if (grid) grid.innerHTML = `<p style="text-align:center;color:#8A93A0;">${escapeHtml(t('data.failed'))}</p>`;
     });
 

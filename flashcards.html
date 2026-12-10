@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="ui">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#07090d">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0d0f14">
 <title>Flashcards — Qaraqalpaq Tili</title>
 <meta name="description" content="Flip through Karakalpak flashcards by category to memorize vocabulary faster.">
 <link rel="icon" type="image/svg+xml" href="public/assets/favicon.svg">
@@ -28,14 +28,22 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css?v=137">
+<!-- the redesign (2026-12-01): tokens → shared components → this page's layout (design/MASTER.md) -->
+<link rel="stylesheet" href="css/tokens.css?v=138">
+<link rel="stylesheet" href="css/ui.css?v=138">
+<link rel="stylesheet" href="css/flashcards.css?v=138">
 <script>/* the tours of all five pages have been opened → no "?" in the nav (before the first paint; same list as GUIDE_PAGES in app.js) */try{if(['index','dictionary','flashcards','quiz','game','leaderboard','duel','profile'].every(function(p){return localStorage.getItem('qaraqalpaq_guide_'+p)==='seen'}))document.documentElement.className+=' guide-done'}catch(e){}/* the interface language, before the first paint (the EN / RU switch is drawn on the right side at once) */try{if(localStorage.getItem('qaraqalpaq_lang')==='ru')document.documentElement.lang='ru'}catch(e){}</script>
+<script>/* THE THEME, before the first paint (no flash): the visitor's remembered choice (sun / moon button), otherwise their system setting. Same script on every redesigned page. */(function(){var d=document.documentElement,t;try{t=localStorage.getItem('qaraqalpaq_theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#edf0f6':'#0d0f14'})();</script>
+<script>/* THE STUDIO LIGHT switches on (css/ui.css §2): "lamp" on the first visit of a browser session, "warm" on a reload and always in the light theme; moving between pages in a session it is already on; reduced motion: simply on. Held at "off" until the page has painted and the fonts are in (max 0.6 s), so it is SEEN switching on; a 2.5 s safety net. Only the light animates, never the text. Same script on every redesigned page. */(function(){var d=document.documentElement;try{var n=performance.getEntriesByType('navigation')[0],again=!!n&&n.type==='reload',seen=sessionStorage.getItem('qaraqalpaq_light'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!still&&(again||!seen)){d.className+=' light-play on-'+(again||d.getAttribute('data-theme')==='light'?'warm':'lamp');var go=function(){d.classList.add('light-go')};document.addEventListener('DOMContentLoaded',function(){Promise.race([document.fonts?document.fonts.ready:0,new Promise(function(r){setTimeout(r,600)})]).then(function(){requestAnimationFrame(function(){requestAnimationFrame(go)})})});setTimeout(go,2500)}sessionStorage.setItem('qaraqalpaq_light','1')}catch(e){}})();</script>
 <!-- Vercel Web Analytics: visitors, pages, where people come from. Loads only on the real site, never on localhost or preview links -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};if(location.hostname==='qaraqalpaq.vercel.app')(function(){var s=document.createElement('script');s.defer=true;s.src='/_vercel/insights/script.js';document.head.appendChild(s)})();</script>
 </head>
-<body>
+<body class="page-flashcards">
+<div class="studio-light" aria-hidden="true"></div>
 
-<header class="nav">
+<header class="nav ui-nav">
   <div class="nav-inner">
+    <span class="nv-island" aria-hidden="true"></span>
     <a href="index.html" class="brand">
       <img src="public/assets/logo-dark-small.svg" alt="Qaraqalpaq Tili logo" data-i18n-attr="alt:a11y.logo" class="brand-mark logo-d" width="25" height="23"><img src="public/assets/logo-light-small.svg" alt="Qaraqalpaq Tili logo" data-i18n-attr="alt:a11y.logo" class="brand-mark logo-l" width="25" height="23">
       <span class="brand-name">QARAQALPAQ <strong>TILI</strong></span>
@@ -46,7 +54,10 @@
       <a href="flashcards.html" class="nav-link" data-page="flashcards" data-i18n="nav.flashcards">Flashcards</a>
       <a href="quiz.html" class="nav-link" data-page="quiz" data-i18n="nav.quiz">Quiz</a>
       <a href="game.html" class="nav-link" data-page="game">Sózle</a>
+      <a href="leaderboard.html" class="nav-link" data-page="leaderboard" data-i18n="nav.top">Top</a>
+      <a href="duel.html" class="nav-link" data-page="duel" data-i18n="nav.duel">Duel</a>
       <button type="button" class="ui-lang" id="uiLang" aria-label="Switch to Russian"><span class="ui-lang-thumb" aria-hidden="true"></span><span class="ui-lang-opt ui-lang-en" lang="en">EN</span><span class="ui-lang-opt ui-lang-ru" lang="ru">RU</span></button>
+      <button type="button" class="ui-theme" id="uiTheme" aria-label="Switch to light theme"><svg class="ico ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7"/></svg><svg class="ico ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/></svg></button>
     </nav>
     <button type="button" class="streak-badge" id="streakBadge" aria-label="Day streak"></button>
     <button type="button" class="auth-btn" id="authBtn" aria-haspopup="dialog"></button>
@@ -58,46 +69,61 @@
 </header>
 
 <main>
-  <section class="view view-active" id="view-flashcards">
-    <div class="container container-narrow">
-      <div class="section-head">
-        <h1 data-i18n="flash.title">Flashcard Mode</h1>
-        <p data-i18n="flash.sub">Tap the card to flip. Swipe through and lock in new words.</p>
+  <!-- FLASHCARDS (redesign, D5 2026-12-11; css/flashcards.css, app.js "FLASHCARDS PAGE"): topic select + a
+       blue progress bar → the big card (flip = rotateY; reduced motion: cross-fade) → one control bar
+       (Prev / Flip / Next / Shuffle) + "I know it" → at the end of a topic a result card -->
+  <section class="ui-wrap fc" id="view-flashcards">
+    <div class="fc-head">
+      <span class="ui-kicker" data-i18n="fc.kicker">Flashcards</span>
+      <h1 class="fc-h1" data-i18n="flash.title">Flashcard Mode</h1>
+      <p data-i18n="fc.sub">Flip the card, then say if you knew it. The words you know count as learned.</p>
+    </div>
+
+    <div class="fc-bar">
+      <div class="fc-topic">
+        <label class="qz-label" for="flashCategory" data-i18n="qz.topic">Topic</label>
+        <span class="qz-sel"><select id="flashCategory" class="ui-input qz-select"></select><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6l6 -6"/></svg></span>
       </div>
+      <div class="fc-prog" aria-hidden="true"><div class="ui-bar is-blue"><i id="flashBar"></i></div><span class="fc-count" id="flashProgress">0 / 0</span></div>
+    </div>
 
-      <div class="progress-bar-wrap" id="progressBarWrap"></div>
-
-      <div class="flash-controls">
-        <select id="flashCategory" class="select"></select>
-        <div class="flash-progress" id="flashProgress">1 / 1</div>
-      </div>
-
-      <div class="flash-stage">
-        <button class="flash-nav flash-prev" id="flashPrev" aria-label="previous" data-i18n-attr="aria-label:a11y.prev">‹</button>
-        <div class="flashcard" id="flashcard">
-          <div class="flashcard-inner">
-            <div class="flashcard-face flashcard-front">
-              <span class="learned-badge" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5l10 -10"/></svg></span>
-              <span class="flash-badge" id="flashCatBadge">Category</span>
-              <span class="flash-word" id="flashWordKK">Word</span>
-              <span class="flash-hint" data-i18n="card.tapReveal">Tap to reveal</span>
+    <div class="fc-play" id="fcPlay">
+      <div class="fc-stage flash-stage">
+        <div class="fc-card" id="flashcard">
+          <i class="fc-tint is-ok" aria-hidden="true"></i><i class="fc-tint is-bad" aria-hidden="true"></i>
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <button type="button" class="fc-flip" id="fcFlipFront">
+                <span class="fc-chips"><span class="ui-chip ui-chip--outline" id="flashPos" hidden></span><span class="ui-chip" id="flashCatBadge"></span></span>
+                <span class="fc-word" id="flashWordKK" lang="kaa"></span>
+                <span class="fc-hint"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.05 11a8 8 0 1 1 .5 4m-.5 5v-5h5"/></svg> <span data-i18n="card.tapReveal">Tap to reveal</span></span>
+              </button>
             </div>
-            <div class="flashcard-face flashcard-back">
-              <span class="learned-badge" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5l10 -10"/></svg></span>
-              <span class="flash-main" id="flashMean1">English</span>
-              <span class="flash-second" id="flashMean2">Russian</span>
+            <div class="fc-face fc-back" inert>
+              <button type="button" class="fc-flip" id="fcFlipBack">
+                <span class="fc-word-s" id="flashWordBack" lang="kaa"></span>
+                <span class="fc-mean" id="flashMean1"></span>
+                <span class="fc-mean2" id="flashMean2"></span>
+                <span class="fc-hint"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.05 11a8 8 0 1 1 .5 4m-.5 5v-5h5"/></svg> <span data-i18n="card.tapBack">Tap to go back</span></span>
+              </button>
             </div>
           </div>
+          <button type="button" class="ui-learn fc-learn" id="flashLearnToggle" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5l10 -10"/></svg></button>
         </div>
-        <button class="flash-nav flash-next" id="flashNext" aria-label="next" data-i18n-attr="aria-label:a11y.next">›</button>
       </div>
-
-      <div class="flash-actions">
-        <button class="btn btn-outline" id="flashShuffle"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 4l3 3l-3 3"/><path d="M18 20l3 -3l-3 -3"/><path d="M3 7h3a5 5 0 0 1 5 5a5 5 0 0 0 5 5h5"/><path d="M21 7h-5a4.978 4.978 0 0 0 -3 1m-4 8a4.984 4.984 0 0 1 -3 1h-3"/></svg> <span data-i18n="flash.shuffle">Shuffle</span></button>
-        <button class="btn btn-primary" id="flashFlipBtn" data-i18n="flash.flip">Flip Card</button>
-        <button class="btn btn-outline" id="flashLearnBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5l10 -10"/></svg> <span data-i18n="btn.markLearned">Mark as Learned</span></button>
+      <div class="fc-controls">
+        <div class="fc-keys" role="group" aria-label="Card controls" data-i18n-attr="aria-label:fc.controls">
+          <button type="button" class="fc-key fx-press" id="flashPrev" disabled><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 6l-6 6l6 6"/></svg><span data-i18n="fc.prev">Prev</span></button>
+          <button type="button" class="fc-key fx-press" id="flashFlipBtn" disabled><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.05 11a8 8 0 1 1 .5 4m-.5 5v-5h5"/></svg><span data-i18n="fc.flip">Flip</span></button>
+          <button type="button" class="fc-key fx-press" id="flashNext" disabled><span data-i18n="fc.next">Next</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6l-6 6"/></svg></button>
+          <button type="button" class="fc-key fx-press" id="flashShuffle" disabled><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 4l3 3l-3 3"/><path d="M18 20l3 -3l-3 -3"/><path d="M3 7h3a5 5 0 0 1 5 5a5 5 0 0 0 5 5h5"/><path d="M21 7h-5a4.978 4.978 0 0 0 -3 1m-4 8a4.984 4.984 0 0 1 -3 1h-3"/></svg><span data-i18n="flash.shuffle">Shuffle</span></button>
+        </div>
+        <button type="button" class="ui-btn ui-btn--primary fx-press fc-know" id="flashKnow" disabled><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5l10 -10"/></svg> <span data-i18n="fc.know">I know it</span></button>
       </div>
+      <p class="fc-keyhint" data-i18n-html="fc.keys"><kbd>Space</kbd> flip · <kbd>←</kbd> <kbd>→</kbd> move · <kbd>K</kbd> I know it</p>
     </div>
+
+    <div class="ui-card fc-end" id="fcEnd" hidden></div>
   </section>
 </main>
 
@@ -112,7 +138,7 @@
   </div>
 </footer>
 
-<script src="js/config.js?v=137"></script>
-<script src="js/app.js"></script>
+<script defer src="js/config.js?v=137"></script>
+<script defer src="js/app.js"></script>
 </body>
 </html>
