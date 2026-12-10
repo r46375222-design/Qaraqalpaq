@@ -96,6 +96,18 @@
     'req.word': 'Word or phrase in any language', 'req.note': 'Correct spelling, meaning or context (optional)', 'req.send': 'Send it in',
     // dictionary
     'dict.title': 'Explore the Dictionary', 'dict.sub': 'Search across Karakalpak, English and Russian — instantly.',
+    'dc.kicker': 'Dictionary', 'dc.searchLabel': 'Search the dictionary', 'dc.topics': 'Topics', 'dc.pages': 'Pages',
+    'dc.trSub': 'A word or a short phrase — Karakalpak, English or Russian.',
+    'dc.progOf': 'of {total} words learned', 'dc.prog0': 'No words learned yet — tick the check on a card you already know.',
+    'dc.noneH': 'No words here', 'dc.noneQ': 'Nothing for “{q}” yet', 'dc.noneP': 'The dictionary is still growing. Ask for this word — we read every request.',
+    'dc.request': 'Request this word', 'dc.showAll': 'Show all words', 'dc.failH': 'The words didn’t load', 'dc.retry': 'Try again',
+    'dc.flipTo': '{w} — show the meaning', 'dc.flipBack': '{w} — back to the word', 'dc.learn': 'Mark “{w}” as learned', 'dc.unlearn': '“{w}” is learned — press to undo',
+    'dc.page': 'Page {n}', 'dc.prev': 'Previous page', 'dc.next': 'Next page',
+    'fc.kicker': 'Flashcards', 'fc.sub': 'Flip the card, then say if you knew it. The words you know count as learned.',
+    'fc.controls': 'Card controls', 'fc.prev': 'Prev', 'fc.flip': 'Flip', 'fc.next': 'Next', 'fc.know': 'I know it',
+    'fc.keys': '<kbd>Space</kbd> flip · <kbd>←</kbd> <kbd>→</kbd> move · <kbd>K</kbd> I know it',
+    'fc.endH': 'You know {k} of {n}', 'fc.endSome': 'Go through the rest once more, then try the quiz.', 'fc.endAll': 'Every word in this topic is yours.',
+    'fc.practise': 'Practise the {n} you didn’t know', 'fc.quiz': 'Quiz this topic', 'fc.nextTopic': 'Next topic: {t}', 'fc.restart': 'Start again',
     'dict.search': 'Search a word in any language...', 'dict.empty': 'No words found. Try a different search or category.',
     'a11y.scrollLeft': 'scroll left', 'a11y.scrollRight': 'scroll right',
     'cats.all': 'All Categories', 'cats.allPill': 'All',
@@ -335,7 +347,8 @@
     'tip.learn': 'Mark the words you know — your progress is saved on this device.',
     'tip.flash.card': 'Click the card or press <kbd>Space</kbd> to flip it.', 'tip.flash.cardTouch': 'Tap the card to flip it.',
     'tip.flash.next': 'Next word: this arrow, or <kbd>←</kbd> <kbd>→</kbd> on your keyboard.',
-    'tip.flash.swipe': 'Swipe the card left or right — or tap the arrows — for another word.',
+    'tip.flash.swipe': 'Swipe right if you know the word, left to see it again.',
+    'tip.flash.know': 'Knew it? Press <kbd>K</kbd> or this button — the word counts as learned and the next one comes.',
     'tip.quiz.lang': 'Choose the language of the answers: English or Русский.',
     'tip.quiz.cat': 'Pick one topic — or keep all categories.',
     'tip.quiz.start': 'A round is 10 questions with 4 options each — one of them is right.',
@@ -442,6 +455,18 @@
     'mock.heartSub': 'Heart',    // … and the English meaning under it
     // PORTION 2 (dictionary, flashcards, quiz, Sózle), approved by Musa 2026-10-10 with two edits (№20, №27)
     'dict.title': 'Загляни в словарь',
+    'dc.kicker': 'Словарь', 'dc.searchLabel': 'Поиск по словарю', 'dc.topics': 'Темы', 'dc.pages': 'Страницы',
+    'dc.trSub': 'Слово или короткая фраза — по-каракалпакски, по-английски или по-русски.',
+    'dc.progOf': 'из {total} слов выучено', 'dc.prog0': 'Пока ни одного выученного слова — отметь галочкой карточку, которую уже знаешь.',
+    'dc.noneH': 'Здесь пусто', 'dc.noneQ': 'По запросу «{q}» пока ничего', 'dc.noneP': 'Словарь ещё растёт. Попроси добавить это слово — мы читаем каждую заявку.',
+    'dc.request': 'Попросить это слово', 'dc.showAll': 'Показать все слова', 'dc.failH': 'Слова не загрузились', 'dc.retry': 'Попробовать снова',
+    'dc.flipTo': '{w} — показать перевод', 'dc.flipBack': '{w} — вернуться к слову', 'dc.learn': 'Отметить «{w}» как выученное', 'dc.unlearn': '«{w}» выучено — нажми, чтобы отменить',
+    'dc.page': 'Страница {n}', 'dc.prev': 'Предыдущая страница', 'dc.next': 'Следующая страница',
+    'fc.kicker': 'Карточки', 'fc.sub': 'Переверни карточку и скажи, знаешь ли слово. Знакомые слова идут в выученные.',
+    'fc.controls': 'Управление карточкой', 'fc.prev': 'Назад', 'fc.flip': 'Перевернуть', 'fc.next': 'Дальше', 'fc.know': 'Знаю',
+    'fc.keys': '<kbd>Пробел</kbd> перевернуть · <kbd>←</kbd> <kbd>→</kbd> листать · <kbd>K</kbd> знаю',
+    'fc.endH': 'Ты знаешь {k} из {n}', 'fc.endSome': 'Пройди оставшиеся ещё раз, а потом попробуй квиз.', 'fc.endAll': 'Все слова этой темы — твои.',
+    'fc.practise': 'Повторить незнакомые: {n}', 'fc.quiz': 'Квиз по этой теме', 'fc.nextTopic': 'Следующая тема: {t}', 'fc.restart': 'Начать заново',
     'dict.sub': 'Ищи по-каракалпакски, по-английски и по-русски — мгновенно.',
     'dict.empty': 'Ничего не нашлось. Попробуй другое слово или категорию.',
     'dict.search': 'Найди слово на любом языке…',
@@ -740,7 +765,8 @@
     'tip.flash.card': 'Кликни по карточке или нажми <kbd>Пробел</kbd>, чтобы её перевернуть.',
     'tip.flash.cardTouch': 'Нажми на карточку, чтобы её перевернуть.',
     'tip.flash.next': 'Следующее слово — эта стрелка или <kbd>←</kbd> <kbd>→</kbd> на клавиатуре.',
-    'tip.flash.swipe': 'Смахни карточку вбок или нажми на стрелку — будет другое слово.',   // №58
+    'tip.flash.swipe': 'Смахни вправо, если знаешь слово, влево — чтобы повторить его ещё раз.',   // №58
+    'tip.flash.know': 'Знаешь слово? Нажми <kbd>K</kbd> или эту кнопку — слово попадёт в выученные, и придёт следующее.',
     'tip.quiz.lang': 'Выбери язык ответов: английский или русский.',
     'tip.quiz.cat': 'Выбери одну тему — или оставь все категории.',
     'tip.quiz.start': 'Раунд — 10 вопросов, в каждом 4 варианта, верный — один.',   // v133
@@ -1278,6 +1304,13 @@
     const total = WORDS.length;
     const learned = totalWordsLearned();
     const frac = total ? Math.min(1, learned / total) : 0;
+    // redesigned pages (dictionary): a compact strip — the number, a blue bar, a first-time invitation
+    if (el.classList.contains('dc-prog')) {
+      el.innerHTML = learned
+        ? `<p class="dc-prog-t"><b>${fmtNum(learned)}</b> ${escapeHtml(t('dc.progOf', { total: fmtNum(total) }))}</p><div class="ui-bar is-blue"><i style="--f:${frac}"></i></div>`
+        : `<p class="dc-prog-t">${escapeHtml(t('dc.prog0'))}</p>`;
+      return;
+    }
     // built once; after that only the label and the fill change. The fill is scaled
     // (transform), so a newly learned word slides it forward instead of redrawing the bar
     if (!el.querySelector('.progress-bar-fill')) {
@@ -1317,6 +1350,8 @@
     'arrows-shuffle': '<path d="M18 4l3 3l-3 3"/><path d="M18 20l3 -3l-3 -3"/><path d="M3 7h3a5 5 0 0 1 5 5a5 5 0 0 0 5 5h5"/><path d="M21 7h-5a4.978 4.978 0 0 0 -3 1m-4 8a4.984 4.984 0 0 1 -3 1h-3"/>',
     'backspace': '<path d="M20 6a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-11l-5 -5a1.5 1.5 0 0 1 0 -2l5 -5l11 0"/><path d="M12 10l4 4m0 -4l-4 4"/>',
     'x': '<path d="M18 6l-12 12"/><path d="M6 6l12 12"/>',
+    'chevron-left': '<path d="M15 6l-6 6l6 6"/>',
+    'chevron-right': '<path d="M9 6l6 6l-6 6"/>',
     'check': '<path d="M5 12l5 5l10 -10"/>',
     'star': '<path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873l-6.158 -3.245"/>',
     'rotate-clockwise': '<path d="M4.05 11a8 8 0 1 1 .5 4m-.5 5v-5h5"/>',
@@ -1461,8 +1496,13 @@
     })
     .catch(err => {
       console.error('Failed to load dictionary data', err);
-      const grid = $('#wordGrid');
-      if (grid) grid.innerHTML = `<p style="text-align:center;color:#8A93A0;">${escapeHtml(t('data.failed'))}</p>`;
+      const grid = $('#wordGrid'), st = $('#emptyState');
+      if (grid && st && st.classList.contains('dc-state')) {   // the redesigned dictionary: a card with "Try again"
+        grid.removeAttribute('aria-busy'); grid.innerHTML = '';
+        st.hidden = false;
+        st.innerHTML = `<h2 class="dc-state-h">${escapeHtml(t('dc.failH'))}</h2><p class="dc-state-p">${escapeHtml(t('data.failed'))}</p><div class="dc-state-act"><button type="button" class="ui-btn ui-btn--primary fx-press" id="dcRetry">${icon('rotate-clockwise')} ${escapeHtml(t('dc.retry'))}</button></div>`;
+        $('#dcRetry').addEventListener('click', () => location.reload());
+      } else if (grid) grid.innerHTML = `<p style="text-align:center;color:#8A93A0;">${escapeHtml(t('data.failed'))}</p>`;
     });
 
   function init() {
@@ -3008,49 +3048,90 @@
     $('#sozleFree').addEventListener('click', () => sozleStart('free'));
   }
 
-  // ===== DICTIONARY PAGE =====
+  // ===== DICTIONARY PAGE (redesign D5, 2026-12-11; dictionary.html + css/dictionary.css) =====
+  // head + progress strip + search | the word of the day (the home card) → topic chips (each its
+  // jewel tile) → word cards (flip to the meaning in the "answers in" language, a small learned
+  // toggle in the corner) → pages → the translator (the home component) → word request.
+  // Skeleton cards sit in the html until words.json is in; a failed load shows a "Try again" card.
   function initDictionaryPage() {
     buildCategoryPills();
     setupSearch();
     setupPillsScroll();
+    $('#categoryPills').addEventListener('click', e => {
+      const chip = e.target.closest('.dc-chip');
+      if (!chip) return;
+      setActiveCategory(chip.dataset.cat);
+      renderDictionary();
+    });
     $('#wordGrid').addEventListener('click', e => {
-      const learnBtn = e.target.closest('.learn-btn');
-      if (learnBtn) {
-        e.stopPropagation();
-        handleLearnToggle(learnBtn);
-        return;
-      }
-      const card = e.target.closest('.word-card');
-      if (card) card.classList.toggle('flipped');
+      const learn = e.target.closest('.dc-learn');
+      if (learn) { handleLearnToggle(learn); return; }
+      const flip = e.target.closest('.dc-flip');
+      if (flip) dcFlip(flip.closest('.dc-card'));
+    });
+    $('#emptyState').addEventListener('click', e => {
+      if (e.target.closest('[data-dc="request"]')) { dcRequest(state.search.trim()); return; }
+      if (e.target.closest('[data-dc="all"]')) { $('#searchInput').value = ''; state.search = ''; setActiveCategory('All'); renderDictionary(); $('#searchInput').focus(); }
+    });
+    $('#pagination').addEventListener('click', e => {
+      const b = e.target.closest('.dc-page');
+      if (!b || b.disabled) return;
+      state.page = +b.dataset.page;
+      renderDictionary();
+      $('#dcBrowse').scrollIntoView({ behavior: MOTION_OK ? 'smooth' : 'auto', block: 'start' });
+    });
+    // the word of the day = the home card; here its "In the dictionary" button searches this page
+    renderHomeWotd();
+    $('#dictWotd').addEventListener('click', e => {
+      const day = e.target.closest('.ui-hit[data-off]');
+      if (day) { homeWotdPick = +day.dataset.off; renderHomeWotd(); const b = $(`#dictWotd .ui-hit[data-off="${homeWotdPick}"]`); if (b) b.focus(); return; }
+      const inDict = e.target.closest('a[href^="dictionary.html?q="]');
+      if (inDict) { e.preventDefault(); findInDictionary(new URL(inDict.href).searchParams.get('q')); }
     });
     renderDictionary();
-    LANG_REDRAW.push(() => { buildCategoryPills(); renderDictionary(); });
+    LANG_REDRAW.push(() => { buildCategoryPills(); renderHomeWotd(); renderDictionary(); });
   }
+
+  // topic colours: the six home topics keep their jewel; every other topic takes the next jewel in
+  // the (English, stable) category order, so neighbours differ
+  const JEWELS = ['carnelian', 'amber', 'coral', 'lapis', 'turquoise', 'jade'];
+  function catJewel(cat) {
+    const h = HOME_CATS.find(c => c[0] === cat);
+    return h ? h[1] : JEWELS[Math.max(0, CATEGORIES.indexOf(cat)) % JEWELS.length];
+  }
+  const dcWordsN = n => t('h.wordsN', { n: fmtNum(n), words: plural(n, 'h.words') });
 
   function buildCategoryPills() {
     const wrap = $('#categoryPills');
-    const all = ['All', ...catsByLabel()];
-    wrap.innerHTML = all.map(cat =>
-      `<button class="pill ${cat === state.category ? 'active' : ''}" data-cat="${escapeAttr(cat)}">${escapeHtml(cat === 'All' ? t('cats.allPill') : catLabel(cat))}</button>`
-    ).join('');
-    $$('.pill', wrap).forEach(pill => {
-      pill.addEventListener('click', () => {
-        setActiveCategory(pill.dataset.cat);
-        renderDictionary();
-      });
-    });
+    const count = {};
+    WORDS.forEach(w => { count[w.category] = (count[w.category] || 0) + 1; });
+    wrap.innerHTML = ['All', ...catsByLabel()].map(cat => {
+      const all = cat === 'All';
+      return `<button type="button" class="dc-chip fx-press" data-cat="${escapeAttr(cat)}" aria-pressed="${cat === state.category}">${all ? uiTile('books', 30) : uiTile(categoryIcon(cat), 30, catJewel(cat))}<span class="dc-chip-l">${escapeHtml(all ? t('cats.allPill') : catLabel(cat))}</span><em>${fmtNum(all ? WORDS.length : count[cat] || 0)}</em></button>`;
+    }).join('');
   }
 
   function setActiveCategory(cat) {
     state.category = cat;
     state.page = 1;
-    $$('#categoryPills .pill').forEach(p => p.classList.toggle('active', p.dataset.cat === cat));
+    $$('#categoryPills .dc-chip').forEach(p => p.setAttribute('aria-pressed', p.dataset.cat === cat));
+    const on = $('#categoryPills .dc-chip[aria-pressed="true"]');
+    const row = $('#categoryPills');
+    if (on && row) {   // keep the chosen chip in view (horizontal only — the page does not jump)
+      const r = on.getBoundingClientRect(), w = row.getBoundingClientRect();
+      if (r.left < w.left || r.right > w.right) row.scrollBy({ left: r.left - w.left - 40, behavior: MOTION_OK ? 'smooth' : 'auto' });
+    }
   }
 
   function setupPillsScroll() {
     const pills = $('#categoryPills');
-    $('#pillsLeft').addEventListener('click', () => pills.scrollBy({ left: -220, behavior: 'smooth' }));
-    $('#pillsRight').addEventListener('click', () => pills.scrollBy({ left: 220, behavior: 'smooth' }));
+    const step = () => Math.max(220, pills.clientWidth * 0.7);
+    $('#pillsLeft').addEventListener('click', () => pills.scrollBy({ left: -step(), behavior: MOTION_OK ? 'smooth' : 'auto' }));
+    $('#pillsRight').addEventListener('click', () => pills.scrollBy({ left: step(), behavior: MOTION_OK ? 'smooth' : 'auto' }));
+    const ends = () => { $('#pillsLeft').disabled = pills.scrollLeft < 4; $('#pillsRight').disabled = pills.scrollLeft + pills.clientWidth > pills.scrollWidth - 4; };
+    pills.addEventListener('scroll', ends, { passive: true });
+    addEventListener('resize', ends);
+    requestAnimationFrame(ends);
   }
 
   function setupSearch() {
@@ -3096,65 +3177,62 @@
     return out;
   }
 
-  function renderWordOfDay() {
-    const el = $('#wordOfDay');
-    if (!el) return;
-    if (state.search || state.category !== 'All') { el.hidden = true; el.innerHTML = ''; return; }
-    const start = new Date(new Date().getFullYear(), 0, 0);
-    const dayIdx = Math.floor((Date.now() - start) / 86400000) % WORDS.length;
-    const w = WORDS[dayIdx];
-    const [[m1, l1], [m2, l2]] = meanings(w);   // the main meaning first (Russian in RU)
-    el.hidden = false;
-    el.innerHTML = `
-      <div class="wotd-card" style="--accent:${categoryColor(w.category)}">
-        <span class="wotd-label">${icon('sparkles')} ${escapeHtml(t('wotd.label'))}</span>
-        <div class="wotd-body">
-          <span class="wotd-icon">${bigIcon(categoryIcon(w.category))}</span>
-          <div class="wotd-text">
-            <span class="wotd-kk">${escapeHtml(w.kk)}</span>
-            <span class="wotd-main" lang="${l1}">${escapeHtml(m1)}</span>
-            <span class="wotd-second" lang="${l2}">${escapeHtml(m2)}</span>
-          </div>
-        </div>
-        <span class="wotd-cat">${escapeHtml(catLabel(w.category))}</span>
-      </div>`;
+  // the meaning side follows the quiz's "Answers in" choice (else the interface language)
+  function dcMeanings(w) {
+    const lang = quizLangPicked() || LANG;
+    return lang === 'ru' ? [[w.ru, 'ru'], [w.en, 'en']] : [[w.en, 'en'], [w.ru, 'ru']];
+  }
+
+  function dcFlip(card) {
+    const on = !card.classList.contains('flipped');
+    const [front, back] = $$('.dc-face', card);
+    card.classList.toggle('flipped', on);
+    front.inert = on; back.inert = !on;
+    const had = card.contains(document.activeElement);
+    if (had) { const f = $((on ? '.dc-back' : '.dc-front') + ' .dc-flip', card); if (f) f.focus({ preventScroll: true }); }
+    if (MOTION_OK) replay($('.dc-learn', card), 'is-turning');
+  }
+
+  // "Request this word" (0 results): the word-request form below, the word filled in
+  function dcRequest(q) {
+    const w = $('#wordReqWord'), msg = $('#wordReqMsg');
+    if (!w) return;
+    w.value = q;
+    if (msg) msg.hidden = true;
+    $('#wordReq').scrollIntoView({ behavior: MOTION_OK ? 'smooth' : 'auto', block: 'center' });
+    setTimeout(() => { ($('#wordReqNote') || w).focus({ preventScroll: true }); }, MOTION_OK ? 450 : 0);
   }
 
   function handleLearnToggle(btn) {
     const id = btn.dataset.id;
     toggleLearned(id);
-    const learned = isLearned(id);
-    const card = btn.closest('.word-card');
-    card.classList.toggle('is-learned', learned);
-    $$('.learn-btn', card).forEach(b => { b.innerHTML = learned ? `${icon('check')} ${t('btn.learned')}` : t('btn.markLearned'); });
-    if (learned) $$('.learned-badge', card).forEach(b => replay(b, 'pop'));
+    const on = isLearned(id), card = btn.closest('.dc-card');
+    card.classList.toggle('is-learned', on);
+    btn.setAttribute('aria-pressed', on);
+    btn.setAttribute('aria-label', t(on ? 'dc.unlearn' : 'dc.learn', { w: card.dataset.kk }));
+    if (on && MOTION_OK) replay(btn, 'is-pop');
     renderProgressBar();
-    renderProgressWidget();
   }
 
   function renderDictionary() {
     const filtered = getFilteredWords();
-    renderWordOfDay();
     renderProgressBar();
-    renderProgressWidget();
-
-    const grid = $('#wordGrid');
-    const empty = $('#emptyState');
-    const paginationEl = $('#pagination');
-
+    const grid = $('#wordGrid'), empty = $('#emptyState'), pages = $('#pagination'), count = $('#searchCount');
+    grid.removeAttribute('aria-busy');
     if (filtered.length === 0) {
       renderDictionary.lastKey = '';
-      $('#searchCount').textContent = t('dict.none');
+      count.textContent = t('dict.none');
       grid.innerHTML = '';
+      pages.innerHTML = '';
+      const q = state.search.trim();
       empty.hidden = false;
-      paginationEl.innerHTML = '';
+      empty.innerHTML = `${obj3d('zoom', 'dc-state-obj')}<h2 class="dc-state-h">${escapeHtml(q ? t('dc.noneQ', { q }) : t('dc.noneH'))}</h2>
+        <p class="dc-state-p">${escapeHtml(t(q ? 'dc.noneP' : 'dict.empty'))}</p>
+        <div class="dc-state-act">${q ? `<button type="button" class="ui-btn ui-btn--primary fx-press" data-dc="request">${escapeHtml(t('dc.request'))} ${icon('arrow-right')}</button>` : ''}<button type="button" class="ui-btn ui-btn--ghost fx-press" data-dc="all">${escapeHtml(t('dc.showAll'))}</button></div>`;
       return;
     }
     empty.hidden = true;
-
-    // Best match first (only matters while searching — without a query every rank is 0),
-    // then the usual order: category, then word
-    // (in Russian the categories follow their Russian names, like the pills above the grid)
+    // best match first (only while searching), then topic, then word (topics by their shown name)
     const catCmp = LANG === 'ru' ? (a, b) => catLabel(a).localeCompare(catLabel(b), 'ru') : (a, b) => a.localeCompare(b);
     const sorted = filtered
       .sort((a, b) => a.rank - b.rank || catCmp(a.w.category, b.w.category) || a.w.kk.localeCompare(b.w.kk))
@@ -3163,94 +3241,48 @@
     if (state.page > totalPages) state.page = totalPages;
     const startIdx = (state.page - 1) * PAGE_SIZE;
     const pageItems = sorted.slice(startIdx, startIdx + PAGE_SIZE);
-
-    $('#searchCount').textContent = t('dict.count', { n: fmtNum(pageItems.length), total: fmtNum(sorted.length), words: plural(sorted.length, 'dict.words') });
+    count.textContent = dcWordsN(sorted.length);
     grid.innerHTML = pageItems.map(wordCardHtml).join('');
-    // other cards than before (search, category, page) → they come in as a quick cascade.
-    // Not on page load, not when the same cards are drawn again (language switch). Only the
-    // cards on screen (12 at most): the rest are out of sight, and 48 moving cards cost a slow
-    // phone a long first frame (measured at 6× CPU slowdown). Read all, then write.
+    // other cards than before (search, topic, page) → a quick cascade of the cards on screen (≤ 12);
+    // not on page load, not when the same cards are drawn again (language switch). Read all, then write.
     const pageKey = pageItems.map(wordId).join('|');
     if (MOTION_OK && renderDictionary.lastKey !== undefined && pageKey !== renderDictionary.lastKey) {
-      const inView = $$('.word-card', grid).slice(0, 12).filter(c => c.getBoundingClientRect().top < innerHeight);
-      inView.forEach((c, i) => { c.style.setProperty('--i', i); c.classList.add('card-in'); });
+      const inView = $$('.dc-card', grid).slice(0, 12).filter(c => c.getBoundingClientRect().top < innerHeight);
+      inView.forEach((c, i) => { c.style.setProperty('--i', i); c.classList.add('is-in'); });
     }
     renderDictionary.lastKey = pageKey;
     renderPagination(totalPages);
   }
 
   function wordCardHtml(w) {
-    const accent = categoryColor(w.category);
-    const catIcon = bigIcon(categoryIcon(w.category));
-    const id = wordId(w);
-    const learned = isLearned(id);
-    const learnBtnHtml = `<button class="learn-btn" data-id="${escapeAttr(id)}">${learned ? `${icon('check')} ${t('btn.learned')}` : t('btn.markLearned')}</button>`;
-    // The ✓ badge lives INSIDE each face, so it turns with the card (as a child of
-    // .word-card it stayed put in the corner while the card rotated under it), and it
-    // is the LAST ITEM OF THE TOP ROW, so a long category pill shortens with "…"
-    // instead of sliding under the badge.
-    const badgeHtml = `<span class="learned-badge" aria-hidden="true">${icon('check')}</span>`;
-    return `
-      <div class="word-card${learned ? ' is-learned' : ''}" style="--accent:${accent}">
-        <div class="word-card-inner">
-          <div class="word-card-face word-card-front">
-            <div class="word-card-top">
-              <span class="word-card-icon">${catIcon}</span>
-              <span class="word-cat-badge" title="${escapeAttr(catLabel(w.category))}">${escapeHtml(catLabel(w.category))}</span>
-              ${badgeHtml}
-            </div>
-            <span class="word-kk">${escapeHtml(w.kk)}</span>
-            <span class="word-flip-hint">${t('card.tapReveal')} ${icon('rotate-clockwise')}</span>
-            ${learnBtnHtml}
-          </div>
-          <div class="word-card-face word-card-back">
-            <div class="word-card-top"><span class="word-card-icon">${catIcon}</span>${badgeHtml}</div>
-            <div class="word-card-trans">
-              ${meanings(w).map(([text, lang], i) => `<span class="${i ? 'word-second' : 'word-main'}" lang="${lang}">${escapeHtml(text)}</span>`).join('')}
-            </div>
-            <span class="word-flip-hint">${t('card.tapBack')} ${icon('rotate')}</span>
-            ${learnBtnHtml}
-          </div>
-        </div>
-      </div>`;
+    const id = wordId(w), learned = isLearned(id), [[m1, l1], [m2, l2]] = dcMeanings(w), cat = escapeHtml(catLabel(w.category)), kk = w.kk;
+    const len = Array.from(kk).length;   // long words / phrases: a smaller size (never broken mid-word)
+    return `<article class="dc-card${learned ? ' is-learned' : ''}" data-kk="${escapeAttr(kk)}">
+      <div class="dc-inner">
+        <div class="dc-face dc-front"><button type="button" class="dc-flip" aria-label="${escapeAttr(t('dc.flipTo', { w: kk }))}"><span class="dc-cat">${cat}</span><span class="dc-word${len > 16 ? ' is-xlong' : len > 10 ? ' is-long' : ''}" lang="kaa">${klHtml(kk)}</span><span class="dc-hint">${icon('rotate-clockwise')} ${escapeHtml(t('card.tapReveal'))}</span></button></div>
+        <div class="dc-face dc-back" inert><button type="button" class="dc-flip" aria-label="${escapeAttr(t('dc.flipBack', { w: kk }))}"><span class="dc-cat">${cat}</span><span class="dc-mean" lang="${l1}">${escapeHtml(m1)}</span><span class="dc-mean2" lang="${l2}">${escapeHtml(m2)}</span><span class="dc-hint">${icon('rotate')} ${escapeHtml(t('card.tapBack'))}</span></button></div>
+      </div>
+      <button type="button" class="dc-learn ui-learn" data-id="${escapeAttr(id)}" aria-pressed="${learned}" aria-label="${escapeAttr(t(learned ? 'dc.unlearn' : 'dc.learn', { w: kk }))}">${icon('check')}</button>
+    </article>`;
   }
 
   function renderPagination(totalPages) {
     const el = $('#pagination');
     if (totalPages <= 1) { el.innerHTML = ''; return; }
-    const cur = state.page;
-    let pages = [];
+    const cur = state.page, pages = [];
     const pushRange = (a, b) => { for (let i = a; i <= b; i++) pages.push(i); };
-
-    if (totalPages <= 7) {
-      pushRange(1, totalPages);
-    } else {
+    if (totalPages <= 7) pushRange(1, totalPages);
+    else {
       pages.push(1);
       if (cur > 3) pages.push('...');
       pushRange(Math.max(2, cur - 1), Math.min(totalPages - 1, cur + 1));
       if (cur < totalPages - 2) pages.push('...');
       pages.push(totalPages);
     }
-
-    let html = `<button class="page-btn" data-page="${cur - 1}" ${cur === 1 ? 'disabled' : ''}>‹</button>`;
-    pages.forEach(p => {
-      if (p === '...') html += `<span class="page-ellipsis">…</span>`;
-      else html += `<button class="page-btn ${p === cur ? 'active' : ''}" data-page="${p}">${p}</button>`;
-    });
-    html += `<button class="page-btn" data-page="${cur + 1}" ${cur === totalPages ? 'disabled' : ''}>›</button>`;
-    el.innerHTML = html;
-
-    $$('.page-btn', el).forEach(btn => {
-      btn.addEventListener('click', () => {
-        const p = parseInt(btn.dataset.page, 10);
-        if (!p || p < 1 || p > totalPages) return;
-        state.page = p;
-        renderDictionary();
-        // Back to the category row, not to the top of the section: the heading, progress,
-        // Word of the Day and translator sit above the grid (≈1,400px of them on a phone)
-        $('.pills-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    });
+    const btn = (p, label, aria, dis, on) => `<button type="button" class="dc-page fx-press${on ? ' is-on' : ''}" data-page="${p}"${dis ? ' disabled' : ''}${on ? ' aria-current="page"' : ''} aria-label="${escapeAttr(aria)}">${label}</button>`;
+    el.innerHTML = btn(cur - 1, icon('chevron-left'), t('dc.prev'), cur === 1)
+      + pages.map(p => p === '...' ? '<span class="dc-gap" aria-hidden="true">…</span>' : btn(p, fmtNum(p), t('dc.page', { n: fmtNum(p) }), false, p === cur)).join('')
+      + btn(cur + 1, icon('chevron-right'), t('dc.next'), cur === totalPages);
   }
 
   // ===== FLASHCARDS PAGE =====
@@ -3265,73 +3297,43 @@
   // flashcards.html?cat=<category key> (home "Continue learning", the topic cards, today's plan):
   // opens that topic at its first word not learned yet
   const urlCat = () => { try { const c = new URLSearchParams(location.search).get('cat'); return c && CATEGORIES.includes(c) ? c : null; } catch (e) { return null; } };
+  // ===== FLASHCARDS PAGE (redesign D5, 2026-12-11; flashcards.html + css/flashcards.css) =====
+  // One pass through a topic: flip, then "I know it" (= learned, next) or swipe left = "again"
+  // (next, remembered for this pass). Prev / Next only move. Past the last card: the result card —
+  // "You know 28 of 40", practise the rest, quiz this topic, next topic. Keys: Space flip, ← →, K.
+  const fc = { again: new Set(), swipedAt: 0 };
   function initFlashcardsPage() {
     buildSelectOptions($('#flashCategory'));
     const startCat = urlCat();
     if (startCat) { state.flash.category = startCat; $('#flashCategory').value = startCat; }
-    $('#flashCategory').addEventListener('change', e => {
-      state.flash.category = e.target.value;
-      refreshFlashList();
-    });
-    const cardEl = $('#flashcard');
-    let lastSwipeAt = 0;
-    cardEl.addEventListener('click', () => {
-      if (Date.now() - lastSwipeAt < 400) return; // the tail of a swipe is not a tap
-      flipFlashcard();
+    $('#flashCategory').addEventListener('change', e => { state.flash.category = e.target.value; refreshFlashList(); });
+    const card = $('#flashcard');
+    card.addEventListener('click', e => {
+      if (e.target.closest('#flashLearnToggle')) { fcToggleLearned(); return; }
+      if (e.target.closest('.fc-flip') && Date.now() - fc.swipedAt > 400) flipFlashcard();   // the tail of a swipe is not a tap
     });
     $('#flashFlipBtn').addEventListener('click', flipFlashcard);
-
-    // Swipe left / right on the card = next / previous word (the page says "Swipe through").
-    // Mostly-vertical drags are ignored, so scrolling the page over the card still works.
-    let touchStart = null;
-    cardEl.addEventListener('touchstart', e => {
-      const t = e.changedTouches[0];
-      touchStart = e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null;
-    }, { passive: true });
-    cardEl.addEventListener('touchend', e => {
-      if (!touchStart) return;
-      const t = e.changedTouches[0];
-      const dx = t.clientX - touchStart.x;
-      const dy = t.clientY - touchStart.y;
-      touchStart = null;
-      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-      lastSwipeAt = Date.now();
-      stepFlashcard(dx < 0 ? 1 : -1);
-    }, { passive: true });
-
-    // Keyboard: ← → move between words, Space / Enter flip the card
-    document.addEventListener('keydown', e => {
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
-      const tag = (e.target && e.target.tagName) || '';
-      if (/^(input|textarea|select)$/i.test(tag)) return; // the category dropdown uses the arrows itself
-      if (e.target.closest && e.target.closest('#uiLang, #streakBadge, #streakPop, #authBtn, #authModal, #profilePop')) return; // ← → on the EN / RU switch pick a language; Enter on the streak / account opens it
-      if (e.key === 'ArrowRight') stepFlashcard(1);
-      else if (e.key === 'ArrowLeft') stepFlashcard(-1);
-      else if ((e.key === ' ' || e.key === 'Enter') && !/^(button|a)$/i.test(tag)) {
-        e.preventDefault(); // Space would scroll the page
-        flipFlashcard();
-      }
-    });
     $('#flashPrev').addEventListener('click', () => stepFlashcard(-1));
     $('#flashNext').addEventListener('click', () => stepFlashcard(1));
+    $('#flashKnow').addEventListener('click', () => fcAnswer(true));
     $('#flashShuffle').addEventListener('click', () => {
       shuffle(state.flash.list);
       state.flash.index = 0;
       showFlashcard();
-      replay($('#flashcard'), 'shuffled');
+      if (MOTION_OK) replay($('#flashcard'), 'is-shuffled');
     });
-    const learnBtn = $('#flashLearnBtn');
-    if (learnBtn) learnBtn.addEventListener('click', () => {
-      const { list, index } = state.flash;
-      if (list.length === 0) return;
-      toggleLearned(wordId(list[index]));
-      // Only the button and the badge change — showFlashcard() would also turn the
-      // card back to its front while you are reading the translation
-      renderFlashLearned(list[index]);
-      if (isLearned(wordId(list[index]))) $$('#flashcard .learned-badge').forEach(b => replay(b, 'pop'));
-      renderProgressBar();
+    $('#fcEnd').addEventListener('click', fcEndClick);
+    fcSwipe(card);
+    document.addEventListener('keydown', e => {
+      if (e.ctrlKey || e.metaKey || e.altKey || $('#fcPlay').hidden) return;
+      const tag = (e.target && e.target.tagName) || '';
+      if (/^(input|textarea|select)$/i.test(tag)) return;   // the topic select uses the arrows itself
+      if (e.target.closest && e.target.closest('#uiLang, #uiTheme, #streakBadge, #streakPop, #authBtn, #authModal, #profilePop, .feedback-card, .tour-cap')) return;
+      if (e.key === 'ArrowRight') stepFlashcard(1);
+      else if (e.key === 'ArrowLeft') stepFlashcard(-1);
+      else if (e.key === 'k' || e.key === 'K' || e.key === 'к' || e.key === 'К') fcAnswer(true);
+      else if (e.key === ' ' && !/^(button|a)$/i.test(tag)) { e.preventDefault(); flipFlashcard(); }   // Space would scroll
     });
-    renderProgressBar();
     refreshFlashList();
     if (startCat) {
       const i = state.flash.list.findIndex(w => !isLearned(wordId(w)));
@@ -3339,80 +3341,191 @@
     }
     LANG_REDRAW.push(() => {
       buildSelectOptions($('#flashCategory'));
-      const w = state.flash.list[state.flash.index];
-      if (w) { $('#flashCatBadge').textContent = catLabel(w.category); renderFlashMeanings(w); renderFlashLearned(w); }
-      else showFlashcard();   // "No words in this category"
-      renderProgressBar();
+      if (!$('#fcEnd').hidden) fcEnd(); else showFlashcard(true);
     });
-  }
-
-  function renderFlashLearned(w) {
-    const learnBtn = $('#flashLearnBtn');
-    const learned = isLearned(wordId(w));
-    if (learnBtn) {
-      learnBtn.hidden = false;
-      learnBtn.innerHTML = `${icon('check')} ${learned ? t('btn.learned') : t('btn.markLearned')}`;
-      learnBtn.classList.toggle('is-learned', learned);
-    }
-    // one badge on each face of the card (see flashcards.html)
-    $$('#flashcard .learned-badge').forEach(b => b.classList.toggle('is-visible', learned));
   }
 
   function refreshFlashList() {
     const cat = state.flash.category;
     state.flash.list = WORDS.filter(w => cat === 'All' || w.category === cat);
     state.flash.index = 0;
+    fc.again.clear();
     showFlashcard();
   }
 
-  function showFlashcard() {
-    const { list, index } = state.flash;
+  function fcFaces(on) {
     const card = $('#flashcard');
-    card.classList.remove('flipped');
-    state.flash.flipped = false;
-    const learnBtn = $('#flashLearnBtn');
-    if (list.length === 0) {
-      $('#flashCatBadge').textContent = '—';
-      $('#flashWordKK').textContent = t('flash.none');
-      $('#flashMean1').textContent = '';
-      $('#flashMean2').textContent = '';
-      $('#flashProgress').textContent = '0 / 0';
-      if (learnBtn) learnBtn.hidden = true;
-      $$('#flashcard .learned-badge').forEach(b => b.classList.remove('is-visible'));
-      return;
-    }
-    const w = list[index];
-    $('#flashCatBadge').textContent = catLabel(w.category);
-    $('#flashWordKK').textContent = w.kk;
-    renderFlashMeanings(w);
-    $('#flashProgress').textContent = `${index + 1} / ${list.length}`;
-    renderFlashLearned(w);
+    card.classList.toggle('flipped', on);
+    state.flash.flipped = on;
+    $('.fc-front', card).inert = on;
+    $('.fc-back', card).inert = !on;
   }
 
-  // the back of the card: the main meaning big (Russian in the RU interface), the other under it
-  function renderFlashMeanings(w) {
-    meanings(w).forEach(([text, lang], i) => {
-      const el = $(i ? '#flashMean2' : '#flashMean1');
-      el.textContent = text;
-      el.lang = lang;
-    });
+  function showFlashcard(keepFlip) {
+    const { list, index } = state.flash;
+    $('#fcPlay').hidden = false;
+    $('#fcEnd').hidden = true;
+    const had = $('#flashcard').contains(document.activeElement);
+    if (!keepFlip) fcFaces(false);
+    const n = list.length, w = list[index];
+    $('#flashProgress').textContent = `${fmtNum(n ? index + 1 : 0)} / ${fmtNum(n)}`;
+    $('#flashBar').style.setProperty('--f', n ? (index + 1) / n : 0);
+    $('#flashPrev').disabled = !n || index === 0;
+    ['#flashNext', '#flashFlipBtn', '#flashShuffle', '#flashKnow'].forEach(sel => { $(sel).disabled = !n; });
+    const word = $('#flashWordKK'), toggle = $('#flashLearnToggle');
+    if (!w) {
+      word.textContent = t('flash.none'); word.className = 'fc-word is-long';
+      $('#flashCatBadge').textContent = '—'; $('#flashPos').hidden = true;
+      toggle.hidden = true;
+      return;
+    }
+    const pos = posOf(w.category), len = Array.from(w.kk).length;
+    $('#flashCatBadge').textContent = catLabel(w.category);
+    $('#flashPos').hidden = !pos;
+    if (pos) $('#flashPos').textContent = t('h.pos.' + pos);
+    word.innerHTML = klHtml(w.kk);
+    word.className = 'fc-word' + (len > 18 ? ' is-xlong' : len > 11 ? ' is-long' : '');
+    $('#flashWordBack').innerHTML = klHtml(w.kk);
+    dcMeanings(w).forEach(([text, lang], i) => { const el = $(i ? '#flashMean2' : '#flashMean1'); el.textContent = text; el.lang = lang; });
+    $('#fcFlipFront').setAttribute('aria-label', t('dc.flipTo', { w: w.kk }));
+    $('#fcFlipBack').setAttribute('aria-label', t('dc.flipBack', { w: w.kk }));
+    toggle.hidden = false;
+    fcLearnedState(w);
+    if (had) $(state.flash.flipped ? '#fcFlipBack' : '#fcFlipFront').focus({ preventScroll: true });
+  }
+
+  function fcLearnedState(w) {
+    const on = isLearned(wordId(w)), toggle = $('#flashLearnToggle');
+    $('#flashcard').classList.toggle('is-learned', on);
+    toggle.setAttribute('aria-pressed', on);
+    toggle.setAttribute('aria-label', t(on ? 'dc.unlearn' : 'dc.learn', { w: w.kk }));
+  }
+
+  function fcToggleLearned() {
+    const w = state.flash.list[state.flash.index];
+    if (!w) return;
+    toggleLearned(wordId(w));
+    if (isLearned(wordId(w))) { fc.again.delete(wordId(w)); if (MOTION_OK) replay($('#flashLearnToggle'), 'is-pop'); }
+    fcLearnedState(w);
   }
 
   function flipFlashcard() {
-    if (state.flash.list.length === 0) return;
-    state.flash.flipped = !state.flash.flipped;
-    $('#flashcard').classList.toggle('flipped', state.flash.flipped);
+    if (!state.flash.list.length) return;
+    const had = $('#flashcard').contains(document.activeElement);
+    fcFaces(!state.flash.flipped);
+    if (had) $(state.flash.flipped ? '#fcFlipBack' : '#fcFlipFront').focus({ preventScroll: true });
+    if (MOTION_OK) replay($('#flashLearnToggle'), 'is-turning');
   }
 
-  function stepFlashcard(dir) {
+  // know = learned + next; again = remembered for this pass + next (learned marks stay as they are)
+  function fcAnswer(know) {
+    const w = state.flash.list[state.flash.index];
+    if (!w) return;
+    const id = wordId(w);
+    if (know) { if (!isLearned(id)) setLearned(id, true); fc.again.delete(id); }
+    else fc.again.add(id);
+    stepFlashcard(1, know ? 'out-ok' : 'out-bad');
+  }
+
+  function stepFlashcard(dir, how) {
     const { list } = state.flash;
-    if (list.length === 0) return;
-    state.flash.index = (state.flash.index + dir + list.length) % list.length;
+    if (!list.length) return;
+    if (dir > 0 && state.flash.index >= list.length - 1) { fcEnd(); return; }   // past the last card: the result
+    if (dir < 0 && state.flash.index === 0) return;
+    state.flash.index += dir;
     showFlashcard();
-    // the next word comes in from the right, the previous one from the left
-    const card = $('#flashcard');
-    card.classList.remove('in-next', 'in-prev');
-    replay(card, dir > 0 ? 'in-next' : 'in-prev');
+    if (MOTION_OK) replay($('#flashcard'), how || (dir > 0 ? 'in-next' : 'in-prev'));   // the next word from the right
+  }
+
+  function fcKnown() {
+    const list = state.flash.list;
+    return list.filter(w => isLearned(wordId(w)) && !fc.again.has(wordId(w)));
+  }
+
+  function fcNextCat() {
+    const cat = state.flash.category;
+    if (cat === 'All') return null;
+    const cats = catsByLabel();
+    return cats[(cats.indexOf(cat) + 1) % cats.length];
+  }
+
+  function fcEnd() {
+    const list = state.flash.list, n = list.length, known = fcKnown().length, miss = n - known;
+    const cat = state.flash.category, next = fcNextCat(), end = $('#fcEnd');
+    $('#fcPlay').hidden = true;
+    end.hidden = false;
+    $('#flashProgress').textContent = `${fmtNum(n)} / ${fmtNum(n)}`;
+    $('#flashBar').style.setProperty('--f', 1);
+    const topic = cat === 'All' ? t('cats.all') : catLabel(cat);
+    end.innerHTML = `${obj3d(miss ? 'bulb' : 'trophy', 'fc-end-obj', true)}
+      <span class="ui-kicker">${escapeHtml(topic)}</span>
+      <h2 class="fc-end-h" tabindex="-1">${escapeHtml(t('fc.endH', { k: fmtNum(known), n: fmtNum(n) }))}</h2>
+      <p class="fc-end-p">${escapeHtml(t(miss ? 'fc.endSome' : 'fc.endAll'))}</p>
+      <div class="ui-bar is-blue fc-end-bar"><i style="--f:${n ? known / n : 0}"></i></div>
+      <div class="fc-end-act">
+        ${miss ? `<button type="button" class="ui-btn ui-btn--primary fx-press" data-fc="again">${icon('rotate-clockwise')} ${escapeHtml(t('fc.practise', { n: fmtNum(miss) }))}</button>` : ''}
+        <a class="ui-btn ui-btn--${miss ? 'ghost' : 'primary'} fx-press" href="quiz.html${cat === 'All' ? '' : '?cat=' + encodeURIComponent(cat)}">${escapeHtml(t('fc.quiz'))}</a>
+        ${next ? `<button type="button" class="ui-btn ui-btn--ghost fx-press" data-fc="next">${escapeHtml(t('fc.nextTopic', { t: catLabel(next) }))} ${icon('arrow-right')}</button>` : `<button type="button" class="ui-btn ui-btn--ghost fx-press" data-fc="restart">${escapeHtml(t('fc.restart'))}</button>`}
+      </div>`;
+    uiScan();
+    $('.fc-end-h', end).focus({ preventScroll: true });
+    end.scrollIntoView({ behavior: MOTION_OK ? 'smooth' : 'auto', block: 'center' });
+    feedbackMoment(1800);   // a finished topic is a finished activity (the pop-up rules)
+  }
+
+  function fcEndClick(e) {
+    const b = e.target.closest('[data-fc]');
+    if (!b) return;
+    const act = b.dataset.fc;
+    if (act === 'again') {
+      const known = new Set(fcKnown().map(wordId));
+      state.flash.list = state.flash.list.filter(w => !known.has(wordId(w)));
+      state.flash.index = 0;
+      fc.again.clear();
+      showFlashcard();
+    } else if (act === 'next') {
+      const next = fcNextCat();
+      state.flash.category = next;
+      $('#flashCategory').value = next;
+      refreshFlashList();
+    } else refreshFlashList();
+    $('#fcFlipFront').focus({ preventScroll: true });
+    $('.fc-bar').scrollIntoView({ behavior: MOTION_OK ? 'smooth' : 'auto', block: 'start' });
+  }
+
+  // phones: drag the card — right = I know it (jade edge), left = again (coral edge); a mostly
+  // vertical drag scrolls the page (touch-action: pan-y)
+  function fcSwipe(card) {
+    let s = null;
+    const reset = () => { card.classList.remove('is-drag'); card.style.removeProperty('--dx'); card.style.removeProperty('--k'); };
+    card.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'touch' || e.target.closest('#flashLearnToggle') || !state.flash.list.length) return;
+      s = { x: e.clientX, y: e.clientY, id: e.pointerId, on: false };
+    });
+    card.addEventListener('pointermove', e => {
+      if (!s || e.pointerId !== s.id) return;
+      const dx = e.clientX - s.x, dy = e.clientY - s.y;
+      if (!s.on) {
+        if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+        if (Math.abs(dy) > Math.abs(dx)) { s = null; return; }
+        s.on = true;
+        try { card.setPointerCapture(e.pointerId); } catch (err) {}
+        card.classList.add('is-drag');
+      }
+      card.style.setProperty('--dx', dx + 'px');
+      card.style.setProperty('--k', Math.max(-1, Math.min(1, dx / 110)).toFixed(3));
+    });
+    const end = e => {
+      if (!s || e.pointerId !== s.id) return;
+      const dx = e.clientX - s.x, was = s.on;
+      s = null;
+      reset();
+      if (!was) return;
+      fc.swipedAt = Date.now();
+      if (Math.abs(dx) > 90) fcAnswer(dx > 0);
+    };
+    card.addEventListener('pointerup', end);
+    card.addEventListener('pointercancel', e => { s = null; reset(); });
   }
 
   // ===== QUIZ PAGE (redesign D1, 2026-12-07; quiz.html + css/quiz.css) =====
@@ -5754,13 +5867,13 @@
       ['#wordReq .wordreq', 'tip.index.req'],
     ],
     dictionary: [
-      ['.search-wrap', 'tip.dict.search'],
-      ['#wordGrid .word-card', 'tip.dict.card', 'tip.dict.cardTouch'],
-      ['#wordGrid .word-card .learn-btn', 'tip.learn'],
+      ['.dc-search', 'tip.dict.search'],
+      ['#wordGrid .dc-card', 'tip.dict.card', 'tip.dict.cardTouch'],
+      ['#wordGrid .dc-learn', 'tip.learn'],
     ],
     flashcards: [
       ['#flashcard', 'tip.flash.card', 'tip.flash.cardTouch'],
-      ['#flashNext', 'tip.flash.next', null],
+      ['#flashKnow', 'tip.flash.know', null],
       ['.flash-stage', null, 'tip.flash.swipe'],
       ['#flashLearnBtn', 'tip.learn'],
     ],
@@ -6465,7 +6578,7 @@
   }
 
   function renderHomeWotd() {
-    const box = $('#homeWotd');
+    const box = $('#homeWotd') || $('#dictWotd');   // the same card on home and in the dictionary
     if (!box || !WORDS.length) return;
     const w = wotdFor(homeWotdPick), [[m1, l1], [m2, l2]] = meanings(w), pos = posOf(w.category);
     const dow = (new Date().getDay() + 6) % 7, wd = t('streak.wd').split(',');
@@ -6488,7 +6601,7 @@
       ${obj3d('bookmark', 'h-wotd-obj is-float', true)}`;
   }
 
-  const jewelOf = k => (HOME_CATS.find(c => c[0] === k) || [0, 'carnelian'])[1];
+  const jewelOf = k => catJewel(k);
   const flashHref = cat => 'flashcards.html?cat=' + encodeURIComponent(cat);
   // counts per topic + the recommended topic ("the topic you are on"): started and unfinished
   // with the most learned; nothing started yet → Basic Phrases

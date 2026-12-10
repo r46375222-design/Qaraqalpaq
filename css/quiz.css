@@ -20,10 +20,6 @@
 /* ---------- the intro card ---------- */
 .qz-intro { padding: 28px; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 32px; align-items: center; }
 .qz-intro-l { display: flex; flex-direction: column; gap: 10px; }
-.qz-label { display: block; margin-top: 6px; font: var(--kicker); letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-dim); }
-.qz-sel { position: relative; display: block; }
-.qz-select { min-height: 52px; padding-right: 46px; appearance: none; -webkit-appearance: none; cursor: pointer; font-family: var(--font-display); font-weight: var(--fw-semi); }
-.qz-sel .ico { position: absolute; right: 16px; top: 50%; width: 18px; height: 18px; margin-top: -9px; pointer-events: none; color: var(--text-dim); }
 .qz-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: var(--r-pill); background: var(--surface-sunken); box-shadow: inset 0 0 0 1px var(--line-strong); }
 .qz-seg .lang-btn {
   min-height: var(--touch); padding: 0 14px; border: 0; border-radius: var(--r-pill); background: none; cursor: pointer;

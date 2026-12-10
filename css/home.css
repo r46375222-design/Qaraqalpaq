@@ -24,26 +24,10 @@
 .h-keys { margin-top: 30px; }
 .h-keyrow { margin-top: 10px; display: flex; gap: 8px; }
 
-/* word of the day: a glassy card over a soft blob of the blue light, the 3D bookmark on its corner */
+/* word of the day: the shared card (ui.css 5h); only its place on the home page here */
 .h-wotd { position: relative; margin-top: 44px; }
-.h-blob { position: absolute; inset: 12% 6% 6% 10%; z-index: 0; pointer-events: none; border-radius: 50%; background: radial-gradient(50% 55% at 45% 45%, rgba(96, 132, 230, 0.12), transparent 72%); }
-.h-wotd .ui-card { z-index: 1; padding: 28px 28px 22px; border-radius: 32px; }
-.h-wotd-obj { position: absolute; z-index: 3; top: -58px; right: 18px; width: 92px; }
-.h-wotd-top { display: flex; align-items: center; gap: 10px; padding-right: 100px; }
-.h-date { padding: 4px 10px; border-radius: var(--r-pill); font-size: 0.74rem; font-weight: var(--fw-semi); color: var(--text-dim); background: var(--tint); }
-.h-word { margin-top: 22px; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: var(--fs-word); line-height: 1.02; letter-spacing: var(--tracking-tight); overflow-wrap: break-word; }
-.h-chips { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
-.h-mean { margin-top: 16px; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: var(--fs-xl); line-height: 1.2; }
-.h-mean2 { margin-top: 4px; font-size: 1rem; color: var(--text-dim); }
-.h-actions { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }
-.h-week { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
-.h-week ol { margin: 10px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
-.h-week li { display: grid; justify-items: center; gap: 5px; }
-.h-week li > span:last-child { font-size: 0.7rem; font-weight: var(--fw-semi); color: var(--text-dim); }
 
-/* ---------- translator ---------- */
-.h-tr { position: relative; }
-.h-tr-obj { position: absolute; z-index: 3; top: -94px; right: 30px; width: 132px; }   /* scales with the bigger panel */
+/* ---------- translator (the panel: ui.css 5h) ---------- */
 .h-more { margin-top: 10px; }
 
 /* ---------- your progress: three tiles with a 3D object + the streak card ---------- */
@@ -233,11 +217,6 @@
   .h-cta .ui-btn { flex: 1 1 auto; }
   .h-keyrow { justify-content: space-between; }
   .h-keyrow .ui-key { flex: 1; max-width: 52px; height: 46px; }
-  .h-wotd-obj { width: 76px; top: -46px; right: 14px; }
-  .h-wotd .ui-card { padding: 22px 18px 18px; border-radius: 26px; }
-  .h-wotd-top { padding-right: 80px; flex-wrap: wrap; gap: 6px; }
-  .h-tr-obj { width: 64px; top: -36px; right: 10px; }
-  html.ui .h-tr .tr-langbar { padding-right: 62px; }
   .h-lesson, .h-phrase { padding: 22px 18px; }
   .h-lesson > .ui-obj { width: 72px; top: -30px; right: 12px; }
   .h-phrase > .ui-obj { width: 76px; top: -28px; right: 12px; }
@@ -286,7 +265,7 @@
   .h-samples > span { display: inline; padding: 0; background: none; box-shadow: none; font-size: inherit; }
   .h-samples > span + span::before { content: ' · '; opacity: 0.6; }
 }
-@media (max-width: 400px) { .h-hero .ui-h1 { font-size: 2.3rem; } .h-week ol { gap: 0; } }
+@media (max-width: 400px) { .h-hero .ui-h1 { font-size: 2.3rem; } }
 /* phones: an invitation already says it all — the small label under it would only crowd the tile */
 
 /* light theme: the light jewel shade is too pale on white — "Up next" takes the deep one */
