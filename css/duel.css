@@ -32,9 +32,14 @@
 .du-lobby { display: grid; gap: 18px; }
 .du-hero { position: relative; isolation: isolate; display: grid; justify-items: center; text-align: center; padding: 18px 0 8px; }
 .du-hero::before { content: ''; position: absolute; z-index: -1; inset: -10% 10% 20%; background: radial-gradient(50% 60% at 50% 40%, var(--pod-pool), transparent 72%); pointer-events: none; }
-.du-vs-row { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
-.du-vs-row .ui-av { --s: 62px; }
-.du-av-q .ui-av { opacity: 0.55; }
+/* the lobby header: the two of us on small podium blocks (ui.css 5e), facing, a chrome VS, the blue light */
+.du-hero-stage { display: flex; align-items: flex-end; justify-content: center; gap: 18px; }
+.du-hero-seat { display: grid; justify-items: center; gap: 16px; }
+.du-hero-seat .ui-av { --s: 64px; }
+.du-hero-seat.is-opp .ui-av { opacity: 0.6; background: radial-gradient(circle at 34% 28%, var(--t-hi), var(--t) 72%) padding-box, linear-gradient(160deg, var(--accent-warm-hi), var(--accent-warm)) border-box; }
+.du-mini-block { width: 92px; height: 44px; }
+.du-hero-stage .du-vs { margin-bottom: 40px; }
+.du-hero-floor { width: 320px; max-width: 100%; height: 22px; margin: 0 auto 14px; }
 .du-nick { display: grid; gap: 6px; }
 .du-nick-l { font: var(--kicker); letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-dim); }
 .du-nick-err { font-size: 0.84rem; font-weight: 600; color: var(--bad-hi); }
@@ -45,13 +50,36 @@
 }
 .du-mode-ic { --s: 52px; }
 .du-mode-ic > .ico { width: 24px; height: 24px; }
-.du-mode.is-bot .du-mode-ic { --t-glyph: var(--accent-light); }
 .du-mode-t { min-width: 0; display: grid; gap: 2px; }
 .du-mode-h { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.08rem; }
 .du-mode-p { font-size: 0.86rem; color: var(--text-dim); }
 .du-mode-go { width: 20px; height: 20px; color: var(--text-dim); }
+/* the main way to play (for now): Practice with a bot — bigger, a glowing slab along its top edge */
+.du-lobby-grid { display: grid; gap: 18px; }
+.du-ways { display: grid; gap: 10px; align-content: start; }
+.du-main {
+  width: 100%; padding: 22px; display: grid; gap: 10px; justify-items: start; text-align: left; cursor: pointer; color: var(--text); font: inherit;
+  box-shadow: inset 0 3px 0 var(--accent), inset 0 4px 14px -6px var(--accent-glow), 0 -10px 30px -16px var(--accent-glow), var(--sh-card);
+}
+.du-main-top { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.du-main-ic { --s: 56px; }
+.du-main-ic > .ico { width: 28px; height: 28px; color: var(--accent-light); }
+.du-level { padding: 6px 12px; border-radius: var(--r-pill); background: var(--accent-soft); box-shadow: inset 0 0 0 1px rgba(125, 156, 240, 0.4); font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 0.8rem; color: var(--text); }
+.du-main-h { margin-top: 4px; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.5rem; line-height: 1.15; }
+.du-main-p { font-size: 0.92rem; color: var(--text-dim); }
+.du-main-go { margin-top: 6px; pointer-events: none; }
+.du-modes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* How a duel works: three short steps */
+.du-aside { display: grid; gap: 14px; align-content: start; }
+.du-how { padding: 18px; }
+.du-how-h, .du-recent-h { font: var(--kicker); letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-dim); margin-bottom: 10px; }
+.du-how-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.du-how-i { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; align-items: center; font-size: 0.92rem; color: var(--text); }
+.du-how-i > .ico { width: 36px; height: 36px; padding: 8px; border-radius: 12px; background: var(--tint-2); color: var(--accent-light); }
+/* the nickname sheet (guests, only inside the friend / random flow) */
+.du-sheet { width: 100%; max-width: 440px; padding: 22px; display: grid; gap: 12px; text-align: left; }
+.du-sheet .du-actions { justify-content: flex-start; }
 .du-recent { padding: 18px; }
-.du-recent-h { font: var(--kicker); letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-dim); margin-bottom: 8px; }
 .du-recent-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .du-rec { min-height: 56px; display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 6px 0; }
 .du-rec + .du-rec { box-shadow: inset 0 1px 0 var(--line); }
@@ -96,6 +124,12 @@
 .du-pill { min-width: 0; height: 56px; padding: 0 14px 0 8px; display: flex; align-items: center; gap: 10px; border-radius: var(--r-pill); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong), inset 3px 0 0 var(--accent); }
 .du-pill.is-opp { flex-direction: row-reverse; padding: 0 8px 0 14px; box-shadow: inset 0 0 0 1px var(--line-strong), inset -3px 0 0 var(--accent-warm); }
 .du-pill.is-opp .ui-av { background: radial-gradient(circle at 34% 28%, var(--t-hi), var(--t) 72%) padding-box, linear-gradient(160deg, var(--accent-warm-hi), var(--accent-warm)) border-box; }
+.du-pill-av { position: relative; display: block; flex-shrink: 0; }
+.du-think { position: absolute; left: 50%; bottom: -9px; display: flex; gap: 3px; padding: 2px 5px; border-radius: var(--r-pill); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); transform: translateX(-50%); }
+.du-think > i { width: 4px; height: 4px; border-radius: 50%; background: var(--accent-warm-hi); opacity: 0.4; }
+.du-miss { position: absolute; left: 50%; top: -12px; padding: 1px 7px; border-radius: var(--r-pill); background: var(--bad); color: #fff; font-family: var(--font-display); font-size: 0.62rem; font-weight: var(--fw-heavy); white-space: nowrap; transform: translateX(-50%); opacity: 0; }
+.du-pill.is-missed .du-miss { opacity: 1; }
+.du-pill.is-missed .du-think, .du-pill.is-done .du-think { opacity: 0; }
 .du-pill-t { min-width: 0; flex: 1; display: flex; align-items: center; }
 .du-pill.is-opp .du-pill-t { justify-content: flex-end; }
 .du-pill-n { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 0.92rem; }
@@ -112,6 +146,8 @@
 .du-segs > li.is-none { background: var(--line-strong); }
 .du-segs > li.is-now { background: var(--silver); box-shadow: 0 0 8px var(--lit-glow); }
 .du-q { position: relative; margin-top: 14px; padding: 26px 18px 34px; }
+.du-qtime { position: absolute; top: 0; left: 18px; right: 18px; height: 4px; border-radius: 0 0 4px 4px; background: var(--accent); box-shadow: 0 0 10px var(--accent-glow); transform-origin: 0 50%; }
+.du-qtime.is-late { background: var(--accent-warm); box-shadow: 0 0 10px var(--accent-warm-glow); }   /* the last 5 s */
 .du-strip {
   position: absolute; left: 50%; bottom: -14px; padding: 6px 14px; border-radius: var(--r-pill); white-space: nowrap;
   font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 0.9rem; color: #fff; background: var(--line-strong);
@@ -133,6 +169,10 @@
 .du-result.is-win .du-res-h { background: var(--chrome); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .du-result.is-lose .du-res-h { color: var(--text-dim); }
 .du-res-s { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.du-res-line { font-size: 0.95rem; font-weight: 600; color: var(--text-dim); }
+.du-review { margin-top: 4px; }
+.du-review .ico, .du-clean .ico { width: 18px; height: 18px; }
+.du-clean { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; font-family: var(--font-display); font-weight: var(--fw-bold); color: var(--ok-hi); }
 .du-stage { position: relative; isolation: isolate; width: 100%; max-width: 420px; margin-top: 8px; }
 .du-stage::before { content: ''; position: absolute; z-index: -1; left: -15%; right: -15%; top: -10%; bottom: -40px; background: radial-gradient(44% 52% at 50% 60%, var(--pod-pool), transparent 74%); pointer-events: none; }
 .du-seats { display: grid; grid-template-columns: 150px 150px; justify-content: center; align-items: end; }
@@ -171,6 +211,10 @@ html.du-game .footer { display: none; }
   .du-dot.is-wait, .du-side.is-waiting .du-dot { animation: mo-du-blink 1.4s ease-in-out infinite; }
   .du-count-n { animation: mo-du-count 0.6s cubic-bezier(0.2, 0.9, 0.25, 1.2) both; }
   .du-pill.is-pulse .ui-av { animation: mo-du-pulse 0.7s ease-out; }
+  .du-pill.is-flash .du-pill-s { animation: mo-du-flash 0.6s cubic-bezier(0.3, 1.5, 0.5, 1); }
+  .du-think > i { animation: mo-du-think 1.1s ease-in-out infinite; }
+  .du-think > i:nth-child(2) { animation-delay: 0.15s; } .du-think > i:nth-child(3) { animation-delay: 0.3s; }
+  .du-pill.is-missed .du-miss { animation: mo-du-drop 0.3s ease-out both; }
   .du-result .du-block { animation: mo-du-rise 0.52s cubic-bezier(0.2, 0.9, 0.25, 1.15) both; transform-origin: 50% 100%; }
   .du-result .du-seat.is-win .du-block { animation-delay: 0.12s; }
   .du-result .du-seat-av, .du-result .du-seat-n { animation: mo-du-drop 0.4s ease-out 0.45s both; }
@@ -180,6 +224,8 @@ html.du-game .footer { display: none; }
 }
 @keyframes mo-du-radar { from { opacity: 0.7; transform: scale(0.35); } to { opacity: 0; transform: scale(1); } }
 @keyframes mo-du-blink { 50% { opacity: 0.35; } }
+@keyframes mo-du-think { 0%, 100% { opacity: 0.3; transform: none; } 40% { opacity: 1; transform: translateY(-2px); } }
+@keyframes mo-du-flash { 0% { transform: none; } 40% { transform: scale(1.4); } 100% { transform: none; } }
 @keyframes mo-du-count { from { opacity: 0; transform: scale(1.5); } to { opacity: 1; transform: none; } }
 @keyframes mo-du-pulse { 0% { transform: none; } 35% { transform: scale(1.14); } 100% { transform: none; } }
 @keyframes mo-du-rise { from { opacity: 0; transform: translateY(45%) scaleY(0.35); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
@@ -189,9 +235,12 @@ html.du-game .footer { display: none; }
 /* ---------- desktop ---------- */
 @media (min-width: 769px) {
   .du { padding-top: 40px; }
-  .du-modes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .du-mode { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; align-content: start; min-height: 190px; padding: 20px; gap: 14px; }
-  .du-mode-go { justify-self: end; }
+  .du[data-screen="lobby"] { max-width: calc(1040px + 2 * var(--gutter)); }
+  .du-lobby-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+  .du-main { padding: 28px; }
+  .du-main-h { font-size: 1.8rem; }
+  .du-hero-seat .ui-av { --s: 76px; }
+  .du-mini-block { width: 110px; height: 52px; }
   .du-seats { grid-template-columns: 170px 170px; }
   .du-block { height: 120px; } .du-seat.is-win .du-block { height: 170px; }
   .du-q { padding: 32px 24px 40px; }
@@ -222,4 +271,5 @@ html.du-game .footer { display: none; }
   .du-pill .du-bot-tag { display: none; }
   .du-mode { padding: 12px; gap: 12px; grid-template-columns: 46px minmax(0, 1fr) 20px; }
   .du-mode-ic { --s: 46px; }
+  .du-modes { grid-template-columns: minmax(0, 1fr); }
 }

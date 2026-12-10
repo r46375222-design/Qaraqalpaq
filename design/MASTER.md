@@ -240,6 +240,14 @@ Rules = 04_duel.sql (10 words, 15 s each, first right answer takes it, wrong = o
 - [x|x] Wiring: "Duel" in the nav (7 links fit 769–1366 EN / RU; the wordmark hides 769–1279), the leaderboard's Duel pills → duel.html?vs=<name> (a bot duel with that player), tour (3 steps), GUIDE_PAGES + head scripts
 - [ | ] REAL: `DUEL_MOCK = false` once 04_duel.sql is applied — DuelNet (duel_create / join / state / start / answer + the "duel:<code>" ping channel + presence) is written but never run; then test two browsers live, async, expired, full
 
+### Duel v2 (NEXT_MESSAGE_10 §2, 2026-12-11)
+- [x|x] ADAPTIVE BOT (`DUEL_LEVELS`, localStorage `qaraqalpaq_duel_bot`, starts at 2; +1 after a win, −1 after a loss by 3+): 1 = 5–9 s / 55 %, 2 = 3.5–7 s / 65 %, 3 = 2.5–5.5 s / 75 %, 4 = 2–4.5 s / 80 %, 5 = 1.8–4 s / 88 %; a harder (longer) word is slower (up to +35 % of the range) and −12 % accurate at every level; chip "bot · level N" by its name (desktop; phones hide names)
+- [x|x] An alive opponent: three thinking dots under its avatar while it has not answered; its score flashes when it takes the word; "missed" on its avatar when it misses (dots stop)
+- [x|x] A visible timer: a thin bar along the top of the word card (blue, carnelian in the last 5 s) + the small one; reduced motion: both step once a second
+- [x|x] Learning: every word I did not take goes to "My mistakes" and to `quiz.html?review=duel` (exactly those words; localStorage `qaraqalpaq_duel_review`); result button "Review the words you missed (N)" or "Clean sweep. Nothing to review."
+- [x|x] Result copy: "You win!" / "{name} wins" (+ "Rematch: the bot's level drops to N." or "So close — just one word in it.") / "Draw"; a win can say "The bot moves up to level N."
+- [x|x] Lobby: a podium hero (me on a small block, a chrome VS, "?" on the other, the blue light); "Practice with a bot" = the main card (glowing top edge, "Level 2 · you won 1 of 3"); friend + random = small cards under it; the nickname is asked only inside the friend / random flow (a sheet; never for the bot; never for signed-in users); desktop: left the ways to play, right "How a duel works" (3 steps) + Recent duels
+
 ### Other pages
 - [ | ] privacy.html (EN / RU)
 - [ | ] 404.html
