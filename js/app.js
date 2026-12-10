@@ -125,7 +125,7 @@
     'pf.duelsL': 'Duels won · {l} lost', 'pf.firstDuel': 'Play your first duel',
     'pf.firstH': 'Your first steps', 'pf.step1': 'Learn your first words with flashcards', 'pf.step2': 'Play a quiz round', 'pf.step3': 'Try a duel with the bot',
     'pf.mistakesH': 'My mistakes', 'pf.mistakesP': '{words} to review from the last two weeks', 'pf.review': 'Review them', 'pf.noMistakes': 'No mistakes to review — nice.',
-    'pf.duelsH': 'Duels', 'pf.wld': 'won {w} · lost {l} · draws {d}', 'pf.botLevel': 'bot level {n}', 'pf.noDuels': 'No duels yet.',
+    'pf.duelsH': 'Duels', 'pf.wld': 'won {w} · lost {l} · draws {d}', 'pf.wl': 'won {w} · lost {l}', 'pf.lg.active': 'Practised', 'pf.lg.perfect': 'Whole plan', 'pf.lg.rest': 'Rest day', 'pf.lg.missed': 'Missed', 'pf.lg.now': 'Today', 'pf.botLevel': 'bot level {n}', 'pf.noDuels': 'No duels yet.',
     'pf.duelWords': 'Words to review from duels ({n})',
     'pf.settingsH': 'Settings', 'pf.goal': 'Daily goal', 'pf.ansLang': 'Quiz answers in', 'pf.theme': 'Theme', 'pf.dark': 'Dark', 'pf.light': 'Light', 'pf.uiLang': 'Interface',
     'pf.accountH': 'Account', 'pf.rename': 'Change name',
@@ -496,7 +496,7 @@
     'pf.duelsL': 'Побед в дуэлях · поражений {l}', 'pf.firstDuel': 'Сыграй первую дуэль',
     'pf.firstH': 'Первые шаги', 'pf.step1': 'Выучи первые слова на карточках', 'pf.step2': 'Сыграй раунд квиза', 'pf.step3': 'Попробуй дуэль с ботом',
     'pf.mistakesH': 'Мои ошибки', 'pf.mistakesP': '{words} на повторение за две недели', 'pf.review': 'Повторить', 'pf.noMistakes': 'Ошибок для повторения нет — отлично.',
-    'pf.duelsH': 'Дуэли', 'pf.wld': 'побед {w} · поражений {l} · ничьих {d}', 'pf.botLevel': 'уровень бота {n}', 'pf.noDuels': 'Дуэлей пока не было.',
+    'pf.duelsH': 'Дуэли', 'pf.wld': 'побед {w} · поражений {l} · ничьих {d}', 'pf.wl': 'побед {w} · поражений {l}', 'pf.lg.active': 'Практика', 'pf.lg.perfect': 'Весь план', 'pf.lg.rest': 'Выходной', 'pf.lg.missed': 'Пропуск', 'pf.lg.now': 'Сегодня', 'pf.botLevel': 'уровень бота {n}', 'pf.noDuels': 'Дуэлей пока не было.',
     'pf.duelWords': 'Слова из дуэлей на повторение ({n})',
     'pf.settingsH': 'Настройки', 'pf.goal': 'Цель на день', 'pf.ansLang': 'Ответы в квизе на', 'pf.theme': 'Тема', 'pf.dark': 'Тёмная', 'pf.light': 'Светлая', 'pf.uiLang': 'Интерфейс',
     'pf.accountH': 'Аккаунт', 'pf.rename': 'Сменить имя',
@@ -4104,7 +4104,22 @@
   // THE ADAPTIVE BOT (NEXT_MESSAGE_10): level 1–5 (starts at 2), +1 after a win, −1 after a loss by 3+.
   // [answers after (ms) from, to, accuracy]; harder (longer) words: slower and less accurate at every level.
   const DUEL_LEVELS = { 1: [5000, 9000, 0.55], 2: [3500, 7000, 0.65], 3: [2500, 5500, 0.75], 4: [2000, 4500, 0.8], 5: [1800, 4000, 0.88] };
-  function duBot() { try { const b = JSON.parse(localStorage.getItem(DUEL_BOT) || 'null'); if (b && DUEL_LEVELS[b.level]) return b; } catch (e) {} return { level: 2, games: 0, wins: 0 }; }
+  function duBot() { try { const b = JSON.parse(localStorage.getItem(DUEL_BOT) || 'null'); if (b && DUEL_LEVELS[b.level]) return { level: b.level }; } catch (e) {} return { level: 2 }; }
+  // THE local duel record (NEXT_MESSAGE_11 §1): every count, empty state and list (lobby, profile)
+  // comes from this one history, so they can never disagree. DUEL_BOT keeps only the bot's level.
+  const DUEL_KEEP = 200;
+  function duRecord() {
+    let all = []; try { all = JSON.parse(localStorage.getItem(DUEL_HIST) || '[]'); } catch (e) {}
+    if (!Array.isArray(all)) all = [];
+    all = all.filter(h => h && typeof h.opp === 'string' && Number.isFinite(h.my) && Number.isFinite(h.their));
+    const r = { all, recent: all.slice(0, 5), games: all.length, won: 0, lost: 0, draw: 0, botGames: 0, botWins: 0 };
+    all.forEach(h => {
+      const res = h.my > h.their ? 'won' : h.my < h.their ? 'lost' : 'draw';
+      r[res]++;
+      if (h.bot) { r.botGames++; if (res === 'won') r.botWins++; }
+    });
+    return r;
+  }
   function duBotSave(b) { try { localStorage.setItem(DUEL_BOT, JSON.stringify(b)); } catch (e) {} }
   const du = { screen: 'lobby', match: null, timers: [], chan: null, busyElsewhere: false };
 
@@ -4270,7 +4285,6 @@
     if (m.mode === 'bot') {   // the bot's level follows the learner: +1 after a win, −1 after a loss by 3 or more
       const bot = duBot();
       m.levelFrom = bot.level;
-      bot.games++; if (a > b) bot.wins++; if (a === b) bot.draws = (bot.draws || 0) + 1;
       if (a > b) bot.level = Math.min(5, bot.level + 1);
       else if (b - a >= 3) bot.level = Math.max(1, bot.level - 1);
       m.levelTo = bot.level;
@@ -4289,7 +4303,7 @@
     try {
       const h = JSON.parse(localStorage.getItem(DUEL_HIST) || '[]');
       h.unshift({ opp: m.opp.name, my: m.score[0], their: m.score[1], at: Date.now(), bot: m.mode === 'bot' });
-      localStorage.setItem(DUEL_HIST, JSON.stringify(h.slice(0, 5)));
+      localStorage.setItem(DUEL_HIST, JSON.stringify(h.slice(0, DUEL_KEEP)));
     } catch (e) {}
   }
 
@@ -4315,8 +4329,8 @@
 
   function duLobbyHtml() {
     const me = duMe(), bot = duBot();
-    let hist = []; try { hist = JSON.parse(localStorage.getItem(DUEL_HIST) || '[]'); } catch (e) {}
-    const lvl = t('duel.level', { n: fmtNum(bot.level) }) + ' · ' + (bot.games ? t('duel.botRecord', { w: fmtNum(bot.wins), g: fmtNum(bot.games) }) : t('duel.botFirst'));
+    const rec = duRecord(), hist = rec.recent;
+    const lvl = t('duel.level', { n: fmtNum(bot.level) }) + ' · ' + (rec.botGames ? t('duel.botRecord', { w: fmtNum(rec.botWins), g: fmtNum(rec.botGames) }) : t('duel.botFirst'));
     const small = (act, ic, h, p) => `<button type="button" class="ui-card fx-card du-mode" data-du="${act}">${FX_LAYERS}<span class="ui-tile du-mode-ic" aria-hidden="true">${icon(ic)}</span><span class="du-mode-t"><b class="du-mode-h">${escapeHtml(t(h))}</b><span class="du-mode-p">${escapeHtml(t(p))}</span></span>${icon('arrow-right', 'du-mode-go')}</button>`;
     const block = side => `<div class="lb-block du-mini-block" aria-hidden="true"><i class="lb-haze"></i><i class="lb-lid"><i class="lb-lid-top"></i><i class="lb-lid-front"></i></i><i class="lb-spill"></i></div>`;
     return `<div class="du-lobby">
@@ -4619,21 +4633,24 @@
     const cal = $('#pfCal');
     if (cal) { cal.outerHTML = pfCalHtml(); if (MOTION_OK) replay($('#pfCal .pf-cal-grid'), step > 0 ? 'is-next' : 'is-prev'); }
   }
-  // a month of practice days in the week-row states (styles.css .tw-*): perfect ✓ · active • · rest zz · missed ! · today = the filling ring
+  // a month of practice days (NEXT_MESSAGE_11 §1: calm, not a page of errors): the number sits in the
+  // circle, a small mark under it — active = carnelian dot · perfect = carnelian disc + check · rest = zz
+  // on a tint · missed = a quiet ring, nothing else · today = bold number + blue ring · before the first
+  // day / future = a dim number, no ring
   function pfCalHtml() {
     const today = todayStr(), y = pf.y, m = pf.m, first = pfFirstDay() || today;
     const practiced = new Set(PROGRESS.practiceDays || []), perfect = new Set(PROGRESS.perfectDays || []), rest = new Set(PROGRESS.restDays || []);
     const lead = (new Date(y, m, 1).getDay() + 6) % 7, n = new Date(y, m + 1, 0).getDate();
-    const names = t('streak.wd').split(','), frac = planStatus().frac;
+    const names = t('streak.wd').split(',');
     const now = new Date(), isNow = y === now.getFullYear() && m === now.getMonth();
     const fd = new Date(first + 'T12:00:00'), isFirst = y === fd.getFullYear() && m === fd.getMonth();
     let cells = '';
     for (let i = 0; i < lead; i++) cells += '<li class="pf-blank" aria-hidden="true"></li>';
     for (let d = 1; d <= n; d++) {
       const s = localDateStr(new Date(y, m, d));
-      const st = s > today ? 'future' : perfect.has(s) ? 'perfect' : s === today ? 'today' : practiced.has(s) ? 'active' : rest.has(s) ? 'rest' : s > first ? 'missed' : 'before';
-      const glyph = st === 'perfect' ? icon('check') : st === 'active' ? '<i class="tw-pip"></i>' : st === 'rest' ? '<b>zz</b>' : st === 'missed' ? '<b>!</b>' : st === 'today' ? ringSvg(frac) : '';
-      cells += `<li class="tw-day is-${st}${s === today ? ' is-now' : ''}" aria-label="${escapeAttr(fmtNum(d) + ': ' + t('tw.' + st))}"><span class="tw-dot" aria-hidden="true">${glyph}</span><span class="tw-wd" aria-hidden="true">${fmtNum(d)}</span></li>`;
+      const st = s > today ? 'future' : perfect.has(s) ? 'perfect' : practiced.has(s) ? 'active' : rest.has(s) ? 'rest' : s === today ? 'today' : s > first ? 'missed' : 'before';
+      const mark = st === 'perfect' ? icon('check', 'pf-d-m') : st === 'active' ? '<i class="pf-d-m"></i>' : st === 'rest' ? '<i class="pf-d-m">zz</i>' : '';
+      cells += `<li class="pf-d is-${st}${s === today ? ' is-now' : ''}" aria-label="${escapeAttr(fmtNum(d) + ': ' + t('tw.' + st))}"${s === today ? ' aria-current="date"' : ''}><span class="pf-d-c" aria-hidden="true"><b class="pf-d-n">${fmtNum(d)}</b>${mark}</span></li>`;
     }
     const title = new Date(y, m, 15).toLocaleDateString(LANG === 'ru' ? 'ru-RU' : 'en-GB', { month: 'long', year: 'numeric' });
     return `<div class="pf-cal" id="pfCal">
@@ -4641,7 +4658,8 @@
         <b class="pf-cal-t">${escapeHtml(title)}</b>
         <button type="button" class="pf-cal-nav fx-press" data-pf="next" aria-label="${escapeAttr(t('pf.next'))}"${isNow ? ' disabled' : ''}>${icon('arrow-right')}</button></div>
       <ol class="pf-cal-wd" aria-hidden="true">${names.map(w => `<li>${escapeHtml(w)}</li>`).join('')}</ol>
-      <ol class="tw-week pf-cal-grid" aria-label="${escapeAttr(title)}">${cells}</ol>
+      <ol class="pf-cal-grid" aria-label="${escapeAttr(title)}">${cells}</ol>
+      <ul class="pf-lg" aria-hidden="true">${[['active', ''], ['perfect', icon('check', 'pf-d-m')], ['rest', ''], ['missed', ''], ['now', '']].map(([k, g]) => `<li><span class="pf-lg-s is-${k}">${g}</span>${escapeHtml(t('pf.lg.' + k))}</li>`).join('')}</ul>
     </div>`;
   }
 
@@ -4662,10 +4680,11 @@
     const learned = empty ? 0 : Object.keys(PROGRESS.learned || {}).filter(id => WORD_IDS.has(id)).length;
     const qb = empty ? null : PROGRESS.quizBestRound;
     const sz = empty ? { played: 0, won: 0, maxStreak: 0 } : loadSozleStats();
-    const bot = duBot(), duelGames = empty ? 0 : bot.games, duelWins = empty ? 0 : bot.wins, duelDraws = empty ? 0 : (bot.draws || 0);
+    const bot = duBot(), rec = empty ? { recent: [], games: 0, won: 0, lost: 0, draw: 0 } : duRecord();
+    const duelGames = rec.games, duelWins = rec.won, duelLost = rec.lost, duelDraws = rec.draw;
     const streak = empty ? 0 : currentStreak(), best = empty ? 0 : pfBestStreak(), lit = !empty && streakDoneToday();
     const mistakes = empty ? 0 : recentMistakes().length;
-    let hist = []; try { hist = empty ? [] : JSON.parse(localStorage.getItem(DUEL_HIST) || '[]'); } catch (e) {}
+    const hist = rec.recent;
     let duelReview = []; try { duelReview = empty ? [] : JSON.parse(localStorage.getItem(DUEL_REVIEW) || '[]'); } catch (e) {}
     const loading = mode === 'loading', error = mode === 'error';
 
@@ -4703,14 +4722,15 @@
           <span class="pf-best">${escapeHtml(t('pf.best', { n: fmtNum(best) }))}</span></div></div>
       ${pfCalHtml()}</div>`;
     // the stat tiles (ui.css 5f)
-    const tile = (o, n, suffix, label, href, invite) => `<a class="ui-card h-tile fx-card fx-press" href="${href}">${FX_LAYERS}${o.startsWith('<') ? o : obj3d(o)}${n ? `<b class="h-num">${fmtNum(n)}${suffix}</b>` : `<b class="h-invite">${escapeHtml(invite)}</b>`}<span>${escapeHtml(label)}</span></a>`;
+    // has = something to count (a lost duel still shows "0 won · 1 lost", not an invitation)
+    const tile = (o, n, suffix, label, href, invite, has = !!n) => `<a class="ui-card h-tile fx-card fx-press" href="${href}">${FX_LAYERS}${o.startsWith('<') ? o : obj3d(o)}${has ? `<b class="h-num">${fmtNum(n)}${suffix}</b>` : `<b class="h-invite">${escapeHtml(invite)}</b>`}<span>${escapeHtml(label)}</span></a>`;
     const szMini = '<span class="ui-obj pf-sz" aria-hidden="true"><span class="sz-word"><i class="g">S</i><i class="y">Ó</i><i>Z</i></span></span>';
     const tiles = `<div class="pf-tiles">
       ${tile('bulb', learned, '', t('h.total'), learned ? 'dictionary.html' : 'flashcards.html', t('h.firstWord'))}
       ${tile('trophy', qb ? qb.score : 0, qb ? '/' + qb.size : '', t('h.best'), 'quiz.html', t('h.firstRecord'))}
       ${signed && rank ? tile('notebook', rank.rated_count || 0, '', (rank.accuracy != null ? t('pf.ratedL', { p: fmtNum(rank.accuracy) }) : t('pf.ratedL0')), 'quiz.html', t('pf.firstRated')) : ''}
-      ${tile(szMini, sz.won, '', t('pf.sozleL', { p: fmtNum(sz.played), s: fmtNum(sz.maxStreak || 0) }), 'game.html', t('pf.firstSozle'))}
-      ${tile('chat-bubble', duelWins, '', t('pf.duelsL', { l: fmtNum(Math.max(0, duelGames - duelWins - duelDraws)) }), 'duel.html', t('pf.firstDuel'))}
+      ${tile(szMini, sz.won, '', t('pf.sozleL', { p: fmtNum(sz.played), s: fmtNum(sz.maxStreak || 0) }), 'game.html', t('pf.firstSozle'), sz.played > 0)}
+      ${tile('chat-bubble', duelWins, '', t('pf.duelsL', { l: fmtNum(duelLost) }), 'duel.html', t('pf.firstDuel'), duelGames > 0)}
     </div>`;
     const firstSteps = empty || (!learned && !qb && !sz.played && !duelGames) ? `<div class="ui-card pf-card pf-first"><span class="ui-kicker">${escapeHtml(t('pf.firstH'))}</span><ol class="pf-steps">
         <li><a class="pf-step" href="flashcards.html">${icon('sparkles')}<span>${escapeHtml(t('pf.step1'))}</span>${icon('arrow-right', 'pf-go')}</a></li>
@@ -4722,7 +4742,7 @@
         : `<p class="pf-p">${escapeHtml(t('pf.noMistakes'))}</p>`}</div>`;
     // duels
     const duelsCard = `<div class="ui-card pf-card pf-duels"><div class="pf-card-top"><span class="ui-kicker">${escapeHtml(t('pf.duelsH'))}</span><a class="ui-link" href="duel.html">${escapeHtml(t('duel.h'))} ${icon('arrow-right')}</a></div>
-      ${duelGames ? `<p class="pf-p">${escapeHtml(t('pf.wld', { w: fmtNum(duelWins), l: fmtNum(Math.max(0, duelGames - duelWins - duelDraws)), d: fmtNum(duelDraws) }))} · <span class="pf-level">${escapeHtml(t('pf.botLevel', { n: fmtNum(bot.level) }))}</span></p>` : `<p class="pf-p">${escapeHtml(t('pf.noDuels'))}</p><a class="ui-btn ui-btn--primary fx-press" href="duel.html">${escapeHtml(t('pf.firstDuel'))} ${icon('arrow-right')}</a>`}
+      ${duelGames ? `<p class="pf-p">${escapeHtml(t(duelDraws ? 'pf.wld' : 'pf.wl', { w: fmtNum(duelWins), l: fmtNum(duelLost), d: fmtNum(duelDraws) }))} · <span class="pf-level">${escapeHtml(t('pf.botLevel', { n: fmtNum(bot.level) }))}</span></p>` : `<p class="pf-p">${escapeHtml(t('pf.noDuels'))}</p><a class="ui-btn ui-btn--primary fx-press" href="duel.html">${escapeHtml(t('pf.firstDuel'))} ${icon('arrow-right')}</a>`}
       ${hist.length ? `<ol class="du-recent-l pf-recent">${hist.map(h => {
         const res = h.my > h.their ? 'won' : h.my < h.their ? 'lost' : 'draw';
         return `<li class="du-rec">${avatarHTML({ name: h.opp, id: 'u_' + h.opp }, 36)}<span class="du-rec-t"><b class="du-rec-n">${escapeHtml(h.opp)}${h.bot ? ` <span class="du-bot-tag">${escapeHtml(t('duel.botTag'))}</span>` : ''}</b><span class="du-rec-s is-${res}">${escapeHtml(t('duel.' + res))} · ${fmtNum(h.my)} – ${fmtNum(h.their)}</span></span><a class="ui-btn ui-btn--ghost ui-btn--sm fx-press" href="duel.html?vs=${encodeURIComponent(h.opp)}">${escapeHtml(t('duel.rematch'))}</a></li>`;

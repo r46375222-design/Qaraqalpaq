@@ -73,14 +73,39 @@
 .pf-cal-nav .ico { width: 18px; height: 18px; }
 .pf-flip { transform: rotate(180deg); }
 .pf-cal-wd { list-style: none; margin: 10px 0 4px; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 0.7rem; font-weight: 700; color: var(--text-faint); }
-.pf-cal-grid { row-gap: 8px; }
-.pf-cal-grid .tw-dot { --tw-s: 34px; font-size: 0.78rem; }
-.pf-cal-grid .tw-dot .ico { width: 16px; height: 16px; }
-.pf-cal-grid .tw-wd { font-size: 0.68rem; font-variant-numeric: tabular-nums; }
+.pf-cal-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 6px; }
+/* one day: the number in a circle + a small mark under it (NEXT_MESSAGE_11 §1 — quiet by default) */
+.pf-d { display: grid; place-items: center; }
+.pf-d-c { --s: 40px; position: relative; width: var(--s); height: var(--s); border-radius: 50%; display: grid; place-content: center; justify-items: center; gap: 2px; color: var(--text-dim); }
+.pf-d-n { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 0.82rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.pf-d-m { display: block; }
+.pf-d.is-before .pf-d-n, .pf-d.is-future .pf-d-n { color: var(--text-faint); opacity: 0.65; }
+.pf-d.is-missed .pf-d-c { box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+.pf-d.is-active .pf-d-c { color: var(--text); }
+.pf-d.is-active .pf-d-m { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-warm); }
+.pf-d.is-perfect .pf-d-c { background: var(--accent-warm); color: var(--accent-warm-ink); }
+.pf-d.is-perfect .pf-d-m { width: 10px; height: 10px; stroke-width: 3.6; }
+.pf-d.is-rest .pf-d-c { background: var(--tint-2); }
+.pf-d.is-rest .pf-d-m { font-style: normal; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 0.56rem; line-height: 0.8; letter-spacing: -0.3px; }
+.pf-d.is-now .pf-d-c { box-shadow: inset 0 0 0 2px var(--accent); color: var(--text); }
+.pf-d.is-now .pf-d-n { font-weight: var(--fw-heavy); }
+.pf-d.is-now.is-perfect .pf-d-c { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+/* the legend */
+.pf-lg { list-style: none; margin: 12px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.74rem; font-weight: 600; color: var(--text-dim); }
+.pf-lg li { display: inline-flex; align-items: center; gap: 6px; }
+.pf-lg-s { width: 14px; height: 14px; border-radius: 50%; display: grid; place-items: center; }
+.pf-lg-s.is-active::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-warm); }
+.pf-lg-s.is-perfect { background: var(--accent-warm); color: var(--accent-warm-ink); }
+.pf-lg-s.is-perfect .ico { width: 9px; height: 9px; stroke-width: 4; }
+.pf-lg-s.is-rest { background: var(--tint-2); box-shadow: inset 0 0 0 1px var(--line); }
+.pf-lg-s.is-missed { box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+.pf-lg-s.is-now { box-shadow: inset 0 0 0 2px var(--accent); }
 .pf-blank { list-style: none; }
 
 /* ---------- the stat tiles (ui.css 5f) ---------- */
 .pf-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+/* 2 × 2 everywhere (NEXT_MESSAGE_11 §1: no 3 + 1 hole); an odd last tile (signed in: 5) takes the whole row */
+.pf-tiles > .h-tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .pf-tiles .h-tile { min-height: 168px; }
 .pf-tiles .h-num { padding-top: 76px; }
 .pf-tiles .h-invite { padding-top: 72px; max-width: none; }
@@ -126,12 +151,7 @@
   .pf-chips { justify-content: flex-start; }
   .pf-guest { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
   .pf-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; align-items: start; }
-  .pf-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  /* narrow tiles: smaller object, number below it (no overlap) */
-  .pf-tiles .h-tile.fx-card > .ui-obj { width: 64px; top: 12px; right: 12px; }
-  .pf-tiles .h-num { padding-top: 70px; font-size: 2.2rem; }
-  .pf-tiles .h-invite { padding-top: 70px; }
-  .pf-cal-grid .tw-dot { --tw-s: 40px; }
+  .pf-d-c { --s: 44px; }
 }
 /* ---------- phones: room for the Profile tab of the tab bar (D6) ---------- */
 @media (max-width: 768px) {
@@ -141,4 +161,4 @@
   .pf-tiles .h-num { padding-top: 58px; }
   .pf-tiles .h-invite { padding-top: 56px; }
 }
-@media (max-width: 400px) { .pf-cal-grid .tw-dot { --tw-s: 30px; } .pf-seg-b { font-size: 0.8rem; padding: 0 6px; } }
+@media (max-width: 400px) { .pf-d-c { --s: 36px; } .pf-seg-b { font-size: 0.8rem; padding: 0 6px; } }
