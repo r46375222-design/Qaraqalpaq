@@ -17,8 +17,20 @@
 .fc-count { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 0.9rem; color: var(--text-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* ---------- the card ---------- */
-.fc .fc-stage { display: block; margin-top: 22px; padding: 0; }   /* .flash-stage (old styles.css: a flex row with arrows) is kept only as the tour's anchor */
-.fc-card { position: relative; width: 100%; height: clamp(300px, 44vh, 390px); perspective: 1400px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.fc .fc-stage { --fc-h: clamp(300px, 44vh, 390px); position: relative; isolation: isolate; display: block; margin-top: 22px; padding: 0 0 12px; }   /* .flash-stage (old styles.css: a flex row with arrows) is kept only as the tour's anchor; 12px = the deck peeking out */
+.fc-card { position: relative; z-index: 2; width: 100%; height: var(--fc-h); perspective: 1400px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+/* the deck: two cards peek out behind the top one (6 / 12px lower, .96 / .92, darker); none behind the last card */
+.fc-deck { position: absolute; z-index: 0; left: 0; right: 0; top: 0; height: var(--fc-h); border-radius: 32px; pointer-events: none; transform-origin: 50% 100%;
+  background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line-strong), var(--sh-card); }
+.fc-deck-1 { transform: translateY(6px) scale(0.96); opacity: 0.7; }
+.fc-deck-2 { transform: translateY(12px) scale(0.92); opacity: 0.42; }
+[data-theme="light"] .fc-deck { background: var(--surface-sunken); }
+.fc-stage[data-left="1"] .fc-deck-2, .fc-stage[data-left="0"] .fc-deck { visibility: hidden; }
+.fc-ghost { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; }
+/* mid-flip: a slight lift with a bigger shadow, a light sheen passing across */
+.fc-card::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 32px; box-shadow: 0 30px 60px -18px rgba(0, 0, 0, 0.55); opacity: 0; pointer-events: none; }
+.fc-face { overflow: hidden; }
+.fc-face::after { content: ''; position: absolute; top: -10%; bottom: -10%; left: 0; width: 40%; pointer-events: none; opacity: 0; background: linear-gradient(90deg, transparent, var(--btn-sweep), transparent); transform: translateX(-160%) skewX(-16deg); }
 .fc-inner { position: relative; height: 100%; transform-style: preserve-3d; transition: transform 0.6s var(--ease-out); }
 .fc-card.flipped .fc-inner { transform: rotateY(180deg); }
 .fc-face {
@@ -54,7 +66,7 @@
 .fc-tint { position: absolute; inset: 0; z-index: 3; border-radius: 32px; pointer-events: none; opacity: 0; }
 .fc-tint.is-ok { box-shadow: inset 0 0 0 3px var(--ok-hi), 0 0 40px -6px var(--ok); }
 .fc-tint.is-bad { box-shadow: inset 0 0 0 3px var(--bad-hi), 0 0 40px -6px var(--bad); }
-.fc-card.is-drag { transform: translateX(var(--dx, 0)) rotate(calc(var(--k, 0) * 5deg)); }
+.fc-card.is-drag { transform: translateX(var(--dx, 0)) rotate(var(--rot, 0deg)); }
 .fc-card.is-drag .fc-tint.is-ok { opacity: calc(var(--k, 0) * 1); }
 .fc-card.is-drag .fc-tint.is-bad { opacity: calc(var(--k, 0) * -1); }
 
@@ -83,21 +95,17 @@
 
 /* ---------- motion ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  .fc-card:not(.is-drag) { transition: transform 0.28s var(--ease-out); }
-  .fc-card.in-next .fc-inner { animation: mo-fc-next 0.32s var(--ease-out); }
-  .fc-card.in-prev .fc-inner { animation: mo-fc-prev 0.32s var(--ease-out); }
-  .fc-card.out-ok .fc-inner { animation: mo-fc-ok 0.36s var(--ease-out); }
-  .fc-card.out-bad .fc-inner { animation: mo-fc-bad 0.36s var(--ease-out); }
-  .fc-card.is-shuffled .fc-inner { animation: mo-fc-shuffle 0.4s var(--ease-out); }
-  .fc-end { animation: mo-fc-end 0.4s var(--ease-out); }
+  .fc-card:not(.is-drag):not(.no-spring) { transition: transform 0.42s cubic-bezier(0.3, 1.45, 0.5, 1); }   /* a short swipe springs back */
+  .fc-card.is-flipping { animation: mo-fc-lift 0.6s var(--ease-out); }
+  .fc-card.is-flipping::after { animation: mo-fc-shadow 0.6s var(--ease-out); }
+  .fc-card.is-flipping .fc-face::after { animation: mo-fc-sheen 0.6s ease-in-out; }
+  .fc-end { animation: mo-fc-end 0.5s var(--ease-out); transform-origin: 50% 50%; }   /* the result card flips in */
   .fc-word:empty { animation: mo-fc-skel 1.2s ease-in-out infinite alternate; }
 }
-@keyframes mo-fc-next { from { opacity: 0; transform: translateX(36px); } }
-@keyframes mo-fc-prev { from { opacity: 0; transform: translateX(-36px); } }
-@keyframes mo-fc-ok { from { opacity: 0; transform: translateX(36px) scale(0.97); } }
-@keyframes mo-fc-bad { from { opacity: 0; transform: translateX(36px) scale(0.97); } }
-@keyframes mo-fc-shuffle { 40% { opacity: 0.2; transform: scale(0.96) rotate(-2deg); } }
-@keyframes mo-fc-end { from { opacity: 0; transform: translateY(12px); } }
+@keyframes mo-fc-lift { 50% { transform: scale(1.02); } }
+@keyframes mo-fc-shadow { 50% { opacity: 1; } }
+@keyframes mo-fc-sheen { 0% { opacity: 1; transform: translateX(-160%) skewX(-16deg); } 100% { opacity: 1; transform: translateX(320%) skewX(-16deg); } }
+@keyframes mo-fc-end { from { opacity: 0; transform: perspective(1200px) rotateY(-75deg); } }
 @keyframes mo-fc-skel { to { opacity: 0.45; } }
 @media (prefers-reduced-motion: reduce) {
   .fc-inner { transition: none; transform: none !important; }
@@ -113,8 +121,8 @@
   .fc-head { margin-bottom: 16px; }
   .fc-bar { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .fc-prog { padding-bottom: 0; }
-  .fc-card { height: clamp(260px, 46vh, 340px); }
-  .fc-face, .fc-tint { border-radius: 26px; }
+  .fc .fc-stage { --fc-h: clamp(260px, 46vh, 340px); }
+  .fc-face, .fc-tint, .fc-deck, .fc-card::after { border-radius: 26px; }
   .fc-flip { padding: 20px 18px 16px; }
   .fc-word { font-size: clamp(2rem, 10vw, 2.6rem); }
   .fc-word.is-long { font-size: clamp(1.5rem, 7vw, 1.9rem); }

@@ -3330,7 +3330,81 @@
   // One pass through a topic: flip, then "I know it" (= learned, next) or swipe left = "again"
   // (next, remembered for this pass). Prev / Next only move. Past the last card: the result card —
   // "You know 28 of 40", practise the rest, quiz this topic, next topic. Keys: Space flip, ← →, K.
-  const fc = { again: new Set(), swipedAt: 0 };
+  const fc = { again: new Set(), swipedAt: 0, anims: [] };
+
+  // THE DECK MOTION (NEXT_MESSAGE_12 §3) — Web Animations, transform / opacity only. The leaving card is a
+  // copy (fcGhost) flying off on top while the real card already shows the next word and rises from the
+  // deck behind it (two .fc-deck layers, hidden when no cards are left). Any new action first finishes the
+  // running animations at once (fcSettle), so a fast tapper is never blocked. Reduced motion: cross-fades.
+  const FC_EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)', FC_THROW = 'cubic-bezier(0.5, 0, 0.75, 0.3)';
+  function fcAnim(el, frames, opts) {
+    if (!el || !el.animate) return null;
+    const a = el.animate(frames, Object.assign({ duration: 280, easing: FC_EASE }, opts));
+    fc.anims.push(a);
+    a.finished.then(() => { fc.anims = fc.anims.filter(x => x !== a); }, () => {});
+    return a;
+  }
+  function fcSettle() {
+    fc.anims.slice().forEach(a => { try { a.finish(); } catch (e) { a.cancel(); } });
+    fc.anims = [];
+    $$('.fc-ghost').forEach(g => g.remove());
+  }
+  function fcGhost(from) {   // a still copy of the card as it is now (no ids, not focusable)
+    const card = $('#flashcard'), g = card.cloneNode(true);
+    g.removeAttribute('id');
+    g.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+    g.classList.remove('is-drag', 'is-flipping');
+    g.classList.add('fc-ghost');
+    g.setAttribute('aria-hidden', 'true');
+    g.inert = true;
+    g.style.transform = from || '';
+    card.parentNode.appendChild(g);
+    return g;
+  }
+  const fcDeckBase = i => `translateY(${6 * i}px) scale(${1 - 0.04 * i})`;
+  // kind: know | again | next | prev | shuffle; g = the ghost of the old card; from = where a swipe left it
+  function fcMove(kind, g, from) {
+    const card = $('#flashcard');
+    if (!g) return;
+    const drop = () => g.remove();
+    if (!MOTION_OK) {
+      const a = fcAnim(g, [{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'linear' });
+      fcAnim(card, [{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'linear' });
+      if (a) a.finished.then(drop, drop); else drop();
+      return;
+    }
+    const start = from || 'none', rise = [{ transform: fcDeckBase(1), opacity: 0.6 }, { transform: 'none', opacity: 1 }];
+    let out;
+    if (kind === 'prev') {   // the previous card comes back from the left onto the top; the old one sinks into the deck
+      g.style.zIndex = 1;
+      out = fcAnim(g, [{ transform: 'none', opacity: 1 }, { transform: fcDeckBase(1), opacity: 0 }], { duration: 260, fill: 'forwards' });
+      fcAnim(card, [{ transform: 'translateX(-112%) rotate(-8deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 340 });
+    } else if (kind === 'shuffle') {   // the deck riffles, then the new top card appears
+      out = fcAnim(g, [{ transform: 'none', opacity: 1 }, { transform: 'rotate(-3deg) scale(0.97)', opacity: 0, offset: 0.4 }, { opacity: 0 }], { duration: 500, fill: 'forwards' });
+      [1, 2].forEach(i => {
+        const d = $('.fc-deck-' + i), side = i === 1 ? -1 : 1;
+        fcAnim(d, [{ transform: fcDeckBase(i) }, { transform: `${fcDeckBase(i)} translateX(${side * 30}px) rotate(${side * 8}deg)`, offset: 0.45 }, { transform: fcDeckBase(i) }], { duration: 500, easing: 'ease-in-out' });
+      });
+      fcAnim(card, [{ transform: fcDeckBase(1), opacity: 0 }, { transform: fcDeckBase(1), opacity: 0, offset: 0.5 }, { transform: 'none', opacity: 1 }], { duration: 520 });
+    } else {   // know: right +12° with a jade edge · again: left with a coral edge · next: left, neutral
+      const right = kind === 'know', tint = kind === 'know' ? '.fc-tint.is-ok' : kind === 'again' ? '.fc-tint.is-bad' : '';
+      const to = right ? 'translateX(115%) rotate(12deg)' : `translateX(-115%) rotate(${kind === 'again' ? -12 : -4}deg)`;
+      out = fcAnim(g, [{ transform: start, opacity: 1 }, { opacity: 1, offset: 0.7 }, { transform: to, opacity: 0 }], { duration: kind === 'next' ? 320 : 380, easing: FC_THROW, fill: 'forwards' });   // solid while it still covers the new card
+      if (tint) fcAnim($(tint, g), [{ opacity: from ? 1 : 0 }, { opacity: 1, offset: 0.25 }, { opacity: 1 }], { duration: 380 });
+      fcAnim(card, rise, { duration: 280, delay: 60, fill: 'backwards' });
+    }
+    if (out) out.finished.then(drop, drop); else drop();
+  }
+  // the first deal: the top card rises 24px with a fade, the two behind follow 60ms apart
+  function fcDeal() {
+    if (!MOTION_OK) return;
+    const card = $('#flashcard');
+    fcAnim(card, [{ transform: 'translateY(24px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, fill: 'backwards' });
+    [1, 2].forEach(i => {
+      const d = $('.fc-deck-' + i), o = getComputedStyle(d).opacity;
+      fcAnim(d, [{ transform: `translateY(${24 + 6 * i}px) scale(${1 - 0.04 * i})`, opacity: 0 }, { transform: fcDeckBase(i), opacity: o }], { duration: 420, delay: 60 * i, fill: 'backwards' });
+    });
+  }
   function initFlashcardsPage() {
     buildSelectOptions($('#flashCategory'));
     const startCat = urlCat();
@@ -3346,10 +3420,12 @@
     $('#flashNext').addEventListener('click', () => stepFlashcard(1));
     $('#flashKnow').addEventListener('click', () => fcAnswer(true));
     $('#flashShuffle').addEventListener('click', () => {
+      fcSettle();
+      const g = state.flash.list.length ? fcGhost() : null;
       shuffle(state.flash.list);
       state.flash.index = 0;
       showFlashcard();
-      if (MOTION_OK) replay($('#flashcard'), 'is-shuffled');
+      fcMove('shuffle', g);
     });
     $('#fcEnd').addEventListener('click', fcEndClick);
     fcSwipe(card);
@@ -3374,9 +3450,11 @@
       buildSelectOptions($('#flashCategory'));
       if (!$('#fcEnd').hidden) fcEnd(); else showFlashcard(true);
     });
+    fcDeal();
   }
 
   function refreshFlashList() {
+    fcSettle();
     const cat = state.flash.category;
     state.flash.list = WORDS.filter(w => cat === 'All' || w.category === cat);
     state.flash.index = 0;
@@ -3398,8 +3476,13 @@
     $('#fcEnd').hidden = true;
     const had = $('#flashcard').contains(document.activeElement);
     if (!keepFlip) fcFaces(false);
-    const n = list.length, w = list[index];
-    $('#flashProgress').textContent = `${fmtNum(n ? index + 1 : 0)} / ${fmtNum(n)}`;
+    const n = list.length, w = list[index], prog = $('#flashProgress'), txt = `${fmtNum(n ? index + 1 : 0)} / ${fmtNum(n)}`;
+    if (prog.textContent !== txt) {
+      const was = prog.textContent;
+      prog.textContent = txt;
+      if (was && MOTION_OK) fcAnim(prog, [{ transform: 'translateY(55%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 220 });   // the number rolls up
+    }
+    $('.fc-stage').dataset.left = Math.min(2, Math.max(0, n - 1 - index));   // cards peeking out of the deck
     $('#flashBar').style.setProperty('--f', n ? (index + 1) / n : 0);
     $('#flashPrev').disabled = !n || index === 0;
     ['#flashNext', '#flashFlipBtn', '#flashShuffle', '#flashKnow'].forEach(sel => { $(sel).disabled = !n; });
@@ -3443,29 +3526,32 @@
   function flipFlashcard() {
     if (!state.flash.list.length) return;
     const had = $('#flashcard').contains(document.activeElement);
+    fcSettle();
     fcFaces(!state.flash.flipped);
     if (had) $(state.flash.flipped ? '#fcFlipBack' : '#fcFlipFront').focus({ preventScroll: true });
-    if (MOTION_OK) replay($('#flashLearnToggle'), 'is-turning');
+    if (MOTION_OK) { replay($('#flashLearnToggle'), 'is-turning'); replay($('#flashcard'), 'is-flipping'); }   // a slight lift + a sheen at mid-flip
   }
 
   // know = learned + next; again = remembered for this pass + next (learned marks stay as they are)
-  function fcAnswer(know) {
+  function fcAnswer(know, from) {
     const w = state.flash.list[state.flash.index];
     if (!w) return;
     const id = wordId(w);
     if (know) { if (!isLearned(id)) setLearned(id, true); fc.again.delete(id); }
     else fc.again.add(id);
-    stepFlashcard(1, know ? 'out-ok' : 'out-bad');
+    stepFlashcard(1, know ? 'know' : 'again', from);
   }
 
-  function stepFlashcard(dir, how) {
+  function stepFlashcard(dir, kind, from) {
     const { list } = state.flash;
     if (!list.length) return;
+    fcSettle();
     if (dir > 0 && state.flash.index >= list.length - 1) { fcEnd(); return; }   // past the last card: the result
     if (dir < 0 && state.flash.index === 0) return;
+    const g = fcGhost(from);
     state.flash.index += dir;
     showFlashcard();
-    if (MOTION_OK) replay($('#flashcard'), how || (dir > 0 ? 'in-next' : 'in-prev'));   // the next word from the right
+    fcMove(kind || (dir > 0 ? 'next' : 'prev'), g, from);
   }
 
   function fcKnown() {
@@ -3528,7 +3614,7 @@
   // vertical drag scrolls the page (touch-action: pan-y)
   function fcSwipe(card) {
     let s = null;
-    const reset = () => { card.classList.remove('is-drag'); card.style.removeProperty('--dx'); card.style.removeProperty('--k'); };
+    const reset = () => { card.classList.remove('is-drag'); ['--dx', '--k', '--rot'].forEach(v => card.style.removeProperty(v)); };
     card.addEventListener('pointerdown', e => {
       if (e.pointerType !== 'touch' || e.target.closest('#flashLearnToggle') || !state.flash.list.length) return;
       s = { x: e.clientX, y: e.clientY, id: e.pointerId, on: false };
@@ -3540,20 +3626,28 @@
         if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
         if (Math.abs(dy) > Math.abs(dx)) { s = null; return; }
         s.on = true;
+        s.w = card.offsetWidth;
+        fcSettle();
         try { card.setPointerCapture(e.pointerId); } catch (err) {}
         card.classList.add('is-drag');
       }
       card.style.setProperty('--dx', dx + 'px');
-      card.style.setProperty('--k', Math.max(-1, Math.min(1, dx / 110)).toFixed(3));
+      card.style.setProperty('--rot', Math.max(-15, Math.min(15, dx / s.w * 30)).toFixed(2) + 'deg');
+      card.style.setProperty('--k', Math.max(-1, Math.min(1, dx / (0.3 * s.w))).toFixed(3));
     });
     const end = e => {
       if (!s || e.pointerId !== s.id) return;
-      const dx = e.clientX - s.x, was = s.on;
+      const dx = e.clientX - s.x, was = s.on, w = s.w || card.offsetWidth;
       s = null;
-      reset();
-      if (!was) return;
+      if (!was) { reset(); return; }
       fc.swipedAt = Date.now();
-      if (Math.abs(dx) > 90) fcAnswer(dx > 0);
+      if (Math.abs(dx) > 0.3 * w) {   // past 30% of the width: it flies out from where the finger left it
+        const from = `translateX(${dx}px) rotate(${Math.max(-15, Math.min(15, dx / w * 30)).toFixed(2)}deg)`;
+        card.classList.add('no-spring');
+        reset();
+        fcAnswer(dx > 0, from);
+        requestAnimationFrame(() => card.classList.remove('no-spring'));
+      } else reset();   // otherwise it springs back (css)
     };
     card.addEventListener('pointerup', end);
     card.addEventListener('pointercancel', e => { s = null; reset(); });

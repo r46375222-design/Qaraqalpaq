@@ -755,10 +755,13 @@ html.ui .feedback-star.is-on, html.ui .feedback-star:hover { color: var(--silver
 .ui-learn[aria-pressed="true"]::before { background: var(--ok); box-shadow: none; }
 @media (hover: hover) { .ui-learn:hover:not([aria-pressed="true"]) { color: var(--ok-hi); } .ui-learn:hover:not([aria-pressed="true"])::before { box-shadow: inset 0 0 0 1.5px var(--ok-hi); } }
 @media (prefers-reduced-motion: no-preference) {
-  .ui-learn.is-pop::before { animation: mo-learn-pop 0.32s var(--ease-out); }
+  .ui-learn.is-pop::before, .ui-learn.is-pop .ico { animation: mo-learn-pop 0.36s var(--ease-out); }
+  .ui-learn.is-pop::after { animation: mo-learn-ring 0.5s ease-out; }   /* a small jade ring bursts out */
   .ui-learn.is-turning { animation: mo-learn-dip 0.55s ease; }
 }
-@keyframes mo-learn-pop { 50% { transform: scale(1.22); } }
+.ui-learn::after { content: ''; position: absolute; width: 28px; height: 28px; border-radius: 50%; box-shadow: 0 0 0 2px var(--ok-hi); opacity: 0; pointer-events: none; }
+@keyframes mo-learn-pop { 0% { transform: scale(0); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
+@keyframes mo-learn-ring { 0% { opacity: 0.9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.9); } }
 @keyframes mo-learn-dip { 20%, 75% { opacity: 0; } }
 @media (max-width: 768px) { .ui-learn { top: 0; right: 0; } }
 
