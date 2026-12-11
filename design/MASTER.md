@@ -284,6 +284,12 @@ Rules = 04_duel.sql (10 words, 15 s each, first right answer takes it, wrong = o
 - [x|x] P3 skip link on all 10 pages
 - [x] Found on the way: a signed-in visitor crashed app.js on every redesigned page (`avatarHTML` called `klHtml` / `upKaa` before their `const` lines: TDZ) — now hoisted function declarations
 
+### Performance + flaws (NEXT_MESSAGE_13 §3–4, 2026-12-11)
+- [x] The page rests: app.js `uiAnimRest` (one IntersectionObserver: infinite animations `.anim-off` off-screen, ≤ 2 floating objects at once; `html.tab-hidden`), Glass Fold freezes after 8 s without the pointer + still frame on reduced motion / Save-Data / ≤ 4 cores, island = IntersectionObserver on a 40px marker, no layout reads on scroll, blur 10 / 12 px (no saturate), `content-visibility` on dictionary cards
+- [x] Loading: styles.css pruned by `.tmp/n13/deadcss.py` (154 → 68 KB, pixel-diffed on all 10 pages), dead JS + 71 strings out, words.json skipped on Top / privacy / 404 + cached in localStorage by `?v=`, phrases only with a translator, Inter 400/600/700/900 only, dictionary scripts deferred
+- [ ] NOT done: app.js split into core + page files (core + page ≤ 150 KB), styles.css ≤ 40 KB (the rest are live classes overridden by ui.css — needs a per-rule look), home words.json lazy (the hero's Word of the day needs it at once)
+- [x|x] §4: one day mark (`dayMark`) for the week row, streak pop-up and profile calendar — a missed day is an empty outline, no "!"; the tour note asks once per SITE (`qaraqalpaq_guide_asked`); flashcards open on the plan topic (`homeTopics().rec`), "All words" last, `?cat=` wins
+
 ### Cleanup (last, before the merge)
 - [ | ] Delete dead CSS (styles.css: hero, showcase, phone mock-up, features, CTA, tubelight, pill nav …) and dead app.js (WebGL `initDottedSurface`, `initPhoneMockup`, `setupBannerTiles`, unused strings)
 - [ | ] `?v=` bump on every page at release

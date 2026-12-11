@@ -658,12 +658,14 @@ body.page-dictionary .wordreq-section {padding: 60px 0 0;}
 .tw-day {display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0;}
 .tw-dot {--tw-s: 30px; position: relative; width: var(--tw-s); height: var(--tw-s); border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 2px var(--ring, rgba(255, 255, 255, 0.14)); font-family: var(--font-display); font-weight: 800; font-size: 0.72rem; line-height: 1; color: var(--text-dim);}
 .tw-dot .ico {width: 15px; height: 15px; stroke-width: 3;}
+.tw-day.is-active .tw-m {width: 8px; height: 8px; border-radius: 50%; background: currentColor;}
+.tw-day.is-rest .tw-m {font-style: normal; font-weight: 800;}
 .tw-pip {width: 8px; height: 8px; border-radius: 50%; background: currentColor;}
 .tw-day.is-perfect .tw-dot {background: var(--accent-warm, #c8643f); box-shadow: none; color: var(--accent-warm-ink, #fff4ef);}
 .tw-day.is-active .tw-dot {background: color-mix(in srgb, var(--accent-warm, #c8643f) 18%, transparent); box-shadow: inset 0 0 0 2px var(--accent-warm, #c8643f); color: var(--accent-warm-hi, #e48d6a);}
 .tw-day.is-rest .tw-dot {background: var(--tint-2, rgba(255, 255, 255, 0.1)); box-shadow: none; color: var(--text-dim); letter-spacing: -0.5px;}
-.tw-day.is-rest .tw-dot b {font-size: 0.68rem; transform: translateY(-1px);}
-.tw-day.is-missed .tw-dot {box-shadow: inset 0 0 0 2px var(--line-strong, rgba(255, 255, 255, 0.17)); color: var(--accent-warm-hi, #e48d6a); font-size: 0.9rem;}
+.tw-day.is-rest .tw-dot .tw-m {font-size: 0.68rem; transform: translateY(-1px);}
+.tw-day.is-missed .tw-dot {box-shadow: inset 0 0 0 2px var(--line-strong, rgba(255, 255, 255, 0.17));}
 .tw-day.is-future .tw-dot {box-shadow: inset 0 0 0 2px var(--ring-faint, rgba(255, 255, 255, 0.07));}
 .tw-day.is-today .tw-dot {box-shadow: none;}
 .tw-ring {position: absolute; inset: 0; width: 100%; height: 100%;}

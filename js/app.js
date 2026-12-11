@@ -89,7 +89,7 @@
     'fc.practise': 'Practise the {n} you didn’t know', 'fc.quiz': 'Quiz this topic', 'fc.nextTopic': 'Next topic: {t}', 'fc.restart': 'Start again',
     'dict.search': 'Search a word in any language...', 'dict.empty': 'No words found. Try a different search or category.',
     'a11y.scrollLeft': 'scroll left', 'a11y.scrollRight': 'scroll right',
-    'cats.all': 'All Categories', 'cats.allPill': 'All',
+    'cats.all': 'All Categories', 'cats.allPill': 'All', 'fc.allWords': 'All words',
     // word cards and flashcards
     'card.tapReveal': 'Tap to reveal', 'card.tapBack': 'Tap to go back', 'btn.markLearned': 'Mark as Learned', 'btn.learned': 'Learned',
     'flash.title': 'Flashcard Mode', 'flash.sub': 'Tap the card to flip. Swipe through and lock in new words.',
@@ -415,7 +415,7 @@
     'game.kbd': "Можно печатать и на своей клавиатуре, в любой раскладке. Для á ǵ ı ń ó ú набери букву, а потом <kbd>'</kbd> (в русской раскладке — клавиша Э): <kbd>a</kbd><kbd>'</kbd> даёт á.",
     'a11y.board': 'Игровое поле',
     'a11y.keyboard': 'Клавиатура',
-    'cats.all': 'Все категории',
+    'cats.all': 'Все категории', 'fc.allWords': 'Все слова',
     'cats.allPill': 'Все',
     'card.tapBack': 'Нажми, чтобы вернуться',
     // раунды квиза (v133)
@@ -1116,7 +1116,7 @@
   }
 
   // ---- the week row (Mon–Sun): the home "Today" card and the streak pop-up draw the same ----
-  // perfect ✓ (blue) · active • (streak kept, plan not finished) · rest zz · missed ! · today =
+  // perfect ✓ · active • (streak kept, plan not finished) · rest zz · missed = an empty outline · today =
   // a ring that fills with the plan · future / before the first practice = an empty circle
   function weekStates() {
     const now = new Date(), today = todayStr();
@@ -1137,10 +1137,16 @@
     const c = 2 * Math.PI * r;
     return `<svg class="${cls}" viewBox="0 0 ${box} ${box}" aria-hidden="true" focusable="false"><circle class="tw-ring-bg" cx="${box / 2}" cy="${box / 2}" r="${r}"/><circle class="tw-ring-fg" cx="${box / 2}" cy="${box / 2}" r="${r}" stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${(c * (1 - Math.max(0, Math.min(1, frac)))).toFixed(2)}" transform="rotate(-90 ${box / 2} ${box / 2})"/></svg>`;
   };
+  // the mark inside a day circle — ONE component for the week row (home Today card, streak pop-up) and the
+  // profile calendar. Calm states (NEXT_MESSAGE_11 / 13): perfect ✓ · active • · rest zz · a missed day is an
+  // empty outlined circle, never a "!"
+  function dayMark(st, cls) {
+    return st === 'perfect' ? icon('check', cls) : st === 'active' ? `<i class="${cls}"></i>` : st === 'rest' ? `<i class="${cls}">zz</i>` : '';
+  }
   function weekRowHtml(extraCls) {
     const names = t('streak.wd').split(','), frac = planStatus().frac;
     return `<ol class="tw-week${extraCls ? ' ' + extraCls : ''}" aria-label="${escapeAttr(t('streak.week'))}">${weekStates().map((d, i) => {
-      const glyph = d.st === 'perfect' ? icon('check') : d.st === 'active' ? '<i class="tw-pip"></i>' : d.st === 'rest' ? '<b>zz</b>' : d.st === 'missed' ? '<b>!</b>' : d.st === 'today' ? ringSvg(frac) : '';
+      const glyph = d.st === 'today' ? ringSvg(frac) : dayMark(d.st, 'tw-m');
       return `<li class="tw-day is-${d.st}${d.today ? ' is-now' : ''}" aria-label="${escapeAttr((names[i] || '') + ': ' + t('tw.' + d.st))}"><span class="tw-dot" aria-hidden="true">${glyph}</span><span class="tw-wd" aria-hidden="true">${escapeHtml(names[i] || '')}</span></li>`;
     }).join('')}</ol>`;
   }
@@ -2924,10 +2930,10 @@
   }
 
   // ===== FLASHCARDS PAGE =====
-  function buildSelectOptions(select) {
+  function buildSelectOptions(select, allLast) {   // allLast: flashcards ("All words" last: 1,308 cards is not a learning step)
     const keep = select.value;
-    select.innerHTML = ['All Categories', ...catsByLabel()]
-      .map(cat => `<option value="${escapeAttr(cat === 'All Categories' ? 'All' : cat)}">${escapeHtml(cat === 'All Categories' ? t('cats.all') : catLabel(cat))}</option>`)
+    select.innerHTML = (allLast ? [...catsByLabel(), 'All Categories'] : ['All Categories', ...catsByLabel()])
+      .map(cat => `<option value="${escapeAttr(cat === 'All Categories' ? 'All' : cat)}">${escapeHtml(cat === 'All Categories' ? t(allLast ? 'fc.allWords' : 'cats.all') : catLabel(cat))}</option>`)
       .join('');
     if (keep) select.value = keep;
   }
@@ -3010,9 +3016,9 @@
     });
   }
   function initFlashcardsPage() {
-    buildSelectOptions($('#flashCategory'));
-    const startCat = urlCat();
-    if (startCat) { state.flash.category = startCat; $('#flashCategory').value = startCat; }
+    buildSelectOptions($('#flashCategory'), true);
+    const startCat = urlCat() || homeTopics().rec;   // ?cat= wins, else the plan's / "Continue learning" topic
+    state.flash.category = startCat; $('#flashCategory').value = startCat;
     $('#flashCategory').addEventListener('change', e => { state.flash.category = e.target.value; refreshFlashList(); });
     const card = $('#flashcard');
     card.addEventListener('click', e => {
@@ -3051,7 +3057,7 @@
       if (i > 0) { state.flash.index = i; showFlashcard(); }
     }
     LANG_REDRAW.push(() => {
-      buildSelectOptions($('#flashCategory'));
+      buildSelectOptions($('#flashCategory'), true);
       if (!$('#fcEnd').hidden) fcEnd(); else showFlashcard(true);
     });
     fcDeal();
@@ -4498,7 +4504,7 @@
     for (let d = 1; d <= n; d++) {
       const s = localDateStr(new Date(y, m, d));
       const st = s > today ? 'future' : perfect.has(s) ? 'perfect' : practiced.has(s) ? 'active' : rest.has(s) ? 'rest' : s === today ? 'today' : s > first ? 'missed' : 'before';
-      const mark = st === 'perfect' ? icon('check', 'pf-d-m') : st === 'active' ? '<i class="pf-d-m"></i>' : st === 'rest' ? '<i class="pf-d-m">zz</i>' : '';
+      const mark = dayMark(st, 'pf-d-m');
       cells += `<li class="pf-d is-${st}${s === today ? ' is-now' : ''}" aria-label="${escapeAttr(fmtNum(d) + ': ' + t('tw.' + st))}"${s === today ? ' aria-current="date"' : ''}><span class="pf-d-c" aria-hidden="true"><b class="pf-d-n">${fmtNum(d)}</b>${mark}</span></li>`;
     }
     const title = new Date(y, m, 15).toLocaleDateString(LANG === 'ru' ? 'ru-RU' : 'en-GB', { month: 'long', year: 'numeric' });
@@ -5959,6 +5965,7 @@
       (function tick() { placeAsk(); if (ask && Date.now() < until) askRaf = requestAnimationFrame(tick); })();
     }
     function showAsk() {
+      remember('asked', '1');   // the one-time note is shown once on the whole site (NEXT_MESSAGE_13 §4)
       remember(page, 'asked'); // from this moment it never comes back on this page
       ask = document.createElement('div');
       ask.className = 'tour-ask';
@@ -6022,7 +6029,8 @@
       if (nav && nav.classList.contains('menu-open')) return; // busy with the menu — next time
       if (visible(btn)) showAsk(); // only ever the note: the tour itself waits for a yes
     }
-    if (canRemember && HELP_TIPS[page] && !recall(page)) whenSettled(() => offer(24));
+    const askedOnce = () => recall('asked') || GUIDE_PAGES.some(p => recall(p));   // any page's note or tour = asked
+    if (canRemember && HELP_TIPS[page] && !askedOnce()) whenSettled(() => offer(24));
 
     // ---------- wiring ----------
     // A mouse press must not leave keyboard focus on "?" (same Sózle reason as in close)
