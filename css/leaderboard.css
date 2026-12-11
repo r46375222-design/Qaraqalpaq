@@ -97,7 +97,7 @@
 .lb-pin { margin-top: 6px; position: sticky; bottom: 10px; z-index: 3; }
 .lb-pin .lb-row { box-shadow: inset 3px 0 0 var(--accent), inset 0 0 0 1px rgba(125, 156, 240, 0.45), var(--sh-float); }
 .lb-more { margin-top: 8px; }
-.lb-more-n { color: var(--text-faint); font-weight: 600; }
+.lb-more-n { color: var(--text-dim); font-weight: 600; }
 
 /* states: empty / few, error */
 .lb-state { padding: 26px 16px 22px; display: grid; justify-items: center; gap: 8px; text-align: center; }
