@@ -119,6 +119,7 @@
 
   /* ---------- focus + selection ---------- */
   --nav-bar: rgba(18, 21, 28, 0.6);                /* the full-width navbar glass */
+  --nav-island: linear-gradient(180deg, rgba(36, 39, 48, 0.94), rgba(18, 20, 26, 0.96));   /* >= 92 %: text never reads through, blur or not (NEXT_MESSAGE_16) */
   --ink: #12141a;                                  /* near-black buttons */
   --focus: var(--accent-light);
   --selection: rgba(96, 132, 230, 0.35);
@@ -275,6 +276,7 @@
   --ok: #2f7a55; --ok-hi: #276b4a; --ok-soft: rgba(47, 122, 85, 0.1);      /* -hi = the text shade: >= 4.5:1 on white */
   --bad: #b4483a; --bad-hi: #a23f32; --bad-soft: rgba(180, 72, 58, 0.09);
   --nav-bar: rgba(238, 241, 245, 0.78);
+  --nav-island: linear-gradient(180deg, rgba(241, 243, 247, 0.94), rgba(232, 236, 241, 0.96));
 
   --focus: var(--accent-light);
   --selection: rgba(61, 95, 214, 0.22);

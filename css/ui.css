@@ -123,7 +123,7 @@ html.ui .ui-nav .nav-inner {
 }
 .nv-island {
   position: absolute; z-index: -1; inset: 6px 10px; border-radius: 20px; pointer-events: none;
-  background: var(--glass-smoke); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  background: var(--nav-island); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   box-shadow: inset 0 0 0 1px var(--glass-rim), inset 0 1px 0 rgba(255, 255, 255, 0.12), var(--sh-float), 0 0 0 1px rgba(0, 0, 0, 0.06);
   opacity: 0; transform: translateY(-4px) scale(0.985);
   transition: transform 0.45s var(--ease-out);   /* NEXT_MESSAGE_14: never a fading background (the page showed through) — the island is opaque from its first frame, only size + position move */
@@ -174,10 +174,7 @@ html.ui .nav-link.active::after, .nv-cur::after {
 .nav-links.is-hovering .nv-cur, html.ui .nav-links.is-hovering .nav-link.active::before, html.ui .nav-links.is-hovering .nav-link.active::after { opacity: 0; }
 /* page changes (Chrome 126+): the nav stands still, the pill + line glide to the new link, the content cross-fades */
 @view-transition { navigation: auto; }
-html.ui .ui-nav { view-transition-name: site-nav; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 160ms; }
-::view-transition-old(site-nav) { display: none; }
-::view-transition-new(site-nav) { animation: none; }
 ::view-transition-group(nav-current) { animation-duration: 0.38s; animation-timing-function: var(--ease-out); }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 
