@@ -3081,7 +3081,7 @@
     card.parentNode.appendChild(g);
     return g;
   }
-  const fcDeckBase = i => `translateY(${10 * i}px) scale(${1 - 0.04 * i})`;
+  const fcDeckBase = () => 'none';   // the deck edges sit in place through CSS (NEXT_MESSAGE_15 §1)
   // NEXT_MESSAGE_14 §1.1 — nothing semi-transparent ever overlaps another card.
   // Next / Prev / Shuffle: the card SHELL stays put; only its content leaves (∓16px + fade, 70 ms), then the
   // new content comes in (±16px, 110 ms) once the old one is gone. apply() changes the state in between.
@@ -3089,7 +3089,7 @@
     const card = $('#flashcard'), old = $(state.flash.flipped ? '#fcFlipBack' : '#fcFlipFront');
     const dx = MOTION_OK ? 16 : 0;
     const out = fcAnim(old, [{ transform: 'none', opacity: 1 }, { transform: `translateX(${-dx * dir}px)`, opacity: 0 }], { duration: 70, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' });
-    if (dip && MOTION_OK) [1, 2].forEach(i => fcAnim($('.fc-deck-' + i), [{ transform: fcDeckBase(i) }, { transform: `translateY(${10 * i + 8}px) scale(${1 - 0.04 * i})`, offset: 0.45 }, { transform: fcDeckBase(i) }], { duration: 300, delay: 20 * i, easing: 'ease-in-out' }));
+    if (dip && MOTION_OK) [1, 2].forEach(i => fcAnim($('.fc-deck-' + i), [{ transform: fcDeckBase(i) }, { transform: `translateY(${3 * i}px)`, offset: 0.45 }, { transform: fcDeckBase(i) }], { duration: 300, delay: 20 * i, easing: 'ease-in-out' }));
     fc.pending = () => {
       if (out) out.cancel();
       card.classList.remove('is-flipping');
@@ -3118,7 +3118,7 @@
     fcAnim(card, [{ transform: 'translateY(24px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, fill: 'backwards' });
     [1, 2].forEach(i => {
       const d = $('.fc-deck-' + i), o = getComputedStyle(d).opacity;
-      fcAnim(d, [{ transform: `translateY(${24 + 6 * i}px) scale(${1 - 0.04 * i})`, opacity: 0 }, { transform: fcDeckBase(i), opacity: o }], { duration: 420, delay: 60 * i, fill: 'backwards' });
+      fcAnim(d, [{ transform: `translateY(${-12 + 4 * i}px)`, opacity: 0 }, { transform: fcDeckBase(i), opacity: o }], { duration: 420, delay: 60 * i, fill: 'backwards' });
     });
   }
   function initFlashcardsPage() {
@@ -3177,7 +3177,7 @@
 
   function fcFaces(on, instant) {
     const card = $('#flashcard'), inner = $('.fc-inner', card);
-    if (instant && card.classList.contains('flipped') !== on) {   // a new word starts face up at once: a 0.6s turn back would skew it (the trail, NEXT_MESSAGE_13)
+    if (instant && card.classList.contains('flipped') !== on) {   // a new word starts face up at once: a 0.42s turn back would skew it (the trail, NEXT_MESSAGE_13)
       inner.style.transition = 'none';
       card.classList.toggle('flipped', on);
       void inner.offsetWidth;
