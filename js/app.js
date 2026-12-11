@@ -293,7 +293,7 @@
     'sozle.copy': 'Copy result', 'sozle.copied': 'Copied', 'sozle.tg': 'Share on Telegram',
     'sozle.sharePractice': '(practice)',   // in the copied result instead of "#123"
     'sz.kicker': 'Word game', 'sz.exit': 'Leave the game', 'sz.played': 'Played', 'sz.won': 'Won', 'sz.streak': 'Streak',
-    'sz.solved': 'Solved in {n} of 6', 'sz.lost': 'Not this time', 'sz.flash': 'Practise in flashcards', 'sz.next': 'Next word in',
+    'sz.solved': 'Solved in {n} of 6', 'sz.lost': 'Not this time', 'sz.flash': 'Practise in flashcards', 'sz.next': 'Next word in', 'sz.another': 'Play another word', 'sz.todayWon': "Today's word: solved in {n}/6", 'sz.todayLost': "Today's word: not solved", 'sz.nextIn': 'next word in',
     // word request
     'req.empty': 'Please type the word first.', 'req.thanks': "Raxmet! Got it — we'll review this word soon.",
     // feedback card
@@ -701,7 +701,7 @@
     'sozle.tg': 'Поделиться в Telegram',
     'sozle.sharePractice': '(тренировка)',
     'sz.kicker': 'Игра в слова', 'sz.exit': 'Выйти из игры', 'sz.played': 'Сыграно', 'sz.won': 'Побед', 'sz.streak': 'Серия',
-    'sz.solved': 'Угадано за {n} из 6', 'sz.lost': 'В этот раз не вышло', 'sz.flash': 'Учить в карточках', 'sz.next': 'Новое слово через',
+    'sz.solved': 'Угадано за {n} из 6', 'sz.lost': 'В этот раз не вышло', 'sz.flash': 'Учить в карточках', 'sz.next': 'Новое слово через', 'sz.another': 'Сыграть ещё слово', 'sz.todayWon': 'Слово дня: угадано за {n}/6', 'sz.todayLost': 'Слово дня: не угадано', 'sz.nextIn': 'новое через',
     'req.empty': 'Сначала напиши слово.',
     'req.thanks': 'Raxmet! Получили — скоро посмотрим это слово.',
     'fb.title': 'Нравится Qaraqalpaq Tili?',
@@ -2559,7 +2559,8 @@
       <div class="sz-end-word"><span class="sz-end-kk" lang="kaa">${klHtml(w.kk)}</span><span class="ui-chip">${escapeHtml(catLabel(w.category))}</span></div>
       <p class="sz-end-mean" lang="${l1}">${escapeHtml(m1)}</p><p class="sz-end-mean2" lang="${l2}">${escapeHtml(m2)}</p>
       <div class="sz-end-act">
-        <a class="ui-btn ui-btn--primary ui-btn--sm fx-press" href="flashcards.html?cat=${encodeURIComponent(w.category)}&w=${encodeURIComponent(w.kk)}">${icon('school')} ${escapeHtml(t('sz.flash'))}</a>
+        <button type="button" class="ui-btn ui-btn--primary ui-btn--sm fx-press" data-sz-another>${icon('arrow-right')} ${escapeHtml(t('sz.another'))}</button>
+        <a class="ui-btn ui-btn--ghost ui-btn--sm fx-press" href="flashcards.html?cat=${encodeURIComponent(w.category)}&w=${encodeURIComponent(w.kk)}">${icon('school')} ${escapeHtml(t('sz.flash'))}</a>
         <a class="ui-btn ui-btn--ghost ui-btn--sm fx-press" href="dictionary.html?q=${encodeURIComponent(w.kk)}">${escapeHtml(t('tr.find'))}</a>
       </div>
       <div class="sz-end-share">
@@ -2577,21 +2578,37 @@
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(sozleShareText()).then(done, done);
       else done();
     });
-    sozleCountdown();
+    sozleTodayLine();
   }
 
+  // one line above the board once today's word is finished (NEXT_MESSAGE_15 §4): the result, the countdown,
+  // and a way to play on
+  function sozleTodayLine() {
+    const el = $('#sozleToday');
+    if (!el) return;
+    const g = loadSozleStats().lastGame, done = !!g && g.num === sozleDayNum();
+    el.hidden = !done;
+    if (done) el.innerHTML = `${escapeHtml(g.win ? t('sz.todayWon', { n: fmtNum(g.guesses.length) }) : t('sz.todayLost'))}<span class="sz-today-cd"> · ${escapeHtml(t('sz.nextIn'))} <b data-sz-cd></b></span> · <button type="button" class="ui-link" data-sz-another>${escapeHtml(t('sz.another'))}</button>`;
+    sozleCountdown();
+  }
+  // a new day (a background tab can skip any exact second): today's game starts, unless a practice game is on
+  function sozleNewDay() {
+    if (!sozle || sozleDayNum() === sozle.num) return false;
+    if (sozle.mode === 'daily' || sozle.done) sozleStart('daily');
+    else { const el = $('#sozleToday'); if (el) el.hidden = true; }
+    return true;
+  }
   // the next daily word comes at local midnight (sozleDayNum is the local date)
   function sozleCountdown() {
     clearInterval(sozleCountdown._t);
-    const el = $('#sozleCountdown');
-    if (!el) return;
     const tick = () => {
+      if (sozleNewDay()) return;
+      const els = $$('#sozleCountdown, [data-sz-cd]');
+      if (!els.length) { clearInterval(sozleCountdown._t); return; }
       const now = new Date(), next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
       const sec = Math.max(0, Math.round((next - now) / 1000));
-      if (!document.body.contains(el)) { clearInterval(sozleCountdown._t); return; }
-      if (sec === 0) { clearInterval(sozleCountdown._t); sozleStart('daily'); return; }
       const pad = v => String(v).padStart(2, '0');
-      el.textContent = `${pad(Math.floor(sec / 3600))}:${pad(Math.floor(sec / 60) % 60)}:${pad(sec % 60)}`;
+      els.forEach(el => { el.textContent = `${pad(Math.floor(sec / 3600))}:${pad(Math.floor(sec / 60) % 60)}:${pad(sec % 60)}`; });
     };
     tick();
     sozleCountdown._t = setInterval(tick, 1000);
@@ -2607,6 +2624,7 @@
     sozleRenderNum();
     if (sozle.hintUsed && !$('#sozleHintText').hidden) sozleShowHint();
     if (sozle.done && $('#sozlePanel') && !$('#sozlePanel').hidden) sozleEndPanel();
+    else sozleTodayLine();
   });
 
   function sozleFinish(win) {
@@ -2751,6 +2769,7 @@
     sozleRenderBoard();
     sozleRenderKeys();
     sozleRenderStats();
+    sozleTodayLine();
   }
 
   function initSozle() {
@@ -2803,6 +2822,12 @@
     });
 
     $('#sozleFree').addEventListener('click', () => sozleStart('free'));
+    document.addEventListener('click', e => {   // "Play another word" (end panel, today line): a practice game on a clean board
+      if (!e.target.closest('[data-sz-another]')) return;
+      sozleStart('free');
+      if (scrollY > 0) scrollTo({ top: 0, behavior: MOTION_OK ? 'smooth' : 'instant' });
+    });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) sozleNewDay(); });
   }
 
   // ===== DICTIONARY PAGE (redesign D5, 2026-12-11; dictionary.html + css/dictionary.css) =====
