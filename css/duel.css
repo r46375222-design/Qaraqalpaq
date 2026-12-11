@@ -215,6 +215,7 @@ html.du-game .footer { display: none; }
   .du-result .lb-hat { animation: mo-du-hat 0.55s cubic-bezier(0.3, 1.45, 0.5, 1) 0.8s both; }
   .du-res-h { animation: mo-du-drop 0.4s ease-out both; }
   .du-lobby > *, .du-panel > * { animation: mo-du-drop 0.35s ease-out both; }
+  #duelView.no-enter .du-lobby > *, #duelView.no-enter .du-panel > *, #duelView.no-enter .du-res-h, #duelView.no-enter .du-result * { animation: none; }   /* the same screen drawn again keeps still (§3) */
 }
 @keyframes mo-du-radar { from { opacity: 0.7; transform: scale(0.35); } to { opacity: 0; transform: scale(1); } }
 @keyframes mo-du-blink { 50% { opacity: 0.35; } }

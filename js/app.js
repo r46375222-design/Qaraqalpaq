@@ -915,6 +915,16 @@
   }
   // the parts of a page that app.js draws itself register here and are redrawn on a switch
   const LANG_REDRAW = [];
+  // the parts that show progress (streak, learned words, Sózle stats): redrawn when a cloud sync really
+  // changed it (applyBundle) — never the whole LANG_REDRAW list (NEXT_MESSAGE_15 §3)
+  const PROGRESS_REDRAW = [];
+  // renders are idempotent: the same HTML again leaves the DOM (and its entry animations) alone
+  function setHTML(el, html) {
+    if (!el || (el.__html === html && el.firstChild)) return false;
+    el.__html = html;
+    el.innerHTML = html;
+    return true;
+  }
   function setLang(lang) {
     if (!I18N_ON || !STRINGS[lang] || lang === LANG) return;
     LANG = lang;
@@ -2589,6 +2599,7 @@
 
   // a language switch on the Sózle page: the stats, the keys, the "· practice" label, an open
   // hint and the end panel are drawn again (the board itself has no words)
+  PROGRESS_REDRAW.push(() => { if (typeof sozle !== 'undefined' && sozle && $('#sozleBoard')) sozleRenderStats(); });
   LANG_REDRAW.push(() => {
     if (typeof sozle === 'undefined' || !sozle || !$('#sozleBoard')) return;
     sozleRenderKeys();
@@ -2836,6 +2847,7 @@
     });
     renderDictionary();
     LANG_REDRAW.push(() => { buildCategoryPills(); renderHomeWotd(); renderDictionary(); });
+    PROGRESS_REDRAW.push(renderDictionary);
   }
 
   // topic colours: the six home topics keep their jewel; every other topic takes the next jewel in
@@ -3163,6 +3175,7 @@
       buildSelectOptions($('#flashCategory'), true);
       if (!$('#fcEnd').hidden) fcEnd(); else showFlashcard(true);
     });
+    PROGRESS_REDRAW.push(() => { if (!$('#fcEnd').hidden) fcEnd(); else showFlashcard(true); });
     fcDeal();
   }
 
@@ -3409,6 +3422,7 @@
       buildSelectOptions($('#quizCategory')); renderQuizIntro(); renderQuizFeedback(); renderQuizCount();
       if (!$('#quizResult').hidden) renderQuizResult();
     });
+    PROGRESS_REDRAW.push(renderQuizIntro);
   }
 
   // the intro card's two small facts + the "Review my mistakes" button (only when there are some)
@@ -3779,6 +3793,7 @@
     });
     LANG_REDRAW.push(() => renderLB());
     ACCOUNT_REDRAW.push(() => { if (LB_SAMPLE) renderLB(); else if (lb.status !== 'loading') lbLoad(); });
+    PROGRESS_REDRAW.push(() => renderLB());
     addEventListener('resize', lbThumb, { passive: true });
     setInterval(lbCountdown, 30000);
     lbLoad();
@@ -3825,8 +3840,7 @@
   const lbGuest = () => LB_SAMPLE ? lbVariant() === 'guest' : !ACCOUNT.user;
 
   async function lbLoad() {
-    lb.status = 'loading';
-    renderLB();
+    if (!lb.data) { lb.status = 'loading'; renderLB(); }   // a reload (account change) keeps the board on screen
     if (LB_SAMPLE) {
       const v = lbVariant();
       if (v === 'loading') return;   // stays a skeleton (test switch)
@@ -3864,19 +3878,19 @@
     $('#lbSub').textContent = t(lb.tab === 'week' ? 'lb.subWeek' : 'lb.subRating');
     const guest = lbGuest(), my = lb.data && lb.data.myRank;
     const sN = currentStreak(), lit = streakDoneToday();
-    $('#lbChips').innerHTML = `<span class="lb-chip${lit ? ' is-lit' : ''}" title="${escapeAttr(t('lb.chipStreak', { n: fmtNum(sN) }))}">${icon('flame')}<b>${fmtNum(sN)}</b></span>`
-      + `<span class="lb-chip" title="${escapeAttr(t('lb.chipRating', { n: my && !guest ? fmtNum(my.rating) : '—' }))}">${icon('rosette')}<b>${my && !guest ? fmtNum(my.rating) + (my.provisional ? '?' : '') : '—'}</b></span>`;
+    setHTML($('#lbChips'), `<span class="lb-chip${lit ? ' is-lit' : ''}" title="${escapeAttr(t('lb.chipStreak', { n: fmtNum(sN) }))}">${icon('flame')}<b>${fmtNum(sN)}</b></span>`
+      + `<span class="lb-chip" title="${escapeAttr(t('lb.chipRating', { n: my && !guest ? fmtNum(my.rating) : '—' }))}">${icon('rosette')}<b>${my && !guest ? fmtNum(my.rating) + (my.provisional ? '?' : '') : '—'}</b></span>`);
 
     const podium = $('#lbPodium'), list = $('#lbList'), side = $('#lbMe'), bar = $('#lbBar');
     page.setAttribute('aria-busy', lb.status === 'loading');
     if (lb.status !== 'ok') {
-      bar.hidden = true; side.innerHTML = '';
+      bar.hidden = true; setHTML(side, '');
       if (lb.status === 'loading') {
-        podium.innerHTML = lbPodiumHtml([null, null, null], true);
-        list.innerHTML = `<p class="lb-list-h">${escapeHtml(t('lb.loading'))}</p><ol class="lb-rows">${Array.from({ length: 6 }, () => `<li class="lb-row is-skel"><span class="lb-skel lb-skel-n"></span><span class="lb-skel lb-skel-av"></span><span class="lb-skel lb-skel-t"></span></li>`).join('')}</ol>`;
+        setHTML(podium, lbPodiumHtml([null, null, null], true));
+        setHTML(list, `<p class="lb-list-h">${escapeHtml(t('lb.loading'))}</p><ol class="lb-rows">${Array.from({ length: 6 }, () => `<li class="lb-row is-skel"><span class="lb-skel lb-skel-n"></span><span class="lb-skel lb-skel-av"></span><span class="lb-skel lb-skel-t"></span></li>`).join('')}</ol>`);
       } else {
-        podium.innerHTML = '';
-        list.innerHTML = `<div class="lb-state">${bigIcon('wrench')}<h2>${escapeHtml(t('lb.errorH'))}</h2><p>${escapeHtml(t('lb.errorP'))}</p><button type="button" class="ui-btn ui-btn--ghost fx-press" data-lb-retry>${escapeHtml(t('lb.retry'))}</button></div>`;
+        setHTML(podium, '');
+        setHTML(list, `<div class="lb-state">${bigIcon('wrench')}<h2>${escapeHtml(t('lb.errorH'))}</h2><p>${escapeHtml(t('lb.errorP'))}</p><button type="button" class="ui-btn ui-btn--ghost fx-press" data-lb-retry>${escapeHtml(t('lb.retry'))}</button></div>`);
       }
       return;
     }
@@ -3887,18 +3901,18 @@
     const rows = (lb.tab === 'week' ? lb.data.week : lb.data.rating) || [];
     const inTop = rows.filter(r => r.place <= LB_LIMIT);
     const meRow = rows.find(r => r.is_me) || null;
-    podium.innerHTML = lbPodiumHtml([inTop[0] || null, inTop[1] || null, inTop[2] || null], false);
+    setHTML(podium, lbPodiumHtml([inTop[0] || null, inTop[1] || null, inTop[2] || null], false));
     if (inTop.length < 3) {
-      list.innerHTML = `<div class="lb-state">${bigIcon('trophy')}<h2>${escapeHtml(t('lb.emptyH'))}</h2><p>${escapeHtml(t('lb.emptyP'))}</p><a class="ui-btn ui-btn--primary fx-press" href="quiz.html">${escapeHtml(t('lb.playQuiz'))} ${icon('arrow-right')}</a></div>`;
+      setHTML(list, `<div class="lb-state">${bigIcon('trophy')}<h2>${escapeHtml(t('lb.emptyH'))}</h2><p>${escapeHtml(t('lb.emptyP'))}</p><a class="ui-btn ui-btn--primary fx-press" href="quiz.html">${escapeHtml(t('lb.playQuiz'))} ${icon('arrow-right')}</a></div>`);
     } else {
       const rest = inTop.slice(3), shown = rest.slice(0, lb.shown), more = rest.length - shown.length;
       const meShown = meRow && shown.includes(meRow);
-      list.innerHTML = `<h2 class="lb-list-h">${escapeHtml(t('lb.players'))}</h2><ol class="lb-rows">${shown.map((r, i) => lbRowHtml(r, i)).join('')}</ol>`
+      setHTML(list, `<h2 class="lb-list-h">${escapeHtml(t('lb.players'))}</h2><ol class="lb-rows">${shown.map((r, i) => lbRowHtml(r, i)).join('')}</ol>`
         + (more > 0 ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--block fx-press lb-more" data-lb-more>${escapeHtml(t('lb.showMore'))} <span class="lb-more-n">(${fmtNum(more)})</span></button>` : '')
-        + (meRow && !meShown && meRow.place > 3 ? `<ol class="lb-rows lb-pin" aria-label="${escapeAttr(t('lb.myPlace'))}">${lbRowHtml(meRow, 0, true)}</ol>` : '');
+        + (meRow && !meShown && meRow.place > 3 ? `<ol class="lb-rows lb-pin" aria-label="${escapeAttr(t('lb.myPlace'))}">${lbRowHtml(meRow, 0, true)}</ol>` : ''));
     }
-    side.innerHTML = lbMeHtml(guest, my, rows, meRow) + lbHowHtml();
-    bar.innerHTML = lbBarHtml(guest, rows, meRow);
+    setHTML(side, lbMeHtml(guest, my, rows, meRow) + lbHowHtml());
+    setHTML(bar, lbBarHtml(guest, rows, meRow));
     bar.hidden = false;
     lbCountdown();
 
@@ -4276,15 +4290,21 @@
     const s = du.screen;
     $('#duelPage').dataset.screen = s;
     document.documentElement.classList.toggle('du-game', s === 'countdown' || s === 'round');
-    if (s === 'lobby') v.innerHTML = duLobbyHtml();
-    else if (s === 'invite') v.innerHTML = duInviteHtml();
-    else if (s === 'join') v.innerHTML = duJoinHtml();
-    else if (s === 'nick') v.innerHTML = duNickHtml();
-    else if (s === 'search' || s === 'search-timeout') v.innerHTML = duSearchHtml(s === 'search-timeout');
+    // the same screen drawn again (language, account) keeps still: same HTML = no DOM change, new HTML = no
+    // entry animation (NEXT_MESSAGE_15 §3); the countdown and the rounds always draw anew
+    const live = s === 'countdown' || s === 'round';
+    v.classList.toggle('no-enter', !live && v.dataset.drawn === s);
+    v.dataset.drawn = s;
+    if (live) v.__html = null;
+    if (s === 'lobby') setHTML(v, duLobbyHtml());
+    else if (s === 'invite') setHTML(v, duInviteHtml());
+    else if (s === 'join') setHTML(v, duJoinHtml());
+    else if (s === 'nick') setHTML(v, duNickHtml());
+    else if (s === 'search' || s === 'search-timeout') setHTML(v, duSearchHtml(s === 'search-timeout'));
     else if (s === 'countdown') v.innerHTML = duCountHtml();
     else if (s === 'round') { v.innerHTML = duRoundHtml(); duTimeBar(); }
-    else if (s === 'result') v.innerHTML = duResultHtml();
-    else v.innerHTML = duEdgeHtml(s);
+    else if (s === 'result') setHTML(v, duResultHtml());
+    else setHTML(v, duEdgeHtml(s));
     if (s === 'round') { const f = $('#duelView .qz-opt'); if (f && document.activeElement && document.activeElement.closest('#duelView')) f.focus({ preventScroll: true }); }
   }
 
@@ -4558,6 +4578,7 @@
     });
     LANG_REDRAW.push(renderProfile);
     ACCOUNT_REDRAW.push(renderProfile);
+    PROGRESS_REDRAW.push(renderProfile);
     renderProfile();
   }
 
@@ -4721,7 +4742,8 @@
         ${pf.confirmDel ? `<p class="pf-warn">${escapeHtml(t('profile.deleteConfirm'))}</p><div class="pf-row"><button type="button" class="ui-btn ui-btn--sm fx-press pf-danger" data-pf="delete-yes">${escapeHtml(t('profile.deleteYes'))}</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm fx-press" data-pf="delete-no">${escapeHtml(t('profile.cancel'))}</button></div>`
           : `<div class="pf-row">${RENAME_ON ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm fx-press" data-pf="rename">${escapeHtml(t('pf.rename'))}</button>` : ''}<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm fx-press" data-pf="signout">${escapeHtml(t('profile.signOut'))}</button><button type="button" class="ui-link pf-del" data-pf="delete">${escapeHtml(t('profile.delete'))}</button></div>`}</div>` : ''}
     </div>`;
-    v.innerHTML = `${head}${note}${guestCard}<div class="pf-grid"><div class="pf-main">${ratingCard}${streakCard}${firstSteps}${tiles}</div><aside class="pf-side">${mistakesCard}${duelsCard}${settings}</aside></div>`;
+    if (v.firstChild) v.classList.add('no-enter');   // the cards come in once per page load (§3)
+    setHTML(v, `${head}${note}${guestCard}<div class="pf-grid"><div class="pf-main">${ratingCard}${streakCard}${firstSteps}${tiles}</div><aside class="pf-side">${mistakesCard}${duelsCard}${settings}</aside></div>`);
   }
 
   async function pfClick(e) {
@@ -5229,15 +5251,19 @@
     return out;
   }
   const localBundle = () => ({ progress: PROGRESS, sozle: loadSozleStats() });
+  // key order does not matter when two copies are compared
+  const canonJSON = v => JSON.stringify(v, (k, x) => x && typeof x === 'object' && !Array.isArray(x) ? Object.keys(x).sort().reduce((o, k2) => { o[k2] = x[k2]; return o; }, {}) : x);
+  const bundleSig = () => canonJSON({ p: PROGRESS, s: Object.assign({}, loadSozleStats(), { current: null }) });
   function applyBundle(d) {
+    const was = bundleSig();
     const p = Object.assign(defaultProgress(), d.progress || {});
     Object.keys(PROGRESS).forEach(k => delete PROGRESS[k]);
     Object.assign(PROGRESS, p);
     try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(PROGRESS)); } catch (e) {}
     if (d.sozle) { const cur = loadSozleStats().current; saveSozleStatsRaw(Object.assign(sozleDefaultStats(), d.sozle, { current: cur })); }
-    // redraw whatever shows progress (the same list a language switch uses)
+    if (bundleSig() === was) return;   // the cloud had the same progress: nothing to redraw
     renderStreakBadge();
-    LANG_REDRAW.forEach(fn => { try { fn(); } catch (e) {} });
+    PROGRESS_REDRAW.forEach(fn => { try { fn(); } catch (e) { console.error(e); } });
     if ($('#progressBarWrap')) renderProgressBar();
   }
 
@@ -5300,6 +5326,7 @@
   }
 
   // ---- the button in the header ----
+  let authKey = null;   // who the pages were last drawn for: ACCOUNT_REDRAW runs only when it changes
   function renderAuthBtn() {
     const b = $('#authBtn');
     if (!b) return;
@@ -5314,7 +5341,9 @@
       b.textContent = t('auth.signIn');
       b.removeAttribute('aria-label');
     }
-    ACCOUNT_REDRAW.forEach(f => f());
+    const key = (ACCOUNT.user ? ACCOUNT.user.id : '') + '|' + ((prof && prof.username) || '');
+    if (authKey !== null && key !== authKey) ACCOUNT_REDRAW.forEach(f => { try { f(); } catch (e) { console.error(e); } });
+    authKey = key;
   }
 
   // ---- the sign-in / create-account window ----
@@ -5514,11 +5543,15 @@
     if (!b || !QQ.supabaseUrl) { if (b) b.remove(); return; }
     // ?fakeauth=1, localhost only: replays a signed-in load (cached profile, session resolved
     // ~250 ms, cloud sync ~600 ms) so tests see what Musa sees (NEXT_MESSAGE_15 §0)
-    const fake = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).get('fakeauth') === '1';
-    if (fake) {
+    const fake = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).get('fakeauth');
+    if (fake === '1' || fake === '2') {   // 2 = the cloud copy has one more learned word (tests PROGRESS_REDRAW)
       ACCOUNT.user = { id: 'fake-uid' }; ACCOUNT.profile = { username: 'Test_M' };
       setTimeout(renderAuthBtn, 250);
-      setTimeout(() => applyBundle(localBundle()), 600);
+      setTimeout(() => {
+        const b = JSON.parse(JSON.stringify(localBundle()));
+        if (fake === '2' && WORDS.length) b.progress.learned[wordId(WORDS[0])] = { at: Date.now() };
+        applyBundle(b);
+      }, 600);
     }
     renderAuthBtn();
     LANG_REDRAW.push(renderAuthBtn);
@@ -6686,6 +6719,7 @@
     renderHomeWotd();
     renderHome();
     LANG_REDRAW.push(renderHomeKeys, renderHomeWotd, renderHome);
+    PROGRESS_REDRAW.push(renderHome);
     // the phrases may arrive after the words: draw the phrase of the day then
     const prev = onPhrases;
     onPhrases = () => { if (prev) prev(); renderHome(); };

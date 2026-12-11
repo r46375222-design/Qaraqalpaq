@@ -136,7 +136,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .pf-cal-grid.is-next { animation: mo-pf-next 0.3s ease-out; }
   .pf-cal-grid.is-prev { animation: mo-pf-prev 0.3s ease-out; }
-  .pf-view > * { animation: mo-pf-in 0.4s ease-out both; }
+  .pf-view:not(.no-enter) > * { animation: mo-pf-in 0.4s ease-out both; }
 }
 @keyframes mo-pf-next { from { opacity: 0; transform: translateX(16px); } }
 @keyframes mo-pf-prev { from { opacity: 0; transform: translateX(-16px); } }
