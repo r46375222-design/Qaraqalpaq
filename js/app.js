@@ -6606,7 +6606,7 @@
     const apply = (theme, animate) => {
       if (animate && MOTION_OK) { d.classList.add('theme-anim'); clearTimeout(apply.t); apply.t = setTimeout(() => d.classList.remove('theme-anim'), 260); }
       d.setAttribute('data-theme', theme);
-      if (meta) meta.content = theme === 'light' ? '#edf0f6' : '#0d0f14';
+      if (meta) meta.content = getComputedStyle(d).getPropertyValue('--bg').trim();   // = the theme's --bg (?bg=2 included)
       label();
     };
     label();

@@ -21,16 +21,17 @@
 
   /* ---------- surfaces (near-black, cool) ---------- */
   /* lifted one step (Musa, 2026-12-01: "everything below the hero feels too dark") */
-  --bg: #0d0f14;                                   /* the page */
-  --surface: #171a21;                              /* cards */
-  --surface-2: #1f232b;                            /* inset areas, tracks */
-  --surface-3: #252931;                            /* keycaps */
-  --surface-sunken: #12151b;                       /* text fields, translator panes */
+  /* lifted again (NEXT_MESSAGE_13 §2, "make the site a bit lighter"): option 1 = the default; option 2 = :root[data-bg="2"] below (?bg=2) */
+  --bg: #12151c;                                   /* the page (was #0d0f14) */
+  --surface: #1b1f28;                              /* cards */
+  --surface-2: #242934;                            /* inset areas, tracks */
+  --surface-3: #2a2f3a;                            /* keycaps */
+  --surface-sunken: #171a22;                       /* text fields, translator panes */
   --glass: linear-gradient(160deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.02));   /* glassy cards */
-  --glass-base: rgba(13, 15, 20, 0.5);             /* under a glass card: keeps text >= 4.5:1 over the hero's Glass Fold */
+  --glass-base: rgba(18, 21, 28, 0.5);             /* under a glass card: keeps text >= 4.5:1 over the hero's Glass Fold */
   --glass-smoke: linear-gradient(180deg, rgba(36, 39, 48, 0.74), rgba(18, 20, 26, 0.8));       /* island, modals */
   --scrim: rgba(5, 6, 8, 0.66);                    /* behind a modal */
-  --line: rgba(255, 255, 255, 0.1);                /* borders, dividers */
+  --line: rgba(255, 255, 255, 0.12);               /* borders, dividers */
   --line-strong: rgba(255, 255, 255, 0.17);
   --tint-1: rgba(255, 255, 255, 0.04);             /* the faintest surface tint (small boxes, the language switch) */
   --tint: rgba(255, 255, 255, 0.06);               /* ghost buttons, chips */
@@ -76,12 +77,12 @@
   /* ---------- the leaderboard podium (Breathr reference, v2): solid near-black boxes seen a little from
      above, a separate glowing blue lid, light spilling up behind the avatars and down the front,
      a big soft blue light behind the whole podium, a dark floor with a highlight line + a reflection ---------- */
-  --pod-face: linear-gradient(180deg, #171922 0%, #101218 55%, #0b0c10 100%);
+  --pod-face: linear-gradient(180deg, #1c1f29 0%, #151820 55%, #101217 100%);
   --pod-hl: rgba(255, 255, 255, 0.09);             /* the 1px inner top highlight */
   --pod-edge: rgba(0, 0, 0, 0.6);                  /* the darker inner edges where blocks touch */
   --pod-lid-top: linear-gradient(180deg, #d4defc 0%, #9db4f5 100%);   /* the lit top face of the lid */
   --pod-lid-front: linear-gradient(180deg, #8aa5f5 0%, #3d5fd6 60%, #2c46a8 100%);
-  --pod-floor: linear-gradient(180deg, #08090c 0%, rgba(8, 9, 12, 0.6) 60%, rgba(8, 9, 12, 0) 100%);
+  --pod-floor: linear-gradient(180deg, #0d1015 0%, rgba(13, 16, 21, 0.6) 60%, rgba(13, 16, 21, 0) 100%);
   --pod-floor-line: rgba(255, 255, 255, 0.09);
   --pod-pool: rgba(96, 132, 230, 0.35);            /* the light behind the podium */
   --pod-num-1: linear-gradient(180deg, #ffffff 0%, #eef1f5 36%, #a3aab5 50%, #e3e7ec 64%, #ffffff 100%);   /* bright chrome */
@@ -107,7 +108,7 @@
   --light-height: 1100px;
   /* the hero's Glass Fold (js/bg-fold.js, GradFlow, MIT): its three colours + how strongly it shows */
   --fold-c1: #3d5fd6;   /* = --accent (hex here: the shader reads it) */
-  --fold-c2: #0d0f14;   /* = --bg */
+  --fold-c2: #12151c;   /* = --bg */
   --fold-c3: #c3c8d0;   /* = --silver */
   --fold-opacity: 0.5;  /* the calmest that still reads as glass (0.5 / 0.6 / 0.7 compared) */
   /* the ambient light: very soft blue pools that stay in view below the studio light (a fixed layer) */
@@ -117,7 +118,7 @@
   --grain-opacity: 0.05;
 
   /* ---------- focus + selection ---------- */
-  --nav-bar: rgba(13, 15, 20, 0.6);                /* the full-width navbar glass */
+  --nav-bar: rgba(18, 21, 28, 0.6);                /* the full-width navbar glass */
   --ink: #12141a;                                  /* near-black buttons */
   --focus: var(--accent-light);
   --selection: rgba(96, 132, 230, 0.35);
@@ -153,7 +154,7 @@
   --btn-edge: #5d626a;                             /* the silver button's edge */
   --btn-edge-ghost: rgba(0, 0, 0, 0.8);            /* the ghost button's edge (shown through its face's alpha) */
   --btn-rim: rgba(0, 0, 0, 0);                     /* a 1px rim around a silver button (light theme only) */
-  --cta-ghost-face: rgba(23, 26, 33, 0.6);         /* a ghost CTA's face: solid enough to carry its edge */
+  --cta-ghost-face: rgba(27, 31, 40, 0.6);         /* a ghost CTA's face: solid enough to carry its edge */
   /* the PRIMARY button: silver with dark text in dark, gunmetal chrome with white text in light */
   --btn-primary-bg: var(--silver-grad);
   --btn-primary-ink: var(--text-on-silver);
@@ -180,6 +181,17 @@
 
   /* ---------- layers ---------- */
   --z-light: 0; --z-grain: 1; --z-main: 2; --z-nav: 100; --z-pop: 160; --z-modal: 1000;
+}
+
+/* the second background option (NEXT_MESSAGE_13 §2, test ?bg=2 → html[data-bg="2"] from the head THEME script):
+   one step lighter again; dark theme only, text colours unchanged */
+:root[data-bg="2"]:not([data-theme="light"]) {
+  --bg: #161a22; --surface: #1f2430; --surface-2: #282e3a; --surface-3: #2e3440; --surface-sunken: #1b1f28;
+  --glass-base: rgba(22, 26, 34, 0.5); --nav-bar: rgba(22, 26, 34, 0.6); --cta-ghost-face: rgba(31, 36, 48, 0.6);
+  --pod-face: linear-gradient(180deg, #20232e 0%, #191c25 55%, #14161b 100%);
+  --pod-floor: linear-gradient(180deg, #11141a 0%, rgba(17, 20, 26, 0.6) 60%, rgba(17, 20, 26, 0) 100%);
+  --fold-c2: #161a22;
+  --text-faint: #939aa5;   /* #8b919c would be 4.3:1 on --surface-2 here; this is 4.8:1 */
 }
 
 /* =====================================================================

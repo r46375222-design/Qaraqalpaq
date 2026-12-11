@@ -142,6 +142,9 @@ on screen · ` ` old style. Musa's OK is noted per page. Light-theme sections th
   "Today" card (after the translator): flame + streak, goal ring, up to 3 tasks (learn N words of the current topic → flashcards on that topic; review recent mistakes / a quiz round; today's Sózle), week row (perfect ✓ blue · active • · rest day zz · missed ! · today = filling ring); daily goal Casual 5 / Regular 10 / Serious 20 chosen in an inline card; one free rest day a week; the streak pop-up shows the same week row; localStorage + cloud sync; EN + RU
 - [x] Part 4 — Duel = D3 (built 2026-12-07 on a BOT mock, NEXT_MESSAGE_9 §2, waiting for Musa's OK) — see "Duel — duel.html" below
 
+### A lighter dark theme (NEXT_MESSAGE_13 §2, 2026-12-11) — waiting for Musa's pick
+- [x] Option 1 (default, advisor's pick): --bg #12151c, --surface #1b1f28, --surface-2 #242934, --surface-3 #2a2f3a, --surface-sunken #171a22, --line .12; the Glass Fold's --fold-c2, --glass-base, --nav-bar, the ghost CTA face, the podium faces + floor and theme-color follow. Option 2 = `?bg=2` (`html[data-bg="2"]`, head THEME script): #161a22 / #1f2430 / #282e3a, --text-faint #939aa5 there (4.8:1 on surface-2; #8b919c would be 4.3). Remove the loser after Musa's pick
+
 ### Hero, light theme, buttons, translator (NEXT_MESSAGE_5, 2026-12-07) — waiting for Musa's OK
 - [x] 1. Wider hero: `--wrap: clamp(1140px, 78vw, 1320px)` (1140 up to ~1460px, 1320 at 1920; phones / tablets unchanged); `--fs-h1` max 5rem (4.4rem at 1440, 5rem from ~1630px), `.h-sub` max-width grows with it; the Glass Fold mask keeps a 28% trace on the far left, clear 18–40% (behind the headline), full from 62%; a faint blue pool at the top-left of `--light`. Test switch `?hero=old` (head script in index.html → `html.hero-old`, block at the end of home.css) — remove after Musa's pick
 
