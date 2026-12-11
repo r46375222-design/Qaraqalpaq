@@ -30,9 +30,8 @@
 [data-theme="light"] .fc-deck-2 { background: var(--surface-sunken); }
 .fc-stage[data-left="1"] .fc-deck-2, .fc-stage[data-left="0"] .fc-deck { visibility: hidden; }
 .fc-ghost { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; }
-/* mid-flip: a slight lift (on .fc-inner, so the faces' own shadow turns with them), a light sheen passing across */
+/* mid-flip: a slight lift (on .fc-inner, so the faces' own shadow turns with them); no sheen (Musa, NEXT_MESSAGE_16: it read as glare) */
 .fc-face { overflow: hidden; }
-.fc-face::after { content: ''; position: absolute; top: -10%; bottom: -10%; left: 0; width: 40%; pointer-events: none; opacity: 0; background: linear-gradient(90deg, transparent, var(--btn-sweep), transparent); transform: translateX(-160%) skewX(-16deg); }
 .fc-inner { position: relative; height: 100%; transform-style: preserve-3d; transition: transform 0.42s var(--ease-out); }
 .fc-card.flipped .fc-inner { transform: rotateY(180deg); }
 .fc-face {
@@ -99,12 +98,10 @@
 @media (prefers-reduced-motion: no-preference) {
   .fc-card:not(.is-drag):not(.no-spring) { transition: transform 0.42s cubic-bezier(0.3, 1.45, 0.5, 1); }   /* a short swipe springs back */
   .fc-card.is-flipping .fc-inner { animation: mo-fc-lift 0.42s var(--ease-out); }   /* `scale`, so it adds to the rotateY transition */
-  .fc-card.is-flipping .fc-face::after { animation: mo-fc-sheen 0.42s ease-in-out; }
   .fc-end { animation: mo-fc-end 0.5s var(--ease-out); transform-origin: 50% 50%; }   /* the result card flips in */
   .fc-word:empty { animation: mo-fc-skel 1.2s ease-in-out infinite alternate; }
 }
 @keyframes mo-fc-lift { 50% { scale: 1.02; } }
-@keyframes mo-fc-sheen { 0% { opacity: 1; transform: translateX(-160%) skewX(-16deg); } 100% { opacity: 1; transform: translateX(320%) skewX(-16deg); } }
 @keyframes mo-fc-end { from { opacity: 0; transform: perspective(1200px) rotateY(-75deg); } }
 @keyframes mo-fc-skel { to { opacity: 0.45; } }
 @media (prefers-reduced-motion: reduce) {
