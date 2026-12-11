@@ -114,7 +114,7 @@ main:focus { outline: none; }
 html.ui .nav.ui-nav { position: sticky; top: 0; z-index: var(--z-nav); background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 0; }
 .ui-nav::before {
   content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: var(--nav-bar); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
+  background: var(--nav-bar); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
   transition: opacity 0.35s ease;
 }
@@ -124,7 +124,7 @@ html.ui .ui-nav .nav-inner {
 }
 .nv-island {
   position: absolute; z-index: -1; inset: 6px 10px; border-radius: 20px; pointer-events: none;
-  background: var(--glass-smoke); -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
+  background: var(--glass-smoke); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   box-shadow: inset 0 0 0 1px var(--glass-rim), inset 0 1px 0 rgba(255, 255, 255, 0.12), var(--sh-float), 0 0 0 1px rgba(0, 0, 0, 0.06);
   opacity: 0; transform: translateY(-4px) scale(0.985);
   transition: opacity 0.35s ease, transform 0.45s var(--ease-out);
@@ -489,7 +489,7 @@ html.ui .auth-btn.is-user .ui-av { --s: 38px; }
    .is-rec = lit permanently (the recommended topic). Cards are never filled with colour. */
 .ui-card { position: relative; border-radius: var(--r-xl); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--sh-card); color: var(--text); }
 .ui-card--glass {
-  background: var(--glass), var(--glass-base); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
+  background: var(--glass), var(--glass-base); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
   border-color: var(--glass-edge); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), var(--sh-float);
 }
 a.ui-card { text-decoration: none; }
@@ -885,3 +885,8 @@ html.ui .nav.menu-open .nav-links { opacity: 1; pointer-events: auto; }
 @media (max-width: 1279px) and (min-width: 769px) {
   html.ui .ui-nav .brand-name { display: none; }
 }
+
+/* NEXT_MESSAGE_13 §3 — the page rests: app.js uiAnimRest() marks infinite animations that are off-screen
+   (.anim-off), and the whole page while the tab is hidden */
+.anim-off, .anim-off::before, .anim-off::after,
+html.tab-hidden *, html.tab-hidden *::before, html.tab-hidden *::after { animation-play-state: paused !important; }

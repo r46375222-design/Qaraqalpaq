@@ -69,7 +69,7 @@
 
 /* ---------- word cards: dark bevelled, the word big, the topic a quiet chip; flip = rotateY ---------- */
 .dc-grid { margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
-.dc-card { position: relative; height: 196px; perspective: 1100px; }
+.dc-card { position: relative; height: 196px; perspective: 1100px; content-visibility: auto; contain-intrinsic-size: auto 196px; overflow-clip-margin: 12px; }   /* off-screen cards skip layout + paint (NEXT_MESSAGE_13) */
 .dc-inner { position: relative; height: 100%; transform-style: preserve-3d; transition: transform 0.55s var(--ease-out); }
 .dc-card.flipped .dc-inner { transform: rotateY(180deg); }
 .dc-face {

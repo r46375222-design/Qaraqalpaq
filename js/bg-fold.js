@@ -22,7 +22,9 @@
      noise 0.12, scale 1, speed 0.25 (GradFlow's example uses 0.5);
    - half-resolution canvas (device pixel ratio ignored), at most 30 frames a second; paused when
      the hero is off-screen or the tab is hidden;
-   - prefers-reduced-motion → one still frame; no WebGL → nothing (just the studio light);
+   - it freezes on its last frame after 8 s without pointer movement and resumes on a pointer move
+     (NEXT_MESSAGE_13 §3: the page rests when nobody is doing anything);
+   - prefers-reduced-motion, Save-Data or <= 4 CPU cores → one still frame; no WebGL → nothing (just the studio light);
    - it appears only together with the light's switch-on (css/ui.css: .hero-fold), never before;
    - test switch: ?bg=none turns it off.
    ===================================================================== */
@@ -33,7 +35,8 @@
   if (/[?&]bg=none(&|$)/.test(location.search)) { box.remove(); return; }
 
   const SPEED = 0.25, SCALE = 1, NOISE = 0.12, RES = 0.5, FRAME_MS = 1000 / 30;
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData) || (navigator.hardwareConcurrency || 8) <= 4;
+  const IDLE_MS = 8000;
 
   const VERTEX = `
     attribute vec2 position;
@@ -170,7 +173,7 @@
   }
 
   // the loop: ≤ 30 fps, only while the hero is on screen and the tab is visible
-  let running = false, visible = true, last = 0, raf = 0;
+  let running = false, visible = true, last = 0, raf = 0, idle = false, idleT = 0;
   function tick(now) {
     raf = 0;
     if (!running) return;
@@ -183,7 +186,7 @@
     raf = requestAnimationFrame(tick);
   }
   function update() {
-    const should = !still && visible && !document.hidden && !!program;
+    const should = !still && !idle && visible && !document.hidden && !!program;
     if (should === running) return;
     running = should;
     if (running) { last = 0; if (!raf) raf = requestAnimationFrame(tick); }
@@ -197,6 +200,8 @@
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; update(); }).observe(box);
   }
   document.addEventListener('visibilitychange', update);
+  const wake = () => { clearTimeout(idleT); idleT = setTimeout(() => { idle = true; update(); }, IDLE_MS); if (idle) { idle = false; update(); } };
+  if (!still) { addEventListener('pointermove', wake, { passive: true }); addEventListener('pointerdown', wake, { passive: true }); wake(); }
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); program = null; running = false; });
   canvas.addEventListener('webglcontextrestored', () => { if (setup()) { draw(); update(); } });
   update();

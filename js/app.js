@@ -6524,10 +6524,39 @@
   function uiNavIsland() {
     const nav = $('.ui-nav');
     if (!nav) return;
+    // a 1px marker 40px down the page: once it leaves the screen the bar becomes the island (no scroll listener)
+    const mark = document.createElement('i');
+    mark.setAttribute('aria-hidden', 'true');
+    mark.style.cssText = 'position:absolute;top:40px;left:0;width:1px;height:1px;pointer-events:none;visibility:hidden';
+    document.body.prepend(mark);
+    if (!('IntersectionObserver' in window)) { nav.classList.toggle('is-island', scrollY > 40); return; }
+    new IntersectionObserver(([e]) => nav.classList.toggle('is-island', !e.isIntersecting)).observe(mark);
+  }
+
+  // NEXT_MESSAGE_13 §3 — the page rests: every infinite animation pauses while its element is off-screen
+  // (one shared IntersectionObserver; at most 2 floating 3D objects move at once) and all of them pause
+  // in a hidden tab (ui.css: .anim-off, html.tab-hidden). New ones are picked up on animationstart.
+  function uiAnimRest() {
+    const d = document.documentElement;
+    document.addEventListener('visibilitychange', () => d.classList.toggle('tab-hidden', document.hidden));
+    if (!document.getAnimations || !('IntersectionObserver' in window)) return;
+    const seen = new WeakSet(), shown = new Set(), all = new Set();
+    const apply = () => {
+      const floats = [...shown].filter(el => el.closest('.ui-obj')).sort((a, b) => a.compareDocumentPosition(b) & 2 ? 1 : -1);
+      all.forEach(el => el.classList.toggle('anim-off', !shown.has(el) || floats.indexOf(el) > 1));
+    };
+    const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? shown.add(e.target) : shown.delete(e.target)); apply(); });
     let raf = 0;
-    const set = () => { raf = 0; nav.classList.toggle('is-island', scrollY > 40); };
-    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(set); }, { passive: true });
-    set();
+    const scan = () => {
+      raf = 0;
+      document.getAnimations().forEach(a => {
+        const ef = a.effect, el = ef && ef.target;
+        if (!el || seen.has(el) || ef.getTiming().iterations !== Infinity) return;
+        seen.add(el); all.add(el); io.observe(el);
+      });
+    };
+    document.addEventListener('animationstart', () => { if (!raf) raf = requestAnimationFrame(scan); }, true);
+    scan();
   }
 
   // the cursor: spotlight + border light + tilt on the card under it, a pull on primary buttons
@@ -6537,8 +6566,9 @@
     const frame = () => {
       raf = 0;
       const e = ev, c = e.target.closest && e.target.closest('.fx-card');
-      if (c !== card) { leaveCard(); if (c) { card = c; rect = c.getBoundingClientRect(); c.classList.add('fx-hot'); } }
+      if (c !== card) { leaveCard(); if (c) { card = c; rect = null; c.classList.add('fx-hot'); } }
       if (card) {
+        if (!rect) rect = card.getBoundingClientRect();   // read here, never in the scroll handler
         const x = e.clientX - rect.left, y = e.clientY - rect.top;
         const max = card.classList.contains('fx-flat') ? 0 : rect.width > 520 ? 3 : 6;   // wide cards tilt less, fields not at all
         card.style.setProperty('--sx', x + 'px'); card.style.setProperty('--sy', y + 'px');
@@ -6548,7 +6578,7 @@
     };   // buttons no longer follow the cursor (Musa, NEXT_MESSAGE_12): their motion is CSS only (ui.css 5b2)
     document.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; ev = e; if (!raf) raf = requestAnimationFrame(frame); }, { passive: true });
     document.addEventListener('pointerleave', leaveCard);
-    addEventListener('scroll', () => { if (card) rect = card.getBoundingClientRect(); }, { passive: true });
+    addEventListener('scroll', () => { rect = null; }, { passive: true });   // stale after a scroll: measured again on the next move
   }
 
   // a soft ripple from the finger (touch / pen); the press scale itself is CSS (:active)
@@ -6648,6 +6678,7 @@
     if (MOTION_OK) document.documentElement.classList.add('fx-on');
     uiNavIndicator();
     uiNavIsland();
+    uiAnimRest();
     if (FINE_POINTER && MOTION_OK) uiPointer();
     if (MOTION_OK) uiRipple();
     uiShine();
