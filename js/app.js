@@ -6294,8 +6294,7 @@
   //  - cards (.fx-card): the cursor spotlight + border light and a <= 6° tilt (mouse only), a soft
   //    ripple under a finger (.fx-press), magnetic primary buttons (mouse only);
   //  - numbers that count up (data-to) and bars that fill (.ui-bar) when they scroll into view;
-  //  - the studio light (head script of the page): when it is full, ONE shine across the silver
-  //    headline word (html.shine-go).
+  //  - the hero word's highlighter stroke (uiMark).
   const UI_PAGE = document.documentElement.classList.contains('ui');
   // test switch for Musa's pick of the button motion (NEXT_MESSAGE_12 §2): ?cta=press|edge|sheen, press by default
   try { const c = new URLSearchParams(location.search).get('cta'); if (/^(edge|sheen)$/.test(c)) document.documentElement.dataset.cta = c; } catch (e) {}
@@ -6449,11 +6448,21 @@
     els.forEach(el => uiIO.observe(el));
   }
 
-  // the one shine across the silver headline word, when the studio light is full
-  function uiShine() {
+  // "Qaraqalpaq" in the hero gets a highlighter stroke (NEXT_MESSAGE_16 §1.5, css/ui.css): it draws in
+  // ~300 ms after the FIRST PAINT (a timer, never an animationend) on the studio light's visits
+  // (html.light-play: first visit of a session, a reload; never with reduced motion); otherwise, and
+  // after a language switch rewrote the headline, it is simply there
+  function uiMark() {
     const a = $('.ui-h1 .hero-accent');
-    if (!a || a.querySelector('.fx-shine')) return;
-    a.insertAdjacentHTML('beforeend', `<span class="fx-shine" aria-hidden="true"><span class="fx-shine-band"><span class="fx-shine-text">${escapeHtml(a.textContent)}</span></span></span>`);
+    if (!a || a.classList.contains('hl')) return;
+    const word = escapeHtml(a.textContent);
+    a.innerHTML = `<span class="hl-mark" aria-hidden="true"></span><span class="hl-word">${word}</span><span class="hl-glow" aria-hidden="true">${word}</span>`;
+    a.classList.add('hl');
+    if (uiMark.played || !document.documentElement.classList.contains('light-play')) return;
+    uiMark.played = true;
+    const fp = (performance.getEntriesByName('first-paint')[0] || {}).startTime;
+    a.style.setProperty('--hl-delay', Math.round(Math.max(0, (fp == null ? performance.now() : fp) + 300 - performance.now())) + 'ms');
+    a.classList.add('hl-play');
   }
 
   // the theme (sun / moon button, #uiTheme): the head script already set <html data-theme> before
@@ -6511,12 +6520,8 @@
     uiAnimRest();
     if (FINE_POINTER && MOTION_OK) uiPointer();
     if (MOTION_OK) uiRipple();
-    uiShine();
-    LANG_REDRAW.push(uiShine);   // the headline is rewritten on a language switch
-    const light = $('.studio-light');
-    if (light && document.documentElement.classList.contains('light-play')) {
-      light.addEventListener('animationend', () => document.documentElement.classList.add('shine-go'), { once: true });
-    }
+    uiMark();
+    LANG_REDRAW.push(uiMark);   // the headline is rewritten on a language switch: the stroke comes back drawn
   }
   if (UI_PAGE) initUiLayer();
 

@@ -19,7 +19,7 @@ win. This folder is not deployed (`.vercelignore`). Visual reference: the approv
   first child of `.nav-inner`.
 - app.js "UI LAYER" runs only on `html.ui`: navbar indicator + island, card light / spotlight /
   tilt, touch ripples, count-up numbers (`data-to`), filling bars
-  (`.ui-bar`), the headline shine. Page code goes in its own app.js block (e.g. "HOME").
+  (`.ui-bar`), the hero word's highlighter stroke (`uiMark`). Page code goes in its own app.js block (e.g. "HOME").
 - When every page is redesigned: delete the dead parts of styles.css and app.js (WebGL hero,
   phone mock-up, showcase / features / CTA styles and strings, tubelight, pill nav).
 
@@ -166,7 +166,7 @@ on screen · ` ` old style. Musa's OK is noted per page. Light-theme sections th
 - [ | ] Phone top bar: logo · streak · rating (signed in) · avatar / Sign in
 
 ### Home — index.html (done 2026-12-01, waiting for Musa's OK)
-- [x|x] Hero: headline (chrome word + one shine), buttons, á ǵ ı ń ó ú keycaps (type into the translator), Word of the day + this week's words
+- [x|x] Hero: headline (chrome word on a blue highlighter stroke that draws in on the studio light's visits, NEXT_MESSAGE_16), buttons, á ǵ ı ń ó ú keycaps (type into the translator), Word of the day + this week's words
 - [x|x] Translator, full width (word found, phrase, no match checked; sentence / several matches use the same restyled panes)
 - [x|x] Your progress: tiles + streak card — with progress / first visit (invitations)
 - [x|x] Continue learning (lesson card) + Phrase of the day (equal heights; phrases send to the translator)
