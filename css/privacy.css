@@ -1,0 +1,33 @@
+/* PRIVACY (redesign D5, 2026-12-11) — layout only; values from tokens.css, pieces from ui.css.
+   Phones: head → the index card → the text. Desktop: the index is a sticky column left of the text. */
+.pv { max-width: calc(1040px + 2 * var(--gutter)); padding-top: 40px; padding-bottom: var(--sp-9); }
+.pv-head { max-width: 680px; }
+.pv-h1 { margin-top: 10px; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: clamp(2.2rem, 5vw, 3.2rem); line-height: 1.05; letter-spacing: var(--tracking-tight); color: var(--text); }
+.pv-lead { margin-top: 14px; font-size: var(--fs-lg); line-height: 1.6; color: var(--text-dim); }
+.pv-date { margin-top: 16px; }
+
+/* the in-page index */
+.pv-toc { margin-top: var(--sp-6); padding: 18px 20px; }
+.pv-toc ol { list-style: none; margin: 8px 0 0; padding: 0; counter-reset: pv; }
+.pv-toc li { counter-increment: pv; }
+.pv-toc a { display: flex; align-items: center; gap: 12px; min-height: var(--touch); font-family: var(--font-display); font-weight: var(--fw-semi); font-size: 0.95rem; color: var(--text-dim); text-decoration: none; }
+.pv-toc a::before { content: counter(pv); flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--tint-2); box-shadow: inset 0 0 0 1px var(--line); font-size: var(--fs-xs); font-weight: var(--fw-heavy); color: var(--text); }
+@media (hover: hover) { .pv-toc a:hover { color: var(--text); } }
+
+/* the text: Inter, ~68 characters a line */
+.pv-body { max-width: 68ch; margin-top: var(--sp-7); font-size: var(--fs-md); line-height: 1.75; color: var(--text-dim); }
+.pv-body section { scroll-margin-top: 90px; }
+.pv-body section + section { margin-top: var(--sp-7); padding-top: var(--sp-7); border-top: 1px solid var(--line); }
+.pv-body h2 { margin-bottom: 12px; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: var(--fs-xl); line-height: 1.25; color: var(--text); }
+.pv-body strong { color: var(--text); font-weight: var(--fw-semi); }
+.pv-body a { color: var(--accent-light); text-underline-offset: 3px; }
+.pv-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.pv-list li { position: relative; padding-left: 22px; }
+.pv-list li::before { content: ''; position: absolute; left: 2px; top: 0.72em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+
+@media (min-width: 900px) {
+  .pv { display: grid; grid-template-columns: 260px minmax(0, 1fr); column-gap: 56px; padding-top: 56px; }
+  .pv-head { grid-column: 1 / -1; }
+  .pv-toc { grid-column: 1; align-self: start; position: sticky; top: 86px; margin-top: var(--sp-7); }   /* the island's height + 16px */
+  .pv-body { grid-column: 2; }
+}

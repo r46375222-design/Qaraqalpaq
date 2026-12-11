@@ -43,6 +43,7 @@
     // nav and footer (every page)
     'nav.home': 'Home', 'nav.dictionary': 'Dictionary', 'nav.flashcards': 'Flashcards', 'nav.quiz': 'Quiz', 'nav.top': 'Top', 'nav.duel': 'Duel',
     'a11y.logo': 'Qaraqalpaq Tili logo', 'a11y.help': 'How to use this site', 'a11y.menu': 'Menu',
+    'a11y.skip': 'Skip to content', 'a11y.trInput': 'Text to translate', 'a11y.reqWord': 'The missing word', 'a11y.reqNote': 'Details (optional)', 'a11y.fbComment': 'Your comment',
     'a11y.toRu': 'Switch to Russian', 'a11y.toEn': 'Switch to English',
     'a11y.toLight': 'Switch to the light theme', 'a11y.toDark': 'Switch to the dark theme',   // redesign: the sun / moon button
     'footer.tagline': 'Keeping the Karakalpak language alive, one word at a time.', 'footer.questions': 'Questions?',
@@ -96,14 +97,14 @@
     'req.word': 'Word or phrase in any language', 'req.note': 'Correct spelling, meaning or context (optional)', 'req.send': 'Send it in',
     // dictionary
     'dict.title': 'Explore the Dictionary', 'dict.sub': 'Search across Karakalpak, English and Russian — instantly.',
-    'dc.kicker': 'Dictionary', 'dc.searchLabel': 'Search the dictionary', 'dc.topics': 'Topics', 'dc.pages': 'Pages',
+    'dc.kicker': 'Karakalpak · English · Russian', 'dc.searchLabel': 'Search the dictionary', 'dc.topics': 'Topics', 'dc.pages': 'Pages',
     'dc.trSub': 'A word or a short phrase — Karakalpak, English or Russian.',
     'dc.progOf': 'of {total} words learned', 'dc.prog0': 'No words learned yet — tick the check on a card you already know.',
     'dc.noneH': 'No words here', 'dc.noneQ': 'Nothing for “{q}” yet', 'dc.noneP': 'The dictionary is still growing. Ask for this word — we read every request.',
     'dc.request': 'Request this word', 'dc.showAll': 'Show all words', 'dc.failH': 'The words didn’t load', 'dc.retry': 'Try again',
     'dc.flipTo': '{w} — show the meaning', 'dc.flipBack': '{w} — back to the word', 'dc.learn': 'Mark “{w}” as learned', 'dc.unlearn': '“{w}” is learned — press to undo',
     'dc.page': 'Page {n}', 'dc.prev': 'Previous page', 'dc.next': 'Next page',
-    'fc.kicker': 'Flashcards', 'fc.sub': 'Flip the card, then say if you knew it. The words you know count as learned.',
+    'fc.kicker': 'Learn new words', 'fc.sub': 'Flip the card, then say if you knew it. The words you know count as learned.',
     'fc.controls': 'Card controls', 'fc.prev': 'Prev', 'fc.flip': 'Flip', 'fc.next': 'Next', 'fc.know': 'I know it',
     'fc.keys': '<kbd>Space</kbd> flip · <kbd>←</kbd> <kbd>→</kbd> move · <kbd>K</kbd> I know it',
     'fc.endH': 'You know {k} of {n}', 'fc.endSome': 'Go through the rest once more, then try the quiz.', 'fc.endAll': 'Every word in this topic is yours.',
@@ -202,7 +203,7 @@
     'tip.lb.podium': 'The top three of the board.',
     'tip.lb.me': 'Your place — or how to get on the board.',
     // the redesigned quiz page (D1, 2026-12-07)
-    'qz.kicker': 'Quiz', 'qz.topic': 'Topic', 'qz.answers': 'Answers in',
+    'qz.kicker': 'Test yourself', 'qz.topic': 'Topic', 'qz.answers': 'Answers in',
     'qz.review': 'Review my mistakes ({n})', 'qz.bestL': 'Best round', 'qz.exit': 'End the round',
     'qz.keys': 'Keys 1–4 pick an answer · Enter = next', 'qz.wrongH': 'Not quite',
     'qz.words': 'This round’s words', 'qz.rating': 'Rating',
@@ -262,7 +263,7 @@
     'streak.signHint': 'Sign in so your streak isn’t lost on another device',
     'footer.privacy': 'Privacy',
     // the privacy page (v137)
-    'priv.title': 'Privacy',
+    'priv.title': 'Privacy', 'priv.kicker': 'Your data', 'priv.toc': 'On this page',
     'priv.lead': 'Qaraqalpaq Tili is a free, non-commercial project. Here is exactly what it keeps — and what it doesn\'t.',
     'priv.storeH': 'What is stored',
     'priv.store': '<li><strong>Your e-mail and password</strong> — only if you create an account. The password is kept by Supabase, our database host, as a one-way hash: nobody can read it.</li><li><strong>Your name on the leaderboard</strong> — the one you choose. A real name is not needed.</li><li><strong>Your progress</strong> — learned words, quiz results and the words you got wrong (to review them), your daily goal, rating, streak and Sózle stats, so they follow you to other devices. Without an account they stay only in this browser.</li><li><strong>Anonymous visit counters</strong> — a random device number and, for each day, how many pages, quiz answers, Sózle games and learned words. This shows how many people come back. If you are signed in, the day is linked to your account.</li><li><strong>Words the translator could not find</strong> — saved without anything about you, so we know which words to add.</li><li><strong>What you send in the feedback and “missing word” forms</strong> — it goes to Google Forms.</li>',
@@ -363,7 +364,7 @@
     'tip.game.hint': 'Stuck? The hint shows what the word means.',
     'tip.game.free': 'Done for today? Play a random word — it does not change your stats.',
     // 404.html (v132)
-    'nf.title': 'Page not found', 'nf.text': 'The link may be old or mistyped — but all the words are still here.', 'nf.home': 'Back to the home page',
+    'nf.title': 'This page wandered off', 'nf.kicker': 'Error 404', 'nf.search': 'Search', 'nf.links': 'Pages', 'nf.text': 'The link may be old or mistyped — but all the words are still here.', 'nf.home': 'Back to the home page',
   };
   // Russian, built in portion by portion after Musa's "ок" (tone «ты», gender-neutral wording).
   const STRINGS_RU = {
@@ -374,6 +375,7 @@
     'a11y.logo': 'Логотип Qaraqalpaq Tili',
     'a11y.help': 'Как пользоваться сайтом',
     'a11y.menu': 'Меню',
+    'a11y.skip': 'К содержимому', 'a11y.trInput': 'Текст для перевода', 'a11y.reqWord': 'Слово, которого нет', 'a11y.reqNote': 'Подробности (необязательно)', 'a11y.fbComment': 'Твой комментарий',
     'a11y.toRu': 'Переключить на русский',
     'a11y.toLight': 'Включить светлую тему', 'a11y.toDark': 'Включить тёмную тему',
     'a11y.toEn': 'Переключить на английский',
@@ -457,14 +459,14 @@
     'mock.heartSub': 'Heart',    // … and the English meaning under it
     // PORTION 2 (dictionary, flashcards, quiz, Sózle), approved by Musa 2026-10-10 with two edits (№20, №27)
     'dict.title': 'Загляни в словарь',
-    'dc.kicker': 'Словарь', 'dc.searchLabel': 'Поиск по словарю', 'dc.topics': 'Темы', 'dc.pages': 'Страницы',
+    'dc.kicker': 'Каракалпакский · английский · русский', 'dc.searchLabel': 'Поиск по словарю', 'dc.topics': 'Темы', 'dc.pages': 'Страницы',
     'dc.trSub': 'Слово или короткая фраза — по-каракалпакски, по-английски или по-русски.',
     'dc.progOf': 'из {total} слов выучено', 'dc.prog0': 'Пока ни одного выученного слова — отметь галочкой карточку, которую уже знаешь.',
     'dc.noneH': 'Здесь пусто', 'dc.noneQ': 'По запросу «{q}» пока ничего', 'dc.noneP': 'Словарь ещё растёт. Попроси добавить это слово — мы читаем каждую заявку.',
     'dc.request': 'Попросить это слово', 'dc.showAll': 'Показать все слова', 'dc.failH': 'Слова не загрузились', 'dc.retry': 'Попробовать снова',
     'dc.flipTo': '{w} — показать перевод', 'dc.flipBack': '{w} — вернуться к слову', 'dc.learn': 'Отметить «{w}» как выученное', 'dc.unlearn': '«{w}» выучено — нажми, чтобы отменить',
     'dc.page': 'Страница {n}', 'dc.prev': 'Предыдущая страница', 'dc.next': 'Следующая страница',
-    'fc.kicker': 'Карточки', 'fc.sub': 'Переверни карточку и скажи, знаешь ли слово. Знакомые слова идут в выученные.',
+    'fc.kicker': 'Учи новые слова', 'fc.sub': 'Переверни карточку и скажи, знаешь ли слово. Знакомые слова идут в выученные.',
     'fc.controls': 'Управление карточкой', 'fc.prev': 'Назад', 'fc.flip': 'Перевернуть', 'fc.next': 'Дальше', 'fc.know': 'Знаю',
     'fc.keys': '<kbd>Пробел</kbd> перевернуть · <kbd>←</kbd> <kbd>→</kbd> листать · <kbd>K</kbd> знаю',
     'fc.endH': 'Ты знаешь {k} из {n}', 'fc.endSome': 'Пройди оставшиеся ещё раз, а потом попробуй квиз.', 'fc.endAll': 'Все слова этой темы — твои.',
@@ -588,7 +590,7 @@
     'tip.lb.podium': 'Тройка лидеров таблицы.',
     'tip.lb.me': 'Твоё место — или как попасть в таблицу.',
     // новая страница квиза (D1, 2026-12-07)
-    'qz.kicker': 'Квиз', 'qz.topic': 'Тема', 'qz.answers': 'Ответы на языке',
+    'qz.kicker': 'Проверь себя', 'qz.topic': 'Тема', 'qz.answers': 'Ответы на языке',
     'qz.review': 'Повторить мои ошибки ({n})', 'qz.bestL': 'Лучший раунд', 'qz.exit': 'Закончить раунд',
     'qz.keys': 'Клавиши 1–4 — ответ · Enter — дальше', 'qz.wrongH': 'Не совсем',
     'qz.words': 'Слова этого раунда', 'qz.rating': 'Рейтинг',
@@ -658,7 +660,7 @@
     'profile.deleteYes': 'Да, удалить', 'profile.cancel': 'Отмена',
     'streak.signHint': 'Войди, чтобы стрик не потерялся на другом устройстве',
     'footer.privacy': 'Приватность',
-    'priv.title': 'Приватность',
+    'priv.title': 'Приватность', 'priv.kicker': 'Твои данные', 'priv.toc': 'На этой странице',
     'priv.lead': 'Qaraqalpaq Tili — бесплатный некоммерческий проект. Вот что именно он хранит, а что нет.',
     'priv.storeH': 'Что хранится',
     'priv.store': '<li><strong>Твой e-mail и пароль</strong> — только если ты создаёшь аккаунт. Пароль хранит Supabase (наша база данных) в виде необратимого хэша: прочитать его не может никто.</li><li><strong>Имя в таблице лидеров</strong> — то, которое ты выберешь. Настоящее имя не нужно.</li><li><strong>Твой прогресс</strong> — выученные слова, результаты квиза и слова с ошибками (чтобы их повторить), цель на день, рейтинг, стрик и статистика Sózle, чтобы они были с тобой на любом устройстве. Без аккаунта всё это остаётся только в этом браузере.</li><li><strong>Анонимные счётчики посещений</strong> — случайный номер устройства и за каждый день: сколько страниц, ответов в квизе, игр Sózle и выученных слов. Так видно, сколько людей возвращается. Если ты в аккаунте, день привязывается к нему.</li><li><strong>Слова, которые не нашёл переводчик</strong> — сохраняются без каких-либо данных о тебе, чтобы мы знали, что добавить.</li><li><strong>То, что ты отправляешь в формах отзыва и «нет слова»</strong> — уходит в Google Forms.</li>',
@@ -783,7 +785,7 @@
     'tip.game.hint': 'Не получается? Подсказка покажет, что значит слово.',
     'tip.game.free': 'На сегодня всё? Сыграй со случайным словом — на статистику это не влияет.',
     // 404.html (v132)
-    'nf.title': 'Такой страницы нет',
+    'nf.title': 'Эта страница куда-то ушла', 'nf.kicker': 'Ошибка 404', 'nf.search': 'Найти', 'nf.links': 'Страницы',
     'nf.text': 'Ссылка устарела или в ней опечатка — но все слова на месте.',
     'nf.home': 'На главную',
   };
@@ -5120,7 +5122,7 @@
           ${[1, 2, 3, 4, 5].map(n => `<button class="feedback-star" data-val="${n}" aria-label="${escapeAttr(t('fb.star', { n, stars: plural(n, 'fb.stars') }))}">${icon('star')}</button>`).join('')}
         </div>
         <div class="feedback-extra" hidden>
-          <textarea class="feedback-comment" rows="2" placeholder="${escapeAttr(t('fb.placeholder'))}"></textarea>
+          <textarea class="feedback-comment" rows="2" placeholder="${escapeAttr(t('fb.placeholder'))}" aria-label="${escapeAttr(t('a11y.fbComment'))}"></textarea>
           <button class="feedback-send">${escapeHtml(t('fb.send'))}</button>
         </div>`;
       document.body.appendChild(card);
@@ -5134,6 +5136,7 @@
         $('.feedback-stars', card).setAttribute('aria-label', t('a11y.rating'));
         $$('.feedback-star', card).forEach(b => { const n = +b.dataset.val; b.setAttribute('aria-label', t('fb.star', { n, stars: plural(n, 'fb.stars') })); });
         $('.feedback-comment', card).placeholder = t('fb.placeholder');
+        $('.feedback-comment', card).setAttribute('aria-label', t('a11y.fbComment'));
         $('.feedback-send', card).textContent = t('fb.send');
       });
 
@@ -6589,8 +6592,10 @@
   const ctaHtml = (kind, href, label, ico) => `<a class="ui-btn ui-btn--${kind} fx-press fx-cta" href="${escapeAttr(href)}">${CTA_FX}<span class="cta-pair">${icon(ico, 'cta-ico')}<span class="cta-l">${escapeHtml(label)}</span></span></a>`;
   const uiTile = (name, size, jewel) => `<span class="ui-tile"${jewel ? ` data-jewel="${jewel}"` : ''}${size ? ` style="--s:${size}px"` : ''} aria-hidden="true">${bigIcon(name)}</span>`;
   // the six Karakalpak letters in a word: ONLY their colour changes (css .kl)
-  const klHtml = s => escapeHtml(s).replace(/[áǵıńóúÁǴÍŃÓÚ]/g, m => `<span class="kl">${m}</span>`);
-  const upKaa = c => (c === 'ı' ? 'Í' : c.toUpperCase());   // Karakalpak capital of ı is Í
+  // function declarations (hoisted): avatarHTML calls them while app.js is still starting up — as const they
+  // threw for every signed-in visitor (TDZ) and stopped the whole script
+  function klHtml(s) { return escapeHtml(s).replace(/[áǵıńóúÁǴÍŃÓÚ]/g, m => `<span class="kl">${m}</span>`); }
+  function upKaa(c) { return c === 'ı' ? 'Í' : c.toUpperCase(); }   // Karakalpak capital of ı is Í
   const posOf = c => (/verb/i.test(c) ? 'verb' : /adjective/i.test(c) ? 'adjective' : /^numbers$/i.test(c) ? 'numeral' : /phrase/i.test(c) ? 'phrase' : null);
   // the same pick as renderWordOfDay(): the day of the year → a position in words.json
   function wotdFor(offset) {

@@ -79,7 +79,7 @@
 .pf-d-c { --s: 40px; position: relative; width: var(--s); height: var(--s); border-radius: 50%; display: grid; place-content: center; justify-items: center; gap: 2px; color: var(--text-dim); }
 .pf-d-n { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 0.82rem; line-height: 1; font-variant-numeric: tabular-nums; }
 .pf-d-m { display: block; }
-.pf-d.is-before .pf-d-n, .pf-d.is-future .pf-d-n { color: var(--text-faint); opacity: 0.65; }
+.pf-d.is-before .pf-d-n, .pf-d.is-future .pf-d-n { color: var(--text-faint); }   /* no opacity: it took the text under 4.5:1 */
 .pf-d.is-missed .pf-d-c { box-shadow: inset 0 0 0 1.5px var(--line-strong); }
 .pf-d.is-active .pf-d-c { color: var(--text); }
 .pf-d.is-active .pf-d-m { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-warm); }

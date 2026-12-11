@@ -39,6 +39,7 @@
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};if(location.hostname==='qaraqalpaq.vercel.app')(function(){var s=document.createElement('script');s.defer=true;s.src='/_vercel/insights/script.js';document.head.appendChild(s)})();</script>
 </head>
 <body class="page-dictionary">
+<a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
 <div class="studio-light" aria-hidden="true"></div>
 
 <header class="nav ui-nav">
@@ -68,14 +69,14 @@
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
   <!-- DICTIONARY (redesign, D5 2026-12-11; css/dictionary.css, app.js "DICTIONARY PAGE"): head + progress
        strip + search | word of the day (the home card) → topic chips → word cards (flip, learned toggle) →
        pages → the translator (the home component) → word request -->
   <section class="ui-wrap dc" id="view-dictionary">
     <div class="dc-top">
       <div class="dc-head">
-        <span class="ui-kicker" data-i18n="dc.kicker">Dictionary</span>
+        <span class="ui-kicker" data-i18n="dc.kicker">Karakalpak · English · Russian</span>
         <h1 class="dc-h1" data-i18n="dict.title">Explore the Dictionary</h1>
         <p class="dc-sub" data-i18n="dict.sub">Search across Karakalpak, English and Russian — instantly.</p>
         <div class="dc-prog" id="progressBarWrap"></div>
@@ -111,7 +112,7 @@
       </div>
       <div class="tr-panes">
         <div class="tr-pane tr-pane-src">
-          <textarea id="translatorInput" rows="3" placeholder="Type in Qaraqalpaq, English or Russian…" data-i18n-attr="placeholder:tr.placeholder" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+          <textarea id="translatorInput" rows="3" placeholder="Type in Qaraqalpaq, English or Russian…" aria-label="Text to translate" data-i18n-attr="placeholder:tr.placeholder; aria-label:a11y.trInput" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
           <button class="translator-clear" id="translatorClear" aria-label="Clear" data-i18n-attr="aria-label:a11y.clear" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg></button>
         </div>
         <div class="tr-pane tr-pane-dst">
@@ -131,8 +132,8 @@
         <p data-i18n="req.text">Tell us the word — we read every message and keep the dictionary growing.</p>
       </div>
       <form class="wordreq-form" id="wordReqForm" novalidate>
-        <input type="text" id="wordReqWord" placeholder="Word or phrase in any language" data-i18n-attr="placeholder:req.word" autocomplete="off">
-        <textarea id="wordReqNote" rows="2" placeholder="Correct spelling, meaning or context (optional)" data-i18n-attr="placeholder:req.note"></textarea>
+        <input type="text" id="wordReqWord" placeholder="Word or phrase in any language" aria-label="The missing word" data-i18n-attr="placeholder:req.word; aria-label:a11y.reqWord" autocomplete="off">
+        <textarea id="wordReqNote" rows="2" placeholder="Correct spelling, meaning or context (optional)" aria-label="Details (optional)" data-i18n-attr="placeholder:req.note; aria-label:a11y.reqNote"></textarea>
         <button type="submit" class="ui-btn ui-btn--primary fx-press"><span data-i18n="req.send">Send it in</span></button>
       </form>
       <p class="wordreq-msg" id="wordReqMsg" hidden></p>

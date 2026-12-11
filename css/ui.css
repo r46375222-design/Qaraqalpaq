@@ -20,7 +20,7 @@ html.ui {
   --teal-soft: var(--accent-soft); --teal-soft-border: rgba(96, 132, 230, 0.45); --teal-shadow: rgba(61, 95, 214, 0.3); --on-teal: #fff;
   --purple: var(--accent); --purple-light: var(--accent-light); --purple-on-surface: var(--accent-light); --blue: var(--accent-light);
   --nav-bg: var(--nav-bar); --shadow: var(--sh-float); --shadow-soft: 0 10px 28px -12px rgba(0, 0, 0, 0.7);
-  --white: #fff;
+  --white: #fff; --danger-text: var(--bad-hi);   /* error text (word request, sign in, delete confirm): >= 4.5:1 in both themes */
   background-color: var(--bg);
   caret-color: var(--caret);
 }
@@ -98,6 +98,11 @@ html.ui :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 .ui-kicker { display: block; font: var(--kicker); letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-dim); }
 .ui-h1 { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: var(--fs-h1); line-height: 1; letter-spacing: var(--tracking-tight); color: var(--text); }
 @media (max-width: 768px) { html.ui { --gutter: 16px; } .ui-sec { padding-top: 52px; } }
+/* skip link: the first Tab stop, seen only when focused (audit 2026-12-10: 13 stops before the content) */
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: var(--z-modal); padding: 12px 18px; border-radius: var(--r-pill); background: var(--surface); color: var(--text); font-family: var(--font-display); font-weight: var(--fw-bold); font-size: var(--fs-sm); text-decoration: none; box-shadow: var(--sh-card); transform: translateY(-160%); }
+.skip-link:focus { transform: none; }
+main:focus { outline: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* ---------- 4. NAVBAR ----------
    Markup: header.nav.ui-nav > .nav-inner (> span.nv-island, .brand, nav.nav-links, …).
@@ -154,7 +159,8 @@ html.ui .tubelight-indicator { display: none; }
 
 html.ui .ui-lang { border-color: var(--line); background: var(--tint-1); }
 html.ui .ui-lang-thumb { background: var(--tint-2); box-shadow: inset 0 0 0 1px var(--line); }
-html.ui .ui-lang-opt { color: var(--text); }
+html.ui .ui-lang .ui-lang-opt { color: var(--text-dim); opacity: 1; }   /* the inactive option: a dim colour, not opacity (3.3:1 in light, audit 2026-12-10) */
+html.ui:not([lang="ru"]) .ui-lang-en, html.ui[lang="ru"] .ui-lang-ru { color: var(--text); }
 html.ui .nav-help { border-color: var(--line-strong); background: var(--tint); color: var(--text); }
 @media (hover: hover) { html.ui .nav-help:hover, html.ui .nav-help[aria-expanded="true"] { background: var(--accent); color: #fff; } }
 /* streak badge: carnelian when lit; the flame flickers + glows while the streak is alive */
@@ -618,6 +624,8 @@ html.ui .translator::after {
 @media (prefers-reduced-motion: no-preference) { html.ui .translator.is-pulse::after { animation: mo-pulse 0.8s ease-out; } }
 @keyframes mo-pulse { 0% { opacity: 0; } 25% { opacity: 1; } 100% { opacity: 0; } }
 html.ui .tr-langbar { margin-bottom: 14px; padding: 0 6px; }
+html.ui .translator .tr-langbar { z-index: 2; }   /* above the panes, so the swap tip under ⇄ shows (fx-card gives both z 1) */
+html.ui .tr-swap-tip { background: var(--glass-smoke); -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%); border-color: var(--glass-rim); border-radius: var(--r-sm); box-shadow: var(--sh-deep); font-weight: var(--fw-semi); }
 html.ui .tr-lang { background: none; padding: 0; color: var(--text-dim); font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 0.84rem; letter-spacing: 1.2px; }
 html.ui .tr-swap { width: var(--touch); height: var(--touch); background: var(--tint); border-color: var(--line-strong); color: var(--text); }
 html.ui .tr-panes { background: var(--surface-sunken); border: 1px solid var(--line); border-radius: 22px; }
@@ -665,7 +673,15 @@ html.ui .auth-tabs { background: var(--tint); }
 html.ui .auth-tabs button.on { background: var(--silver-grad); color: var(--text-on-silver); }
 html.ui .auth-submit, html.ui .feedback-send { background: var(--btn-primary-bg); color: var(--btn-primary-ink); border: 0; }
 html.ui .pp-stats div { background: var(--tint); }
-html.ui .pp-btn { border-color: var(--line-strong); }
+html.ui .pp-btn { border-color: var(--line-strong); min-height: var(--touch); }
+html.ui .pp-danger { background: var(--bad); border-color: var(--bad); color: #fff; }   /* the palette coral (white >= 4.5:1), not a stock red */
+/* touch targets >= 44px in the pop-ups (D5 check): the menu link, the feedback close / stars / send */
+html.ui .pp-link { display: flex; align-items: center; justify-content: center; min-height: var(--touch); margin: 2px auto 0; }
+html.ui .feedback-close { top: 2px; right: 2px; width: var(--touch); height: var(--touch); display: grid; place-items: center; border: 0; background: radial-gradient(circle, var(--tint-2) 13px, transparent 14px); }
+html.ui .feedback-title { padding-right: 36px; }
+html.ui .feedback-star { padding: 8px; }
+html.ui .feedback-stars { gap: 2px; margin-left: -8px; }
+html.ui .feedback-send { min-height: var(--touch); }
 html.ui .sp-auth { background: var(--accent-soft); color: var(--accent-light); }
 @media (hover: hover) { html.ui .sp-auth:hover { background: var(--accent); color: #fff; } }
 html.ui .sp-head.is-lit .sp-fire { color: var(--accent-warm); }   /* the week row: .tw-week in styles.css */
@@ -787,6 +803,13 @@ html.ui .tour-ask-box, html.ui .tour-card { background: var(--glass-smoke); -web
 html.ui .tour-ask-yes, html.ui .tour-next { background: var(--btn-primary-bg); color: var(--btn-primary-ink); }
 @media (hover: hover) { html.ui .tour-ask-yes:hover, html.ui .tour-next:hover { background: var(--btn-primary-bg); filter: brightness(1.06); } }
 html.ui .tour-card.is-below::before, html.ui .tour-card.is-above::before { background: #1c1e23; border-color: rgba(214, 219, 227, 0.16); }
+/* phones: the note docks at the bottom (under "?" it covered the h1 / tabs / avatar — audit 2026-12-10) */
+@media (max-width: 480px) {
+  html.ui .tour-ask { top: auto; bottom: calc(12px + env(safe-area-inset-bottom)); left: 12px; width: auto; right: 12px; max-width: none; transform: none !important; }
+  html.ui .tour-ask-box { transform: translateY(12px); transform-origin: 50% 100%; }
+  html.ui .tour-ask-box::before { display: none; }
+  html.ui .tour-ask.is-in .tour-ask-box { transform: none; }
+}
 
 /* =====================================================================
    LIGHT THEME — the few things tokens can't carry (values: css/tokens.css [data-theme="light"])
@@ -796,6 +819,8 @@ html.ui[data-theme="light"] .auth-btn:not(.is-user) { box-shadow: inset 0 1px 0 
 
 html.ui[data-theme="light"] .ui-btn--ink, html.ui[data-theme="light"] .h-rating .proof-rate { color: #fff; }
 html.ui[data-theme="light"] .ui-dot { color: var(--accent-warm-ink); }
+/* the small pointers of the glass pop-ups: frosted white like their card (they were dark diamonds) */
+html.ui[data-theme="light"] .streak-pop::before, html.ui[data-theme="light"] .tour-card.is-below::before, html.ui[data-theme="light"] .tour-card.is-above::before, html.ui[data-theme="light"] .tour-ask-box::before { background: #fbfbfd; border-color: var(--glass-rim); }
 html.ui[data-theme="light"] .tour-ask-yes, html.ui[data-theme="light"] .tour-next { box-shadow: inset 0 0 0 1px rgba(28, 42, 90, 0.14); }
 
 /* ---------- the theme toggle (sun / moon): next to EN / RU, and in the phone menu ---------- */

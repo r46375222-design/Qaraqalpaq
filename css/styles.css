@@ -3369,7 +3369,6 @@ html.hero-b[lang="ru"] .hero-title { font-size: clamp(2rem, 5.9vw, 5rem); font-s
 .tw-day.is-now.is-perfect .tw-dot { box-shadow: 0 0 0 2px var(--bg, #0d0f14), 0 0 0 4px var(--accent-warm, #c8643f); }
 .tw-wd { font-size: 0.68rem; font-weight: 600; color: var(--text-faint); }
 .tw-day.is-now .tw-wd { color: var(--text); }
-.tw-day.is-future .tw-wd, .tw-day.is-before .tw-wd { opacity: 0.7; }
 .sp-how { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--border); font-size: 0.8rem; line-height: 1.45; color: var(--text-dim); }
 @media (prefers-reduced-motion: reduce) {
   .streak-pop, .streak-badge, .streak-badge::before, .sb-icon .ph, .sb-num { transition: none; }

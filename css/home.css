@@ -234,7 +234,7 @@
   .td-ring { width: 92px; height: 92px; }
   .td-ring-in b { font-size: 1.7rem; }
   .td-ring-in b small { font-size: 0.85rem; }
-  .td-ring-in > span { font-size: 0.64rem; max-width: 64px; }
+  .td-ring-in > span { font-size: 0.7rem; max-width: 66px; }   /* >= 11px (audit 2026-12-10) */
   .td-ring-in .ico { width: 30px; height: 30px; }
   .td-plan-t { display: contents; }
   .td-plan-t > .ui-kicker { margin: 0; }
