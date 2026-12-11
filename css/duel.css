@@ -17,9 +17,10 @@
 .du-vs {   /* the chrome VS */
   font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.5rem; font-style: italic; letter-spacing: -0.04em; line-height: 1;
   background: var(--pod-num-1); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: #fff;
-  filter: drop-shadow(0 -1px 0 rgba(0, 0, 0, 0.6)) drop-shadow(0 1px 0 rgba(255, 255, 255, 0.2));
+  padding-inline: 0.12em;   /* background-clip: text cuts italic letters at the box edge (the "S") */
+  filter: drop-shadow(0 -1px 0 rgba(0, 0, 0, 0.6)) drop-shadow(0 1px 0 rgba(255, 255, 255, 0.2)) drop-shadow(0 0 16px rgba(96, 132, 230, 0.55));   /* + the podium's blue glow */
 }
-[data-theme="light"] .du-vs { background: var(--chrome); -webkit-background-clip: text; background-clip: text; filter: none; }
+[data-theme="light"] .du-vs { background: var(--chrome); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 14px rgba(61, 95, 214, 0.3)); }
 .du-vs.is-big { font-size: 2.6rem; }
 .du-h1 { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: clamp(2.2rem, 6vw, 3.2rem); line-height: 1; letter-spacing: -0.03em; }
 .du-h2 { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.35rem; line-height: 1.2; }
@@ -30,14 +31,15 @@
 /* ---------- lobby ---------- */
 .du-lobby { display: grid; gap: 18px; }
 .du-hero { position: relative; isolation: isolate; display: grid; justify-items: center; text-align: center; padding: 18px 0 8px; }
-.du-hero::before { content: ''; position: absolute; z-index: -1; inset: -10% 10% 20%; background: radial-gradient(50% 60% at 50% 40%, var(--pod-pool), transparent 72%); pointer-events: none; }
+.du-hero::before { content: ''; position: absolute; z-index: -1; inset: -10% 10% 20%; background: radial-gradient(46% 30% at 50% 22%, var(--pod-pool), transparent 72%); pointer-events: none; }   /* centred on the avatars: at slab height the gap is the same dark stage as around the blocks */
 /* the lobby header: the two of us on small podium blocks (ui.css 5e), facing, a chrome VS, the blue light */
-.du-hero-stage { display: flex; align-items: flex-end; justify-content: center; gap: 18px; }
+.du-hero-stage { --av: 64px; display: flex; align-items: flex-start; justify-content: center; gap: 22px; }
 .du-hero-seat { display: grid; justify-items: center; gap: 16px; }
-.du-hero-seat .ui-av { --s: 64px; }
+.du-hero-seat .ui-av { --s: var(--av); }
 .du-hero-seat.is-opp .ui-av { opacity: 0.6; background: radial-gradient(circle at 34% 28%, var(--t-hi), var(--t) 72%) padding-box, linear-gradient(160deg, var(--accent-warm-hi), var(--accent-warm)) border-box; }
 .du-mini-block { width: 92px; height: 44px; }
-.du-hero-stage .du-vs { margin-bottom: 40px; }
+.du-hero-stage .du-vs { margin-top: calc((var(--av) - 1em) / 2); }   /* centred on the avatars, >= 16px clear of avatars and slabs */
+.du-face .du-vs { margin-bottom: 27px; }   /* centred on the avatars, not on avatar + name */
 .du-hero-floor { width: 320px; max-width: 100%; height: 22px; margin: 0 auto 14px; }
 .du-nick { display: grid; gap: 6px; }
 .du-nick-l { font: var(--kicker); letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-dim); }
@@ -231,7 +233,7 @@ html.du-game .footer { display: none; }
   .du-lobby-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; align-items: start; }
   .du-main { padding: 28px; }
   .du-main-h { font-size: 1.8rem; }
-  .du-hero-seat .ui-av { --s: 76px; }
+  .du-hero-stage { --av: 76px; gap: 26px; }
   .du-mini-block { width: 110px; height: 52px; }
   .du-seats { grid-template-columns: 170px 170px; }
   .du-block { height: 120px; } .du-seat.is-win .du-block { height: 170px; }
