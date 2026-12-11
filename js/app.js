@@ -44,7 +44,6 @@
     'nav.home': 'Home', 'nav.dictionary': 'Dictionary', 'nav.flashcards': 'Flashcards', 'nav.quiz': 'Quiz', 'nav.top': 'Top', 'nav.duel': 'Duel',
     'a11y.logo': 'Qaraqalpaq Tili logo', 'a11y.help': 'How to use this site', 'a11y.menu': 'Menu',
     'a11y.skip': 'Skip to content', 'a11y.trInput': 'Text to translate', 'a11y.reqWord': 'The missing word', 'a11y.reqNote': 'Details (optional)', 'a11y.fbComment': 'Your comment',
-    'a11y.toRu': 'Switch to Russian', 'a11y.toEn': 'Switch to English',
     'a11y.toLight': 'Switch to the light theme', 'a11y.toDark': 'Switch to the dark theme',   // redesign: the sun / moon button
     'footer.tagline': 'Keeping the Karakalpak language alive, one word at a time.', 'footer.questions': 'Questions?',
     'footer.guide': 'Guide', 'footer.guideTitle': 'A quick tour of this page',
@@ -55,34 +54,13 @@
     'hero.title': '<span class="ht-l">Learn</span> <span class="hero-accent ht-l">Qaraqalpaq</span> <span class="ht-l">the modern way.</span>',
     'hero.sub': 'An instant translator, dictionary, flashcards and quizzes built for a new generation of learners — fast, bold, and actually fun.',
     'hero.try': 'Try the Translator', 'cta.exploreDict': 'Explore the Dictionary',
-    'stat.words': 'Words', 'stat.categories': 'Categories', 'stat.languages': 'Languages',
     'home.exploreAll': 'Explore all 1,308 words in the dictionary →',
     'home.sozle': "<strong>New — Sózle:</strong> the Karakalpak word game. Guess today's word in 6 tries →",
-    'proof.caption': 'Just launched — be among the <strong>first learners</strong> of Qaraqalpaq online',
-    'proof.words': 'Real words, checked by a native speaker', 'proof.tell': 'Tell us what you think —',
     // the rating (v133): "★ 4.8" + "12 ratings", or "Rate the site" while there is none
     'proof.rate': 'Rate the site', 'proof.ratingCount': '{n} {ratings}', 'proof.ratings.one': 'rating', 'proof.ratings.many': 'ratings',
-    'show.title': 'See it in action', 'show.sub': 'A quick look at the dictionary, flashcards and quiz.',
-    'show.dictTitle': 'Dictionary & Translator', 'show.dictSub': '1,308 words — instant translation both ways',
-    'show.flashTitle': 'Flashcards', 'show.flashSub': 'Flip to memorize faster', 'show.quizTitle': 'Quiz', 'show.quizSub': 'Test yourself instantly',
-    'phone.flashTitle': 'Master words with smart Flashcards',
-    'phone.flashText': 'Flip through real Karakalpak vocabulary and build recall with instant English & Russian translations.',
-    'phone.quizTitle': 'Test yourself with instant Quiz',
-    'phone.quizText': 'Four options, one right answer. Track your streak and score as you grow from beginner to fluent.',
-    'feat.title': 'Everything you need to learn Qaraqalpaq', 'feat.sub': 'One simple toolkit, built for fast progress.',
-    'feat.translator': 'Instant Translator', 'feat.translatorText': 'Auto-detects Qaraqalpaq, English or Russian.',
-    'feat.words': '1,308 Words', 'feat.wordsText': 'Karakalpak, English and Russian in one place.',
-    'feat.flash': 'Smart Flashcards', 'feat.flashText': 'Flip cards to memorize faster.',
-    'feat.quiz': 'Quick Quiz', 'feat.quizText': 'Test your knowledge instantly.',
-    'cta.title': 'Ready to start learning?',
     // the little mock-ups on the home page (their English words are part of the picture)
-    'mock.hello': 'Hello', 'mock.heart': 'Heart', 'mock.whatIs': 'What is <strong>Suw</strong>?',
-    'mock.water': 'Water', 'mock.fire': 'Fire', 'mock.earth': 'Earth', 'mock.air': 'Air',
-    'mock.search': 'Search a word…', 'mock.all': 'All', 'mock.animals': 'Animals', 'mock.food': 'Food',
     // the flashcard mock-up (Júrek): its back is the real card's back — main meaning big,
     // the other one small; in Russian the two lines swap like on the real card (v131)
-    'mock.heartSub': 'Сердце',
-    'mock.sky': 'sky', 'mock.flower': 'flower', 'mock.sun': 'Sun', 'mock.moon': 'Moon', 'mock.star': 'Star', 'mock.skyCap': 'Sky',
     // translator (home + dictionary)
     'tr.title': 'Instant Translator',
     'tr.sub': 'Type any word in Qaraqalpaq, English or Russian — it detects the language and translates instantly, right in your browser.',
@@ -118,12 +96,10 @@
     'flash.shuffle': 'Shuffle', 'flash.flip': 'Flip Card', 'a11y.prev': 'previous', 'a11y.next': 'next',
     // quiz
     'quiz.title': 'Quiz Mode', 'quiz.sub': 'Pick the right translation. Four options, one correct answer.',
-    'a11y.quizLang': 'Quiz answer language', 'quiz.ansEn': 'English', 'quiz.ansRu': 'Русский',
     'quiz.score': 'Score', 'quiz.streak': 'Streak', 'quiz.answered': 'Answered', 'quiz.start': 'Start Quiz',
     'quiz.whatMean': 'What does this mean?', 'quiz.next': 'Next Question',
     'quiz.correct': 'Correct!', 'quiz.wrong': 'Not quite — the answer is {answer}',
     // quiz rounds (v133)
-    'quiz.question': 'Question', 'quiz.toResult': 'See the results',
     'quiz.result': '{n} of {total}',
     'quiz.perfect': 'Perfect round — every answer right!', 'quiz.good': 'Great round!',
     'quiz.low': 'Every round makes the words stick — one more?',
@@ -230,11 +206,8 @@
     'tr.beta': 'beta', 'tr.betaNote': 'Built from grammar rules — may contain mistakes', 'tr.byWord': 'Word by word',
     'tpl.name': 'My name is {x}.', 'tpl.age': "I'm {n} {years} old.", 'tpl.years.one': 'year', 'tpl.years.many': 'years',
     // dictionary, progress, flashcards, quiz
-    'dict.count': 'Showing {n} of {total} {words}', 'dict.words.one': 'word', 'dict.words.many': 'words',
     'dict.none': '0 results found', 'data.failed': 'Could not load dictionary data.',
-    'wotd.label': 'Word of the Day',
     'progress.bar': '{n} / {total} words learned',
-    'pw.today': 'Learned Today', 'pw.total': 'Total Learned', 'pw.streak': 'Day Streak', 'pw.quizBest': 'Quiz Best',
     // the streak badge in the header (v136)
     'streak.days.one': '{n} day in a row', 'streak.days.many': '{n} days in a row',
     'streak.zero': 'No streak yet',
@@ -284,7 +257,6 @@
     'flash.none': 'No words in this category',
     'quiz.tooFew': 'Not enough words in this category for a quiz. Try "All Categories".',
     // Sózle
-    'sozle.played': '{n} played', 'sozle.won': '{n} won', 'sozle.streak': '{n} streak',
     'sozle.enter': 'ENTER', 'a11y.backspace': 'Backspace', 'sozle.short': 'Not enough letters', 'sozle.practice': 'practice',
     'sozle.means': 'It means: {en} · {ru}',
     // the cheer after 1, 2, … 6 guesses (Ájayıp is Karakalpak on purpose, in both languages)
@@ -306,7 +278,6 @@
     'tour.askTitle': 'Need a quick tour?', 'tour.askSub': 'Three quick tips · 15 seconds', 'tour.askYes': 'Show me', 'tour.askNo': 'No thanks',
     'a11y.tour': 'How to use this page', 'a11y.tourAsk': 'Page tour',
     'tip.index.tr': 'Type any word — the language is detected automatically.',
-    'tip.index.game': 'A new Karakalpak word to guess every day.',
     'tip.index.req': 'Missing a word or spotted a mistake? Tell us here.',
     // HOME (redesign 2026-12-01): the new home page; {n} = counted from the data, never typed in
     'h.letters': 'Karakalpak letters — tap to type', 'h.lettersAria': 'Type {l} into the translator',
@@ -349,7 +320,6 @@
     'tip.dict.card': 'Click a card to see the translation.', 'tip.dict.cardTouch': 'Tap a card to see the translation.',
     'tip.learn': 'Mark the words you know — your progress is saved on this device.',
     'tip.flash.card': 'Click the card or press <kbd>Space</kbd> to flip it.', 'tip.flash.cardTouch': 'Tap the card to flip it.',
-    'tip.flash.next': 'Next word: this arrow, or <kbd>←</kbd> <kbd>→</kbd> on your keyboard.',
     'tip.flash.swipe': 'Swipe right if you know the word, left to see it again.',
     'tip.flash.know': 'Knew it? Press <kbd>K</kbd> or this button — the word counts as learned and the next one comes.',
     'tip.quiz.lang': 'Choose the language of the answers: English or Русский.',
@@ -376,9 +346,7 @@
     'a11y.help': 'Как пользоваться сайтом',
     'a11y.menu': 'Меню',
     'a11y.skip': 'К содержимому', 'a11y.trInput': 'Текст для перевода', 'a11y.reqWord': 'Слово, которого нет', 'a11y.reqNote': 'Подробности (необязательно)', 'a11y.fbComment': 'Твой комментарий',
-    'a11y.toRu': 'Переключить на русский',
     'a11y.toLight': 'Включить светлую тему', 'a11y.toDark': 'Включить тёмную тему',
-    'a11y.toEn': 'Переключить на английский',
     'footer.tagline': 'Помогаем каракалпакскому языку жить — слово за словом.',
     'footer.questions': 'Есть вопросы?',
     'footer.guide': 'Подсказки',
@@ -388,42 +356,12 @@
     'hero.sub': 'Мгновенный переводчик, словарь, карточки и квизы для нового поколения — быстро, ярко и по-настоящему весело.',
     'hero.try': 'Попробуй переводчик',
     'cta.exploreDict': 'Открой словарь',
-    'stat.words': 'Слова',
-    'stat.categories': 'Категории',
-    'stat.languages': 'Языки',
     'home.exploreAll': 'Открой все 1 308 слов в словаре →',
-    'home.sozle': '<strong>Новое — Sózle:</strong> игра в каракалпакские слова. Угадай слово дня за 6 попыток →',
-    'proof.caption': 'Мы только запустились — будь среди <strong>первых</strong>, кто учит каракалпакский онлайн',
-    'proof.words': 'Настоящие слова, проверенные носителем языка',
     'proof.rate': 'Оцени сайт',                 // v133: the rating instead of «0/5 · Ждём твою оценку»
     'proof.ratingCount': '{n} {ratings}',
     'proof.ratings.one': 'оценка',
     'proof.ratings.few': 'оценки',
     'proof.ratings.many': 'оценок',
-    'proof.tell': 'Расскажи, что думаешь —',
-    'show.title': 'Посмотри в деле',
-    'show.sub': 'Коротко: словарь, карточки и квиз.',
-    'show.dictTitle': 'Словарь и переводчик',
-    'show.dictSub': '1 308 слов — мгновенный перевод в обе стороны',
-    'show.flashTitle': 'Карточки',
-    'show.flashSub': 'Переворачивай и запоминай быстрее',
-    'show.quizTitle': 'Квиз',
-    'show.quizSub': 'Проверь себя за минуту',
-    'phone.flashTitle': 'Запоминай слова с умными карточками',
-    'phone.flashText': 'Листай настоящие каракалпакские слова и тренируй память — с переводом на английский и русский.',
-    'phone.quizTitle': 'Проверь себя в квизе',
-    'phone.quizText': 'Четыре варианта, один верный. Следи за серией и счётом — и расти от новичка до знатока.',
-    'feat.title': 'Всё, чтобы выучить каракалпакский',
-    'feat.sub': 'Простой набор — для быстрого прогресса.',
-    'feat.translator': 'Мгновенный переводчик',
-    'feat.translatorText': 'Сам узнаёт каракалпакский, английский и русский.',
-    'feat.words': '1 308 слов',
-    'feat.wordsText': 'Каракалпакский, английский и русский в одном месте.',
-    'feat.flash': 'Умные карточки',
-    'feat.flashText': 'Переворачивай карточки и запоминай быстрее.',
-    'feat.quiz': 'Быстрый квиз',
-    'feat.quizText': 'Проверь знания за пару минут.',
-    'cta.title': 'Ну что, начнём?',
     'tr.title': 'Мгновенный переводчик',
     'tr.sub': 'Напиши любое слово на каракалпакском, английском или русском — язык определится сам, а перевод появится сразу, прямо в браузере.',
     'tr.detect': 'Язык: авто',
@@ -436,25 +374,9 @@
     'req.word': 'Слово или фраза на любом языке',
     'req.note': 'Правильное написание, значение или пример (по желанию)',
     'req.send': 'Отправить',
-    'mock.whatIs': 'Что значит <strong>Suw</strong>?',
     'quiz.correct': 'Верно!',
-    'mock.search': 'Найди слово…',
-    'mock.all': 'Все',
-    'mock.animals': 'Животные',
-    'mock.food': 'Еда',
     'card.tapReveal': 'Нажми, чтобы открыть',
     'quiz.whatMean': 'Что это значит?',
-    'mock.hello': 'Привет',
-    'mock.water': 'Вода',
-    'mock.fire': 'Огонь',
-    'mock.earth': 'Земля',
-    'mock.air': 'Воздух',
-    'mock.sky': 'небо',
-    'mock.flower': 'цветок',
-    'mock.sun': 'Солнце',
-    'mock.moon': 'Луна',
-    'mock.star': 'Звезда',
-    'mock.skyCap': 'Небо',
     'mock.heart': 'Сердце',      // v131: Russian first, as on the real flashcard in RU …
     'mock.heartSub': 'Heart',    // … and the English meaning under it
     // PORTION 2 (dictionary, flashcards, quiz, Sózle), approved by Musa 2026-10-10 with two edits (№20, №27)
@@ -477,22 +399,15 @@
     'a11y.scrollLeft': 'Прокрутить влево',
     'a11y.scrollRight': 'Прокрутить вправо',
     'flash.title': 'Учи по карточкам',
-    'flash.sub': 'Нажми на карточку — она перевернётся. Листай и закрепляй новые слова.',
     'flash.shuffle': 'Перемешать',
-    'flash.flip': 'Перевернуть',
-    'btn.markLearned': 'Я это знаю',
-    'a11y.prev': 'Предыдущая карточка',
-    'a11y.next': 'Следующая карточка',
     'quiz.title': 'Проверь себя',
     'quiz.sub': 'Выбери правильный перевод. Четыре варианта — один верный.',
     'quiz.ansEn': 'Английский',
     'quiz.ansRu': 'Русский',
     'quiz.score': 'Счёт',
     'quiz.streak': 'Серия',
-    'quiz.answered': 'Всего',
     'quiz.start': 'Начать квиз',
     'quiz.next': 'Следующий вопрос',
-    'a11y.quizLang': 'Язык ответов',
     'game.how': 'Угадай каракалпакское слово за 6 попыток. Зелёный — буква на своём месте, жёлтый — буква есть, но не там. Каждый день новое слово, а в конце узнаешь, что оно значит.',
     'sozle.hint': 'Подсказка',
     'sozle.random': 'Случайное слово',
@@ -503,10 +418,7 @@
     'cats.all': 'Все категории',
     'cats.allPill': 'Все',
     'card.tapBack': 'Нажми, чтобы вернуться',
-    'btn.learned': 'Выучено',
-    'quiz.wrong': 'Не совсем — правильный ответ: {answer}',
     // раунды квиза (v133)
-    'quiz.question': 'Вопрос',
     'quiz.toResult': 'Итоги раунда',
     'quiz.result': '{n} из {total}',
     'quiz.perfect': 'Идеальный раунд — все ответы верные!',
@@ -624,18 +536,10 @@
     'tpl.years.few': 'года',
     'tpl.years.many': 'лет',
     // "из 1 / 21 / 101 слова", "из 2 / 5 / 11 / 12 / 14 слов" (после «из» — родительный падеж)
-    'dict.count': 'Показано {n} из {total} {words}',
-    'dict.words.one': 'слова',
-    'dict.words.few': 'слов',
-    'dict.words.many': 'слов',
     'dict.none': 'Ничего не нашлось',
     'data.failed': 'Не удалось загрузить словарь.',
-    'wotd.label': 'Слово дня',
     'progress.bar': 'Выучено: {n} из {total}',
-    'pw.today': 'Выучено сегодня',
-    'pw.total': 'Выучено всего',
     'pw.streak': 'Дней подряд',
-    'pw.quizBest': 'Рекорд квиза',
     'streak.days.one': '{n} день подряд', 'streak.days.few': '{n} дня подряд', 'streak.days.many': '{n} дней подряд',
     'streak.zero': 'Стрика пока нет',
     'proof.real': 'Здесь уже учили каракалпакский {n} {people} · вернулись в другой день: {r}',
@@ -680,9 +584,6 @@
     'tip.index.streak': 'Твой стрик. Учи слово, отвечай в квизе или играй в Sózle каждый день — и огонёк не погаснет.',
     'flash.none': 'В этой категории пока нет слов',
     'quiz.tooFew': 'В этой категории слишком мало слов для квиза. Выбери «Все категории».',
-    'sozle.played': 'Игр: {n}',
-    'sozle.won': 'Побед: {n}',
-    'sozle.streak': 'Серия: {n}',
     'sozle.enter': 'ВВОД',
     'a11y.backspace': 'Стереть букву',
     'sozle.short': 'Нужно 5 букв',   // v132, Musa (was «Не хватает букв»)
@@ -695,7 +596,6 @@
     'sozle.cheer5': 'Хорошо!',
     'sozle.cheer6': 'Фух, получилось!',
     'sozle.wordWas': 'Загаданное слово:',
-    'sozle.learned': 'Теперь ты знаешь ещё одно каракалпакское слово',
     'sozle.copy': 'Скопировать результат',
     'sozle.copied': 'Скопировано',
     'sozle.tg': 'Поделиться в Telegram',
@@ -770,7 +670,6 @@
     'tip.learn': 'Отмечай слова, которые знаешь, — прогресс сохраняется на этом устройстве.',
     'tip.flash.card': 'Кликни по карточке или нажми <kbd>Пробел</kbd>, чтобы её перевернуть.',
     'tip.flash.cardTouch': 'Нажми на карточку, чтобы её перевернуть.',
-    'tip.flash.next': 'Следующее слово — эта стрелка или <kbd>←</kbd> <kbd>→</kbd> на клавиатуре.',
     'tip.flash.swipe': 'Смахни вправо, если знаешь слово, влево — чтобы повторить его ещё раз.',   // №58
     'tip.flash.know': 'Знаешь слово? Нажми <kbd>K</kbd> или эту кнопку — слово попадёт в выученные, и придёт следующее.',
     'tip.quiz.lang': 'Выбери язык ответов: английский или русский.',
@@ -787,7 +686,6 @@
     // 404.html (v132)
     'nf.title': 'Эта страница куда-то ушла', 'nf.kicker': 'Ошибка 404', 'nf.search': 'Найти', 'nf.links': 'Страницы',
     'nf.text': 'Ссылка устарела или в ней опечатка — но все слова на месте.',
-    'nf.home': 'На главную',
   };
   const STRINGS = { en: STRINGS_EN, ru: STRINGS_RU };
   // display names of the 48 categories, by their English key (PORTION 4, the advisor's
@@ -1287,23 +1185,6 @@
 
   function totalWordsLearned() { return Object.keys(PROGRESS.learned).filter(countsAsWord).length; }
 
-  function renderProgressWidget() {
-    const el = $('#progressWidget');
-    if (!el) return;
-    const nums = [wordsLearnedToday(), totalWordsLearned(), currentStreak(), (PROGRESS.quizBestRound && PROGRESS.quizBestRound.score) || 0];   // v133: the best ROUND
-    // a number that went up since the last drawing gets a short bump (never on page load)
-    const prev = renderProgressWidget.last;
-    renderProgressWidget.last = nums;
-    const num = i => `<span class="pw-num${MOTION_OK && prev && nums[i] > prev[i] ? ' bump' : ''}">${fmtNum(nums[i])}</span>`;
-    el.innerHTML = `
-      <div class="progress-widget-grid">
-        <div class="pw-stat"><span class="pw-icon pw-icon-check" aria-hidden="true">${TILE_ICONS.check}</span>${num(0)}<span class="pw-label">${t('pw.today')}</span></div>
-        <div class="pw-stat"><span class="pw-icon pw-icon-brain" aria-hidden="true">${TILE_ICONS.brain}</span>${num(1)}<span class="pw-label">${t('pw.total')}</span></div>
-        <div class="pw-stat"><span class="pw-icon pw-icon-flame" aria-hidden="true">${TILE_ICONS.flame}</span>${num(2)}<span class="pw-label">${t('pw.streak')}</span></div>
-        <div class="pw-stat"><span class="pw-icon pw-icon-trophy" aria-hidden="true">${TILE_ICONS.trophy}</span>${num(3)}<span class="pw-label">${t('pw.quizBest')}</span></div>
-      </div>`;
-  }
-
   function renderProgressBar() {
     const el = $('#progressBarWrap');
     if (!el) return;
@@ -1484,17 +1365,35 @@
   // for it: the page and the translator start as soon as words.json is here, and when the
   // phrases arrive an open query is translated again (onPhrases). If the file is missing or
   // broken there are simply no phrases — the dictionary works as before.
-  fetch('/public/data/phrases.json')
+  // NEXT_MESSAGE_13 §3: the data loads only where it is used — phrases only with a translator; the words
+  // nowhere on Top / privacy / 404 (init() runs at once there); words.json is kept in localStorage under the
+  // page's ?v= so a repeat visit starts without the network (the fresh copy is saved for the next visit)
+  const HAS_TR = !!document.getElementById('translatorInput');
+  const NO_WORDS = /\bpage-(leaderboard|privacy|404)\b/.test(document.body.className);
+  const DATA_V = ((document.querySelector('link[href*="ui.css"]') || {}).href || '').split('v=')[1] || '0';
+  const WORDS_KEY = 'qaraqalpaq_words';
+  function wordsFromCache() {
+    try { const c = JSON.parse(localStorage.getItem(WORDS_KEY) || 'null'); return c && c.v === DATA_V && Array.isArray(c.words) ? c.words : null; } catch (e) { return null; }
+  }
+  function wordsToCache(text) {
+    try { const old = localStorage.getItem(WORDS_KEY); const next = `{"v":${JSON.stringify(DATA_V)},"words":${text}}`; if (old !== next) localStorage.setItem(WORDS_KEY, next); } catch (e) {}   // full storage: just no cache
+  }
+  function wordsFetch() {
+    return fetch('/public/data/words.json').then(r => { if (!r.ok) throw new Error('words.json ' + r.status); return r.text(); })
+      .then(text => { const data = JSON.parse(text); wordsToCache(text); return data; });
+  }
+  if (HAS_TR) fetch('/public/data/phrases.json')
     .then(r => (r.ok ? r.json() : []))
     .then(list => { PHRASES = Array.isArray(list) ? list.filter(p => p && p.kk && p.ru && p.en) : []; })
     .catch(() => { PHRASES = []; })
     .then(() => { PHRASE_INDEX = null; if (onPhrases) onPhrases(); });
-  fetch('/public/data/words.json')   // from the root: 404.html can be shown at any depth (v132)
-    .then(r => r.json())
+  const cachedWords = NO_WORDS ? null : wordsFromCache();
+  if (cachedWords) setTimeout(() => wordsFetch().catch(() => {}), 4000);   // refresh the cache quietly for the next visit
+  (NO_WORDS ? Promise.resolve([]) : cachedWords ? Promise.resolve(cachedWords) : wordsFetch())   // from the root: 404.html can be shown at any depth (v132)
     .then(data => {
       WORDS = data;
       CATEGORIES = Array.from(new Set(WORDS.map(w => w.category))).sort();
-      WORD_IDS = new Set(WORDS.map(wordId));   // learned words that were deleted do not count (v132)
+      if (!NO_WORDS) WORD_IDS = new Set(WORDS.map(wordId));   // learned words that were deleted do not count (v132)
       init();
       // the sentence engine (v135) builds its index once, when the browser is idle; a query
       // typed before that starts it on the spot (see sentenceEngine)
@@ -1518,26 +1417,7 @@
 
   function init() {
     setupNavActive();
-    if (!UI_PAGE) { setupTubelight(); setupNavScroll(); }   // redesigned pages: the UI LAYER draws the navbar (indicator, island)
     setupNavToggle();
-    if ($('#heroCanvas')) {
-      try { initDottedSurface(); }
-      catch (e) {
-        // Whatever happens to the background, it must never break the rest of the app
-        console.warn('Hero background failed, using static fallback', e);
-        $('#heroCanvas').classList.add('webgl-fallback');
-      }
-      // Back/forward cache: the Back button restores the page WITHOUT reloading,
-      // but pagehide already destroyed the WebGL canvas — rebuild it from scratch.
-      window.addEventListener('pageshow', (e) => {
-        const c = $('#heroCanvas');
-        if (!e.persisted || !c || c.querySelector('canvas')) return;
-        try { initDottedSurface(); }
-        catch (err) { c.classList.add('webgl-fallback'); }
-      });
-    }
-    if ($('.stat-num')) setupStatsAnimation();
-    if ($('.phone-screen')) initPhoneMockup();
     if ($('#translatorInput')) initTranslator(); // dictionary page AND home page
     if ($('#homeWotd')) initHome();              // the redesigned home page (2026-12-01)
     if ($('#wordGrid')) initDictionaryPage();
@@ -1547,11 +1427,6 @@
     if ($('#duelPage')) initDuelPage();
     if ($('#pfPage')) initProfilePage();
     if ($('#sozleBoard')) initSozle();
-    if ($('#progressWidget')) renderProgressWidget();
-    // numbers and labels drawn here follow a language switch (1,305 ↔ 1 305); the dictionary
-    // page redraws its widget with the grid, the flashcards page its bar
-    if ($('#progressWidget') && !$('#wordGrid')) LANG_REDRAW.push(renderProgressWidget);
-    if ($('.stat-num')) LANG_REDRAW.push(() => $$('.stat-num').forEach(el => { if (el.dataset.done) el.textContent = fmtNum(+el.dataset.count) + (el.dataset.suffix || ''); }));
     initWordRequest();
     initFeedbackWidget();
     initRating();
@@ -1561,7 +1436,6 @@
     const q = new URLSearchParams(location.search).get('q');
     if (q && $('#wordGrid')) findInDictionary(q);
     setupReveal();
-    setupBannerTiles();
     appReady = true;
   }
 
@@ -1592,70 +1466,6 @@
 
   // The five letter tiles of the home Sózle banner turn over once, the first time the
   // banner is fully on screen — the game's own reveal, in small
-  function setupBannerTiles() {
-    const tiles = $('.game-banner-tiles');
-    if (!tiles || !MOTION_OK || !('IntersectionObserver' in window)) return;
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      io.disconnect();
-      tiles.classList.add('is-flipping');
-    }, { rootMargin: '0px 0px -10% 0px', threshold: 1 });
-    io.observe(tiles);
-  }
-
-  // ===== TUBELIGHT NAV INDICATOR =====
-  function setupTubelight() {
-    const navLinks = $('.nav-links');
-    if (!navLinks) return;
-
-    const indicator = document.createElement('div');
-    indicator.className = 'tubelight-indicator';
-    indicator.setAttribute('aria-hidden', 'true');
-    indicator.innerHTML =
-      '<div class="tubelight-bar">' +
-        '<div class="tubelight-glow-1"></div>' +
-        '<div class="tubelight-glow-2"></div>' +
-        '<div class="tubelight-glow-3"></div>' +
-      '</div>';
-    navLinks.insertBefore(indicator, navLinks.firstChild);
-
-    function positionOver(linkEl) {
-      indicator.style.left = linkEl.offsetLeft + 'px';
-      indicator.style.width = linkEl.offsetWidth + 'px';
-      indicator.style.opacity = '1';
-    }
-
-    function returnToActive() {
-      const active = $('.nav-link.active', navLinks);
-      if (active) positionOver(active);
-      else indicator.style.opacity = '0';
-    }
-
-    returnToActive();
-
-    $$('.nav-link', navLinks).forEach(link => {
-      link.addEventListener('mouseenter', () => positionOver(link));
-      link.addEventListener('click', () => {
-        $$('.nav-link', navLinks).forEach(l => l.classList.remove('active'));
-        link.classList.add('active');
-        positionOver(link);
-      });
-    });
-
-    navLinks.addEventListener('mouseleave', returnToActive);
-
-    window.addEventListener('resize', returnToActive, { passive: true });
-    LANG_REDRAW.push(returnToActive);   // the links change width with the language
-    // v132: the first placing above measures the links in the FALLBACK font when Montserrat
-    // is still on its way (up to ~30px off on a first visit). Place the light again once the
-    // fonts are in — and whenever another font arrives later (the Cyrillic subset after a
-    // switch to RU) — unless the mouse is on the links right now.
-    if (document.fonts) {
-      const again = () => { if (!navLinks.matches(':hover')) returnToActive(); };
-      if (document.fonts.ready) document.fonts.ready.then(again);
-      if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', again);
-    }
-  }
 
   // ===== NAV =====
   function setupNavActive() {
@@ -1663,211 +1473,10 @@
     const page = file.replace('.html', '') || 'index';
     $$('.nav-link').forEach(a => a.classList.toggle('active', a.dataset.page === page));
   }
-  // Pill-shrink scroll effect for the floating nav (index.html, dictionary.html only —
-  // gated on the .nav-pill class so other pages' sticky nav is untouched).
-  function setupNavScroll() {
-    const nav = $('.nav.nav-pill');
-    if (!nav) return;
-    const updateScrolled = () => nav.classList.toggle('is-scrolled', window.scrollY > 50);
-    updateScrolled();
-    window.addEventListener('scroll', updateScrolled, { passive: true });
-  }
   function setupNavToggle() {
     const toggle = $('#navToggle');
     if (!toggle) return;
     toggle.addEventListener('click', () => $('.nav').classList.toggle('menu-open'));
-  }
-
-  // ===== STATS COUNT-UP (animates each number once it scrolls into view) =====
-  function setupStatsAnimation() {
-    const nums = $$('.stat-num');
-    if (!('IntersectionObserver' in window)) {
-      nums.forEach(animateStatNum);
-      return;
-    }
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        animateStatNum(entry.target);
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0.4 });
-    nums.forEach(el => observer.observe(el));
-  }
-
-  function animateStatNum(el) {
-    const target = parseInt(el.dataset.count, 10);
-    const suffix = el.dataset.suffix || '';
-    const duration = 1100;
-    const start = performance.now();
-    function tick(now) {
-      const p = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = fmtNum(Math.round(eased * target)) + suffix;
-      if (p < 1) requestAnimationFrame(tick); else el.dataset.done = '1';
-    }
-    requestAnimationFrame(tick);
-  }
-
-  // ===== WEBGL DOTTED SURFACE =====
-  function initDottedSurface(attempt) {
-    attempt = attempt || 0;
-    const container = $('#heroCanvas');
-    const hero = container.closest('.hero') || container;
-    const showFallback = () => container.classList.add('webgl-fallback');
-
-    if (!window.THREE) { showFallback(); return; }
-    const T = window.THREE;
-
-    const mobile = hero.offsetWidth < 768;
-    const AMOUNTX = mobile ? 24 : 40;
-    const AMOUNTY = mobile ? 36 : 60;
-    const SEPARATION = 150;
-
-    const scene = new T.Scene();
-    scene.fog = new T.Fog(0x0a0a14, 2000, 10000);
-
-    const camera = new T.PerspectiveCamera(60, hero.offsetWidth / hero.offsetHeight, 1, 10000);
-    camera.position.set(0, 355, 1220);
-
-    let renderer;
-    try {
-      renderer = new T.WebGLRenderer({ alpha: true, antialias: false, powerPreference: 'low-power' });
-    } catch (err) {
-      // GPU refused to create a context (driver reset / context pool exhausted).
-      // Show static CSS dots so the hero is never empty; retry once a bit later.
-      console.warn('WebGL unavailable, using static dots fallback', err);
-      showFallback();
-      if (attempt < 1) setTimeout(() => initDottedSurface(attempt + 1), 4000);
-      return;
-    }
-    container.classList.remove('webgl-fallback');
-    renderer.setPixelRatio(mobile ? 1 : Math.min(window.devicePixelRatio, 1.5));
-    renderer.setSize(hero.offsetWidth, hero.offsetHeight);
-    renderer.setClearColor(0x000000, 0);
-    container.appendChild(renderer.domElement);
-
-    const posArr = new Float32Array(AMOUNTX * AMOUNTY * 3);
-    let idx = 0;
-    for (let ix = 0; ix < AMOUNTX; ix++) {
-      for (let iy = 0; iy < AMOUNTY; iy++) {
-        posArr[idx++] = ix * SEPARATION - (AMOUNTX * SEPARATION) / 2;
-        posArr[idx++] = 0;
-        posArr[idx++] = iy * SEPARATION - (AMOUNTY * SEPARATION) / 2;
-      }
-    }
-    const geometry = new T.BufferGeometry();
-    geometry.setAttribute('position', new T.BufferAttribute(posArr, 3));
-
-    const material = new T.PointsMaterial({
-      size: 8, transparent: true, opacity: 0.8,
-      color: new T.Color(0x818cf8), sizeAttenuation: true,
-    });
-    scene.add(new T.Points(geometry, material));
-
-    let count = 0;
-    let rafId = null;
-    let heroVisible = true;
-    let tabVisible = true;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    function renderFrame() {
-      const pos = geometry.attributes.position;
-      let i = 0;
-      for (let ix = 0; ix < AMOUNTX; ix++) {
-        for (let iy = 0; iy < AMOUNTY; iy++) {
-          pos.array[i * 3 + 1] = Math.sin((ix + count) * 0.3) * 50 + Math.sin((iy + count) * 0.5) * 50;
-          i++;
-        }
-      }
-      pos.needsUpdate = true;
-      renderer.render(scene, camera);
-      count += 0.1;
-    }
-
-    function loop() {
-      if (!heroVisible || !tabVisible) { rafId = null; return; }
-      rafId = requestAnimationFrame(loop);
-      renderFrame();
-    }
-
-    function tryStart() {
-      if (rafId || reduced) return;
-      loop();
-    }
-
-    function tryStop() {
-      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-    }
-
-    if (reduced) {
-      renderFrame();
-    } else {
-      loop();
-    }
-
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([entry]) => {
-        heroVisible = entry.isIntersecting;
-        heroVisible ? tryStart() : tryStop();
-      }, { threshold: 0 }).observe(hero);
-    }
-
-    document.addEventListener('visibilitychange', () => {
-      tabVisible = document.visibilityState === 'visible';
-      tabVisible ? tryStart() : tryStop();
-    });
-
-    let resizeTimer;
-    window.addEventListener('resize', () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => {
-        const w = hero.offsetWidth;
-        const h = hero.offsetHeight;
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
-        renderer.setSize(w, h);
-      }, 150);
-    }, { passive: true });
-
-    // GPU context can be lost at any moment (sleep, driver reset, too many
-    // contexts). Never leave the hero empty: swap to static CSS dots and
-    // recover automatically when the context comes back.
-    renderer.domElement.addEventListener('webglcontextlost', (e) => {
-      e.preventDefault();
-      tryStop();
-      showFallback();
-    });
-    renderer.domElement.addEventListener('webglcontextrestored', () => {
-      container.classList.remove('webgl-fallback');
-      if (reduced) { renderFrame(); } else { tryStart(); }
-    });
-
-    // Free the context on unload so repeated reloads don't exhaust the
-    // browser's WebGL context pool (the cause of "Error creating WebGL context").
-    window.addEventListener('pagehide', () => {
-      tryStop();
-      geometry.dispose();
-      material.dispose();
-      renderer.forceContextLoss();
-      renderer.dispose();
-      // Remove the dead canvas and show static dots, so if the page comes back
-      // from bfcache nothing white/stale can ever be visible.
-      if (renderer.domElement.parentNode) renderer.domElement.parentNode.removeChild(renderer.domElement);
-      showFallback();
-    }, { once: true });
-  }
-
-  // ===== PHONE MOCKUP CYCLE =====
-  function initPhoneMockup() {
-    const previews = $$('.phone-preview');
-    if (previews.length < 2) return;
-    let idx = 0;
-    setInterval(() => {
-      previews[idx].classList.remove('active');
-      idx = (idx + 1) % previews.length;
-      previews[idx].classList.add('active');
-    }, 2500);
   }
 
   // ===== TRANSLATOR (dictionary-based, no external APIs) =====
@@ -5517,7 +5126,6 @@
     // redraw whatever shows progress (the same list a language switch uses)
     renderStreakBadge();
     LANG_REDRAW.forEach(fn => { try { fn(); } catch (e) {} });
-    if ($('#progressWidget')) renderProgressWidget();
     if ($('#progressBarWrap')) renderProgressBar();
   }
 
