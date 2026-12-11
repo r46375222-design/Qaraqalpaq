@@ -738,6 +738,7 @@ html.ui .sp-auth { background: var(--accent-soft); color: var(--accent-light); }
 html.ui .sp-head.is-lit .sp-fire { color: var(--accent-warm); }   /* the week row: .tw-week in styles.css */
 html.ui .sp-today.is-lit { color: var(--accent-warm-hi); }
 html.ui .feedback-star.is-on, html.ui .feedback-star:hover { color: var(--silver-hi); }
+html.ui .feedback-sub .ui-link { display: inline; min-height: 0; padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--accent-light); cursor: pointer; }
 
 /* ---------- 5h. WORD OF THE DAY card + the translator panel (home + dictionary; moved from home.css) ----------
    word of the day: a glassy card over a soft blob of the blue light, the 3D bookmark on its corner */

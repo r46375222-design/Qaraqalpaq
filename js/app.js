@@ -301,6 +301,7 @@
     'a11y.close': 'Close', 'a11y.rating': 'Rating', 'fb.star': '{n} {stars}', 'fb.stars.one': 'star', 'fb.stars.many': 'stars',
     'fb.placeholder': 'What should we improve? (optional)', 'fb.send': 'Send',
     'fb.thanks': 'Raxmet! Thank you', 'fb.thanksSub': 'Your feedback helps Qaraqalpaq Tili grow.',
+    'fb.raxmet': 'Raxmet!', 'fb.youRated': 'You rated {n}★', 'fb.change': 'change', 'fb.addComment': 'Add a comment',
     // guide: buttons, the note under "?", the captions (html: <kbd>, the colour swatches)
     'tour.next': 'Next', 'tour.skip': 'Skip', 'tour.done': 'Done',
     'tour.askTitle': 'Need a quick tour?', 'tour.askSub': 'Three quick tips · 15 seconds', 'tour.askYes': 'Show me', 'tour.askNo': 'No thanks',
@@ -716,6 +717,7 @@
     'fb.send': 'Отправить',
     'fb.thanks': 'Raxmet! Спасибо',
     'fb.thanksSub': 'Твой отзыв помогает Qaraqalpaq Tili расти.',
+    'fb.raxmet': 'Raxmet!', 'fb.youRated': 'Твоя оценка: {n}★', 'fb.change': 'изменить', 'fb.addComment': 'Добавить комментарий',
     'tour.next': 'Дальше',
     'tour.skip': 'Пропустить',
     'tour.done': 'Готово',
@@ -4909,6 +4911,31 @@
     afterGameMs: 15000,    // on the Sózle page: pause between the end of a game and the card
     storageKey: 'qaraqalpaq_feedback',
   };
+  // ONE TAP = ONE RATING SENT (NEXT_MESSAGE_15 §7), on the home card and in the pop-up alike; fb.rating remembers
+  // it. A changed rating and a later comment are new form answers, marked in the comment field
+  // ("[changed from 4]", "[comment]") so the summary can count one rating per person.
+  const fbRead = () => { try { return JSON.parse(localStorage.getItem(FEEDBACK.storageKey)) || {}; } catch (e) { return {}; } };
+  const fbWrite = fb => { try { localStorage.setItem(FEEDBACK.storageKey, JSON.stringify(fb)); } catch (e) {} };
+  function fbPost(rating, comment) {
+    const body = new URLSearchParams();
+    body.append(FEEDBACK.ratingField, String(rating));
+    if (comment) body.append(FEEDBACK.commentField, comment);
+    fetch(FEEDBACK.action, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() }).catch(() => {});
+  }
+  function fbRate(n) {
+    const fb = fbRead(), was = fb.rating;
+    if (was === n) return;
+    fbPost(n, was ? `[changed from ${was}]` : fb.done ? '[rated again]' : '');
+    fb.done = true; fb.rating = n;
+    fbWrite(fb);
+  }
+  function fbComment(text) {
+    const fb = fbRead();
+    if (text.trim() && fb.rating) fbPost(fb.rating, '[comment] ' + text.trim());
+  }
+  const fbStarsHtml = on => `<div class="feedback-stars" role="group" aria-label="${escapeAttr(t('a11y.rating'))}">${[1, 2, 3, 4, 5].map(n =>
+    `<button type="button" class="feedback-star${n <= on ? ' is-on' : ''}" data-rate="${n}" aria-pressed="${n === on}" aria-label="${escapeAttr(t('fb.star', { n, stars: plural(n, 'fb.stars') }))}">${icon('star')}</button>`).join('')}</div>`;
+  const fbCommentHtml = () => `<div class="feedback-extra"><textarea class="feedback-comment" rows="2" placeholder="${escapeAttr(t('fb.placeholder'))}" aria-label="${escapeAttr(t('a11y.fbComment'))}"></textarea><button type="button" class="feedback-send" data-fb-send>${escapeHtml(t('fb.send'))}</button></div>`;
 
   // ===== THE SITE'S RATING ON THE HOME PAGE (v133) =====
   // The advisor publishes a summary of the feedback form's answers as CSV — ONE line,
@@ -4941,14 +4968,26 @@
     const has = RATING && RATING.count > 0;
     box.classList.toggle('has-rating', !!has);
     $('#proofRatingNum').textContent = has ? RATING.avg.toFixed(1) : '';
-    $('#proofRatingLabel').innerHTML = has
-      ? escapeHtml(t('proof.ratingCount', { n: fmtNum(RATING.count), ratings: plural(RATING.count, 'proof.ratings') }))
-      : `<button type="button" class="proof-rate">${escapeHtml(t('proof.rate'))}</button>`;
+    if (has) { $('#proofRatingLabel').innerHTML = escapeHtml(t('proof.ratingCount', { n: fmtNum(RATING.count), ratings: plural(RATING.count, 'proof.ratings') })); return; }
+    // no public number yet: the 5 stars right here, one tap sends (§7)
+    const mine = fbRead().rating || 0, st = homeRate.state;
+    const line = st === 'sent' ? escapeHtml(t('fb.raxmet'))
+      : st === 'rated' ? `${escapeHtml(t('fb.raxmet'))} · <button type="button" class="ui-link" data-fb-comment>${escapeHtml(t('fb.addComment'))}</button>`
+      : mine ? `${escapeHtml(t('fb.youRated', { n: fmtNum(mine) }))} · <button type="button" class="ui-link" data-fb-change>${escapeHtml(t('fb.change'))}</button>`
+      : escapeHtml(t('proof.rate'));
+    $('#proofRatingLabel').innerHTML = `${fbStarsHtml(mine)}<span class="h-rate-t" aria-live="polite">${line}</span>${st === 'comment' ? fbCommentHtml() : ''}`;
   }
+  const homeRate = { state: '' };   // '' | 'rated' (just now) | 'comment' (box open) | 'sent'
   function initRating() {
     const box = $('#proofRating');
     if (!box) return;
-    box.addEventListener('click', e => { if (e.target.closest('.proof-rate')) openFeedbackCard(); });
+    box.addEventListener('click', e => {
+      const star = e.target.closest('[data-rate]');
+      if (star) { fbRate(+star.dataset.rate); homeRate.state = 'rated'; renderRating(); const b = $(`#proofRatingLabel [data-rate="${star.dataset.rate}"]`); if (b) b.focus(); return; }
+      if (e.target.closest('[data-fb-change]')) { const b = $('#proofRatingLabel [data-rate]'); if (b) b.focus(); return; }
+      if (e.target.closest('[data-fb-comment]')) { homeRate.state = 'comment'; renderRating(); $('#proofRatingLabel .feedback-comment').focus(); return; }
+      if (e.target.closest('[data-fb-send]')) { fbComment($('#proofRatingLabel .feedback-comment').value); homeRate.state = 'sent'; renderRating(); }
+    });
     LANG_REDRAW.push(renderRating);
     if (!RATING_CSV) { renderRating(); return; }
     box.classList.add('is-loading');   // the star only, until the answer (no "Rate the site" flashing first)
@@ -4961,130 +5000,75 @@
       .finally(() => { clearTimeout(late); renderRating(); });
   }
 
-  // "Rate the site" on the home page opens the card on purpose (v133), see initRating
-  let openFeedbackCard = () => {};
   let feedbackMoment = () => {};   // a finished activity: the rating card may come now (initFeedbackWidget)
   function initFeedbackWidget() {
-    let fb;
-    try { fb = JSON.parse(localStorage.getItem(FEEDBACK.storageKey)) || {}; } catch (e) { fb = {}; }
-    const save = () => { try { localStorage.setItem(FEEDBACK.storageKey, JSON.stringify(fb)); } catch (e) {} };
+    const save = fb => fbWrite(fb);
     let current = null;   // the card on screen, if any
-    openFeedbackCard = () => {
-      if (current && current.isConnected) { const s = $('.feedback-star', current); if (s) s.focus(); return; }
-      if (fb.done) showThanks();   // rated already: say thanks instead of a second rating
-      else showFeedbackCard();
-    };
-    if (fb.done || fb.dismissed) return;   // the card never comes by itself again
+    if (fbRead().done || fbRead().dismissed) return;   // the card never comes by itself again
 
     // WHEN it may come by itself (NEXT_MESSAGE_10): only right AFTER a finished activity — a quiz
     // round, a duel, a Sózle game (feedbackMoment() is called there) — once the learner has spent
     // FEEDBACK.showAfterSeconds on the site; never on the first visit to a page, never while the
     // tour note / the tour is on screen (one pop-up at a time: the tour goes first), never during a
     // duel countdown or round. Time is counted across visits, paused while the tab is hidden.
+    // The stored state is read fresh each time: the home stars write to it too.
     const page = (location.pathname.split('/').pop() || 'index.html').replace('.html', '') || 'index';
-    const seenBefore = !!(fb.pages && fb.pages[page]);
-    fb.pages = Object.assign({}, fb.pages, { [page]: 1 });
-    save();
+    const fb0 = fbRead(), seenBefore = !!(fb0.pages && fb0.pages[page]);
+    fb0.pages = Object.assign({}, fb0.pages, { [page]: 1 });
+    save(fb0);
     const tick = 5;
     const timer = setInterval(() => {
       if (document.visibilityState !== 'visible') return;
-      if (fb.done || fb.dismissed || (current && current.isConnected)) { clearInterval(timer); return; }   // opened by hand meanwhile
+      const fb = fbRead();
+      if (fb.done || fb.dismissed || (current && current.isConnected)) { clearInterval(timer); return; }
       fb.seconds = (fb.seconds || 0) + tick;
-      save();
+      save(fb);
     }, tick * 1000);
     const busy = () => !!($('.tour-ask') || $('.nav.tour-on')
       || ($('#duelPage') && /^(countdown|round)$/.test($('#duelPage').dataset.screen || '')));
+    const closed = () => { const fb = fbRead(); return fb.done || fb.dismissed; };
     feedbackMoment = (delay = 2200) => {
-      if (fb.done || fb.dismissed || !seenBefore || (fb.seconds || 0) < FEEDBACK.showAfterSeconds) return;
+      if (closed() || !seenBefore || (fbRead().seconds || 0) < FEEDBACK.showAfterSeconds) return;
       setTimeout(() => {
-        if (fb.done || fb.dismissed || (current && current.isConnected) || busy()) return;
+        if (closed() || (current && current.isConnected) || busy()) return;
         showFeedbackCard();
       }, delay);
     };
 
-    function showThanks() {
-      const card = document.createElement('div');
-      card.className = 'feedback-card';
-      card.innerHTML = `<p class="feedback-title">${escapeHtml(t('fb.thanks'))} ${icon('heart', 'ico-love')}</p><p class="feedback-sub">${escapeHtml(t('fb.thanksSub'))}</p>`;
-      document.body.appendChild(card);
-      current = card;
-      requestAnimationFrame(() => card.classList.add('is-visible'));
-      setTimeout(() => { card.classList.remove('is-visible'); setTimeout(() => card.remove(), 400); }, 2500);
-    }
-
+    // the same one-tap stars as the home card: a tap sends; then "Raxmet!" and an optional comment
     function showFeedbackCard() {
       const card = document.createElement('div');
       current = card;
       card.className = 'feedback-card';
-      card.innerHTML = `
-        <button class="feedback-close" aria-label="${escapeAttr(t('a11y.close'))}">${icon('x')}</button>
-        <p class="feedback-title">${escapeHtml(t('fb.title'))}</p>
-        <p class="feedback-sub">${escapeHtml(t('fb.sub'))}</p>
-        <div class="feedback-stars" role="radiogroup" aria-label="${escapeAttr(t('a11y.rating'))}">
-          ${[1, 2, 3, 4, 5].map(n => `<button class="feedback-star" data-val="${n}" aria-label="${escapeAttr(t('fb.star', { n, stars: plural(n, 'fb.stars') }))}">${icon('star')}</button>`).join('')}
-        </div>
-        <div class="feedback-extra" hidden>
-          <textarea class="feedback-comment" rows="2" placeholder="${escapeAttr(t('fb.placeholder'))}" aria-label="${escapeAttr(t('a11y.fbComment'))}"></textarea>
-          <button class="feedback-send">${escapeHtml(t('fb.send'))}</button>
-        </div>`;
+      let state = '', hideT = 0;
+      const draw = () => {
+        const mine = fbRead().rating || 0;
+        card.innerHTML = `
+        <button type="button" class="feedback-close" aria-label="${escapeAttr(t('a11y.close'))}">${icon('x')}</button>
+        <p class="feedback-title">${state ? `${escapeHtml(t('fb.thanks'))} ${icon('heart', 'ico-love')}` : escapeHtml(t('fb.title'))}</p>
+        <p class="feedback-sub" aria-live="polite">${state === 'rated' ? `<button type="button" class="ui-link" data-fb-comment>${escapeHtml(t('fb.addComment'))}</button>` : escapeHtml(t(state ? 'fb.thanksSub' : 'fb.sub'))}</p>
+        ${state === 'sent' ? '' : fbStarsHtml(mine)}${state === 'comment' ? fbCommentHtml() : ''}`;
+      };
+      draw();
       document.body.appendChild(card);
       requestAnimationFrame(() => card.classList.add('is-visible'));
-      // a language switch while the card is up: its words change too (not after "Send")
-      LANG_REDRAW.push(() => {
-        if (!card.isConnected || fb.done) return;
-        $('.feedback-close', card).setAttribute('aria-label', t('a11y.close'));
-        $('.feedback-title', card).textContent = t('fb.title');
-        $('.feedback-sub', card).textContent = t('fb.sub');
-        $('.feedback-stars', card).setAttribute('aria-label', t('a11y.rating'));
-        $$('.feedback-star', card).forEach(b => { const n = +b.dataset.val; b.setAttribute('aria-label', t('fb.star', { n, stars: plural(n, 'fb.stars') })); });
-        $('.feedback-comment', card).placeholder = t('fb.placeholder');
-        $('.feedback-comment', card).setAttribute('aria-label', t('a11y.fbComment'));
-        $('.feedback-send', card).textContent = t('fb.send');
+      LANG_REDRAW.push(() => { if (card.isConnected && state !== 'comment') draw(); });   // a language switch while it is up
+      const hide = () => { clearTimeout(hideT); card.classList.remove('is-visible'); setTimeout(() => card.remove(), 400); };
+      card.addEventListener('click', e => {
+        const star = e.target.closest('[data-rate]');
+        if (star) {
+          fbRate(+star.dataset.rate); state = 'rated'; draw();
+          const b = $(`[data-rate="${star.dataset.rate}"]`, card); if (b) b.focus();
+          clearTimeout(hideT); hideT = setTimeout(hide, 5000);   // no comment wanted: it leaves by itself
+          return;
+        }
+        if (e.target.closest('[data-fb-comment]')) { clearTimeout(hideT); state = 'comment'; draw(); $('.feedback-comment', card).focus(); return; }
+        if (e.target.closest('[data-fb-send]')) { fbComment($('.feedback-comment', card).value); state = 'sent'; draw(); hideT = setTimeout(hide, 2000); return; }
+        if (e.target.closest('.feedback-close')) {
+          if (!state) { const fb = fbRead(); fb.dismissed = true; save(fb); }
+          hide();
+        }
       });
-
-      let rating = 0;
-      const stars = $$('.feedback-star', card);
-      const paint = () => stars.forEach((s, i) => s.classList.toggle('is-on', i < rating));
-
-      stars.forEach(star => {
-        star.addEventListener('click', () => {
-          rating = parseInt(star.dataset.val, 10);
-          paint();
-          $('.feedback-extra', card).hidden = false;
-        });
-      });
-
-      $('.feedback-close', card).addEventListener('click', () => {
-        fb.dismissed = true;
-        save();
-        hide();
-      });
-
-      $('.feedback-send', card).addEventListener('click', () => {
-        if (!rating) return;
-        const body = new URLSearchParams();
-        body.append(FEEDBACK.ratingField, String(rating));
-        const comment = $('.feedback-comment', card).value.trim();
-        if (comment) body.append(FEEDBACK.commentField, comment);
-        fetch(FEEDBACK.action, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: body.toString(),
-        }).catch(() => {});
-        fb.done = true;
-        save();
-        $('.feedback-title', card).innerHTML = `${escapeHtml(t('fb.thanks'))} ${icon('heart', 'ico-love')}`;
-        $('.feedback-sub', card).textContent = t('fb.thanksSub');
-        $('.feedback-stars', card).style.pointerEvents = 'none';
-        $('.feedback-extra', card).hidden = true;
-        setTimeout(hide, 2500);
-      });
-
-      function hide() {
-        card.classList.remove('is-visible');
-        setTimeout(() => card.remove(), 400);
-      }
     }
   }
 
