@@ -214,7 +214,7 @@
   --accent-warm-glow: rgba(184, 90, 55, 0.3);
 
   /* blue-tinted neutrals: the page and the blue accent belong together (NEXT_MESSAGE_5). Soft grey-blue
-     (NEXT_MESSAGE_15 §8, option 1 = default; option 2 "warm paper" = ?light=2 below): nothing pure white */
+     (NEXT_MESSAGE_15 §8 option 1, Musa's pick NEXT_MESSAGE_16; the only light theme): nothing pure white */
   --bg: #dfe3ea;
   --surface: #eef1f5;
   --surface-2: #e6eaf0;
@@ -307,36 +307,6 @@
   --sh-tile: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(28, 42, 90, 0.09), 0 1px 2px rgba(28, 42, 90, 0.12), 0 8px 16px -10px rgba(28, 42, 90, 0.35);
   --obj-glow: rgba(61, 95, 214, 0.08);
 }
-/* light option 2, "warm paper" (NEXT_MESSAGE_15 §8, test ?light=2 → html[data-light="2"] from the head THEME
-   script): the same tokens on a warm base; text, lines and shadows follow it */
-:root[data-theme="light"][data-light="2"] {
-  --bg: #e8e4dc;
-  --surface: #f4f1ea;
-  --surface-2: #ede9e1;
-  --surface-3: #f6f3ed;
-  --surface-sunken: #dfdad0;
-  --glass: linear-gradient(160deg, rgba(246, 243, 237, 0.86), rgba(244, 241, 234, 0.64));
-  --glass-base: rgba(244, 241, 234, 0.4);
-  --glass-smoke: linear-gradient(180deg, rgba(246, 243, 237, 0.86), rgba(237, 233, 225, 0.92));
-  --line: rgba(70, 55, 35, 0.12);
-  --line-strong: rgba(70, 55, 35, 0.2);
-  --tint-1: rgba(70, 55, 35, 0.03);
-  --tint: rgba(70, 55, 35, 0.045);
-  --tint-2: rgba(70, 55, 35, 0.08);
-  --ring: rgba(70, 55, 35, 0.17);
-  --ring-faint: rgba(70, 55, 35, 0.09);
-  --track: rgba(70, 55, 35, 0.09);
-  --glass-edge: rgba(70, 55, 35, 0.09);
-  --glass-rim: rgba(70, 55, 35, 0.11);
-  --sh-deep: 0 30px 70px -28px rgba(60, 45, 25, 0.3);
-  --text: #1c1a17;
-  --text-dim: #433e36;                             /* 8.4:1 on --bg, 7.6:1 on --surface-sunken */
-  --text-faint: #575148;                           /* 6.2:1 on --bg, 5.6:1 on --surface-sunken */
-  --lit: rgba(70, 55, 35, 0.22);
-  --fold-c2: #e8e4dc;
-  --nav-bar: rgba(244, 241, 234, 0.78);
-}
-
 /* wide screens (NEXT_MESSAGE_6): the headline grows from 1280px — ~4.9rem at 1536px (Musa's screen),
    5rem max; continuous with 4.9vw at 1280px, so nothing changes below */
 @media (min-width: 1280px) { :root { --fs-h1: clamp(2.4rem, 6.125vw - 0.98rem, 5rem); } }
