@@ -3336,7 +3336,7 @@
   // copy (fcGhost) flying off on top while the real card already shows the next word and rises from the
   // deck behind it (two .fc-deck layers, hidden when no cards are left). Any new action first finishes the
   // running animations at once (fcSettle), so a fast tapper is never blocked. Reduced motion: cross-fades.
-  const FC_EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)', FC_THROW = 'cubic-bezier(0.5, 0, 0.75, 0.3)';
+  const FC_EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
   function fcAnim(el, frames, opts) {
     if (!el || !el.animate) return null;
     const a = el.animate(frames, Object.assign({ duration: 280, easing: FC_EASE }, opts));
@@ -3362,38 +3362,33 @@
     return g;
   }
   const fcDeckBase = i => `translateY(${6 * i}px) scale(${1 - 0.04 * i})`;
-  // kind: know | again | next | prev | shuffle; g = the ghost of the old card; from = where a swipe left it
+  // kind: know | again | next | prev | shuffle; g = the ghost of the old card; from = where a swipe left it.
+  // NEXT_MESSAGE_13 §1: everything moves FLAT (translateX + fade, rotateZ ≤ 6° only for know / again, no rotateY
+  // outside the flip), the deck cards never move sideways; Next / Prev ≤ 180 ms, I know it ≤ 240, Shuffle ≤ 350.
   function fcMove(kind, g, from) {
     const card = $('#flashcard');
     if (!g) return;
     const drop = () => g.remove();
-    if (!MOTION_OK) {
-      const a = fcAnim(g, [{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'linear' });
-      fcAnim(card, [{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'linear' });
-      if (a) a.finished.then(drop, drop); else drop();
-      return;
-    }
-    const start = from || 'none', rise = [{ transform: fcDeckBase(1), opacity: 0.6 }, { transform: 'none', opacity: 1 }];
     let out;
-    if (kind === 'prev') {   // the previous card comes back from the left onto the top; the old one sinks into the deck
+    if (!MOTION_OK) {
+      out = fcAnim(g, [{ opacity: 1 }, { opacity: 0 }], { duration: 140, easing: 'linear', fill: 'forwards' });
+      fcAnim(card, [{ opacity: 0 }, { opacity: 1 }], { duration: 140, easing: 'linear' });
+    } else if (kind === 'prev') {   // the old card sinks into the deck, the previous one slides back in from the left
       g.style.zIndex = 1;
-      out = fcAnim(g, [{ transform: 'none', opacity: 1 }, { transform: fcDeckBase(1), opacity: 0 }], { duration: 260, fill: 'forwards' });
-      fcAnim(card, [{ transform: 'translateX(-112%) rotate(-8deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 340 });
-    } else if (kind === 'shuffle') {   // the deck riffles, then the new top card appears
-      out = fcAnim(g, [{ transform: 'none', opacity: 1 }, { transform: 'rotate(-3deg) scale(0.97)', opacity: 0, offset: 0.4 }, { opacity: 0 }], { duration: 500, fill: 'forwards' });
-      [1, 2].forEach(i => {
-        const d = $('.fc-deck-' + i), side = i === 1 ? -1 : 1;
-        fcAnim(d, [{ transform: fcDeckBase(i) }, { transform: `${fcDeckBase(i)} translateX(${side * 30}px) rotate(${side * 8}deg)`, offset: 0.45 }, { transform: fcDeckBase(i) }], { duration: 500, easing: 'ease-in-out' });
-      });
-      fcAnim(card, [{ transform: fcDeckBase(1), opacity: 0 }, { transform: fcDeckBase(1), opacity: 0, offset: 0.5 }, { transform: 'none', opacity: 1 }], { duration: 520 });
-    } else {   // know: right +12° with a jade edge · again: left with a coral edge · next: left, neutral
-      const right = kind === 'know', tint = kind === 'know' ? '.fc-tint.is-ok' : kind === 'again' ? '.fc-tint.is-bad' : '';
-      const to = right ? 'translateX(115%) rotate(12deg)' : `translateX(-115%) rotate(${kind === 'again' ? -12 : -4}deg)`;
-      out = fcAnim(g, [{ transform: start, opacity: 1 }, { opacity: 1, offset: 0.7 }, { transform: to, opacity: 0 }], { duration: kind === 'next' ? 320 : 380, easing: FC_THROW, fill: 'forwards' });   // solid while it still covers the new card
-      if (tint) fcAnim($(tint, g), [{ opacity: from ? 1 : 0 }, { opacity: 1, offset: 0.25 }, { opacity: 1 }], { duration: 380 });
-      fcAnim(card, rise, { duration: 280, delay: 60, fill: 'backwards' });
+      out = fcAnim(g, [{ transform: 'none', opacity: 1 }, { transform: fcDeckBase(1), opacity: 0 }], { duration: 120, fill: 'forwards' });
+      fcAnim(card, [{ transform: 'translateX(-14%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 140, delay: 40, fill: 'backwards' });
+    } else if (kind === 'shuffle') {   // the old card drops into the deck, the deck dips once (vertically), the new top card rises
+      out = fcAnim(g, [{ transform: 'none', opacity: 1 }, { transform: fcDeckBase(1), opacity: 0 }], { duration: 160, fill: 'forwards' });
+      [1, 2].forEach(i => fcAnim($('.fc-deck-' + i), [{ transform: fcDeckBase(i) }, { transform: `translateY(${6 * i + 8}px) scale(${1 - 0.04 * i})`, offset: 0.45 }, { transform: fcDeckBase(i) }], { duration: 300, delay: 20 * i, easing: 'ease-in-out' }));
+      fcAnim(card, [{ transform: fcDeckBase(1), opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 190, delay: 160, fill: 'backwards' });
+    } else {   // know: right, +6° with a jade edge · again: left, −6° with a coral edge · next: left, flat
+      const right = kind === 'know', slow = kind !== 'next', tint = kind === 'know' ? '.fc-tint.is-ok' : kind === 'again' ? '.fc-tint.is-bad' : '';
+      const to = `translateX(${right ? 45 : -45}%)${slow ? ` rotate(${right ? 6 : -6}deg)` : ''}`;
+      out = fcAnim(g, [{ transform: from || 'none', opacity: 1 }, { opacity: 0, offset: 0.7 }, { transform: to, opacity: 0 }], { duration: slow ? 200 : 120, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' });   // gone before the new word is fully in: no doubled text
+      if (tint) fcAnim($(tint, g), [{ opacity: from ? 1 : 0 }, { opacity: 1, offset: 0.3 }, { opacity: 1 }], { duration: 200 });
+      fcAnim(card, [{ transform: fcDeckBase(1), opacity: 0.6 }, { transform: 'none', opacity: 1 }], { duration: 140, delay: slow ? 80 : 40, fill: 'backwards' });
     }
-    if (out) out.finished.then(drop, drop); else drop();
+    if (out) out.finished.then(drop, drop); else drop();   // finish or cancel: the ghost never stays behind
   }
   // the first deal: the top card rises 24px with a fade, the two behind follow 60ms apart
   function fcDeal() {
@@ -3462,8 +3457,14 @@
     showFlashcard();
   }
 
-  function fcFaces(on) {
-    const card = $('#flashcard');
+  function fcFaces(on, instant) {
+    const card = $('#flashcard'), inner = $('.fc-inner', card);
+    if (instant && card.classList.contains('flipped') !== on) {   // a new word starts face up at once: a 0.6s turn back would skew it (the trail, NEXT_MESSAGE_13)
+      inner.style.transition = 'none';
+      card.classList.toggle('flipped', on);
+      void inner.offsetWidth;
+      inner.style.transition = '';
+    }
     card.classList.toggle('flipped', on);
     state.flash.flipped = on;
     $('.fc-front', card).inert = on;
@@ -3475,12 +3476,12 @@
     $('#fcPlay').hidden = false;
     $('#fcEnd').hidden = true;
     const had = $('#flashcard').contains(document.activeElement);
-    if (!keepFlip) fcFaces(false);
+    if (!keepFlip) fcFaces(false, true);
     const n = list.length, w = list[index], prog = $('#flashProgress'), txt = `${fmtNum(n ? index + 1 : 0)} / ${fmtNum(n)}`;
     if (prog.textContent !== txt) {
       const was = prog.textContent;
       prog.textContent = txt;
-      if (was && MOTION_OK) fcAnim(prog, [{ transform: 'translateY(55%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 220 });   // the number rolls up
+      if (was && MOTION_OK) fcAnim(prog, [{ transform: 'translateY(55%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 140 });   // the number rolls up
     }
     $('.fc-stage').dataset.left = Math.min(2, Math.max(0, n - 1 - index));   // cards peeking out of the deck
     $('#flashBar').style.setProperty('--f', n ? (index + 1) / n : 0);
@@ -3549,6 +3550,7 @@
     if (dir > 0 && state.flash.index >= list.length - 1) { fcEnd(); return; }   // past the last card: the result
     if (dir < 0 && state.flash.index === 0) return;
     const g = fcGhost(from);
+    $('#flashcard').classList.remove('is-flipping');
     state.flash.index += dir;
     showFlashcard();
     fcMove(kind || (dir > 0 ? 'next' : 'prev'), g, from);
