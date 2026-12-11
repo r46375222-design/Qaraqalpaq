@@ -6387,6 +6387,8 @@
   //  - the studio light (head script of the page): when it is full, ONE shine across the silver
   //    headline word (html.shine-go).
   const UI_PAGE = document.documentElement.classList.contains('ui');
+  // test switch for Musa's pick of the button motion (NEXT_MESSAGE_12 §2): ?cta=press|edge|sheen, press by default
+  try { const c = new URLSearchParams(location.search).get('cta'); if (/^(edge|sheen)$/.test(c)) document.documentElement.dataset.cta = c; } catch (e) {}
   const FINE_POINTER = matchMedia('(hover: hover) and (pointer: fine)').matches;
   let uiScanned = false, uiIO = null;
 
@@ -6434,9 +6436,8 @@
 
   // the cursor: spotlight + border light + tilt on the card under it, a pull on primary buttons
   function uiPointer() {
-    let card = null, rect = null, btn = null, brect = null, ev = null, raf = 0;
+    let card = null, rect = null, ev = null, raf = 0;
     const leaveCard = () => { if (!card) return; card.classList.remove('fx-hot'); card.style.removeProperty('--rx'); card.style.removeProperty('--ry'); card = null; };
-    const leaveBtn = () => { if (!btn) return; btn.style.removeProperty('--mx'); btn.style.removeProperty('--my'); btn = null; };
     const frame = () => {
       raf = 0;
       const e = ev, c = e.target.closest && e.target.closest('.fx-card');
@@ -6448,21 +6449,10 @@
         card.style.setProperty('--rx', ((0.5 - y / rect.height) * 2 * max).toFixed(2) + 'deg');
         card.style.setProperty('--ry', ((x / rect.width - 0.5) * 2 * max).toFixed(2) + 'deg');
       }
-      let b = null;   // the pull starts 28px before a primary button's edge
-      for (const el of $$('.ui-btn--primary:not(.is-still)')) {
-        const r = el === btn ? brect : el.getBoundingClientRect();
-        if (e.clientX > r.left - 28 && e.clientX < r.right + 28 && e.clientY > r.top - 28 && e.clientY < r.bottom + 28) { b = el; break; }
-      }
-      if (b !== btn) { leaveBtn(); if (b) { btn = b; brect = b.getBoundingClientRect(); } }
-      if (btn) {
-        const dx = e.clientX - (brect.left + brect.width / 2), dy = e.clientY - (brect.top + brect.height / 2);
-        btn.style.setProperty('--mx', Math.max(-8, Math.min(8, dx * 0.2)).toFixed(1) + 'px');
-        btn.style.setProperty('--my', Math.max(-6, Math.min(6, dy * 0.3)).toFixed(1) + 'px');
-      }
-    };
+    };   // buttons no longer follow the cursor (Musa, NEXT_MESSAGE_12): their motion is CSS only (ui.css 5b2)
     document.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; ev = e; if (!raf) raf = requestAnimationFrame(frame); }, { passive: true });
-    document.addEventListener('pointerleave', () => { leaveCard(); leaveBtn(); });
-    addEventListener('scroll', () => { if (card) rect = card.getBoundingClientRect(); if (btn) brect = btn.getBoundingClientRect(); }, { passive: true });
+    document.addEventListener('pointerleave', leaveCard);
+    addEventListener('scroll', () => { if (card) rect = card.getBoundingClientRect(); }, { passive: true });
   }
 
   // a soft ripple from the finger (touch / pen); the press scale itself is CSS (:active)

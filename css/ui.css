@@ -216,17 +216,15 @@ html.ui .auth-btn:not(.is-user)::after {
 
 /* ---------- 5. BUTTONS ----------
    .ui-btn = chunky pill with a hard bottom edge that presses down. Primary = SILVER with dark text
-   (>= 9:1), ghost = a quiet tint, ink = near-black. Magnetic pull on desktop: --mx / --my (app.js).
-   The old .btn.btn-primary on redesigned pages looks the same. */
+   (>= 9:1), ghost = a quiet tint, ink = near-black. No magnetic pull (Musa, NEXT_MESSAGE_12): the
+   motion is one of three looks, html[data-cta] (5b2). The old .btn.btn-primary looks the same. */
 .ui-btn {
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--touch);
   padding: 14px 24px; border-radius: var(--r-pill); text-decoration: none; white-space: nowrap; overflow: hidden;
   font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 0.95rem; letter-spacing: -0.1px;
   -webkit-tap-highlight-color: transparent;
-  transform: translate(var(--mx, 0px), var(--my, 0px));
   transition: transform var(--t-fast) ease, scale var(--t-fast) ease, filter 0.2s ease;
 }
-.ui-btn:active { transform: translate(var(--mx, 0px), calc(var(--my, 0px) + 3px)); }
 .ui-btn .ico { width: 18px; height: 18px; }
 .ui-btn--primary, html.ui .btn.btn-primary {
   background: var(--btn-primary-bg); color: var(--btn-primary-ink);
@@ -236,12 +234,11 @@ html.ui .btn.btn-primary::before { display: none; }
 .ui-btn--ghost { background: var(--tint); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong), var(--sh-btn-edge-dark); }
 .ui-btn--ink { background: var(--ink); color: #fff; box-shadow: inset 0 0 0 1px var(--line-strong), var(--sh-btn-edge-dark); }
 .ui-btn--sm { padding: 11px 18px; font-size: 0.86rem; }
-/* .is-still = no pull, no lift, no hover glow (Musa: "Start Quiz"); keeps the look, the focus ring and a small press */
+/* .is-still = no lift, no hover glow (Musa: "Start Quiz"); keeps the look, the focus ring and a small press */
 .ui-btn.is-still { transform: none; cursor: pointer; }
 .ui-btn.is-still:active { transform: translateY(2px); }
 @media (hover: hover) { .ui-btn.is-still:hover { filter: none; } }
 .ui-btn--block { width: 100%; padding: 16px 24px; font-size: 1rem; }
-@media (hover: hover) { .ui-btn--primary:hover, html.ui .btn.btn-primary:hover { filter: brightness(1.06); } .ui-btn--ghost:hover, .ui-btn--ink:hover { filter: brightness(1.3); } }
 html.ui .btn.btn-outline { background: var(--tint); color: var(--text); border: 0; box-shadow: inset 0 0 0 1px var(--line-strong); }
 /* the round arrow button at the foot of a card; the arrow slides out and back in */
 .ui-go {
@@ -278,38 +275,63 @@ html.ui .btn.btn-outline { background: var(--tint); color: var(--text); border: 
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   transition: opacity 0.35s ease; }
 .cta-comet { left: 50%; top: 50%; width: 260%; aspect-ratio: 1; margin-left: -130%; translate: 0 -50%; background: conic-gradient(from 0deg, transparent 0 62%, var(--accent-light) 88%, #fff 100%); }
-/* hover (mouse) and keyboard focus = the same; reduced motion keeps only these colour changes */
+/* ---------- 5b2. BUTTON MOTION (NEXT_MESSAGE_12 §2) — every .ui-btn except .is-still; nothing follows the cursor.
+   Three looks for Musa, html[data-cta] = press (default) | edge | sheen (test switch ?cta=, app.js; sheet:
+   .tmp/buttons/sheet.html). Hover only with a mouse ((hover: hover)), so a tap never leaves a hover state;
+   keyboard focus shows the ring only. Reduced motion: a brightness change only. The CTA keeps its arrow
+   that slides in (that is its "arrow moves"); its old sweep / comet / ring / wash are off. */
+.cta-fx, .cta-ring { display: none; }
+.ui-btn > .ico:last-child, .ui-btn .ui-arrow { transition: transform 0.25s var(--ease-out); }
 @media (hover: hover) {
-  .fx-cta.ui-btn--primary:hover { filter: brightness(1.06) drop-shadow(0 3px 0 var(--btn-edge)); }
-  .fx-cta:hover .cta-wash, .fx-cta.ui-btn--ghost:hover .cta-ring { opacity: 1; }
+  .ui-btn:not(.is-still):hover { filter: brightness(1.07); }
+  .ui-btn--ghost:not(.is-still):hover, .ui-btn--ink:not(.is-still):hover { filter: brightness(1.25); }
+  .fx-cta.ui-btn--primary:hover { filter: brightness(1.07) drop-shadow(0 3px 0 var(--btn-edge)); }
+  .fx-cta.ui-btn--ghost:hover { filter: brightness(1.25) drop-shadow(0 3px 0 var(--btn-edge-ghost)); }
 }
-.fx-cta.ui-btn--primary:focus-visible { filter: brightness(1.06) drop-shadow(0 3px 0 var(--btn-edge)); }
-.fx-cta:focus-visible .cta-wash, .fx-cta.ui-btn--ghost:focus-visible .cta-ring { opacity: 1; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ui-btn:not(.is-still):hover > .ico:last-child:not(:first-child), .ui-btn:not(.is-still):hover .ui-arrow { transform: translateX(3px); }
+  .fx-cta:hover .cta-pair { transform: translateX(calc((var(--ico) + 6px) / 2)); }
+  .fx-cta:hover .cta-ico { opacity: 1; transform: none; }
+}
+.ui-btn:active { filter: brightness(0.96); }
+.fx-cta.ui-btn--primary:active { filter: brightness(0.96) drop-shadow(0 3px 0 var(--btn-edge)); }
+.fx-cta.ui-btn--ghost:active { filter: brightness(0.96) drop-shadow(0 3px 0 var(--btn-edge-ghost)); }
+.fx-cta.fx-press:active, .ui-btn.fx-press:active { scale: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .fx-cta:focus-visible { transform: translate(var(--mx, 0px), calc(var(--my, 0px) - 2px)); }
-  .fx-cta.ui-btn--primary:focus-visible { filter: brightness(1.06) drop-shadow(0 5px 0 var(--btn-edge)); }
-  .fx-cta.ui-btn--ghost:focus-visible { filter: brightness(1) drop-shadow(0 5px 0 var(--btn-edge-ghost)); }
-  .fx-cta:focus-visible .cta-pair { transform: translateX(calc((var(--ico) + 6px) / 2)); }
-  .fx-cta:focus-visible .cta-ico { opacity: 1; transform: none; }
-  .fx-cta.ui-btn--primary:focus-visible .cta-sweep { animation: mo-sweep 0.6s ease-out; }
-  .fx-cta.ui-btn--ghost:focus-visible .cta-comet { animation: mo-comet 0.7s cubic-bezier(0.45, 0, 0.3, 1); }
+  /* A. press — a keycap: hover rises 1px, the bevel brightens, a soft shadow grows; press sinks 2px onto its edge */
+  html:not([data-cta="edge"]):not([data-cta="sheen"]) .ui-btn:not(.is-still) { transition: transform 0.16s var(--ease-out), filter 0.16s ease, box-shadow 0s; }
   @media (hover: hover) {
-    .fx-cta:hover { transform: translate(var(--mx, 0px), calc(var(--my, 0px) - 2px)); }
-    .fx-cta.ui-btn--primary:hover { filter: brightness(1.06) drop-shadow(0 5px 0 var(--btn-edge)); }
-    .fx-cta.ui-btn--ghost:hover { filter: brightness(1) drop-shadow(0 5px 0 var(--btn-edge-ghost)); }
-    .fx-cta:hover .cta-pair { transform: translateX(calc((var(--ico) + 6px) / 2)); }
-    .fx-cta:hover .cta-ico { opacity: 1; transform: none; }
-    .fx-cta.ui-btn--primary:hover .cta-sweep { animation: mo-sweep 0.6s ease-out; }
-    .fx-cta.ui-btn--ghost:hover .cta-comet { animation: mo-comet 0.7s cubic-bezier(0.45, 0, 0.3, 1); }
+    html:not([data-cta="edge"]):not([data-cta="sheen"]) .ui-btn:not(.is-still):hover { transform: translateY(-1px); }
+    html:not([data-cta="edge"]):not([data-cta="sheen"]) .ui-btn--primary:not(.is-still):not(.fx-cta):hover { filter: brightness(1.07) drop-shadow(0 6px 8px var(--btn-lift-sh)); }
+    html:not([data-cta="edge"]):not([data-cta="sheen"]) .fx-cta.ui-btn--primary:hover { filter: brightness(1.07) drop-shadow(0 4px 0 var(--btn-edge)) drop-shadow(0 6px 8px var(--btn-lift-sh)); }
+    html:not([data-cta="edge"]):not([data-cta="sheen"]) .fx-cta.ui-btn--ghost:hover { filter: brightness(1.25) drop-shadow(0 4px 0 var(--btn-edge-ghost)); }
   }
-  .fx-cta.ui-btn--ghost .cta-ring { transition: opacity 0.3s ease 0.45s; }   /* the full ring settles in as the comet ends */
+  html:not([data-cta="edge"]):not([data-cta="sheen"]) .ui-btn:not(.is-still):active { transform: translateY(2px); transition-duration: 0.05s; }
+  html:not([data-cta="edge"]):not([data-cta="sheen"]) .ui-btn--primary:not(.is-still):active { box-shadow: inset 0 1px 0 var(--btn-primary-hl), inset 0 -1px 0 rgba(0, 0, 0, 0.12), 0 1px 0 var(--btn-edge); }
+  html:not([data-cta="edge"]):not([data-cta="sheen"]) :is(.ui-btn--ghost, .ui-btn--ink):not(.is-still):active { box-shadow: inset 0 0 0 1px var(--line-strong); }
+  html:not([data-cta="edge"]):not([data-cta="sheen"]) .fx-cta.ui-btn--primary:active { filter: brightness(0.96) drop-shadow(0 1px 0 var(--btn-edge)); }
+  html:not([data-cta="edge"]):not([data-cta="sheen"]) .fx-cta.ui-btn--ghost:active { filter: brightness(0.96) drop-shadow(0 1px 0 var(--btn-edge-ghost)); }
+
+  /* B. edge — a thin light runs once around the border (~700 ms); press = scale .98 */
+  html[data-cta="edge"] .ui-btn:not(.is-still)::before {
+    content: ''; position: absolute; inset: 0; z-index: 3; border-radius: inherit; padding: 2px; pointer-events: none; opacity: 0;
+    background: conic-gradient(from var(--edge-a, 0deg), transparent 0 70%, var(--accent-light) 90%, #fff 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  @media (hover: hover) { html[data-cta="edge"] .ui-btn:not(.is-still):hover::before { animation: mo-edge 0.7s cubic-bezier(0.45, 0, 0.3, 1); } }
+  html[data-cta="edge"] .ui-btn:not(.is-still):active { transform: scale(0.98); }
+
+  /* C. sheen — the silver sheen sweeps once across, no movement; press = scale .98 */
+  html[data-cta="sheen"] .ui-btn:not(.is-still)::after {
+    content: ''; position: absolute; z-index: 3; top: -20%; bottom: -20%; left: 0; width: 45%; pointer-events: none; opacity: 0;
+    background: linear-gradient(90deg, transparent, var(--btn-sweep), transparent); transform: translateX(-160%) skewX(-18deg);
+  }
+  @media (hover: hover) { html[data-cta="sheen"] .ui-btn:not(.is-still):hover::after { animation: mo-sweep 0.7s ease-out; } }
+  html[data-cta="sheen"] .ui-btn:not(.is-still):active { transform: scale(0.98); }
 }
-@keyframes mo-comet { 0% { opacity: 1; transform: rotate(0deg); } 80% { opacity: 1; } 100% { opacity: 0; transform: rotate(360deg); } }
-/* press (touch and mouse): down 3px, scale .97, the edge collapses */
-.fx-cta:active { transform: translate(var(--mx, 0px), calc(var(--my, 0px) + 3px)) scale(0.97); }
-.fx-cta.ui-btn--primary:active { filter: brightness(1) drop-shadow(0 0 0 var(--btn-edge)); }
-.fx-cta.ui-btn--ghost:active { filter: brightness(1) drop-shadow(0 0 0 var(--btn-edge-ghost)); }
-.fx-cta.fx-press:active { scale: none; }   /* the scale is in the transform above */
+/* the edge light turns an angle: shortcut: a paint, not a transform (no child element to rotate in every button) — fine for a 0.7 s one-off; if B wins, add a span like the CTA comet */
+@property --edge-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes mo-edge { 0% { opacity: 1; --edge-a: 0deg; } 85% { opacity: 1; } 100% { opacity: 0; --edge-a: 360deg; } }
 
 /* ---------- 5c. LETTER AVATAR (app.js avatarHTML: navbar, leaderboard, profile, duel) ----------
    The first letter (Karakalpak capitals by upKaa, `.kl` like everywhere) on a dark radial disc in one

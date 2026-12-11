@@ -159,6 +159,7 @@
   --btn-primary-ink: var(--text-on-silver);
   --btn-primary-hl: rgba(255, 255, 255, 0.75);     /* its thin top highlight */
   --btn-sweep: rgba(255, 255, 255, 0.9);           /* the one chrome sweep on hover */
+  --btn-lift-sh: rgba(0, 0, 0, 0.38);                /* the soft shadow under a button lifted on hover (?cta=press) */
   --sh-btn-edge-dark: 0 3px 0 rgba(0, 0, 0, 0.55);
   --sh-key: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 3px 0 #050607;
   --badge-bg: radial-gradient(circle at 32% 26%, #3a3d45, #1c1e23 52%, #0c0d10 100%);   /* the round practice-mode badges */
@@ -274,6 +275,7 @@
   --btn-primary-ink: #ffffff;                      /* >= 10:1 on every stop */
   --btn-primary-hl: rgba(255, 255, 255, 0.2);
   --btn-sweep: rgba(255, 255, 255, 0.32);
+  --btn-lift-sh: rgba(28, 42, 90, 0.2);
   --sh-btn-edge: 0 3px 0 #0f1320;                  /* the gunmetal button's hard edge */
   --btn-edge: #0f1320;
   --btn-edge-ghost: rgba(28, 42, 90, 0.26);

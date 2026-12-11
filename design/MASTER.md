@@ -18,7 +18,7 @@ win. This folder is not deployed (`.vercelignore`). Visual reference: the approv
   header = `header.nav.ui-nav` with `<span class="nv-island" aria-hidden="true"></span>` as the
   first child of `.nav-inner`.
 - app.js "UI LAYER" runs only on `html.ui`: navbar indicator + island, card light / spotlight /
-  tilt, magnetic primary buttons, touch ripples, count-up numbers (`data-to`), filling bars
+  tilt, touch ripples, count-up numbers (`data-to`), filling bars
   (`.ui-bar`), the headline shine. Page code goes in its own app.js block (e.g. "HOME").
 - When every page is redesigned: delete the dead parts of styles.css and app.js (WebGL hero,
   phone mock-up, showcase / features / CTA styles and strings, tubelight, pill nav).
@@ -70,7 +70,7 @@ win. This folder is not deployed (`.vercelignore`). Visual reference: the approv
 | `.ui-wrap`, `.ui-sec`, `.ui-head`, `.ui-kicker`, `.ui-h1`, `.ui-link` | layout, section heads, labels |
 | `.ui-nav` (+ `.nv-island`, `.nv-ind` by app.js) | the navbar: bar → island on scroll, sliding pill + blue line |
 | `.studio-light` | the light layer; html `light-play on-lamp/on-warm light-go` from the head script |
-| `.ui-btn` `--primary` `--ghost` `--ink` `--sm` `--block` | chunky pill buttons that press down; primary = silver, magnetic |
+| `.ui-btn` `--primary` `--ghost` `--ink` `--sm` `--block` | chunky pill buttons; primary = silver; NO cursor pull (Musa, 2026-12-11) — motion = `html[data-cta]` press (default, keycap: hover +1px lift + soft shadow, press sinks 2px onto its edge) / edge / sheen (ui.css 5b2, test `?cta=`, sheet `.tmp/buttons/sheet.html`); `.is-still` = Start Quiz |
 | `.fx-cta` on a `.ui-btn` (markup: index.html hero / app.js `ctaHtml()`) | CTA buttons: edge = drop-shadow filter (3px → 5px with a 2px lift on hover / focus, 0 + scale .97 when pressed); primary: one chrome sweep + an arrow slides in; ghost: a blue comet traces the ring, then a blue ring + `--accent-soft` wash + a book tilts in; icon + label (`.cta-pair`) stay centred. Hero buttons + the word card's two |
 | `.ui-av` (+ `.is-me`) | the letter avatar in a chrome ring (blue ring = me); size `--s` |
 | `.ui-go` | the round arrow button at a card's foot |
