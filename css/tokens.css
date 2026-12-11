@@ -208,19 +208,20 @@
   --accent-glow: rgba(61, 95, 214, 0.45);
   /* carnelian a touch deeper + calmer on white, so it sits next to the blue without shouting (NEXT_MESSAGE_5) */
   --accent-warm: #b85a37;                          /* 4.6:1 on white */
-  --accent-warm-hi: #a9512f;                       /* carnelian TEXT: >= 4.5:1 on white and --bg */
+  --accent-warm-hi: #93442a;                       /* carnelian TEXT: >= 4.5:1 on every light surface (4.9:1 on --surface-sunken) */
   --accent-warm-ink: #ffffff;
   --accent-warm-glow: rgba(184, 90, 55, 0.3);
 
-  /* blue-tinted neutrals: the page and the blue accent belong together (NEXT_MESSAGE_5) */
-  --bg: #edf0f6;
-  --surface: #ffffff;
-  --surface-2: #f5f7fb;
-  --surface-3: #f7f8fa;                            /* keycaps */
-  --surface-sunken: #e6eaf2;
-  --glass: linear-gradient(160deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.64));
-  --glass-base: rgba(255, 255, 255, 0.4);
-  --glass-smoke: linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(246, 247, 250, 0.9));   /* frosted white */
+  /* blue-tinted neutrals: the page and the blue accent belong together (NEXT_MESSAGE_5). Soft grey-blue
+     (NEXT_MESSAGE_15 §8, option 1 = default; option 2 "warm paper" = ?light=2 below): nothing pure white */
+  --bg: #dfe3ea;
+  --surface: #eef1f5;
+  --surface-2: #e6eaf0;
+  --surface-3: #f1f3f6;                            /* keycaps */
+  --surface-sunken: #d6dbe4;
+  --glass: linear-gradient(160deg, rgba(243, 245, 248, 0.86), rgba(238, 241, 245, 0.64));
+  --glass-base: rgba(238, 241, 245, 0.4);
+  --glass-smoke: linear-gradient(180deg, rgba(241, 243, 247, 0.86), rgba(232, 236, 241, 0.92));   /* frosted */
   --scrim: rgba(15, 19, 32, 0.35);
   --line: rgba(28, 42, 90, 0.1);
   --line-strong: rgba(28, 42, 90, 0.17);
@@ -238,8 +239,8 @@
   --sh-deep: 0 30px 70px -28px rgba(28, 42, 90, 0.32);
 
   --text: #0f1320;
-  --text-dim: #4a5163;                             /* 7.9:1 on white, 7.0:1 on --bg */
-  --text-faint: #5a6273;                           /* placeholders: 6.1:1 on white, 5.1:1 on --surface-sunken */
+  --text-dim: #3c4354;                             /* body: 7.7:1 on --bg, 8.7:1 on --surface, 7.1:1 on --surface-sunken */
+  --text-faint: #525a6b;                           /* placeholders: 5.4:1 on --bg, 5.0:1 on --surface-sunken */
 
   --silver: #3a414b;
   --silver-hi: #2b3038;                            /* used as TEXT / icon colour (outline chips, the rating star) */
@@ -255,7 +256,7 @@
              radial-gradient(45% 55% at 0% 50%, rgba(96, 132, 230, 0.035), transparent 70%),
              radial-gradient(55% 50% at 100% 100%, rgba(96, 132, 230, 0.06), transparent 70%);
   --grain-opacity: 0.035;
-  --fold-c2: #edf0f6;                              /* = the light --bg */
+  --fold-c2: #dfe3ea;                              /* = the light --bg */
   /* the podium in light: GUNMETAL blocks (the same logic as the gunmetal primary button) — white
      plastic looked flat; the blue lid + glow stay; the floor is a soft blue-grey shadow band */
   --pod-face: linear-gradient(180deg, #2b3140 0%, #1f2431 22%, #131720 100%);
@@ -273,7 +274,7 @@
   --av-ink: #1b1f2a;
   --ok: #2f7a55; --ok-hi: #276b4a; --ok-soft: rgba(47, 122, 85, 0.1);      /* -hi = the text shade: >= 4.5:1 on white */
   --bad: #b4483a; --bad-hi: #a23f32; --bad-soft: rgba(180, 72, 58, 0.09);
-  --nav-bar: rgba(255, 255, 255, 0.72);
+  --nav-bar: rgba(238, 241, 245, 0.78);
 
   --focus: var(--accent-light);
   --selection: rgba(61, 95, 214, 0.22);
@@ -303,6 +304,35 @@
   --tile-hi: #ffffff; --tile-base: #eef1f7; --tile-lo: #d6dce8; --tile-glyph: #3a414b;
   --sh-tile: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(28, 42, 90, 0.09), 0 1px 2px rgba(28, 42, 90, 0.12), 0 8px 16px -10px rgba(28, 42, 90, 0.35);
   --obj-glow: rgba(61, 95, 214, 0.08);
+}
+/* light option 2, "warm paper" (NEXT_MESSAGE_15 §8, test ?light=2 → html[data-light="2"] from the head THEME
+   script): the same tokens on a warm base; text, lines and shadows follow it */
+:root[data-theme="light"][data-light="2"] {
+  --bg: #e8e4dc;
+  --surface: #f4f1ea;
+  --surface-2: #ede9e1;
+  --surface-3: #f6f3ed;
+  --surface-sunken: #dfdad0;
+  --glass: linear-gradient(160deg, rgba(246, 243, 237, 0.86), rgba(244, 241, 234, 0.64));
+  --glass-base: rgba(244, 241, 234, 0.4);
+  --glass-smoke: linear-gradient(180deg, rgba(246, 243, 237, 0.86), rgba(237, 233, 225, 0.92));
+  --line: rgba(70, 55, 35, 0.12);
+  --line-strong: rgba(70, 55, 35, 0.2);
+  --tint-1: rgba(70, 55, 35, 0.03);
+  --tint: rgba(70, 55, 35, 0.045);
+  --tint-2: rgba(70, 55, 35, 0.08);
+  --ring: rgba(70, 55, 35, 0.17);
+  --ring-faint: rgba(70, 55, 35, 0.09);
+  --track: rgba(70, 55, 35, 0.09);
+  --glass-edge: rgba(70, 55, 35, 0.09);
+  --glass-rim: rgba(70, 55, 35, 0.11);
+  --sh-deep: 0 30px 70px -28px rgba(60, 45, 25, 0.3);
+  --text: #1c1a17;
+  --text-dim: #433e36;                             /* 8.4:1 on --bg, 7.6:1 on --surface-sunken */
+  --text-faint: #575148;                           /* 6.2:1 on --bg, 5.6:1 on --surface-sunken */
+  --lit: rgba(70, 55, 35, 0.22);
+  --fold-c2: #e8e4dc;
+  --nav-bar: rgba(244, 241, 234, 0.78);
 }
 
 /* wide screens (NEXT_MESSAGE_6): the headline grows from 1280px — ~4.9rem at 1536px (Musa's screen),
