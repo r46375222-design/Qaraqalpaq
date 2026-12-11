@@ -5512,6 +5512,14 @@
   function initAccounts() {
     const b = $('#authBtn');
     if (!b || !QQ.supabaseUrl) { if (b) b.remove(); return; }
+    // ?fakeauth=1, localhost only: replays a signed-in load (cached profile, session resolved
+    // ~250 ms, cloud sync ~600 ms) so tests see what Musa sees (NEXT_MESSAGE_15 §0)
+    const fake = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).get('fakeauth') === '1';
+    if (fake) {
+      ACCOUNT.user = { id: 'fake-uid' }; ACCOUNT.profile = { username: 'Test_M' };
+      setTimeout(renderAuthBtn, 250);
+      setTimeout(() => applyBundle(localBundle()), 600);
+    }
     renderAuthBtn();
     LANG_REDRAW.push(renderAuthBtn);
     b.addEventListener('click', () => (ACCOUNT.user || (hasStoredSession() && readJSON(PROFILE_CACHE, null)) ? toggleProfilePop() : openAuth('in')));
