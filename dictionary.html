@@ -71,23 +71,22 @@
 </header>
 
 <main id="main" tabindex="-1">
-  <!-- DICTIONARY (redesign, D5 2026-12-11; css/dictionary.css, app.js "DICTIONARY PAGE"): head + progress
-       strip + search | word of the day (the home card) → topic chips → word cards (flip, learned toggle) →
-       pages → the translator (the home component) → word request -->
+  <!-- DICTIONARY (redesign, D5 2026-12-11; compact head NEXT_MESSAGE_15 §6; css/dictionary.css, app.js
+       "DICTIONARY PAGE"): title, progress line, full-width search + the six letters → topic chips → word
+       cards (flip, learned toggle) → pages → the translator (the home component) → word request -->
   <section class="ui-wrap dc" id="view-dictionary">
     <div class="dc-top">
       <div class="dc-head">
         <span class="ui-kicker" data-i18n="dc.kicker">Karakalpak · English · Russian</span>
         <h1 class="dc-h1" data-i18n="dict.title">Explore the Dictionary</h1>
-        <p class="dc-sub" data-i18n="dict.sub">Search across Karakalpak, English and Russian — instantly.</p>
         <div class="dc-prog" id="progressBarWrap"></div>
         <div class="dc-search search-wrap" role="search">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></svg>
           <input type="search" id="searchInput" placeholder="Search a word in any language..." data-i18n-attr="placeholder:dict.search; aria-label:dc.searchLabel" aria-label="Search the dictionary" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
           <span class="ui-chip dc-count" id="searchCount" aria-live="polite"></span>
         </div>
+        <div class="dc-keys" id="dcKeys"></div>
       </div>
-      <div class="h-wotd dc-wotd" id="dictWotd"></div>
     </div>
 
     <div class="dc-browse" id="dcBrowse">

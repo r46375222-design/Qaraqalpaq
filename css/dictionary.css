@@ -1,24 +1,22 @@
 /* DICTIONARY — layout of dictionary.html (redesign D5, 2026-12-11). Colours / sizes from tokens.css,
    shared pieces from ui.css (word of the day + translator 5h, tiles, chips, buttons, bars).
-   Order: head + progress strip + search | word of the day → topic chips → word cards → pages →
-   translator → word request. Phones: head, search, chips, cards first; the word of the day after
-   the cards (the search must not sit 1.5 screens down). */
+   Order (NEXT_MESSAGE_15 §6, compact: the first cards show at 1536 × 770): title → one progress line →
+   full-width search → the six letters → topic chips → word cards → pages → translator → word request.
+   The word of the day is on Home only. */
 
-.dc { padding-top: 48px; }
-.dc-top { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 56px; align-items: end; }
+.dc { padding-top: 32px; }
 .dc-head { min-width: 0; }
 .dc-h1 { margin-top: 8px; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.04; letter-spacing: -0.03em; }
-.dc-sub { margin-top: 10px; max-width: 560px; font-size: 1.02rem; line-height: 1.55; color: var(--text-dim); }
 
-/* the progress strip: a number, a blue bar (no tiles here — the dictionary is a lookup tool) */
-.dc-prog { margin-top: 22px; max-width: 520px; }
-.dc-prog-t { font-size: 0.9rem; font-weight: 600; color: var(--text-dim); }
-.dc-prog-t b { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.15rem; color: var(--text); }
-.dc-prog .ui-bar { margin-top: 8px; height: 6px; }
+/* the progress line: the number and a blue bar side by side (no tiles here — the dictionary is a lookup tool) */
+.dc-prog { margin-top: 12px; display: flex; align-items: center; gap: 14px; }
+.dc-prog-t { font-size: 0.9rem; font-weight: 600; color: var(--text-dim); white-space: nowrap; }
+.dc-prog-t b { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.05rem; color: var(--text); }
+.dc-prog .ui-bar { flex: 1; max-width: 240px; height: 6px; }
 
 /* the search: a big glass field + the result-count chip */
 .dc-search {
-  position: relative; margin-top: 26px; display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 12px 0 20px;
+  position: relative; max-width: none; margin: 18px 0 0; display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 12px 0 20px;
   border-radius: var(--r-pill); background: var(--glass), var(--glass-base); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
   box-shadow: inset 0 0 0 1px var(--glass-edge), inset 0 1px 0 rgba(255, 255, 255, 0.1), var(--sh-float);
   transition: box-shadow 0.2s ease;
@@ -34,11 +32,12 @@
 .dc-count { flex-shrink: 0; white-space: nowrap; background: var(--tint-2); color: var(--text-dim); font-variant-numeric: tabular-nums; }
 .dc-count:empty { display: none; }
 
-/* the word of the day: the home card (ui.css 5h); room above it for the 3D bookmark */
-.dc-wotd { position: relative; margin-top: 58px; }
+/* the six Karakalpak letters: keycaps (ui.css .ui-key) that type into the search */
+.dc-keys { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+.dc-keys:empty { display: none; }
 
 /* ---------- topic chips: one row, scrolls sideways; each chip = a jewel icon tile + name + count ---------- */
-.dc-browse { margin-top: 48px; scroll-margin-top: 84px; }
+.dc-browse { margin-top: 22px; scroll-margin-top: 84px; }
 .dc-cats { position: relative; display: flex; align-items: center; gap: 8px; }
 .dc-cats:has(.dc-chips:empty) { display: none; }   /* words not loaded (yet / failed): no empty row with arrows */
 .dc-chips {
@@ -141,14 +140,6 @@
 }
 
 /* ---------- responsive ---------- */
-@media (max-width: 960px) {
-  .dc { display: flex; flex-direction: column; }
-  .dc-top { display: contents; }
-  .dc-head { order: 1; }
-  .dc-browse { order: 2; margin-top: 28px; }
-  .dc-wotd { order: 3; max-width: 600px; margin-top: 96px; }
-  .dc-tr { order: 4; }
-}
 @media (max-width: 768px) {
   .dc { padding-top: 24px; }
   .dc-search { height: 56px; margin-top: 20px; padding-left: 16px; }

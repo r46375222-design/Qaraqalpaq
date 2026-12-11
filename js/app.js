@@ -2862,16 +2862,22 @@
       renderDictionary();
       $('#dcBrowse').scrollIntoView({ behavior: MOTION_OK ? 'smooth' : 'auto', block: 'start' });
     });
-    // the word of the day = the home card; here its "In the dictionary" button searches this page
-    renderHomeWotd();
-    $('#dictWotd').addEventListener('click', e => {
-      const day = e.target.closest('.ui-hit[data-off]');
-      if (day) { homeWotdPick = +day.dataset.off; renderHomeWotd(); const b = $(`#dictWotd .ui-hit[data-off="${homeWotdPick}"]`); if (b) b.focus(); return; }
-      const inDict = e.target.closest('a[href^="dictionary.html?q="]');
-      if (inDict) { e.preventDefault(); findInDictionary(new URL(inDict.href).searchParams.get('q')); }
+    // the six letters under the search type into it at the caret (the word of the day lives on Home only, §6)
+    const keys = $('#dcKeys');
+    const drawKeys = () => setHTML(keys, HOME_LETTERS.map(l => `<button type="button" class="ui-key fx-press" data-dc-key="${l}" lang="kaa" aria-label="${escapeAttr(t('h.lettersAria', { l }))}"><span class="chrome-t">${l}</span></button>`).join(''));
+    drawKeys();
+    keys.addEventListener('mousedown', e => { if (e.target.closest('[data-dc-key]')) e.preventDefault(); });   // the caret stays in the field
+    keys.addEventListener('click', e => {
+      const k = e.target.closest('[data-dc-key]');
+      if (!k) return;
+      const inp = $('#searchInput'), a = inp.selectionStart ?? inp.value.length, b = inp.selectionEnd ?? inp.value.length;
+      inp.value = inp.value.slice(0, a) + k.dataset.dcKey + inp.value.slice(b);
+      inp.focus({ preventScroll: true });
+      inp.selectionStart = inp.selectionEnd = a + k.dataset.dcKey.length;
+      inp.dispatchEvent(new Event('input', { bubbles: true }));
     });
     renderDictionary();
-    LANG_REDRAW.push(() => { buildCategoryPills(); renderHomeWotd(); renderDictionary(); });
+    LANG_REDRAW.push(() => { buildCategoryPills(); drawKeys(); renderDictionary(); });
     PROGRESS_REDRAW.push(renderDictionary);
   }
 
@@ -6565,7 +6571,7 @@
   }
 
   function renderHomeWotd() {
-    const box = $('#homeWotd') || $('#dictWotd');   // the same card on home and in the dictionary
+    const box = $('#homeWotd');
     if (!box || !WORDS.length) return;
     const w = wotdFor(homeWotdPick), [[m1, l1], [m2, l2]] = meanings(w), pos = posOf(w.category);
     const dow = (new Date().getDay() + 6) % 7, wd = t('streak.wd').split(',');
