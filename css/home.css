@@ -98,7 +98,7 @@
 @media (hover: hover) { .td-task:hover { box-shadow: inset 0 0 0 1px var(--line-strong); background: var(--tint); } .td-task:hover .ui-tile { transform: translateY(-2px) scale(1.06); } }
 .td-task-t { min-width: 0; }
 .td-task-t b { display: block; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 0.98rem; line-height: 1.25; }
-.td-task-t small { display: block; margin-top: 2px; font-size: 0.8rem; color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.td-task-t small { display: block; margin-top: 2px; font-size: 0.8rem; color: var(--text-dim); overflow-wrap: anywhere; }   /* wraps: Russian lines were cut ("шесть попыт…") at 390 */
 .td-task em { font-style: normal; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 0.86rem; color: var(--text-dim); white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
 .td-task.is-going em { color: var(--accent-light); }   /* started: the count turns plan-blue */
 .td-task.is-done em { padding: 5px 10px 5px 8px; border-radius: var(--r-pill); background: var(--accent-soft); color: var(--accent-light); }

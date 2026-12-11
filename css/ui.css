@@ -116,7 +116,6 @@ html.ui .nav.ui-nav { position: sticky; top: 0; z-index: var(--z-nav); backgroun
   content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: var(--nav-bar); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
-  transition: opacity 0.35s ease;
 }
 html.ui .ui-nav .nav-inner {
   position: relative; z-index: 2; isolation: isolate; max-width: var(--wrap); padding: 12px var(--gutter);
@@ -127,11 +126,11 @@ html.ui .ui-nav .nav-inner {
   background: var(--glass-smoke); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   box-shadow: inset 0 0 0 1px var(--glass-rim), inset 0 1px 0 rgba(255, 255, 255, 0.12), var(--sh-float), 0 0 0 1px rgba(0, 0, 0, 0.06);
   opacity: 0; transform: translateY(-4px) scale(0.985);
-  transition: opacity 0.35s ease, transform 0.45s var(--ease-out);
+  transition: transform 0.45s var(--ease-out);   /* NEXT_MESSAGE_14: never a fading background (the page showed through) — the island is opaque from its first frame, only size + position move */
 }
 .ui-nav.is-island { pointer-events: none; }
 .ui-nav.is-island .nav-inner { pointer-events: auto; transform: translateY(6px); }
-.ui-nav.is-island::before { opacity: 0; }
+.ui-nav.is-island::before { opacity: 0; transition: opacity 0.25s ease; }   /* fades out UNDER the already-solid island; back to a bar = solid at once */
 .ui-nav.is-island .nv-island { opacity: 1; transform: none; }
 
 html.ui .brand-name { color: var(--text-dim); font-weight: var(--fw-bold); }

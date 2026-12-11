@@ -44,6 +44,7 @@
     'nav.home': 'Home', 'nav.dictionary': 'Dictionary', 'nav.flashcards': 'Flashcards', 'nav.quiz': 'Quiz', 'nav.top': 'Top', 'nav.duel': 'Duel',
     'a11y.logo': 'Qaraqalpaq Tili logo', 'a11y.help': 'How to use this site', 'a11y.menu': 'Menu',
     'a11y.skip': 'Skip to content', 'a11y.trInput': 'Text to translate', 'a11y.reqWord': 'The missing word', 'a11y.reqNote': 'Details (optional)', 'a11y.fbComment': 'Your comment',
+    'a11y.toRu': 'Switch to Russian', 'a11y.toEn': 'Switch to English',
     'a11y.toLight': 'Switch to the light theme', 'a11y.toDark': 'Switch to the dark theme',   // redesign: the sun / moon button
     'footer.tagline': 'Keeping the Karakalpak language alive, one word at a time.', 'footer.questions': 'Questions?',
     'footer.guide': 'Guide', 'footer.guideTitle': 'A quick tour of this page',
@@ -54,13 +55,34 @@
     'hero.title': '<span class="ht-l">Learn</span> <span class="hero-accent ht-l">Qaraqalpaq</span> <span class="ht-l">the modern way.</span>',
     'hero.sub': 'An instant translator, dictionary, flashcards and quizzes built for a new generation of learners — fast, bold, and actually fun.',
     'hero.try': 'Try the Translator', 'cta.exploreDict': 'Explore the Dictionary',
+    'stat.words': 'Words', 'stat.categories': 'Categories', 'stat.languages': 'Languages',
     'home.exploreAll': 'Explore all 1,308 words in the dictionary →',
     'home.sozle': "<strong>New — Sózle:</strong> the Karakalpak word game. Guess today's word in 6 tries →",
+    'proof.caption': 'Just launched — be among the <strong>first learners</strong> of Qaraqalpaq online',
+    'proof.words': 'Real words, checked by a native speaker', 'proof.tell': 'Tell us what you think —',
     // the rating (v133): "★ 4.8" + "12 ratings", or "Rate the site" while there is none
     'proof.rate': 'Rate the site', 'proof.ratingCount': '{n} {ratings}', 'proof.ratings.one': 'rating', 'proof.ratings.many': 'ratings',
+    'show.title': 'See it in action', 'show.sub': 'A quick look at the dictionary, flashcards and quiz.',
+    'show.dictTitle': 'Dictionary & Translator', 'show.dictSub': '1,308 words — instant translation both ways',
+    'show.flashTitle': 'Flashcards', 'show.flashSub': 'Flip to memorize faster', 'show.quizTitle': 'Quiz', 'show.quizSub': 'Test yourself instantly',
+    'phone.flashTitle': 'Master words with smart Flashcards',
+    'phone.flashText': 'Flip through real Karakalpak vocabulary and build recall with instant English & Russian translations.',
+    'phone.quizTitle': 'Test yourself with instant Quiz',
+    'phone.quizText': 'Four options, one right answer. Track your streak and score as you grow from beginner to fluent.',
+    'feat.title': 'Everything you need to learn Qaraqalpaq', 'feat.sub': 'One simple toolkit, built for fast progress.',
+    'feat.translator': 'Instant Translator', 'feat.translatorText': 'Auto-detects Qaraqalpaq, English or Russian.',
+    'feat.words': '1,308 Words', 'feat.wordsText': 'Karakalpak, English and Russian in one place.',
+    'feat.flash': 'Smart Flashcards', 'feat.flashText': 'Flip cards to memorize faster.',
+    'feat.quiz': 'Quick Quiz', 'feat.quizText': 'Test your knowledge instantly.',
+    'cta.title': 'Ready to start learning?',
     // the little mock-ups on the home page (their English words are part of the picture)
+    'mock.hello': 'Hello', 'mock.heart': 'Heart', 'mock.whatIs': 'What is <strong>Suw</strong>?',
+    'mock.water': 'Water', 'mock.fire': 'Fire', 'mock.earth': 'Earth', 'mock.air': 'Air',
+    'mock.search': 'Search a word…', 'mock.all': 'All', 'mock.animals': 'Animals', 'mock.food': 'Food',
     // the flashcard mock-up (Júrek): its back is the real card's back — main meaning big,
     // the other one small; in Russian the two lines swap like on the real card (v131)
+    'mock.heartSub': 'Сердце',
+    'mock.sky': 'sky', 'mock.flower': 'flower', 'mock.sun': 'Sun', 'mock.moon': 'Moon', 'mock.star': 'Star', 'mock.skyCap': 'Sky',
     // translator (home + dictionary)
     'tr.title': 'Instant Translator',
     'tr.sub': 'Type any word in Qaraqalpaq, English or Russian — it detects the language and translates instantly, right in your browser.',
@@ -96,10 +118,12 @@
     'flash.shuffle': 'Shuffle', 'flash.flip': 'Flip Card', 'a11y.prev': 'previous', 'a11y.next': 'next',
     // quiz
     'quiz.title': 'Quiz Mode', 'quiz.sub': 'Pick the right translation. Four options, one correct answer.',
+    'a11y.quizLang': 'Quiz answer language', 'quiz.ansEn': 'English', 'quiz.ansRu': 'Русский',
     'quiz.score': 'Score', 'quiz.streak': 'Streak', 'quiz.answered': 'Answered', 'quiz.start': 'Start Quiz',
     'quiz.whatMean': 'What does this mean?', 'quiz.next': 'Next Question',
     'quiz.correct': 'Correct!', 'quiz.wrong': 'Not quite — the answer is {answer}',
     // quiz rounds (v133)
+    'quiz.question': 'Question', 'quiz.toResult': 'See the results',
     'quiz.result': '{n} of {total}',
     'quiz.perfect': 'Perfect round — every answer right!', 'quiz.good': 'Great round!',
     'quiz.low': 'Every round makes the words stick — one more?',
@@ -206,8 +230,11 @@
     'tr.beta': 'beta', 'tr.betaNote': 'Built from grammar rules — may contain mistakes', 'tr.byWord': 'Word by word',
     'tpl.name': 'My name is {x}.', 'tpl.age': "I'm {n} {years} old.", 'tpl.years.one': 'year', 'tpl.years.many': 'years',
     // dictionary, progress, flashcards, quiz
+    'dict.count': 'Showing {n} of {total} {words}', 'dict.words.one': 'word', 'dict.words.many': 'words',
     'dict.none': '0 results found', 'data.failed': 'Could not load dictionary data.',
+    'wotd.label': 'Word of the Day',
     'progress.bar': '{n} / {total} words learned',
+    'pw.today': 'Learned Today', 'pw.total': 'Total Learned', 'pw.streak': 'Day Streak', 'pw.quizBest': 'Quiz Best',
     // the streak badge in the header (v136)
     'streak.days.one': '{n} day in a row', 'streak.days.many': '{n} days in a row',
     'streak.zero': 'No streak yet',
@@ -257,6 +284,7 @@
     'flash.none': 'No words in this category',
     'quiz.tooFew': 'Not enough words in this category for a quiz. Try "All Categories".',
     // Sózle
+    'sozle.played': '{n} played', 'sozle.won': '{n} won', 'sozle.streak': '{n} streak',
     'sozle.enter': 'ENTER', 'a11y.backspace': 'Backspace', 'sozle.short': 'Not enough letters', 'sozle.practice': 'practice',
     'sozle.means': 'It means: {en} · {ru}',
     // the cheer after 1, 2, … 6 guesses (Ájayıp is Karakalpak on purpose, in both languages)
@@ -278,6 +306,7 @@
     'tour.askTitle': 'Need a quick tour?', 'tour.askSub': 'Three quick tips · 15 seconds', 'tour.askYes': 'Show me', 'tour.askNo': 'No thanks',
     'a11y.tour': 'How to use this page', 'a11y.tourAsk': 'Page tour',
     'tip.index.tr': 'Type any word — the language is detected automatically.',
+    'tip.index.game': 'A new Karakalpak word to guess every day.',
     'tip.index.req': 'Missing a word or spotted a mistake? Tell us here.',
     // HOME (redesign 2026-12-01): the new home page; {n} = counted from the data, never typed in
     'h.letters': 'Karakalpak letters — tap to type', 'h.lettersAria': 'Type {l} into the translator',
@@ -320,6 +349,7 @@
     'tip.dict.card': 'Click a card to see the translation.', 'tip.dict.cardTouch': 'Tap a card to see the translation.',
     'tip.learn': 'Mark the words you know — your progress is saved on this device.',
     'tip.flash.card': 'Click the card or press <kbd>Space</kbd> to flip it.', 'tip.flash.cardTouch': 'Tap the card to flip it.',
+    'tip.flash.next': 'Next word: this arrow, or <kbd>←</kbd> <kbd>→</kbd> on your keyboard.',
     'tip.flash.swipe': 'Swipe right if you know the word, left to see it again.',
     'tip.flash.know': 'Knew it? Press <kbd>K</kbd> or this button — the word counts as learned and the next one comes.',
     'tip.quiz.lang': 'Choose the language of the answers: English or Русский.',
@@ -346,7 +376,9 @@
     'a11y.help': 'Как пользоваться сайтом',
     'a11y.menu': 'Меню',
     'a11y.skip': 'К содержимому', 'a11y.trInput': 'Текст для перевода', 'a11y.reqWord': 'Слово, которого нет', 'a11y.reqNote': 'Подробности (необязательно)', 'a11y.fbComment': 'Твой комментарий',
+    'a11y.toRu': 'Переключить на русский',
     'a11y.toLight': 'Включить светлую тему', 'a11y.toDark': 'Включить тёмную тему',
+    'a11y.toEn': 'Переключить на английский',
     'footer.tagline': 'Помогаем каракалпакскому языку жить — слово за словом.',
     'footer.questions': 'Есть вопросы?',
     'footer.guide': 'Подсказки',
@@ -356,12 +388,42 @@
     'hero.sub': 'Мгновенный переводчик, словарь, карточки и квизы для нового поколения — быстро, ярко и по-настоящему весело.',
     'hero.try': 'Попробуй переводчик',
     'cta.exploreDict': 'Открой словарь',
+    'stat.words': 'Слова',
+    'stat.categories': 'Категории',
+    'stat.languages': 'Языки',
     'home.exploreAll': 'Открой все 1 308 слов в словаре →',
+    'home.sozle': '<strong>Новое — Sózle:</strong> игра в каракалпакские слова. Угадай слово дня за 6 попыток →',
+    'proof.caption': 'Мы только запустились — будь среди <strong>первых</strong>, кто учит каракалпакский онлайн',
+    'proof.words': 'Настоящие слова, проверенные носителем языка',
     'proof.rate': 'Оцени сайт',                 // v133: the rating instead of «0/5 · Ждём твою оценку»
     'proof.ratingCount': '{n} {ratings}',
     'proof.ratings.one': 'оценка',
     'proof.ratings.few': 'оценки',
     'proof.ratings.many': 'оценок',
+    'proof.tell': 'Расскажи, что думаешь —',
+    'show.title': 'Посмотри в деле',
+    'show.sub': 'Коротко: словарь, карточки и квиз.',
+    'show.dictTitle': 'Словарь и переводчик',
+    'show.dictSub': '1 308 слов — мгновенный перевод в обе стороны',
+    'show.flashTitle': 'Карточки',
+    'show.flashSub': 'Переворачивай и запоминай быстрее',
+    'show.quizTitle': 'Квиз',
+    'show.quizSub': 'Проверь себя за минуту',
+    'phone.flashTitle': 'Запоминай слова с умными карточками',
+    'phone.flashText': 'Листай настоящие каракалпакские слова и тренируй память — с переводом на английский и русский.',
+    'phone.quizTitle': 'Проверь себя в квизе',
+    'phone.quizText': 'Четыре варианта, один верный. Следи за серией и счётом — и расти от новичка до знатока.',
+    'feat.title': 'Всё, чтобы выучить каракалпакский',
+    'feat.sub': 'Простой набор — для быстрого прогресса.',
+    'feat.translator': 'Мгновенный переводчик',
+    'feat.translatorText': 'Сам узнаёт каракалпакский, английский и русский.',
+    'feat.words': '1 308 слов',
+    'feat.wordsText': 'Каракалпакский, английский и русский в одном месте.',
+    'feat.flash': 'Умные карточки',
+    'feat.flashText': 'Переворачивай карточки и запоминай быстрее.',
+    'feat.quiz': 'Быстрый квиз',
+    'feat.quizText': 'Проверь знания за пару минут.',
+    'cta.title': 'Ну что, начнём?',
     'tr.title': 'Мгновенный переводчик',
     'tr.sub': 'Напиши любое слово на каракалпакском, английском или русском — язык определится сам, а перевод появится сразу, прямо в браузере.',
     'tr.detect': 'Язык: авто',
@@ -374,9 +436,25 @@
     'req.word': 'Слово или фраза на любом языке',
     'req.note': 'Правильное написание, значение или пример (по желанию)',
     'req.send': 'Отправить',
+    'mock.whatIs': 'Что значит <strong>Suw</strong>?',
     'quiz.correct': 'Верно!',
+    'mock.search': 'Найди слово…',
+    'mock.all': 'Все',
+    'mock.animals': 'Животные',
+    'mock.food': 'Еда',
     'card.tapReveal': 'Нажми, чтобы открыть',
     'quiz.whatMean': 'Что это значит?',
+    'mock.hello': 'Привет',
+    'mock.water': 'Вода',
+    'mock.fire': 'Огонь',
+    'mock.earth': 'Земля',
+    'mock.air': 'Воздух',
+    'mock.sky': 'небо',
+    'mock.flower': 'цветок',
+    'mock.sun': 'Солнце',
+    'mock.moon': 'Луна',
+    'mock.star': 'Звезда',
+    'mock.skyCap': 'Небо',
     'mock.heart': 'Сердце',      // v131: Russian first, as on the real flashcard in RU …
     'mock.heartSub': 'Heart',    // … and the English meaning under it
     // PORTION 2 (dictionary, flashcards, quiz, Sózle), approved by Musa 2026-10-10 with two edits (№20, №27)
@@ -399,15 +477,22 @@
     'a11y.scrollLeft': 'Прокрутить влево',
     'a11y.scrollRight': 'Прокрутить вправо',
     'flash.title': 'Учи по карточкам',
+    'flash.sub': 'Нажми на карточку — она перевернётся. Листай и закрепляй новые слова.',
     'flash.shuffle': 'Перемешать',
+    'flash.flip': 'Перевернуть',
+    'btn.markLearned': 'Я это знаю',
+    'a11y.prev': 'Предыдущая карточка',
+    'a11y.next': 'Следующая карточка',
     'quiz.title': 'Проверь себя',
     'quiz.sub': 'Выбери правильный перевод. Четыре варианта — один верный.',
     'quiz.ansEn': 'Английский',
     'quiz.ansRu': 'Русский',
     'quiz.score': 'Счёт',
     'quiz.streak': 'Серия',
+    'quiz.answered': 'Всего',
     'quiz.start': 'Начать квиз',
     'quiz.next': 'Следующий вопрос',
+    'a11y.quizLang': 'Язык ответов',
     'game.how': 'Угадай каракалпакское слово за 6 попыток. Зелёный — буква на своём месте, жёлтый — буква есть, но не там. Каждый день новое слово, а в конце узнаешь, что оно значит.',
     'sozle.hint': 'Подсказка',
     'sozle.random': 'Случайное слово',
@@ -418,7 +503,10 @@
     'cats.all': 'Все категории', 'fc.allWords': 'Все слова',
     'cats.allPill': 'Все',
     'card.tapBack': 'Нажми, чтобы вернуться',
+    'btn.learned': 'Выучено',
+    'quiz.wrong': 'Не совсем — правильный ответ: {answer}',
     // раунды квиза (v133)
+    'quiz.question': 'Вопрос',
     'quiz.toResult': 'Итоги раунда',
     'quiz.result': '{n} из {total}',
     'quiz.perfect': 'Идеальный раунд — все ответы верные!',
@@ -536,10 +624,18 @@
     'tpl.years.few': 'года',
     'tpl.years.many': 'лет',
     // "из 1 / 21 / 101 слова", "из 2 / 5 / 11 / 12 / 14 слов" (после «из» — родительный падеж)
+    'dict.count': 'Показано {n} из {total} {words}',
+    'dict.words.one': 'слова',
+    'dict.words.few': 'слов',
+    'dict.words.many': 'слов',
     'dict.none': 'Ничего не нашлось',
     'data.failed': 'Не удалось загрузить словарь.',
+    'wotd.label': 'Слово дня',
     'progress.bar': 'Выучено: {n} из {total}',
+    'pw.today': 'Выучено сегодня',
+    'pw.total': 'Выучено всего',
     'pw.streak': 'Дней подряд',
+    'pw.quizBest': 'Рекорд квиза',
     'streak.days.one': '{n} день подряд', 'streak.days.few': '{n} дня подряд', 'streak.days.many': '{n} дней подряд',
     'streak.zero': 'Стрика пока нет',
     'proof.real': 'Здесь уже учили каракалпакский {n} {people} · вернулись в другой день: {r}',
@@ -584,6 +680,9 @@
     'tip.index.streak': 'Твой стрик. Учи слово, отвечай в квизе или играй в Sózle каждый день — и огонёк не погаснет.',
     'flash.none': 'В этой категории пока нет слов',
     'quiz.tooFew': 'В этой категории слишком мало слов для квиза. Выбери «Все категории».',
+    'sozle.played': 'Игр: {n}',
+    'sozle.won': 'Побед: {n}',
+    'sozle.streak': 'Серия: {n}',
     'sozle.enter': 'ВВОД',
     'a11y.backspace': 'Стереть букву',
     'sozle.short': 'Нужно 5 букв',   // v132, Musa (was «Не хватает букв»)
@@ -596,6 +695,7 @@
     'sozle.cheer5': 'Хорошо!',
     'sozle.cheer6': 'Фух, получилось!',
     'sozle.wordWas': 'Загаданное слово:',
+    'sozle.learned': 'Теперь ты знаешь ещё одно каракалпакское слово',
     'sozle.copy': 'Скопировать результат',
     'sozle.copied': 'Скопировано',
     'sozle.tg': 'Поделиться в Telegram',
@@ -670,6 +770,7 @@
     'tip.learn': 'Отмечай слова, которые знаешь, — прогресс сохраняется на этом устройстве.',
     'tip.flash.card': 'Кликни по карточке или нажми <kbd>Пробел</kbd>, чтобы её перевернуть.',
     'tip.flash.cardTouch': 'Нажми на карточку, чтобы её перевернуть.',
+    'tip.flash.next': 'Следующее слово — эта стрелка или <kbd>←</kbd> <kbd>→</kbd> на клавиатуре.',
     'tip.flash.swipe': 'Смахни вправо, если знаешь слово, влево — чтобы повторить его ещё раз.',   // №58
     'tip.flash.know': 'Знаешь слово? Нажми <kbd>K</kbd> или эту кнопку — слово попадёт в выученные, и придёт следующее.',
     'tip.quiz.lang': 'Выбери язык ответов: английский или русский.',
@@ -686,6 +787,7 @@
     // 404.html (v132)
     'nf.title': 'Эта страница куда-то ушла', 'nf.kicker': 'Ошибка 404', 'nf.search': 'Найти', 'nf.links': 'Страницы',
     'nf.text': 'Ссылка устарела или в ней опечатка — но все слова на месте.',
+    'nf.home': 'На главную',
   };
   const STRINGS = { en: STRINGS_EN, ru: STRINGS_RU };
   // display names of the 48 categories, by their English key (PORTION 4, the advisor's
@@ -2960,6 +3062,9 @@
     return a;
   }
   function fcSettle() {
+    const p = fc.pending;   // a content swap waiting for its old content to leave: do it now
+    fc.pending = null;
+    if (p) p();
     fc.anims.slice().forEach(a => { try { a.finish(); } catch (e) { a.cancel(); } });
     fc.anims = [];
     $$('.fc-ghost').forEach(g => g.remove());
@@ -2976,34 +3081,35 @@
     card.parentNode.appendChild(g);
     return g;
   }
-  const fcDeckBase = i => `translateY(${6 * i}px) scale(${1 - 0.04 * i})`;
-  // kind: know | again | next | prev | shuffle; g = the ghost of the old card; from = where a swipe left it.
-  // NEXT_MESSAGE_13 §1: everything moves FLAT (translateX + fade, rotateZ ≤ 6° only for know / again, no rotateY
-  // outside the flip), the deck cards never move sideways; Next / Prev ≤ 180 ms, I know it ≤ 240, Shuffle ≤ 350.
-  function fcMove(kind, g, from) {
-    const card = $('#flashcard');
+  const fcDeckBase = i => `translateY(${10 * i}px) scale(${1 - 0.04 * i})`;
+  // NEXT_MESSAGE_14 §1.1 — nothing semi-transparent ever overlaps another card.
+  // Next / Prev / Shuffle: the card SHELL stays put; only its content leaves (∓16px + fade, 70 ms), then the
+  // new content comes in (±16px, 110 ms) once the old one is gone. apply() changes the state in between.
+  function fcSwap(dir, apply, dip) {
+    const card = $('#flashcard'), old = $(state.flash.flipped ? '#fcFlipBack' : '#fcFlipFront');
+    const dx = MOTION_OK ? 16 : 0;
+    const out = fcAnim(old, [{ transform: 'none', opacity: 1 }, { transform: `translateX(${-dx * dir}px)`, opacity: 0 }], { duration: 70, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' });
+    if (dip && MOTION_OK) [1, 2].forEach(i => fcAnim($('.fc-deck-' + i), [{ transform: fcDeckBase(i) }, { transform: `translateY(${10 * i + 8}px) scale(${1 - 0.04 * i})`, offset: 0.45 }, { transform: fcDeckBase(i) }], { duration: 300, delay: 20 * i, easing: 'ease-in-out' }));
+    fc.pending = () => {
+      if (out) out.cancel();
+      card.classList.remove('is-flipping');
+      apply();
+      showFlashcard();
+      fcAnim($('#fcFlipFront'), [{ transform: `translateX(${dx * dir}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 110 });
+    };
+    if (out) out.finished.then(() => { if (fc.pending) { const p = fc.pending; fc.pending = null; p(); } }, () => {});
+    else fcSettle();
+  }
+  // I know it / Again: the old card (a copy) is THROWN — fully opaque while it covers the card, fading only in
+  // its last 25 %; the new card is already in place underneath at full opacity. The jade / coral edge stays.
+  function fcThrow(kind, g, from) {
     if (!g) return;
+    const right = kind === 'know', tint = right ? '.fc-tint.is-ok' : '.fc-tint.is-bad';
+    const to = `translateX(${right ? 110 : -110}%) rotate(${right ? 6 : -6}deg)`;
+    const out = fcAnim(g, [{ transform: from || 'none', opacity: 1 }, { opacity: 1, offset: 0.75 }, { transform: to, opacity: 0 }], { duration: 200, easing: 'cubic-bezier(0.4, 0, 0.9, 0.6)', fill: 'forwards' });
+    fcAnim($(tint, g), [{ opacity: from ? 1 : 0 }, { opacity: 1, offset: 0.3 }, { opacity: 1 }], { duration: 200 });
     const drop = () => g.remove();
-    let out;
-    if (!MOTION_OK) {
-      out = fcAnim(g, [{ opacity: 1 }, { opacity: 0 }], { duration: 140, easing: 'linear', fill: 'forwards' });
-      fcAnim(card, [{ opacity: 0 }, { opacity: 1 }], { duration: 140, easing: 'linear' });
-    } else if (kind === 'prev') {   // the old card sinks into the deck, the previous one slides back in from the left
-      g.style.zIndex = 1;
-      out = fcAnim(g, [{ transform: 'none', opacity: 1 }, { transform: fcDeckBase(1), opacity: 0 }], { duration: 120, fill: 'forwards' });
-      fcAnim(card, [{ transform: 'translateX(-14%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 140, delay: 40, fill: 'backwards' });
-    } else if (kind === 'shuffle') {   // the old card drops into the deck, the deck dips once (vertically), the new top card rises
-      out = fcAnim(g, [{ transform: 'none', opacity: 1 }, { transform: fcDeckBase(1), opacity: 0 }], { duration: 160, fill: 'forwards' });
-      [1, 2].forEach(i => fcAnim($('.fc-deck-' + i), [{ transform: fcDeckBase(i) }, { transform: `translateY(${6 * i + 8}px) scale(${1 - 0.04 * i})`, offset: 0.45 }, { transform: fcDeckBase(i) }], { duration: 300, delay: 20 * i, easing: 'ease-in-out' }));
-      fcAnim(card, [{ transform: fcDeckBase(1), opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 190, delay: 160, fill: 'backwards' });
-    } else {   // know: right, +6° with a jade edge · again: left, −6° with a coral edge · next: left, flat
-      const right = kind === 'know', slow = kind !== 'next', tint = kind === 'know' ? '.fc-tint.is-ok' : kind === 'again' ? '.fc-tint.is-bad' : '';
-      const to = `translateX(${right ? 45 : -45}%)${slow ? ` rotate(${right ? 6 : -6}deg)` : ''}`;
-      out = fcAnim(g, [{ transform: from || 'none', opacity: 1 }, { opacity: 0, offset: 0.7 }, { transform: to, opacity: 0 }], { duration: slow ? 200 : 120, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' });   // gone before the new word is fully in: no doubled text
-      if (tint) fcAnim($(tint, g), [{ opacity: from ? 1 : 0 }, { opacity: 1, offset: 0.3 }, { opacity: 1 }], { duration: 200 });
-      fcAnim(card, [{ transform: fcDeckBase(1), opacity: 0.6 }, { transform: 'none', opacity: 1 }], { duration: 140, delay: slow ? 80 : 40, fill: 'backwards' });
-    }
-    if (out) out.finished.then(drop, drop); else drop();   // finish or cancel: the ghost never stays behind
+    if (out) out.finished.then(drop, drop); else drop();   // finish or cancel: the copy never stays behind
   }
   // the first deal: the top card rises 24px with a fade, the two behind follow 60ms apart
   function fcDeal() {
@@ -3031,11 +3137,8 @@
     $('#flashKnow').addEventListener('click', () => fcAnswer(true));
     $('#flashShuffle').addEventListener('click', () => {
       fcSettle();
-      const g = state.flash.list.length ? fcGhost() : null;
-      shuffle(state.flash.list);
-      state.flash.index = 0;
-      showFlashcard();
-      fcMove('shuffle', g);
+      if (!state.flash.list.length) return;
+      fcSwap(1, () => { shuffle(state.flash.list); state.flash.index = 0; }, true);
     });
     $('#fcEnd').addEventListener('click', fcEndClick);
     fcSwipe(card);
@@ -3132,6 +3235,7 @@
   }
 
   function fcToggleLearned() {
+    fcSettle();
     const w = state.flash.list[state.flash.index];
     if (!w) return;
     toggleLearned(wordId(w));
@@ -3150,6 +3254,7 @@
 
   // know = learned + next; again = remembered for this pass + next (learned marks stay as they are)
   function fcAnswer(know, from) {
+    fcSettle();   // a swap still in flight first: the answer is for the word on screen
     const w = state.flash.list[state.flash.index];
     if (!w) return;
     const id = wordId(w);
@@ -3164,11 +3269,12 @@
     fcSettle();
     if (dir > 0 && state.flash.index >= list.length - 1) { fcEnd(); return; }   // past the last card: the result
     if (dir < 0 && state.flash.index === 0) return;
+    if (!kind || !MOTION_OK) { fcSwap(dir, () => { state.flash.index += dir; }); return; }   // Next / Prev; reduced motion: a content cross-fade
     const g = fcGhost(from);
     $('#flashcard').classList.remove('is-flipping');
     state.flash.index += dir;
     showFlashcard();
-    fcMove(kind || (dir > 0 ? 'next' : 'prev'), g, from);
+    fcThrow(kind, g, from);
   }
 
   function fcKnown() {

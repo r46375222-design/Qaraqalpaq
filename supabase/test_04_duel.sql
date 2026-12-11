@@ -12,7 +12,7 @@ begin;
   do $$
   declare
     c json; s json; a json; v_code text; v_new text; v3 text; v5 text; t1 text; t2 text; t3 text; t4 text; t5 text;
-    did uuid; d3 uuid; k smallint[]; k3 smallint[]; i int; served timestamptz;
+    did uuid; d3 uuid; k smallint[]; k3 smallint[]; i int; n int; served timestamptz;
   begin
     perform set_config('request.jwt.claims', '{"role":"anon"}', true);   -- a guest
 
@@ -123,7 +123,8 @@ begin;
 
     -- cleanup of old duels
     update public.duels set created_at = now() - interval '91 days' where code = v_code;
-    insert into t values ('cleanup_old', public.duel_cleanup(1000) >= 1 and not exists (select 1 from public.duels where code = v_code));
+    n := public.duel_cleanup(1000);   -- its own statement: a "not exists" in the same statement read the old snapshot
+    insert into t values ('cleanup_old', n >= 1 and not exists (select 1 from public.duels where code = v_code));
 
     -- signed in: the name is the username, the duel shows in the profile
     perform set_config('request.jwt.claims', '{"sub":"00000000-0000-4000-8000-0000000000d1","role":"authenticated"}', true);
