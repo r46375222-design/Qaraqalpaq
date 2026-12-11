@@ -1630,6 +1630,8 @@
     });
     return [...out];
   }
+  // a loanword answers itself ("Supermarket" -> "Supermarket"): never asked as a question, still fine as a wrong option
+  function isGiveaway(w) { const k = foldKey(w.kk); return [w.en, w.ru].some(m => textVariants(m).includes(k)); }
 
   function buildTranslatorIndex() {
     TRANS_INDEX = { kk: new Map(), en: new Map(), ru: new Map() };
@@ -3295,7 +3297,7 @@
     fcSettle();
     fcFaces(!state.flash.flipped);
     if (had) $(state.flash.flipped ? '#fcFlipBack' : '#fcFlipFront').focus({ preventScroll: true });
-    if (MOTION_OK) { replay($('#flashLearnToggle'), 'is-turning'); replay($('#flashcard'), 'is-flipping'); }   // a slight lift + a sheen at mid-flip
+    if (MOTION_OK) { replay($('#flashLearnToggle'), 'is-turning'); replay($('#flashcard'), 'is-flipping'); }   // a slight lift at mid-flip
   }
 
   // know = learned + next; again = remembered for this pass + next (learned marks stay as they are)
@@ -3576,8 +3578,9 @@
       if (!review) alert(t('quiz.tooFew'));
       return;
     }
-    const size = order ? order.length : Math.min(QUIZ_ROUND, state.quiz.pool.length);
-    state.quiz.round = { size, order: order || shuffle(state.quiz.pool.slice()).slice(0, size), index: -1, result: null, log: [] };
+    const asks = order || state.quiz.pool.filter(w => !isGiveaway(w));
+    const size = order ? order.length : Math.min(QUIZ_ROUND, asks.length);
+    state.quiz.round = { size, order: order || shuffle(asks).slice(0, size), index: -1, result: null, log: [] };
     updateQuizScoreboard.last = null;   // a new round: nothing to bump from
     $('#quizIntro').hidden = true;
     $('#quizResult').hidden = true;
@@ -4263,6 +4266,7 @@
       const w = pool[Math.floor(Math.random() * pool.length)];
       if (seen.has(w.kk)) continue;
       seen.add(w.kk);
+      if (isGiveaway(w)) continue;
       const right = w[lang], opts = new Set([right]);
       let guard = 0;
       while (opts.size < 4 && guard++ < 200) opts.add(pool[Math.floor(Math.random() * pool.length)][lang]);

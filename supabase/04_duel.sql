@@ -112,6 +112,12 @@ end;
 $$;
 
 -- a new duel row with 10 words: distinct meanings among the 4 options, shuffled; returns its id
+-- app.js foldKey(): lower case, á ǵ ı ń ó ú í → plain letters, punctuation → space (for the loanword filter below)
+create or replace function public.qq_fold(p text) returns text
+language sql immutable set search_path = '' as $$
+  select btrim(regexp_replace(translate(lower(coalesce(p, '')), 'áǵıńóúí', 'aginoui'), '[^[:alnum:]]+', ' ', 'g'));
+$$;
+
 create or replace function public.duel_new(p_lang text, p_category text, p_by uuid) returns uuid
 language plpgsql security definer set search_path = '' as $$
 declare
@@ -123,6 +129,9 @@ begin
   if p_lang not in ('en', 'ru') then raise exception 'bad_lang'; end if;
   for w in select id, kk, en, ru from public.words
            where active and (p_category is null or category = p_category) and length(kk) <= 24
+             -- never a loanword that answers itself ("Supermarket" = "Supermarket"; app.js isGiveaway, NEXT_MESSAGE_16)
+             and not exists (select 1 from regexp_split_to_table(en || '/' || regexp_replace(en, '\([^)]*\)', ' ', 'g') || '/' || ru, '[/,;]') t(part)
+                             where public.qq_fold(t.part) = public.qq_fold(kk))
            order by random() limit 10 loop
     v_right := case p_lang when 'en' then w.en else w.ru end;
     select array_agg(m order by random()) into v_opts from (
@@ -457,7 +466,7 @@ begin
 end;
 $$;
 
-revoke all on function public.duel_hash(text), public.duel_nick_ok(text), public.duel_ping(text, text, jsonb),
+revoke all on function public.qq_fold(text), public.duel_hash(text), public.duel_nick_ok(text), public.duel_ping(text, text, jsonb),
   public.duel_new(text, text, uuid), public.duel_seat(text, text), public.duel_advance(uuid), public.duel_next(uuid, smallint, timestamptz),
   public.duel_scores(uuid), public.duel_async_close(uuid, smallint, smallint, smallint, timestamptz), public.duel_cleanup(int),
   public.duel_state(text, text), public.duel_create(text, text, text), public.duel_join(text, text), public.duel_start(text, text),
