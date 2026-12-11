@@ -90,6 +90,7 @@
           <button type="button" class="lang-btn active" data-lang="en" data-i18n="quiz.ansEn">English</button>
           <button type="button" class="lang-btn" data-lang="ru" data-i18n="quiz.ansRu">Русский</button>
         </div>
+        <label class="qz-auto"><input type="checkbox" id="quizAuto" role="switch" checked><span data-i18n="qz.auto">Auto-next</span></label>
         <div class="qz-go">
           <button type="button" class="ui-btn ui-btn--primary ui-btn--block is-still" id="quizStart"><span data-i18n="quiz.start">Start Quiz</span> <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></svg></button>
           <button type="button" class="ui-btn ui-btn--ghost ui-btn--block fx-press" id="quizReview" hidden></button>
@@ -129,7 +130,7 @@
       <div class="qz-sheet-in">
         <span class="qz-sheet-ico" id="quizSheetIco" aria-hidden="true"></span>
         <div class="qz-sheet-t" id="quizFeedback" aria-live="polite"></div>
-        <button type="button" class="ui-btn ui-btn--primary fx-press qz-next" id="quizNext"><span data-i18n="quiz.next">Next Question</span> <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></svg></button>
+        <button type="button" class="ui-btn ui-btn--primary fx-press qz-next" id="quizNext"><i class="qz-next-bar" id="quizNextBar" aria-hidden="true"></i><span data-i18n="quiz.next">Next Question</span> <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></svg></button>
       </div>
     </div>
 

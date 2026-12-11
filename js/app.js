@@ -205,7 +205,7 @@
     // the redesigned quiz page (D1, 2026-12-07)
     'qz.kicker': 'Test yourself', 'qz.topic': 'Topic', 'qz.answers': 'Answers in',
     'qz.review': 'Review my mistakes ({n})', 'qz.bestL': 'Best round', 'qz.exit': 'End the round',
-    'qz.keys': 'Keys 1–4 pick an answer · Enter = next', 'qz.wrongH': 'Not quite',
+    'qz.keys': 'Keys 1–4 pick an answer · Enter = next', 'qz.auto': 'Auto-next', 'qz.wrongH': 'Not quite',
     'qz.words': 'This round’s words', 'qz.rating': 'Rating',
     'qz.rateGuest': 'Sign in — and your answers will count towards your rating',
     // Sózle
@@ -592,7 +592,7 @@
     // новая страница квиза (D1, 2026-12-07)
     'qz.kicker': 'Проверь себя', 'qz.topic': 'Тема', 'qz.answers': 'Ответы на языке',
     'qz.review': 'Повторить мои ошибки ({n})', 'qz.bestL': 'Лучший раунд', 'qz.exit': 'Закончить раунд',
-    'qz.keys': 'Клавиши 1–4 — ответ · Enter — дальше', 'qz.wrongH': 'Не совсем',
+    'qz.keys': 'Клавиши 1–4 — ответ · Enter — дальше', 'qz.auto': 'Автопереход', 'qz.wrongH': 'Не совсем',
     'qz.words': 'Слова этого раунда', 'qz.rating': 'Рейтинг',
     'qz.rateGuest': 'Войди — и ответы будут влиять на твой рейтинг',
     // PORTION 3 (strings app.js builds), approved by Musa 2026-10-10 with edits (№6, №29, №47, №49, №51, №58, №66)
@@ -3433,6 +3433,16 @@
     $('#quizReview').addEventListener('click', () => startQuiz({ review: true }));
     $('#quizCategory').addEventListener('change', renderQuizIntro);
     document.addEventListener('keydown', quizKeys);
+    const auto = $('#quizAuto');
+    auto.checked = quizAutoOn();
+    auto.addEventListener('change', () => { try { localStorage.setItem(QUIZ_AUTO_KEY, auto.checked ? '1' : '0'); } catch (e) {} });
+    // the pointer coming onto the answers (or focus there) holds the wait; a pointer already resting there
+    // after the click does not (mouseenter only fires on entering)
+    const opts = $('#quizOptions');
+    opts.addEventListener('mouseenter', () => quizAutoPause(true));
+    opts.addEventListener('mouseleave', () => quizAutoPause(false));
+    opts.addEventListener('focusin', () => quizAutoPause(true));
+    opts.addEventListener('focusout', () => quizAutoPause(false));
     setupQuizLangToggle();
     renderQuizIntro();
     // quiz.html?review=1 (today's plan: your recent mistakes) or ?cat=<key> (a round on a topic)
@@ -3462,7 +3472,27 @@
     rb.hidden = !m;
     rb.textContent = t('qz.review', { n: fmtNum(Math.min(m, QUIZ_ROUND)) });
   }
+  // AUTO-NEXT (NEXT_MESSAGE_15 §5): after an answer the next question comes by itself, 1.1 s after a right
+  // answer and 2.2 s after a wrong one (time to read the right one). The thin line on Next IS the timer
+  // (its animation's end moves on), so pausing the line pauses the wait; reduced motion hides the line only.
+  const QUIZ_AUTO_KEY = 'qaraqalpaq_quiz_auto';
+  const quizAutoOn = () => { try { return localStorage.getItem(QUIZ_AUTO_KEY) !== '0'; } catch (e) { return true; } };
+  let quizAutoAnim = null;
+  function quizAutoStop() {
+    const a = quizAutoAnim;
+    quizAutoAnim = null;
+    if (a) a.cancel();
+  }
+  function quizAutoStart(ok) {
+    quizAutoStop();
+    const bar = $('#quizNextBar');
+    if (!quizAutoOn() || !bar || !bar.animate) return;
+    const a = quizAutoAnim = bar.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: ok ? 1100 : 2200, fill: 'forwards' });
+    a.finished.then(() => { if (quizAutoAnim === a) { quizAutoAnim = null; nextQuizQuestion(); } }, () => {});
+  }
+  function quizAutoPause(on) { if (quizAutoAnim) { if (on) quizAutoAnim.pause(); else quizAutoAnim.play(); } }
   function quizToIntro() {
+    quizAutoStop();
     quizSheet(false);
     $('#quizStage').hidden = true;
     $('#quizResult').hidden = true;
@@ -3556,6 +3586,7 @@
   function nextQuizQuestion() {
     const round = state.quiz.round;
     if (!round) return;
+    quizAutoStop();
     quizSheet(false);
     if (round.index + 1 >= round.size) { showQuizResult(); return; }
     round.index++;
@@ -3641,6 +3672,7 @@
     quizRate(correct, state.quiz.lang, chosen);
     updateQuizScoreboard();
     quizSheet(true);
+    quizAutoStart(isCorrect);
   }
 
   // the bottom sheet: in with a slide (transform), Next gets the focus; the stage keeps room for it
