@@ -6228,27 +6228,43 @@
     links.insertBefore(ind, links.firstChild);
     const page = (location.pathname.split('/').pop() || 'index.html').replace('.html', '') || 'index';
     const current = () => links.querySelector('.nav-link.active') || links.querySelector(`.nav-link[data-page="${page}"]`);
-    const place = a => {
-      if (!a || !a.offsetWidth) { ind.classList.remove('is-on'); return; }
+    // the current page's pill + line are CSS (.nav-link.active / .nv-cur, ui.css): .nv-ind shows only while
+    // a link is hovered / focused, starting from exactly that spot, and hides again once it is back (§2)
+    let hideT = 0;
+    const setPos = a => {
       ind.style.setProperty('--x', a.offsetLeft);
       ind.style.setProperty('--y', a.offsetTop);
       ind.style.setProperty('--w', a.offsetWidth);
       ind.style.setProperty('--h', a.offsetHeight);
-      ind.classList.add('is-on');
     };
-    const back = () => { if (!links.matches(':hover') && !links.contains(document.activeElement)) place(current()); };
-    back();
-    requestAnimationFrame(() => requestAnimationFrame(() => ind.classList.add('is-ready')));   // no slide on the first placing
-    links.addEventListener('mouseover', e => { const a = e.target.closest('.nav-link'); if (a) place(a); });
-    links.addEventListener('focusin', e => { const a = e.target.closest('.nav-link'); if (a) place(a); });
-    links.addEventListener('mouseleave', () => place(current()));
+    const hide = () => { clearTimeout(hideT); ind.classList.remove('is-on', 'is-ready'); links.classList.remove('is-hovering'); };
+    const show = a => {
+      if (!a || !a.offsetWidth) return;
+      clearTimeout(hideT);
+      if (!ind.classList.contains('is-on')) {
+        const c = current();
+        setPos(c && c.offsetWidth ? c : a);   // from the current page's spot (no slide in)
+        ind.classList.add('is-on');
+        links.classList.add('is-hovering');
+        void ind.offsetWidth;
+        ind.classList.add('is-ready');
+      }
+      setPos(a);
+    };
+    const back = () => {
+      if (links.matches(':hover') || links.contains(document.activeElement) || !ind.classList.contains('is-on')) return;
+      const c = current();
+      if (!c || !c.offsetWidth || !MOTION_OK) { hide(); return; }
+      setPos(c);
+      clearTimeout(hideT);
+      hideT = setTimeout(hide, 460);   // the 0.45s glide home, then the CSS pill takes over
+    };
+    links.addEventListener('mouseover', e => { const a = e.target.closest('.nav-link'); if (a) show(a); });
+    links.addEventListener('focusin', e => { const a = e.target.closest('.nav-link'); if (a) show(a); });
+    links.addEventListener('mouseleave', back);
     links.addEventListener('focusout', () => setTimeout(back, 0));
-    addEventListener('resize', back, { passive: true });
-    LANG_REDRAW.push(back);   // the links change width with the language
-    if (document.fonts) {     // placed first in the fallback font: place again once the fonts are in
-      if (document.fonts.ready) document.fonts.ready.then(back);
-      if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', back);
-    }
+    addEventListener('resize', hide, { passive: true });
+    LANG_REDRAW.push(hide);   // the links change width with the language
   }
 
   function uiNavIsland() {

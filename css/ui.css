@@ -141,7 +141,7 @@ html.ui .nav-link.active { color: var(--text); }
 html.ui .tubelight-indicator { display: none; }
 /* the sliding indicator — transform only: two half-round caps + a middle scaled with scaleX (a
    scaled pill squashes its ends), all from --x --y --w --h (the link's offsets) */
-.nv-ind { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 0.25s ease; --x: 0; --y: 0; --w: 100; --h: 40; }
+.nv-ind { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 0; pointer-events: none; opacity: 0; --x: 0; --y: 0; --w: 100; --h: 40; }
 .nv-ind.is-on { opacity: 1; }
 .nv-ind > i { position: absolute; left: 0; top: 0; display: block; transform-origin: 0 0; }
 .nv-cap, .nv-mid { height: calc(var(--h) * 1px); background: var(--accent-soft); }
@@ -155,6 +155,31 @@ html.ui .tubelight-indicator { display: none; }
   transform: translate(calc((var(--x) + var(--w) * 0.22) * 1px), calc((var(--y) - 1) * 1px)) scaleX(calc(var(--w) * 0.56 / 100));
 }
 @media (prefers-reduced-motion: no-preference) { .nv-ind.is-ready > i { transition: transform 0.45s var(--ease-spring); } }
+/* THE CURRENT PAGE (NEXT_MESSAGE_15 §2): its pill + line are CSS, there from the first painted frame (no fade).
+   .nv-ind (app.js) only shows on hover / focus, starting from this exact spot, and hides it meanwhile.
+   Chrome: a real element (.nv-cur, last child of #navLinks) tied to the link by anchor positioning, so the
+   cross-document view transition can glide it to the new page's link; elsewhere the link's own ::before / ::after. */
+html.ui .nav-link.active::before, .nv-cur { content: ''; position: absolute; z-index: -1; border-radius: 999px; background: var(--accent-soft); pointer-events: none; }
+html.ui .nav-link.active::before { inset: 0; }
+html.ui .nav-link.active::after, .nv-cur::after {
+  content: ''; position: absolute; top: -1px; left: 22%; width: 56%; height: 2px; border-radius: 2px; background: var(--accent);
+  box-shadow: 0 0 8px 1px var(--accent-glow), 0 0 18px 2px rgba(96, 132, 230, 0.3);
+}
+.nv-cur { display: none; }
+@supports (anchor-name: --a) {
+  html.ui .nav-link.active { anchor-name: --nv-cur; }
+  html.ui .nav-link.active::before, html.ui .nav-link.active::after { content: none; }
+  html.ui .nv-cur { display: block; z-index: 0; position-anchor: --nv-cur; top: anchor(top); left: anchor(left); width: anchor-size(width); height: anchor-size(height); view-transition-name: nav-current; }
+}
+.nav-links.is-hovering .nv-cur, html.ui .nav-links.is-hovering .nav-link.active::before, html.ui .nav-links.is-hovering .nav-link.active::after { opacity: 0; }
+/* page changes (Chrome 126+): the nav stands still, the pill + line glide to the new link, the content cross-fades */
+@view-transition { navigation: auto; }
+html.ui .ui-nav { view-transition-name: site-nav; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 160ms; }
+::view-transition-old(site-nav) { display: none; }
+::view-transition-new(site-nav) { animation: none; }
+::view-transition-group(nav-current) { animation-duration: 0.38s; animation-timing-function: var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 
 html.ui .ui-lang { border-color: var(--line); background: var(--tint-1); }
 html.ui .ui-lang-thumb { background: var(--tint-2); box-shadow: inset 0 0 0 1px var(--line); }
@@ -205,7 +230,8 @@ html.ui .auth-btn:not(.is-user)::after {
 /* phones: the indicator is off (links live in the menu; the tab bar gets its own glow line);
    touch targets 44px; the menu is a dark surface */
 @media (max-width: 768px) {
-  .nv-ind { display: none; }
+  .nv-ind, html.ui .nv-cur { display: none; }
+  html.ui .nav-link.active::before, html.ui .nav-link.active::after { content: none; }
   html.ui .nav .brand { min-height: var(--touch); min-width: var(--touch); justify-content: center; }
   html.ui .streak-badge, html.ui .auth-btn, html.ui .nav-help { height: var(--touch); }
   html.ui .auth-btn.is-user, html.ui .nav-help { width: var(--touch); }
@@ -351,6 +377,10 @@ html.ui .btn.btn-outline { background: var(--tint); color: var(--text); border: 
 .ui-av[data-tone="4"] { --t: var(--av-4); --t-hi: var(--av-4-hi); }
 .ui-av.is-first { box-shadow: 0 0 0 3px var(--accent-soft), 0 0 26px -2px var(--accent-glow); }
 .ui-av.is-me { background: radial-gradient(circle at 34% 28%, var(--t-hi), var(--t) 72%) padding-box, linear-gradient(160deg, var(--accent-light), var(--accent)) border-box; }
+/* the navbar has its final width from the first paint (§2): the badge and the button are empty until app.js */
+html.ui .streak-badge:empty { min-width: 56px; }
+html.ui .auth-btn:empty { min-width: 76px; }
+html.ui.has-user .auth-btn:empty { min-width: 38px; padding: 0; background: none; box-shadow: none; border-color: transparent; }
 html.ui .auth-btn.is-user { padding: 0; background: none; box-shadow: none; }   /* the navbar avatar is .ui-av itself */
 html.ui .auth-btn.is-user .ui-av { --s: 38px; }
 
