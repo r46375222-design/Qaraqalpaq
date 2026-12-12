@@ -255,7 +255,7 @@ html.ui .auth-btn:not(.is-user)::after {
 html.ui .btn.btn-primary::before { display: none; }
 .ui-btn--ghost { background: var(--tint); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong), var(--sh-btn-edge-dark); }
 .ui-btn--ink { background: var(--ink); color: #fff; box-shadow: inset 0 0 0 1px var(--line-strong), var(--sh-btn-edge-dark); }
-.ui-btn--sm { padding: 11px 18px; font-size: 0.86rem; }
+.ui-btn--sm { padding: 11px 18px; font-size: max(0.86rem, var(--fs-min)); }
 /* .is-still = no lift, no hover glow (Musa: "Start Quiz"); keeps the look, the focus ring and a small press */
 .ui-btn.is-still { transform: none; cursor: pointer; }
 .ui-btn.is-still:active { transform: translateY(2px); }
@@ -477,7 +477,7 @@ html.ui .auth-btn.is-user .ui-av { --s: 38px; }
 .h-tile.fx-card > .ui-obj { position: absolute; top: 14px; right: 16px; width: 92px; }
 .h-num { display: block; margin-top: auto; padding-top: 96px; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: var(--fs-num); line-height: 1; letter-spacing: -1.5px; color: var(--text); }
 .h-tile.is-key .h-num { background: var(--chrome); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-.h-tile > span:last-child { margin-top: 6px; font-family: var(--font-display); font-weight: var(--fw-semi); font-size: 0.86rem; color: var(--text-dim); }
+.h-tile > span:last-child { margin-top: 6px; font-family: var(--font-display); font-weight: var(--fw-semi); font-size: max(0.86rem, var(--fs-min)); color: var(--text-dim); }
 /* a first-time visitor sees an invitation instead of a zero */
 .h-invite { display: block; margin-top: auto; padding-top: 92px; max-width: 70%; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: var(--fs-lg); line-height: 1.2; color: var(--text); }
 .h-invite::after { content: '\00a0→'; color: var(--accent-light); }   /* a no-break space: the arrow never sits alone */
@@ -486,7 +486,7 @@ html.ui .auth-btn.is-user .ui-av { --s: 38px; }
   .h-tile { min-height: 150px; padding: 12px; border-radius: 22px; }
   .h-tile.fx-card > .ui-obj { width: 56px; top: 10px; right: 10px; }
   .h-num { padding-top: 64px; font-size: 1.9rem; }
-  .h-tile > span:last-child { font-size: 0.74rem; }
+  .h-tile > span:last-child { font-size: max(0.74rem, var(--fs-min)); }
   .h-invite { padding-top: 62px; max-width: none; font-size: 0.92rem; }
   .h-invite + span { display: none; }   /* phones: the invitation says it all */
 }
@@ -497,15 +497,15 @@ html.ui .auth-btn.is-user .ui-av { --s: 38px; }
 .du-rec + .du-rec { box-shadow: inset 0 1px 0 var(--line); }
 .du-rec-t { min-width: 0; display: grid; }
 .du-rec-n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 0.95rem; }
-.du-rec-s { font-size: 0.8rem; font-weight: 600; color: var(--text-dim); }
+.du-rec-s { font-size: max(0.8rem, var(--fs-min)); font-weight: 600; color: var(--text-dim); }
 .du-rec-s.is-won { color: var(--ok-hi); } .du-rec-s.is-lost { color: var(--bad-hi); }
-.du-bot-tag { margin-left: 6px; padding: 1px 7px; border-radius: var(--r-pill); background: var(--tint-2); font-family: var(--font-display); font-size: 0.64rem; font-weight: var(--fw-heavy); letter-spacing: 0.4px; color: var(--text-dim); vertical-align: 2px; }
+.du-bot-tag { margin-left: 6px; padding: 1px 7px; border-radius: var(--r-pill); background: var(--tint-2); font-family: var(--font-display); font-size: max(0.64rem, var(--fs-min)); font-weight: var(--fw-heavy); letter-spacing: 0.4px; color: var(--text-dim); vertical-align: 2px; }
 
 /* ---------- 6. CHIPS ---------- */
-.ui-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--r-pill); font-size: 0.74rem; font-weight: var(--fw-semi); background: var(--tint); color: var(--text); }
+.ui-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--r-pill); font-size: max(0.74rem, var(--fs-min)); font-weight: var(--fw-semi); background: var(--tint); color: var(--text); }
 .ui-chip--outline { background: transparent; box-shadow: inset 0 0 0 1px var(--chip-ring, rgba(195, 200, 208, 0.5)); color: var(--silver-hi); }
 [data-theme="light"] .ui-chip--outline { --chip-ring: var(--line-strong); }
-.ui-chip--lg { padding: 10px 14px; font-size: 0.86rem; }
+.ui-chip--lg { padding: 10px 14px; font-size: max(0.86rem, var(--fs-min)); }
 
 /* ---------- 7. CARDS + their effects ----------
    .ui-card = graphite card, neutral at rest. .ui-card--glass = the glassy word card.
@@ -690,7 +690,7 @@ html.ui .tr-output-sent { --tr-out-size: var(--tr-size); }                      
 html.ui .tr-pane-src .translator-clear { top: 20px; right: 14px; }
 @media (max-width: 768px) {
   html.ui .translator { --tr-size: 1.4rem; --tr-out-size: 1.75rem; padding: 14px; border-radius: var(--r-lg); }
-  html.ui .tr-lang { font-size: 0.74rem; }
+  html.ui .tr-lang { font-size: max(0.74rem, var(--fs-min)); }
   html.ui .tr-panes { grid-template-columns: 1fr; }
   html.ui .tr-pane-src { border-right: 0; border-bottom: 1px solid var(--line); }
   html.ui .tr-pane, html.ui .tr-pane-src textarea, html.ui .tr-output { min-height: 150px; }
@@ -742,7 +742,7 @@ html.ui .feedback-sub .ui-link { display: inline; min-height: 0; padding: 0; bor
 .h-wotd .ui-card { z-index: 1; padding: 28px 28px 22px; border-radius: 32px; }
 .h-wotd-obj { position: absolute; z-index: 3; top: -58px; right: 18px; width: 92px; }
 .h-wotd-top { display: flex; align-items: center; gap: 10px; padding-right: 100px; }
-.h-date { padding: 4px 10px; border-radius: var(--r-pill); font-size: 0.74rem; font-weight: var(--fw-semi); color: var(--text-dim); background: var(--tint); }
+.h-date { padding: 4px 10px; border-radius: var(--r-pill); font-size: max(0.74rem, var(--fs-min)); font-weight: var(--fw-semi); color: var(--text-dim); background: var(--tint); }
 .h-word { margin-top: 22px; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: var(--fs-word); line-height: 1.02; letter-spacing: var(--tracking-tight); overflow-wrap: break-word; }
 .h-chips { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
 .h-mean { margin-top: 16px; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: var(--fs-xl); line-height: 1.2; }
@@ -751,7 +751,7 @@ html.ui .feedback-sub .ui-link { display: inline; min-height: 0; padding: 0; bor
 .h-week { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
 .h-week ol { margin: 10px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
 .h-week li { display: grid; justify-items: center; gap: 5px; }
-.h-week li > span:last-child { font-size: 0.7rem; font-weight: var(--fw-semi); color: var(--text-dim); }
+.h-week li > span:last-child { font-size: max(0.7rem, var(--fs-min)); font-weight: var(--fw-semi); color: var(--text-dim); }
 .h-tr { position: relative; }
 @media (max-width: 768px) {
   .h-wotd-obj { width: 76px; top: -46px; right: 14px; }
@@ -818,7 +818,7 @@ html.ui .wordreq-msg.is-ok { color: var(--accent-light); }
 .sz-mini .y, .sz-word .y { background: var(--sozle-yellow); }
 .sz-word { display: inline-flex; gap: 4px; }
 .sz-word i { display: grid; place-items: center; width: 30px; height: 32px; border-radius: 7px; background: var(--sozle-grey); color: #fff; font-style: normal; font-weight: var(--fw-heavy); font-size: 0.95rem; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45); }
-@media (max-width: 768px) { .sz-word { gap: 2px; } .sz-word i { width: 22px; height: 26px; font-size: 0.75rem; border-radius: 5px; } }
+@media (max-width: 768px) { .sz-word { gap: 2px; } .sz-word i { width: 22px; height: 26px; font-size: max(0.75rem, var(--fs-min)); border-radius: 5px; } }
 /* "Qaraqalpaq" in the hero: a highlighter-pen stroke behind the word (NEXT_MESSAGE_16 §1.5, app.js uiMark;
    .hl = built). A rounded blue band, tilted -1.5deg, under the lower ~58 % of the letters; it draws in
    left -> right (scaleX, 650 ms) ~300 ms after the first paint on the studio light's visits (.hl-play), then
@@ -906,7 +906,7 @@ html.ui[data-theme="light"] .tour-ask-yes, html.ui[data-theme="light"] .tour-nex
   html.ui .ui-nav .nav-inner { gap: 10px; }
 }
 @media (max-width: 900px) and (min-width: 769px) {
-  html.ui .nav-link { padding-left: 5px; padding-right: 5px; font-size: 0.8rem; }
+  html.ui .nav-link { padding-left: 5px; padding-right: 5px; font-size: max(0.8rem, var(--fs-min)); }
   html.ui .ui-theme { margin-left: 4px; width: 34px; height: 34px; }
   html.ui .ui-lang { margin-left: 6px; }
 }
@@ -974,6 +974,11 @@ html.ui[data-theme="light"] .tour-ask-yes, html.ui[data-theme="light"] .tour-nex
   .tb-open .tb-veil { opacity: 1; visibility: visible; transition-delay: 0s; }
 
   html.ui .feedback-card { bottom: calc(20px + var(--tabbar-h)); }
+  /* the footer wraps without a "·" left hanging at a line's start */
+  html.ui .footer { padding-bottom: 24px; }
+  html.ui .footer-contact { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 10px; }
+  html.ui .footer-contact a, html.ui .footer-guide { display: inline-flex; align-items: center; justify-content: center; min-width: var(--touch); min-height: var(--touch); padding: 0; margin: 0; }
+  html.ui .footer-sep { display: none; }
 }
 ::view-transition-group(tab-current) { animation-duration: 0.3s; animation-timing-function: var(--ease-out); }
 @media (prefers-reduced-motion: reduce) { .tb, .tb-sheet, .tb-veil, .tb .mid .tb-ic { transition: none; } }
@@ -989,6 +994,8 @@ html.tab-hidden *, html.tab-hidden *::before, html.tab-hidden *::after { animati
 .cozy :is(.ui-head p, .h-sub, .h-mean2, .h-mode p, .h-about-story, .h-about-kk span, .h-about-check, .td-streak-t small, .td-rest, .pf-p, .du-edge-p, .rq-p) { color: var(--text-body); }
 .cozy .ui-head p { font-size: 1rem; line-height: 1.6; }
 .cozy :is(.td-task, .td-goal, .qz-fact, .lb-fact, .h-next li, .h-samples > span, .dc-prog, .qz-log li, .du-w, .du-rec) { background: var(--inner); border-color: transparent; box-shadow: none; }
+.cozy .dc-prog { padding: 10px 14px; border-radius: 14px; }
+.cozy .du-w { border-radius: 12px; }
 .cozy .td-pick { padding: 0; background: none; box-shadow: none; }
 .cozy .td-goal[aria-pressed="true"] { background: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--accent-light); }
 .cozy .h-mini > div { border-color: transparent; box-shadow: var(--sh-card); }

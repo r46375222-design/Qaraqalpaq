@@ -140,14 +140,15 @@
   --font-display: 'Montserrat', sans-serif;        /* headings, numbers, buttons, Karakalpak words */
   --font-body: 'Inter', sans-serif;
   --fs-tab: 0.875rem;
-  --fs-xs: 0.72rem;   --fs-sm: 0.86rem;   --fs-md: 1rem;   --fs-lg: 1.15rem;   --fs-xl: 1.4rem;
+  --fs-min: 0px;                                   /* the smallest text: 14px on phones (the media query at the end); small sizes are max(size, --fs-min) */
+  --fs-xs: max(0.72rem, var(--fs-min));   --fs-sm: max(0.86rem, var(--fs-min));   --fs-md: 1rem;   --fs-lg: 1.15rem;   --fs-xl: 1.4rem;
   --fs-h2: clamp(1.5rem, 3vw, 2rem);
   --fs-h1: clamp(2.4rem, 4.9vw, 4.4rem);           /* from 1280px it grows faster: see the media query at the end */
   --fs-word: clamp(2.4rem, 3.9vw, 3.7rem);         /* a big Karakalpak word */
   --fs-num: clamp(2.3rem, 4vw, 3.1rem);            /* big chunky numbers */
   --fw-heavy: 900; --fw-bold: 800; --fw-semi: 700;
   --tracking-tight: -0.04em;
-  --kicker: 800 0.72rem/1.2 var(--font-display);  /* small labels: UPPERCASE + tracked here, sentence case in the cozy look (end of file) */
+  --kicker: 800 max(0.72rem, var(--fs-min))/1.2 var(--font-display);  /* small labels: UPPERCASE + tracked here, sentence case in the cozy look (end of file) */
   --kicker-tt: uppercase; --kicker-ls: 1.2px;
   --text-body: var(--text-dim);                    /* running text */
 
@@ -337,7 +338,7 @@
 :root.cozy {
   --fw-heavy: 800; --fw-bold: 700; --fw-semi: 600;
   --fs-h2: clamp(1.35rem, 2.7vw, 1.8rem);
-  --kicker: 600 0.8125rem/1.35 var(--font-display); --kicker-tt: none; --kicker-ls: 0;
+  --kicker: 600 max(0.8125rem, var(--fs-min))/1.35 var(--font-display); --kicker-tt: none; --kicker-ls: 0;
 }
 :root.cozy:not([data-theme="light"]) {
   --bg: #151518; --surface: #1d1d22; --surface-2: #26262c; --surface-3: #2c2c33; --surface-sunken: #26262c; --inner: #26262c;
@@ -364,3 +365,4 @@
   --sh-card: 0 1px 2px rgba(30, 24, 18, 0.06), 0 10px 28px rgba(30, 24, 18, 0.07);
   --sh-float: 0 1px 2px rgba(30, 24, 18, 0.06), 0 18px 44px rgba(30, 24, 18, 0.1); --sh-deep: 0 30px 70px -24px rgba(30, 24, 18, 0.3);
 }
+@media (max-width: 768px) { :root { --fs-min: 0.875rem; } }   /* phones: no text under 14px (NEXT_MESSAGE_18 §3) */

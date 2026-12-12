@@ -56,7 +56,7 @@
 .fc-word-s { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 1rem; color: var(--text-dim); }
 .fc-mean { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.15; overflow-wrap: break-word; max-width: 100%; }
 .fc-mean2 { margin-top: -4px; font-size: 1.1rem; color: var(--text-dim); overflow-wrap: break-word; max-width: 100%; }
-.fc-hint { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 600; color: var(--text-faint); }
+.fc-hint { display: inline-flex; align-items: center; gap: 6px; font-size: max(0.78rem, var(--fs-min)); font-weight: 600; color: var(--text-faint); }
 .fc-hint .ico { width: 15px; height: 15px; }
 .fc-learn { top: 10px; right: 10px; }
 /* loading (words.json not in yet): a quiet bar where the word goes */
@@ -83,8 +83,8 @@
 @media (hover: hover) { .fc-key:not(:disabled):hover { background: var(--tint-2); } }
 .fc-know { height: 56px; padding: 0 28px; }
 .fc-know .ico { width: 20px; height: 20px; stroke-width: 2.4; }
-.fc-keyhint { margin-top: 16px; text-align: center; font-size: 0.8rem; color: var(--text-faint); }
-.fc-keyhint kbd { display: inline-block; min-width: 22px; padding: 1px 6px; border-radius: 6px; background: var(--tint-2); box-shadow: inset 0 -1px 0 var(--line-strong); font: 600 0.74rem var(--font-display); color: var(--text-dim); }
+.fc-keyhint { margin-top: 16px; text-align: center; font-size: max(0.8rem, var(--fs-min)); color: var(--text-faint); }
+.fc-keyhint kbd { display: inline-block; min-width: 22px; padding: 1px 6px; border-radius: 6px; background: var(--tint-2); box-shadow: inset 0 -1px 0 var(--line-strong); font: 600 max(0.74rem, var(--fs-min)) var(--font-display); color: var(--text-dim); }
 
 /* ---------- end of a topic ---------- */
 .fc-end { margin-top: 28px; padding: 40px 28px 32px; display: grid; justify-items: center; gap: 10px; text-align: center; }
@@ -126,9 +126,20 @@
   .fc-word.is-xlong { font-size: 1.25rem; }
   .fc-controls { flex-direction: column; align-items: stretch; }
   .fc-keys { display: grid; grid-template-columns: repeat(4, 1fr); }
-  .fc-key { padding: 0 6px; font-size: 0.8rem; gap: 4px; }
+  .fc-key { padding: 0 6px; font-size: max(0.8rem, var(--fs-min)); gap: 4px; }
   .fc-know { width: 100%; }
   .fc-keyhint { display: none; }
 }
 @media (max-width: 400px) { .fc-key span { display: none; } .fc-key { gap: 0; } }
 @media (hover: none) { .fc-keyhint { display: none; } }
+
+/* ---------- phones, NEXT_MESSAGE_18 §3 ---------- */
+@media (max-width: 480px) {   /* the card and its buttons fit above the tab bar (about 500px is everything but the card) */
+  .fc { padding-top: 14px; }
+  .fc-head { margin-bottom: 12px; }
+  .fc-head .ui-kicker, .fc-head p { display: none; }
+  .fc-h1 { margin: 0; font-size: 1.5rem; }
+  .fc-topic .qz-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .fc-topic .qz-sel { margin-top: 0; }
+  .fc .fc-stage { --fc-h: clamp(164px, calc(100dvh - 504px), 360px); margin-top: 14px; }
+}

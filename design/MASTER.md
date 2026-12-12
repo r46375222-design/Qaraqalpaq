@@ -80,6 +80,7 @@ win. This folder is not deployed (`.vercelignore`). Visual reference: the approv
 | `.studio-light` | the light layer; html `light-play on-lamp/on-warm light-go` from the head script |
 | `.ui-btn` `--primary` `--ghost` `--ink` `--sm` `--block` | chunky pill buttons; primary = silver; NO cursor pull (Musa, 2026-12-11) — motion = `html[data-cta]` press (default, keycap: hover +1px lift + soft shadow, press sinks 2px onto its edge) / edge / sheen (ui.css 5b2, test `?cta=`, sheet `.tmp/buttons/sheet.html`); `.is-still` = Start Quiz |
 | `.fx-cta` on a `.ui-btn` (markup: index.html hero / app.js `ctaHtml()`) | CTA buttons: edge = drop-shadow filter (3px → 5px with a 2px lift on hover / focus, 0 + scale .97 when pressed); primary: one chrome sweep + an arrow slides in; ghost: a blue comet traces the ring, then a blue ring + `--accent-soft` wash + a book tilts in; icon + label (`.cta-pair`) stay centred. Hero buttons + the word card's two |
+| `.tb` (+ `.mid`, `.tb-sheet`, `.tb-veil`) | the phone TAB BAR (NEXT_MESSAGE_18, mock-up B; <= 768px, every page, static markup — change it in all 10 html files). `--tabbar-h` = the room it takes (0 while hidden); anything fixed at the bottom of a phone adds it. Hidden by CSS alone: a quiz round, a Sózle game, a duel round; `html.kb-open` = the keyboard. EN / RU + the theme are in the Learn sheet. `--z-tab` 110. Only its line has a view-transition-name, never the bar |
 | `.ui-av` (+ `.is-me`) | the letter avatar in a chrome ring (blue ring = me); size `--s` |
 | `.ui-go` | the round arrow button at a card's foot |
 | `.ui-chip` `--outline` `--lg` | chips (part of speech = outline) |
@@ -114,7 +115,7 @@ win. This folder is not deployed (`.vercelignore`). Visual reference: the approv
 
 ## 7. Accessibility and honesty
 - Text ≥ 4.5:1 (3:1 large) — never reach a dim shade with `opacity` on text (it drops the ratio; the
-  self-check now multiplies it in), use `--text-dim` / `--text-faint`; text ≥ 11px; focus ring on
+  self-check now multiplies it in), use `--text-dim` / `--text-faint`; text ≥ 11px, on phones ≥ 14px (`--fs-min`: write a small size as `max(0.8rem, var(--fs-min))`; exceptions: the tab bar's streak badge, letters inside avatars, the Sózle day number); focus ring on
   everything; touch targets ≥ 44px (exceptions — geometry: the seven day circles on a 360px phone
   ~41px wide; the Sózle keyboard keys 25–28 × 50px at 390, 12 keys a row); inputs 16px on phones;
   every field has a name (`aria-label` / `<label class="sr-only">`), never a placeholder alone.
@@ -170,8 +171,8 @@ on screen · ` ` old style. Musa's OK is noted per page. Light-theme sections th
 - [x|x] Header (on index): sliding pill + blue line, island on scroll, flame flicker, Sign in shine, comes in with the light, "?" — each page gets it when it is redesigned
 - [x|x] Once-a-day flame ignition (v136, NEXT_MESSAGE_8 check): it plays on redesigned pages again — the navbar flicker had overridden its grow-and-tremble; the flicker now waits (`:not(.is-igniting)`); "+1" in the theme carnelian. Fires where practice is recorded (quiz, flashcards, Sózle) — the home page has no practice action
 - [x|x] Footer (on index)
-- [ | ] Phone menu (burger dropdown) → replaced by the bottom tab bar (Home · Dictionary · Learn · Sózle · Top)
-- [ | ] Phone top bar: logo · streak · rating (signed in) · avatar / Sign in
+- [x|x] Phone tab bar B (NEXT_MESSAGE_18, 2026-12-12): Home · Learn (sheet) · Duel (raised) · Top · Me; the burger menu is gone
+- [x|x] Phone top bar: logo · streak · avatar / Sign in · "?"
 
 ### Home — index.html (done 2026-12-01, waiting for Musa's OK)
 - [x|x] Hero: headline (chrome word on a blue highlighter stroke that draws in on the studio light's visits, NEXT_MESSAGE_16), buttons, á ǵ ı ń ó ú keycaps (type into the translator), Word of the day + this week's words

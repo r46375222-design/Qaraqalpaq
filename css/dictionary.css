@@ -54,7 +54,7 @@
 }
 .dc-chip .ui-tile { --s: 32px; border-radius: 50%; }
 .dc-chip .ui-tile .ph { width: 18px; height: 18px; }
-.dc-chip em { font-style: normal; font-size: 0.74rem; font-weight: var(--fw-semi); color: var(--text-faint); font-variant-numeric: tabular-nums; }
+.dc-chip em { font-style: normal; font-size: max(0.74rem, var(--fs-min)); font-weight: var(--fw-semi); color: var(--text-faint); font-variant-numeric: tabular-nums; }
 .dc-chip:active { transform: translateY(2px); }
 .dc-chip[aria-pressed="true"] { background: var(--accent-soft); color: var(--text); box-shadow: inset 0 0 0 1.5px var(--accent-light), var(--sh-btn-edge-dark); }
 .dc-chip[aria-pressed="true"] em { color: var(--accent-light); }
@@ -80,13 +80,13 @@
   width: 100%; height: 100%; padding: 16px 18px 14px; border: 0; border-radius: inherit; background: none; color: var(--text); cursor: pointer;
   display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-align: left;
 }
-.dc-cat { max-width: calc(100% - 40px); padding: 4px 10px; border-radius: var(--r-pill); background: var(--tint); font-size: 0.7rem; font-weight: var(--fw-semi); color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dc-cat { max-width: calc(100% - 40px); padding: 4px 10px; border-radius: var(--r-pill); background: var(--tint); font-size: max(0.7rem, var(--fs-min)); font-weight: var(--fw-semi); color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dc-word { margin: auto 0; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: clamp(1.45rem, 2vw, 1.85rem); line-height: 1.1; letter-spacing: -0.02em; overflow-wrap: break-word; max-width: 100%; }
 .dc-word.is-long { font-size: clamp(1.2rem, 1.5vw, 1.4rem); }
 .dc-word.is-xlong { font-size: 1.05rem; line-height: 1.2; }
 .dc-mean { margin-top: auto; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 1.18rem; line-height: 1.25; overflow-wrap: anywhere; }
 .dc-mean2 { margin-bottom: auto; font-size: 0.9rem; line-height: 1.35; color: var(--text-dim); overflow-wrap: anywhere; }
-.dc-hint { display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 600; color: var(--text-faint); }
+.dc-hint { display: inline-flex; align-items: center; gap: 6px; font-size: max(0.72rem, var(--fs-min)); font-weight: 600; color: var(--text-faint); }
 .dc-hint .ico { width: 14px; height: 14px; }
 @media (hover: hover) { .dc-flip:hover .dc-hint { color: var(--text-dim); } .dc-card:hover .dc-face { box-shadow: inset 0 0 0 1px var(--lit), inset 0 1px 0 rgba(255, 255, 255, 0.05), var(--sh-btn-edge-dark); } }
 .dc-flip:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
@@ -154,8 +154,19 @@
   .dc-word.is-xlong { font-size: 0.92rem; }
   .dc-search:has(input:placeholder-shown) .dc-count { display: none; }   /* the count only while searching: room for the placeholder */
   .dc-mean { font-size: 1rem; }
-  .dc-mean2 { font-size: 0.8rem; }
-  .dc-hint { font-size: 0.66rem; }
+  .dc-mean2 { font-size: max(0.8rem, var(--fs-min)); }
+  .dc-hint { font-size: max(0.66rem, var(--fs-min)); }
   .dc-face, .dc-skel { border-radius: 18px; }
 }
-@media (max-width: 360px) { .dc-word { font-size: 1.15rem; } .dc-word.is-long { font-size: 0.98rem; } .dc-cat { font-size: 0.64rem; } }
+@media (max-width: 360px) { .dc-word { font-size: 1.15rem; } .dc-word.is-long { font-size: 0.98rem; } .dc-cat { font-size: max(0.64rem, var(--fs-min)); } }
+
+/* ---------- phones, NEXT_MESSAGE_18 §3 ---------- */
+@media (max-width: 768px) {
+  .dc-chips { scroll-padding: 0 var(--gutter); }   /* the first chip no longer snaps to the screen edge */
+  .dc-search #searchInput { padding: 0; }            /* the placeholder fits at 360 */
+  .dc-search #searchInput::placeholder { letter-spacing: -0.035em; }
+}
+@media (max-width: 480px) {   /* one wide card a row: two at 360 cut the topic names */
+  .dc-grid { grid-template-columns: minmax(0, 1fr); }
+  .dc-card, .dc-skel { height: 116px; contain-intrinsic-size: auto 116px; }
+}

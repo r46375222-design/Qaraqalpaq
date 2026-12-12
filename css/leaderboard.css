@@ -14,7 +14,7 @@
 .lb-head { min-width: 0; }
 .lb-h1 { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: clamp(1.8rem, 3.6vw, 2.6rem); line-height: 1.05; letter-spacing: -0.03em; }
 .lb-sub { margin-top: 6px; max-width: 560px; font-size: 0.95rem; line-height: 1.5; color: var(--text-dim); }
-.lb-sample { display: inline-block; margin-top: 10px; padding: 4px 12px; border-radius: var(--r-pill); background: var(--tint); box-shadow: inset 0 0 0 1px var(--line-strong); font-size: 0.76rem; font-weight: 600; color: var(--text-dim); }
+.lb-sample { display: inline-block; margin-top: 10px; padding: 4px 12px; border-radius: var(--r-pill); background: var(--tint); box-shadow: inset 0 0 0 1px var(--line-strong); font-size: max(0.76rem, var(--fs-min)); font-weight: 600; color: var(--text-dim); }
 .lb-controls { display: flex; align-items: center; gap: 10px; }
 /* the switch: 44px, both tabs one width, a glassy thumb with a lit top edge slides under the active one */
 .lb-seg { --x: 0; position: relative; display: grid; grid-template-columns: 1fr 1fr; height: var(--touch); border-radius: var(--r-pill); background: var(--surface-sunken); box-shadow: inset 0 0 0 1px var(--line-strong), inset 0 2px 6px rgba(0, 0, 0, 0.25); }
@@ -58,7 +58,7 @@
 .lb-pav :is(.ui-av, .lb-open) { --s: 54px; }
 .is-1 .lb-pav :is(.ui-av, .lb-open) { --s: 66px; }
 .lb-pname { margin-top: 8px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 0.9rem; color: var(--text); }
-.lb-pval { margin-top: 1px; font-family: var(--font-display); font-weight: var(--fw-semi); font-size: 0.78rem; color: var(--text-dim); white-space: nowrap; }
+.lb-pval { margin-top: 1px; font-family: var(--font-display); font-weight: var(--fw-semi); font-size: max(0.78rem, var(--fs-min)); color: var(--text-dim); white-space: nowrap; }
 .lb-pn { font-weight: var(--fw-heavy); color: var(--text); font-variant-numeric: tabular-nums; }
 
 .is-1 .lb-block { height: 112px; } .is-2 .lb-block { height: 86px; } .is-3 .lb-block { height: 70px; }
@@ -75,7 +75,7 @@
 .lb-who { min-width: 0; }
 .lb-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 0.98rem; color: var(--text); }
 .lb-you { margin-left: 4px; padding: 2px 8px; border-radius: var(--r-pill); background: var(--accent); color: #fff; font-family: var(--font-display); font-size: var(--fs-xs); font-weight: var(--fw-heavy); vertical-align: 2px; }
-.lb-meta { margin-top: 2px; display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 0.8rem; font-weight: 600; color: var(--text-dim); white-space: nowrap; }
+.lb-meta { margin-top: 2px; display: flex; align-items: center; gap: 6px; min-width: 0; font-size: max(0.8rem, var(--fs-min)); font-weight: 600; color: var(--text-dim); white-space: nowrap; }
 .lb-st { display: inline-flex; align-items: center; gap: 3px; }
 .lb-st > .ico { width: 14px; height: 14px; color: var(--text-faint); opacity: 0.7; }
 .lb-st.is-on > .ico { color: var(--accent-warm); opacity: 1; }
@@ -85,9 +85,9 @@
 /* desktop columns (hidden on phones): this week's change · the rating / points */
 .lb-chg-w, .lb-val { display: none; }
 .lb-chg-w { justify-items: end; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 0.9rem; }
-.lb-chg-w > small { font-size: 0.7rem; font-weight: 600; color: var(--text-faint); }
+.lb-chg-w > small { font-size: max(0.7rem, var(--fs-min)); font-weight: 600; color: var(--text-faint); }
 .lb-val { justify-self: end; text-align: right; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 1.15rem; font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; }
-.lb-val > small { display: block; font-size: 0.7rem; font-weight: 600; color: var(--text-faint); }
+.lb-val > small { display: block; font-size: max(0.7rem, var(--fs-min)); font-weight: 600; color: var(--text-faint); }
 .lb-ans { display: none; }
 .lb-duel { min-height: var(--touch); padding: 0 16px; }
 @media (hover: hover) { .lb-row:hover .lb-duel { background: var(--btn-primary-bg); color: var(--btn-primary-ink); box-shadow: inset 0 1px 0 var(--btn-primary-hl), var(--sh-btn-edge); } }
@@ -127,21 +127,21 @@
 .lb-me-n { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 2.8rem; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; background: var(--chrome); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--silver); }
 .lb-me-of { font-family: var(--font-display); font-weight: var(--fw-bold); color: var(--text-dim); }
 .lb-me-none { font-size: 0.9rem; color: var(--text-dim); }
-.lb-prog > p { font-size: 0.86rem; font-weight: 600; color: var(--text-dim); }
+.lb-prog > p { font-size: max(0.86rem, var(--fs-min)); font-weight: 600; color: var(--text-dim); }
 .lb-bar-to { display: block; }
 .lb-bar-to > i { background: var(--accent); box-shadow: 0 0 10px var(--accent-glow); }   /* rating / places = BLUE (carnelian is the streak's) */
 .lb-prog .ui-bar { margin-top: 8px; }
 .lb-me-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .lb-fact { padding: 12px 14px; border-radius: 16px; background: var(--tint-1); box-shadow: inset 0 0 0 1px var(--line); display: grid; gap: 2px; align-content: start; }
 .lb-fact-n { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.35rem; font-variant-numeric: tabular-nums; }
-.lb-fact-l { font-size: 0.78rem; font-weight: 600; color: var(--text-dim); }
-.lb-prov { font-size: 0.72rem; font-weight: 600; color: var(--accent-light); }
+.lb-fact-l { font-size: max(0.78rem, var(--fs-min)); font-weight: 600; color: var(--text-dim); }
+.lb-prov { font-size: max(0.72rem, var(--fs-min)); font-weight: 600; color: var(--accent-light); }
 .lb-me-guest > h2 { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.25rem; line-height: 1.2; }
 .lb-gets, .lb-how-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .lb-gets > li, .lb-how-l > li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; font-size: 0.9rem; line-height: 1.4; color: var(--text-dim); }
 .lb-gets .ico, .lb-how-l .ico { width: 20px; height: 20px; color: var(--accent-light); }
 .lb-me-in { justify-self: center; border: 0; background: none; cursor: pointer; }
-.lb-reset { padding-top: 12px; border-top: 1px solid var(--line); font-size: 0.84rem; font-weight: 600; color: var(--text); }
+.lb-reset { padding-top: 12px; border-top: 1px solid var(--line); font-size: max(0.84rem, var(--fs-min)); font-weight: 600; color: var(--text); }
 
 /* phones: the compact "my place" bar above the tab-bar space (hidden on desktop) */
 .lb-phonebar { display: none; }
@@ -177,7 +177,7 @@
   .lb-podium { max-width: none; grid-template-columns: 160px 180px 160px; justify-content: center; }
   .lb-pav :is(.ui-av, .lb-open) { --s: 72px; } .is-1 .lb-pav :is(.ui-av, .lb-open) { --s: 88px; }
   .lb-skel-pav { width: 72px; height: 72px; } .is-1 .lb-skel-pav { width: 88px; height: 88px; }
-  .lb-pname { font-size: 1.02rem; } .lb-pval { font-size: 0.85rem; }
+  .lb-pname { font-size: 1.02rem; } .lb-pval { font-size: max(0.85rem, var(--fs-min)); }
   .is-1 .lb-block { height: 195px; } .is-2 .lb-block { height: 150px; } .is-3 .lb-block { height: 125px; }
   .lb-lid-top { height: 11px; } .lb-lid-front { height: 8px; }
   .lb-num { font-size: 4rem; } .is-1 .lb-num { font-size: 5rem; }
@@ -222,13 +222,13 @@
   .lb-bar-in.is-guest { grid-template-columns: minmax(0, 1fr) auto; padding-left: 16px; cursor: default; }
   .lb-bar-place { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.25rem; }
   .lb-bar-mid { min-width: 0; display: grid; gap: 6px; }
-  .lb-bar-t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8rem; font-weight: 700; color: var(--text-dim); }
+  .lb-bar-t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: max(0.8rem, var(--fs-min)); font-weight: 700; color: var(--text-dim); }
   .lb-bar-in.is-guest .lb-bar-t { white-space: normal; color: var(--text); font-family: var(--font-display); font-size: 0.92rem; }
   .lb-bar-mid .ui-bar { height: 6px; }
   .lb-bar-val { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1rem; font-variant-numeric: tabular-nums; }
 }
 @media (max-width: 400px) {
-  .lb-tab { padding: 0 10px; font-size: 0.86rem; }
+  .lb-tab { padding: 0 10px; font-size: max(0.86rem, var(--fs-min)); }
   .lb-chip { padding: 0 8px; gap: 4px; }
   .lb-row { gap: 10px; padding: 8px 6px; grid-template-columns: 22px 40px minmax(0, 1fr) auto; }
   .lb-pav :is(.ui-av, .lb-open) { --s: 48px; } .is-1 .lb-pav :is(.ui-av, .lb-open) { --s: 58px; }
@@ -238,8 +238,14 @@
 /* the real board with few players (NEXT_MESSAGE_16): an empty pedestal = a quiet dashed ring + "Free spot";
    the invitation card (sign in / rated quiz + Challenge a friend); offline = the empty podium + one small note */
 .lb-open { display: block; width: var(--s); height: var(--s); border-radius: 50%; border: 1.5px dashed var(--line-strong); background: var(--tint-1); }
-.lb-pname.is-open { margin-bottom: 6px; color: var(--text-dim); font-size: 0.85rem; font-weight: var(--fw-semi); }
+.lb-pname.is-open { margin-bottom: 6px; color: var(--text-dim); font-size: max(0.85rem, var(--fs-min)); font-weight: var(--fw-semi); }
 .lb-first-go { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
 .lb-note { display: flex; align-items: center; gap: 12px; padding: 8px 6px; font-size: 0.92rem; color: var(--text-dim); }
 .lb-note > span { flex: 1; }
 .lb-me .ui-btn { padding-inline: 14px; font-size: 0.92rem; }   /* the Russian label is long: it touched the edges */
+
+/* ---------- phones, NEXT_MESSAGE_18 §3 ---------- */
+@media (max-width: 768px) {
+  .lb-first-go .ui-btn { max-width: 100%; padding-inline: 18px; white-space: normal; }
+  .lb-chip:first-child:not(:last-child) { display: none; }   /* the streak is in the top bar already; "This week" needs the room */
+}

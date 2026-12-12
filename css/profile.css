@@ -22,7 +22,7 @@
 .pf-name { max-width: 100%; overflow-wrap: anywhere; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: clamp(1.8rem, 5vw, 2.5rem); line-height: 1.05; letter-spacing: -0.03em; }
 .pf-since { font-size: 0.9rem; color: var(--text-dim); }
 .pf-chips { margin-top: 8px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.pf-chip { height: 36px; padding: 0 12px; display: inline-flex; align-items: center; gap: 6px; border-radius: var(--r-pill); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-strong); font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 0.86rem; color: var(--text-dim); }
+.pf-chip { height: 36px; padding: 0 12px; display: inline-flex; align-items: center; gap: 6px; border-radius: var(--r-pill); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-strong); font-family: var(--font-display); font-weight: var(--fw-bold); font-size: max(0.86rem, var(--fs-min)); color: var(--text-dim); }
 .pf-chip > b { color: var(--text); font-variant-numeric: tabular-nums; }
 .pf-chip > .ico { width: 16px; height: 16px; color: var(--accent-light); }
 .pf-chip.is-lit > .ico { color: var(--accent-warm); }
@@ -54,7 +54,7 @@
 .pf-big-l { font-family: var(--font-display); font-weight: var(--fw-bold); color: var(--text-dim); }
 .pf-rating .lb-bar-to { display: block; }
 .pf-rating .lb-bar-to > i { background: var(--accent); box-shadow: 0 0 10px var(--accent-glow); }   /* rating = blue */
-.pf-sample { font-size: 0.78rem; color: var(--text-faint); }
+.pf-sample { font-size: max(0.78rem, var(--fs-min)); color: var(--text-faint); }
 .pf-level { font-weight: 700; color: var(--accent-light); }
 
 /* ---------- the streak (Odama-style) + the month calendar ---------- */
@@ -64,7 +64,7 @@
 .pf-streak-n { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 3.4rem; line-height: 0.95; letter-spacing: -2px; color: var(--accent-warm); }
 .pf-streak-l { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 1.1rem; }
 .pf-streak-start { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 1.3rem; line-height: 1.2; }
-.pf-best { font-size: 0.86rem; font-weight: 600; color: var(--text-dim); }
+.pf-best { font-size: max(0.86rem, var(--fs-min)); font-weight: 600; color: var(--text-dim); }
 .pf-cal { margin-top: 6px; touch-action: pan-y; user-select: none; }
 .pf-cal-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .pf-cal-t { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1rem; }
@@ -73,12 +73,12 @@
 .pf-cal-nav:disabled { opacity: 0.35; cursor: default; }
 .pf-cal-nav .ico { width: 18px; height: 18px; }
 .pf-flip { transform: rotate(180deg); }
-.pf-cal-wd { list-style: none; margin: 10px 0 4px; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 0.7rem; font-weight: 700; color: var(--text-faint); }
+.pf-cal-wd { list-style: none; margin: 10px 0 4px; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: max(0.7rem, var(--fs-min)); font-weight: 700; color: var(--text-faint); }
 .pf-cal-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 6px; }
 /* one day: the number in a circle + a small mark under it (NEXT_MESSAGE_11 §1 — quiet by default) */
 .pf-d { display: grid; place-items: center; }
 .pf-d-c { --s: 40px; position: relative; width: var(--s); height: var(--s); border-radius: 50%; display: grid; place-content: center; justify-items: center; gap: 2px; color: var(--text-dim); }
-.pf-d-n { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 0.82rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.pf-d-n { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: max(0.82rem, var(--fs-min)); line-height: 1; font-variant-numeric: tabular-nums; }
 .pf-d-m { display: block; }
 .pf-d.is-before .pf-d-n, .pf-d.is-future .pf-d-n { color: var(--text-faint); }   /* no opacity: it took the text under 4.5:1 */
 .pf-d.is-missed .pf-d-c { box-shadow: inset 0 0 0 1.5px var(--line-strong); }
@@ -87,12 +87,12 @@
 .pf-d.is-perfect .pf-d-c { background: var(--accent-warm); color: var(--accent-warm-ink); }
 .pf-d.is-perfect .pf-d-m { width: 10px; height: 10px; stroke-width: 3.6; }
 .pf-d.is-rest .pf-d-c { background: var(--tint-2); }
-.pf-d.is-rest .pf-d-m { font-style: normal; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 0.56rem; line-height: 0.8; letter-spacing: -0.3px; }
+.pf-d.is-rest .pf-d-m { font-style: normal; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: max(0.56rem, var(--fs-min)); line-height: 0.8; letter-spacing: -0.3px; }
 .pf-d.is-now .pf-d-c { box-shadow: inset 0 0 0 2px var(--accent); color: var(--text); }
 .pf-d.is-now .pf-d-n { font-weight: var(--fw-heavy); }
 .pf-d.is-now.is-perfect .pf-d-c { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
 /* the legend */
-.pf-lg { list-style: none; margin: 12px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.74rem; font-weight: 600; color: var(--text-dim); }
+.pf-lg { list-style: none; margin: 12px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: max(0.74rem, var(--fs-min)); font-weight: 600; color: var(--text-dim); }
 .pf-lg li { display: inline-flex; align-items: center; gap: 6px; }
 .pf-lg-s { width: 14px; height: 14px; border-radius: 50%; display: grid; place-items: center; }
 .pf-lg-s.is-active::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-warm); }
@@ -110,12 +110,12 @@
 .h-mini { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .h-mini > div { padding: 14px 16px; border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--line); }
 .h-mini b { display: block; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.5rem; line-height: 1.1; }
-.h-mini span { font-size: 0.85rem; color: var(--text-dim); }
+.h-mini span { font-size: max(0.85rem, var(--fs-min)); color: var(--text-dim); }
 .pf-tiles .h-tile { min-height: 168px; }
 .pf-tiles .h-num { padding-top: 76px; }
 .pf-tiles .h-invite { padding-top: 72px; max-width: none; }
 .h-tile > .pf-sz { position: absolute; top: 18px; right: 16px; }
-.pf-sz .sz-word i { width: 22px; height: 26px; font-size: 0.78rem; }
+.pf-sz .sz-word i { width: 22px; height: 26px; font-size: max(0.78rem, var(--fs-min)); }
 /* first steps (a brand-new learner: invitations, not zeros) */
 .pf-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .pf-step { min-height: 52px; padding: 8px 12px; display: grid; grid-template-columns: 22px minmax(0, 1fr) 18px; gap: 12px; align-items: center; border-radius: 14px; background: var(--tint-1); box-shadow: inset 0 0 0 1px var(--line); color: inherit; text-decoration: none; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 0.95rem; }
@@ -128,7 +128,7 @@
 .pf-set, .pf-account { display: grid; gap: 8px; }
 .pf-set-l { font: var(--kicker); letter-spacing: var(--kicker-ls); text-transform: var(--kicker-tt); color: var(--text-dim); }
 .pf-seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; padding: 4px; border-radius: var(--r-pill); background: var(--surface-sunken); box-shadow: inset 0 0 0 1px var(--line-strong); }
-.pf-seg-b { min-height: var(--touch); padding: 0 10px; border: 0; border-radius: var(--r-pill); background: none; cursor: pointer; white-space: nowrap; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 0.86rem; color: var(--text-dim); transition: background-color 0.2s ease, color 0.2s ease; }
+.pf-seg-b { min-height: var(--touch); padding: 0 10px; border: 0; border-radius: var(--r-pill); background: none; cursor: pointer; white-space: nowrap; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: max(0.86rem, var(--fs-min)); color: var(--text-dim); transition: background-color 0.2s ease, color 0.2s ease; }
 @media (hover: hover) { .pf-seg-b[aria-pressed="false"]:hover { color: var(--text); background: var(--tint); } }
 .pf-seg-b[aria-pressed="true"] { background: var(--accent-soft); color: var(--text); box-shadow: inset 0 0 0 1.5px var(--accent-light); }
 .pf-account { padding-top: 14px; border-top: 1px solid var(--line); }
@@ -136,7 +136,7 @@
 .pf-del { border: 0; background: none; cursor: pointer; color: var(--bad-hi); }
 .pf-rename { display: grid; gap: 8px; }
 .pf-rename-l { font-weight: 600; font-size: 0.9rem; }
-.pf-rename small { font-size: 0.82rem; line-height: 1.45; color: var(--text-dim); }
+.pf-rename small { font-size: max(0.82rem, var(--fs-min)); line-height: 1.45; color: var(--text-dim); }
 .pf-danger { background: var(--bad); color: #fff; box-shadow: var(--sh-btn-edge-dark); }
 .pf-warn { font-size: 0.9rem; font-weight: 600; color: var(--bad-hi); }
 
@@ -169,4 +169,5 @@
   .pf-tiles .h-num { padding-top: 58px; }
   .pf-tiles .h-invite { padding-top: 56px; }
 }
-@media (max-width: 400px) { .pf-d-c { --s: 36px; } .pf-seg-b { font-size: 0.8rem; padding: 0 6px; } }
+@media (max-width: 400px) { .pf-d-c { --s: 36px; } .pf-seg-b { font-size: max(0.8rem, var(--fs-min)); padding: 0 6px; } }
+.pf-guest .pf-p { margin-top: 6px; }

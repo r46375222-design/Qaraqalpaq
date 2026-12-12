@@ -36,7 +36,7 @@
 /* a stat pair in the home progress-tile style: a big chunky number + a small label */
 .qz-fact { min-width: 0; padding: 16px 16px 14px; display: grid; gap: 4px; text-align: left; border-radius: 20px; background: var(--tint-1); box-shadow: inset 0 0 0 1px var(--line); }
 .qz-fact-n { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: clamp(1.6rem, 2.6vw, 2.1rem); line-height: 1; letter-spacing: -1px; font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; }
-.qz-fact-l { font-family: var(--font-display); font-weight: var(--fw-semi); font-size: 0.82rem; color: var(--text-dim); }
+.qz-fact-l { font-family: var(--font-display); font-weight: var(--fw-semi); font-size: max(0.82rem, var(--fs-min)); color: var(--text-dim); }
 
 /* ---------- the round (the word card + the answer tiles A–D are shared: ui.css 5d) ---------- */
 .qz-stage { scroll-margin-top: 96px; transition: padding-bottom 0.3s ease; }
@@ -52,15 +52,15 @@
 .qz-segs li.is-now { background: var(--accent); box-shadow: 0 0 10px var(--accent-glow); }
 .qz-count { min-width: 60px; text-align: right; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 1rem; font-variant-numeric: tabular-nums; color: var(--text-dim); }
 .qz-stats { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
-.qz-stat { position: relative; display: inline-flex; align-items: baseline; gap: 6px; padding: 7px 14px; border-radius: var(--r-pill); background: var(--tint); box-shadow: inset 0 0 0 1px var(--line); font-family: var(--font-display); font-weight: var(--fw-semi); font-size: 0.8rem; color: var(--text-dim); }
+.qz-stat { position: relative; display: inline-flex; align-items: baseline; gap: 6px; padding: 7px 14px; border-radius: var(--r-pill); background: var(--tint); box-shadow: inset 0 0 0 1px var(--line); font-family: var(--font-display); font-weight: var(--fw-semi); font-size: max(0.8rem, var(--fs-min)); color: var(--text-dim); }
 .qz-stat-n { display: inline-block; font-weight: var(--fw-heavy); font-size: 1rem; color: var(--text); font-variant-numeric: tabular-nums; }
 .qz-stat-streak .qz-stat-n { color: var(--accent-warm-hi); }      /* a run of right answers = progress: carnelian */
-.qz-delta { position: absolute; right: -4px; top: -16px; font-style: normal; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 0.85rem; opacity: 0; pointer-events: none; }
+.qz-delta { position: absolute; right: -4px; top: -16px; font-style: normal; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: max(0.85rem, var(--fs-min)); opacity: 0; pointer-events: none; }
 .qz-delta.is-up { color: var(--ok-hi); }
 .qz-delta.is-down { color: var(--bad-hi); }
 
-.qz-hint { margin-top: 16px; text-align: center; font-size: 0.78rem; color: var(--text-faint); }
-@media (hover: none) { .qz-hint { display: none; } }   /* touch: there are no keys */
+.qz-hint { margin-top: 16px; text-align: center; font-size: max(0.78rem, var(--fs-min)); color: var(--text-faint); }
+@media (hover: none), (max-width: 768px) { .qz-hint { display: none; } }   /* touch: there are no keys */
 .qz-guest { margin-top: 10px; text-align: center; font-size: 0.88rem; color: var(--text-dim); }
 
 /* ---------- the sheet after an answer: smoked glass from the bottom, a coloured top line ---------- */
@@ -118,7 +118,7 @@
 .qz-log-i .ico { width: 16px; height: 16px; stroke-width: 2.6; }
 .qz-log-w { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.02rem; overflow-wrap: anywhere; }
 .qz-log-m { font-size: 0.92rem; overflow-wrap: anywhere; }
-.qz-log-m2 { display: block; font-size: 0.8rem; color: var(--text-faint); }
+.qz-log-m2 { display: block; font-size: max(0.8rem, var(--fs-min)); color: var(--text-faint); }
 .qz-burst { position: absolute; left: 50%; top: 110px; width: 0; height: 0; pointer-events: none; z-index: 2; }
 .qz-burst > i { position: absolute; left: -5px; top: -4px; width: 10px; height: 8px; border-radius: 2px; opacity: 0; }
 
