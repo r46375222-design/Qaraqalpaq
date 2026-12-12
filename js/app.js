@@ -5079,8 +5079,10 @@
     if (!ACCOUNT.user) { if (ACCOUNT.known) pf.rankErr = true; return; }   // a stored session, but the server can't be reached
     if (pf.rankFor === ACCOUNT.user.id) return;
     pf.rankFor = ACCOUNT.user.id; pf.rankErr = false; pf.real = null;
-    sbWithin(loadSupabase().then(sb => Promise.all([sb.rpc('my_rank'), sb.rpc('leaderboard', { p_limit: LB_LIMIT })])))
-      .then(([m, b]) => { if (m.error || b.error) throw m.error || b.error; pf.real = { rank: m.data, rows: (b.data || []).map(r => ({ ...r, id: 'u_' + r.username })) }; })
+    const load = () => sbWithin(loadSupabase().then(sb => Promise.all([sb.rpc('my_rank'), sb.rpc('leaderboard', { p_limit: LB_LIMIT })])))
+      .then(([m, b]) => { if (m.error || b.error) throw m.error || b.error; return [m, b]; });
+    load().catch(load)   // a slow first page load: once more by itself before the error note
+      .then(([m, b]) => { pf.real = { rank: m.data, rows: (b.data || []).map(r => ({ ...r, id: 'u_' + r.username })) }; })
       .catch(() => { pf.rankErr = true; })
       .then(() => { pf.patch = !pf.rankErr; renderProfile(); pf.patch = false; });
   }
@@ -6137,12 +6139,15 @@
     window.addEventListener('resize', () => { if (profilePop && !profilePop.hidden) placeProfilePop(); });
     // already signed in on this device: load the library and sync quietly
     if (hasStoredSession() && !FAKE_AUTH) {
-      loadSupabase().then(async sb => {
-        const { data } = await sb.auth.getSession();
+      const start = () => loadSupabase().then(async sb => {
+        const { data, error } = await sb.auth.getSession();
+        if (error) throw error;   // the token could not be refreshed (network): not signed out
         if (data && data.session) await onSignedIn(data.session.user, false);
         else onSignedOut();
         sb.auth.onAuthStateChange((ev, session) => { if (ev === 'SIGNED_OUT') onSignedOut(); else if (session) ACCOUNT.user = session.user; });
-      }).catch(() => accountKnown());   // the server can't be reached: the cached name stays, pages show their "try again"
+      });
+      start().catch(() => new Promise(r => setTimeout(r, 1500)).then(start))   // once more by itself
+        .catch(() => accountKnown());   // the server can't be reached: the cached name stays, pages show their "try again"
     }
     // leave with unsent changes: try once more
     document.addEventListener('visibilitychange', () => { if (document.hidden && ACCOUNT.user && readJSON(SYNC_KEY, {}).dirty) pushProgress(); });

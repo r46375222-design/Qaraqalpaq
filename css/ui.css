@@ -758,7 +758,7 @@ html.ui .feedback-sub .ui-link { display: inline; min-height: 0; padding: 0; bor
   .h-wotd .ui-card { padding: 22px 18px 18px; border-radius: 26px; }
   .h-wotd-top { padding-right: 80px; flex-wrap: wrap; gap: 6px; }
   }
-@media (max-width: 400px) { .h-week ol { gap: 0; } }
+@media (max-width: 400px) { .h-week ol { gap: 0; margin-inline: -9px; } }   /* 360px: seven 44px buttons */
 
 /* ---------- 5i. TOPIC SELECT (quiz, flashcards; moved from quiz.css): a ui-input select + a chevron ---------- */
 .qz-label { display: block; margin-top: 6px; font: var(--kicker); letter-spacing: var(--kicker-ls); text-transform: var(--kicker-tt); color: var(--text-dim); }
