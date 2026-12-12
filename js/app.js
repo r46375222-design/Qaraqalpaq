@@ -1679,9 +1679,14 @@
     while (i < a.length && a[i] === b[i]) i++;
     return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i);
   }
-  function isGiveaway(w) {
+  // Per answer language (advisor, 12 Dec): "Avtobus" gives itself away only when the answers are in Russian
+  // ("Автобус"), not in English ("Bus"); 165 of the 214 were Russian-only giveaways. No lang = either.
+  function isGiveaway(w, lang) {
     const k = foldKey(w.kk);
-    return textVariants(w.ru).includes(k) || textVariants(ruLatin(w.ru)).includes(k) || textVariants(w.en).some(v => near1(k, v));
+    const kx = k.replace(/ks/g, 'x');   // "Tekst" ~ "Text", "Taksi" = "Taxi"
+    const en = () => textVariants(w.en).some(v => near1(k, v) || near1(kx, v));
+    const ru = () => textVariants(w.ru).includes(k) || textVariants(ruLatin(w.ru)).includes(k);
+    return lang === 'en' ? en() : lang === 'ru' ? ru() : en() || ru();
   }
 
   function buildTranslatorIndex() {
@@ -3623,7 +3628,7 @@
       if (!review) alert(t('quiz.tooFew'));
       return;
     }
-    const asks = order || state.quiz.pool.filter(w => !isGiveaway(w));
+    const asks = order || state.quiz.pool.filter(w => !isGiveaway(w, state.quiz.lang));
     if (asks.length < 4) asks.push(...shuffle(state.quiz.pool.filter(w => !asks.includes(w))).slice(0, 4 - asks.length));   // a topic made of loanwords (Tech & Gadgets): still 4 questions
     const size = order ? order.length : Math.min(QUIZ_ROUND, asks.length);
     state.quiz.round = { size, order: order || shuffle(asks).slice(0, size), index: -1, result: null, log: [] };
@@ -4362,7 +4367,7 @@
       const w = pool[Math.floor(Math.random() * pool.length)];
       if (seen.has(w.kk)) continue;
       seen.add(w.kk);
-      if (isGiveaway(w)) continue;
+      if (isGiveaway(w, lang)) continue;
       const right = w[lang], opts = new Set([right]);
       let guard = 0;
       while (opts.size < 4 && guard++ < 200) opts.add(pool[Math.floor(Math.random() * pool.length)][lang]);

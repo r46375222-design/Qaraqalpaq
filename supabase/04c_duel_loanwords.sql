@@ -3,8 +3,9 @@
 -- ("Limon" / "Lemon"), or is the Russian word in Latin letters ("Gazeta" = "Газета").
 -- Run AFTER 04b_duel_fix.sql (04b has an older duel_new; running 04b again later would bring it back — then run
 -- this file again). Changes only duel_new (+ three small helper functions). Safe to run again.
--- Check after it (expected 214 of 1308, = `node .tmp/n17/giveaway.js`):
---   select count(*) from public.words where active and public.qq_giveaway(kk, en, ru);
+-- Check after it (either language: 214 of 1308, = `node .tmp/n17/giveaway.js`; per language: run the two counts):
+--   select count(*) from public.words where active and public.qq_giveaway(kk, en, null);   -- English answers
+--   select count(*) from public.words where active and public.qq_giveaway(kk, null, ru);   -- Russian answers
 
 -- lower case, á ǵ ı ń ó ú í → plain letters, punctuation → space (= foldKey; the same function as in 04b)
 create or replace function public.qq_fold(p text) returns text
@@ -38,7 +39,7 @@ language sql immutable set search_path = '' as $$
         'абвгдежзийклмнопрстуфхцыэъь', 'abvgdejziyklmnoprstufxcie')) as lat
     from v
   )
-  select coalesce(bool_or(k = public.qq_fold(p_kk) or (lang = 'ru' and lat = public.qq_fold(p_kk)) or (lang = 'en' and public.qq_near(public.qq_fold(p_kk), k))), false)
+  select coalesce(bool_or(k = public.qq_fold(p_kk) or (lang = 'ru' and lat = public.qq_fold(p_kk)) or (lang = 'en' and (public.qq_near(public.qq_fold(p_kk), k) or public.qq_near(replace(public.qq_fold(p_kk), 'ks', 'x'), k)))), false)
   from f where k <> '';
 $$;
 
@@ -53,7 +54,9 @@ begin
   if p_lang not in ('en', 'ru') then raise exception 'bad_lang'; end if;
   for w in select id, kk, en, ru from public.words
            where active and (p_category is null or category = p_category) and length(kk) <= 24
-             and not public.qq_giveaway(kk, en, ru)   -- never a loanword that answers itself (app.js isGiveaway)
+             -- never a loanword that answers itself IN THE ANSWER LANGUAGE (app.js isGiveaway(w, lang)): "Avtobus" is
+             -- fine with English answers ("Bus"), a giveaway with Russian ones ("Автобус")
+             and not public.qq_giveaway(kk, case when p_lang = 'en' then en end, case when p_lang = 'ru' then ru end)
            order by random() limit 10 loop
     v_right := case p_lang when 'en' then w.en else w.ru end;
     select array_agg(m order by random()) into v_opts from (
