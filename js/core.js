@@ -334,7 +334,7 @@
     'about.h': 'Who made this, and why', 'about.story': 'Hi, I’m Musa. I built Qaraqalpaq Tili because I couldn’t find a simple, modern way to learn Karakalpak online, so I made one. It’s free, and I keep adding words and new ways to practice. If a word is missing or wrong, write to me on Telegram.', 'about.kk': 'Xosh keldińiz!', 'about.kkTr': 'Welcome!',
     'about.checked': 'Every word is checked by a native speaker from Nukus.',
     'about.phrases.one': 'phrase', 'about.phrases.many': 'phrases', 'about.topics.one': 'topic', 'about.topics.many': 'topics',
-    'h.letters': 'Karakalpak letters — tap to type', 'h.lettersAria': 'Type {l} into the translator',
+    'h.letters': 'Karakalpak letters — tap to type', 'h.lettersAria': 'Type {l} into the translator', 'dc.lettersAria': 'Type {l} into the search',
     'h.wotd': 'Word of the day', 'h.learnIt': 'Learn it', 'h.inDict': 'In the dictionary', 'h.weekWords': "This week's words",
     'h.pos.verb': 'verb', 'h.pos.adjective': 'adjective', 'h.pos.numeral': 'numeral', 'h.pos.phrase': 'phrase',
     'h.total': 'Words learned', 'h.today': 'Learned today', 'h.best': 'Quiz record',
@@ -772,7 +772,7 @@
     'about.h': 'Кто это сделал и зачем', 'about.story': 'Привет, я Муса. Я сделал Qaraqalpaq Tili, потому что не нашёл простого и современного способа учить каракалпакский онлайн, и решил сделать его сам. Сайт бесплатный, и я продолжаю добавлять слова и новые режимы. Если какого-то слова нет или в нём ошибка, напиши мне в Telegram.', 'about.kk': 'Xosh keldińiz!', 'about.kkTr': 'Добро пожаловать!',
     'about.checked': 'Каждое слово проверил носитель языка из Нукуса.',
     'about.phrases.one': 'фраза', 'about.phrases.few': 'фразы', 'about.phrases.many': 'фраз', 'about.topics.one': 'тема', 'about.topics.few': 'темы', 'about.topics.many': 'тем',
-    'h.letters': 'Каракалпакские буквы — нажми, чтобы напечатать', 'h.lettersAria': 'Напечатать {l} в переводчике',
+    'h.letters': 'Каракалпакские буквы — нажми, чтобы напечатать', 'h.lettersAria': 'Напечатать {l} в переводчике', 'dc.lettersAria': 'Напечатать {l} в поиске',
     'h.wotd': 'Слово дня', 'h.learnIt': 'Учить', 'h.inDict': 'В словаре', 'h.weekWords': 'Слова этой недели',
     'h.pos.verb': 'глагол', 'h.pos.adjective': 'прилагательное', 'h.pos.numeral': 'числительное', 'h.pos.phrase': 'фраза',
     'h.total': 'Выучено слов', 'h.today': 'Выучено сегодня', 'h.best': 'Рекорд квиза',
@@ -3617,6 +3617,22 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
   if (UI_PAGE) initUiLayer();
 const HOME_CATS = [['Basic Phrases', 'carnelian'], ['Animal World', 'amber'], ['Food & Drinks', 'coral'], ['Numbers', 'lapis'], ['Nature, Weather & Geography', 'turquoise'], ['Anatomy & Human Body', 'jade']];
   const HOME_LETTERS = ['á', 'ǵ', 'ı', 'ń', 'ó', 'ú'];
+  // a row of letter keys that type into a field at the caret (the dictionary's search, the translator). The field
+  // keeps the focus, so a phone's keyboard stays open. capitals = a capital at the start of a sentence
+  function letterKeys(row, input, capitals) {
+    const draw = () => setHTML(row, HOME_LETTERS.map(l => `<button type="button" class="ui-key fx-press" data-letter="${l}" lang="kaa" aria-label="${escapeAttr(t(capitals ? 'h.lettersAria' : 'dc.lettersAria', { l }))}"><span class="chrome-t">${l}</span></button>`).join(''));
+    draw();
+    LANG_REDRAW.push(draw);
+    row.addEventListener('mousedown', e => { if (e.target.closest('[data-letter]')) e.preventDefault(); });   // the focus stays in the field
+    row.addEventListener('click', e => {
+      const k = e.target.closest('[data-letter]');
+      if (!k) return;
+      const l = k.dataset.letter, start = capitals && /(^|[.!?…]\s|\n)\s*$/.test(input.value.slice(0, input.selectionStart));
+      input.setRangeText(start ? upKaa(l) : l, input.selectionStart, input.selectionEnd, 'end');
+      input.focus({ preventScroll: true });
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+  }
   // 3dicons.co "Premium" renders (CC0), trimmed to 300px WebP; css turns them black + silver
   const OBJ_SIZE = { bookmark: [200, 300], bulb: [300, 294], calendar: [254, 300], 'chat-bubble': [300, 272], 'chat-text': [300, 288], copy: [233, 300], fire: [231, 300], headphone: [292, 300], notebook: [272, 300], pencil: [155, 300], trophy: [229, 300], zoom: [220, 300] };
   const obj3d = (name, cls, eager) => `<span class="ui-obj${cls ? ' ' + cls : ''}" aria-hidden="true"><img src="public/3d/${name}.webp" width="${OBJ_SIZE[name][0]}" height="${OBJ_SIZE[name][1]}" alt="" decoding="async"${eager ? '' : ' loading="lazy"'}></span>`;

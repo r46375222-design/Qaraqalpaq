@@ -34,21 +34,9 @@
       $('#dcBrowse').scrollIntoView({ behavior: MOTION_OK ? 'smooth' : 'auto', block: 'start' });
     });
     // the six letters under the search type into it at the caret (the word of the day lives on Home only, §6)
-    const keys = $('#dcKeys');
-    const drawKeys = () => setHTML(keys, HOME_LETTERS.map(l => `<button type="button" class="ui-key fx-press" data-dc-key="${l}" lang="kaa" aria-label="${escapeAttr(t('h.lettersAria', { l }))}"><span class="chrome-t">${l}</span></button>`).join(''));
-    drawKeys();
-    keys.addEventListener('mousedown', e => { if (e.target.closest('[data-dc-key]')) e.preventDefault(); });   // the caret stays in the field
-    keys.addEventListener('click', e => {
-      const k = e.target.closest('[data-dc-key]');
-      if (!k) return;
-      const inp = $('#searchInput'), a = inp.selectionStart ?? inp.value.length, b = inp.selectionEnd ?? inp.value.length;
-      inp.value = inp.value.slice(0, a) + k.dataset.dcKey + inp.value.slice(b);
-      inp.focus({ preventScroll: true });
-      inp.selectionStart = inp.selectionEnd = a + k.dataset.dcKey.length;
-      inp.dispatchEvent(new Event('input', { bubbles: true }));
-    });
+    letterKeys($('#dcKeys'), $('#searchInput'));
     renderDictionary();
-    LANG_REDRAW.push(() => { buildCategoryPills(); drawKeys(); renderDictionary(); });
+    LANG_REDRAW.push(() => { buildCategoryPills(); renderDictionary(); });
     PROGRESS_REDRAW.push(renderDictionary);
   }
   // PAGE 1 without a topic or a search = everyday words (48 = PAGE_SIZE), then every other word in the usual

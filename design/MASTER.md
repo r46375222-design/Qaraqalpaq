@@ -89,7 +89,7 @@ win. This folder is not deployed (`.vercelignore`). Visual reference: the approv
 | `.fx-press` | anything pressable: press scale + touch ripple |
 | `.ui-tile` `[data-jewel]` | glossy icon tiles (graphite + silver glyph; jewel for topics) |
 | `.ui-obj` `.is-warm` | 3D objects (chrome filter; `.is-warm` = carnelian) |
-| `.ui-key` + `.chrome-t` | keycaps (the six letters; later Sózle) |
+| `.ui-key` + `.chrome-t` | keycaps (the six letters; later Sózle). A row that types into a field = `letterKeys(row, input, capitals)` in core.js: the translator's `.tr-keys` under its field (Home + Dictionary, 42 × 40, NEXT_MESSAGE_24) and the dictionary search's `.dc-keys`; the hero's row stays separate |
 | `.ui-bar` | progress bars (carnelian; fill on scroll) |
 | `.ui-days` + `.ui-dot` | the streak week |
 | `.ui-day` in a `.ui-hit` | a pressable day circle with a 44px hit area |

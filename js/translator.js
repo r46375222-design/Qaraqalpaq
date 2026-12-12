@@ -692,6 +692,13 @@
     };
 
     input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 160); });
+    const keys = $('#trKeys');
+    letterKeys(keys, input, true);
+    // a phone's keyboard opens over the page: the browser shows the field, this also shows the letters under it
+    if (window.visualViewport) visualViewport.addEventListener('resize', () => {
+      const hidden = keys.getBoundingClientRect().bottom + 10 - visualViewport.offsetTop - visualViewport.height;
+      if (document.activeElement === input && hidden > 0) window.scrollBy({ top: hidden, behavior: 'instant' });
+    });
     input.addEventListener('focus', loadSentenceEngine, { once: true });
     // the missed-query log: a query counts as finished 2.5 s after the last key, or when the field is left
     if (missLogOn()) {
