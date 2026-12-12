@@ -155,6 +155,9 @@
 .du-status { min-height: 1.5em; margin-top: 12px; text-align: center; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 0.92rem; color: var(--text-dim); }
 .du-status.is-ok { color: var(--ok-hi); } .du-status.is-bad { color: var(--bad-hi); } .du-status.is-opp { color: var(--accent-warm-hi); }
 .du-exit { justify-self: center; margin-top: 4px; border: 0; background: none; cursor: pointer; }
+.du-leave { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; min-height: 52px; }
+.du-leave-q { font-weight: 600; color: var(--text); }
+.du-leave-yes { background: var(--bad); color: #fff; box-shadow: var(--sh-btn-edge-dark); }
 .du-exit .ico { width: 16px; height: 16px; }
 
 /* ---------- the result: Win / Lose / Draw, the two on podium blocks, the 10 words ---------- */

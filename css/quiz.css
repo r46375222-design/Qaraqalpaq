@@ -103,6 +103,11 @@
 .qz-score-of { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.6rem; color: var(--text-dim); }
 .qz-msg { margin-top: 10px; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 1.15rem; }
 .qz-best { margin-top: 6px; font-size: 0.92rem; color: var(--text-dim); }
+.qz-rated { margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 14px; font-size: 0.95rem; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.qz-rated b { color: var(--text); }
+.qz-rate-d { font-weight: 600; }
+.qz-rate-d.is-up { color: var(--ok-hi); }
+.qz-rate-d.is-down { color: var(--bad-hi); }
 .qz-best.is-new { color: var(--accent-warm-hi); font-weight: var(--fw-heavy); }   /* a record = progress: carnelian */
 .qz-actions { margin-top: 22px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .qz-log-h { margin-top: 32px; justify-self: stretch; text-align: left; font: var(--kicker); letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-dim); }

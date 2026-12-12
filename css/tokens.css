@@ -58,8 +58,8 @@
   --silver-lo: #a9afb8;
   --silver-grad: linear-gradient(180deg, #e6e9ee 0%, #a9afb8 100%);          /* buttons, active circles */
   --chrome: linear-gradient(180deg, #fbfcfd 0%, #e4e8ed 30%, #b9bfc8 47%, #7f8691 53%, #aeb4bd 64%, #e9ecf0 86%, #c3c8cf 100%);   /* metal with a horizon: headline word, keycap letters */
-  --chrome-hl: linear-gradient(180deg, #fbfcfd 0%, #e4e8ed 30%, #b9bfc8 47%, #9aa1ab 53%, #aeb4bd 64%, #e9ecf0 86%, #c3c8cf 100%);   /* the hero word over its highlighter: every stop >= 4.9:1 on the band */
-  --hl-mark: rgba(61, 95, 214, 0.35);              /* the highlighter stroke (accent blue) */
+  --chrome-hl: linear-gradient(180deg, #fbfcfd 0%, #eef1f5 34%, #dfe4ea 47%, #cdd3dc 53%, #dde2e8 64%, #f6f8fa 86%, #e4e8ed 100%);   /* the hero word over its highlighter: every stop >= 4.5:1 on the band */
+  --hl-mark: rgba(111, 140, 255, 0.42);            /* the highlighter stroke: a lighter blue than the accent, which read as a navy smear (NEXT_MESSAGE_17) */
   --hl-flash: #ffffff;                             /* the word's one brightening */
   --silver-text: linear-gradient(180deg, #f1f3f6 8%, #a9afb8 92%);           /* the six letters inside words */
   --lit: rgba(214, 219, 227, 0.55);                /* the edge of a lit card */

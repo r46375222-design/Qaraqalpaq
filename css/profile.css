@@ -129,6 +129,9 @@
 .pf-account { padding-top: 14px; border-top: 1px solid var(--line); }
 .pf-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .pf-del { border: 0; background: none; cursor: pointer; color: var(--bad-hi); }
+.pf-rename { display: grid; gap: 8px; }
+.pf-rename-l { font-weight: 600; font-size: 0.9rem; }
+.pf-rename small { font-size: 0.82rem; line-height: 1.45; color: var(--text-dim); }
 .pf-danger { background: var(--bad); color: #fff; box-shadow: var(--sh-btn-edge-dark); }
 .pf-warn { font-size: 0.9rem; font-weight: 600; color: var(--bad-hi); }
 

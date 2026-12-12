@@ -168,7 +168,8 @@
     'duel.howH': 'How a duel works', 'duel.how1': 'The same 10 words for both of you', 'duel.how2': 'The first right answer takes the word', 'duel.how3': 'A wrong answer locks you out of that word only',
     'duel.nickH': 'Pick a nickname', 'duel.nickP': 'Your opponent will see it.', 'duel.continue': 'Continue', 'duel.missedTag': 'missed',
     'duel.words': 'The 10 words', 'duel.backTop': 'Back to Top',
-    'duel.leftH': '{name} left the duel', 'duel.leftP': 'You win by walkover.',
+    'duel.leftH': '{name} left the duel', 'duel.leftWin': '{name} left — you win.', 'duel.finishBot': 'Finish against the bot', 'duel.backDuel': 'Back to Duel', 'duel.botName': 'Bot',
+    'duel.leaveQ': 'Leave the duel?', 'duel.leaveYes': 'Yes, leave', 'duel.stay': 'Stay',
     'duel.offlineH': 'Connection lost.', 'duel.offlineP': 'Reconnecting… your answers are kept.',
     'duel.expiredH': 'This invite has expired', 'duel.expiredP': 'Duel links work for 14 days. Start a new one.',
     'duel.usedH': 'This duel already has two players', 'duel.usedP': 'Someone else took this link. Start your own duel.',
@@ -197,7 +198,10 @@
     'lb.emptyPin': 'Play a rated quiz — your name goes up here.', 'lb.firstH': 'You’re one of the first here', 'lb.firstP': 'There’s room on the podium. Bring a friend.', 'lb.challenge': 'Challenge a friend', 'lb.open': 'Free spot',
     'lb.offline': 'The board is offline right now. Your progress is safe on this device.',
     'qz.rateOff': 'The rating server isn’t answering — this round counts on this device.',
-    'pf.nameMany': 'That’s 5 name changes today. Try again tomorrow.',
+    'pf.nameMany': 'That’s 5 name changes today. Try again tomorrow.', 'pf.nameSave': 'Save',
+    'pf.nameRules': '3–20 characters: letters (á ǵ ı ń ó ú and Cyrillic too), digits or _. No spaces.',
+    'pf.nameBad': 'That name doesn’t fit: use 3–20 letters, digits or _, without spaces.',
+    'qz.rateL': 'Rating', 'qz.rateTop': '#{n} on Top', 'qz.rateSign': 'Sign in to get a rating',
     'lb.playQuiz': 'Play a quiz round',
     'lb.errorH': 'The board didn’t load', 'lb.errorP': 'Check the connection and try again.', 'lb.retry': 'Try again',
     'lb.loading': 'Loading the board…', 'lb.chipStreak': 'My streak: {n}', 'lb.chipRating': 'My rating: {n}',
@@ -566,7 +570,8 @@
     'duel.howH': 'Как проходит дуэль', 'duel.how1': 'Вам обоим — одни и те же 10 слов', 'duel.how2': 'Кто первым ответит верно — берёт слово', 'duel.how3': 'Ошибка закрывает только это слово',
     'duel.nickH': 'Выбери ник', 'duel.nickP': 'Его увидит соперник.', 'duel.continue': 'Дальше', 'duel.missedTag': 'мимо',
     'duel.words': '10 слов', 'duel.backTop': 'К таблице лидеров',
-    'duel.leftH': '{name} покидает дуэль', 'duel.leftP': 'Победа без боя.',
+    'duel.leftH': '{name} покидает дуэль', 'duel.leftWin': '{name} не доигрывает — победа твоя.', 'duel.finishBot': 'Доиграть с ботом', 'duel.backDuel': 'К дуэлям', 'duel.botName': 'Бот',
+    'duel.leaveQ': 'Выйти из дуэли?', 'duel.leaveYes': 'Да, выйти', 'duel.stay': 'Остаться',
     'duel.offlineH': 'Нет связи.', 'duel.offlineP': 'Переподключаемся… ответы сохранятся.',
     'duel.expiredH': 'Срок приглашения истёк', 'duel.expiredP': 'Ссылки на дуэль работают 14 дней. Начни новую.',
     'duel.usedH': 'В этой дуэли уже двое', 'duel.usedP': 'Эту ссылку уже занял кто-то другой. Начни свою дуэль.',
@@ -595,7 +600,10 @@
     'lb.emptyPin': 'Сыграй квиз на рейтинг — твоё имя появится здесь.', 'lb.firstH': 'Ты среди первых в таблице', 'lb.firstP': 'На пьедестале ещё есть место. Зови друга.', 'lb.challenge': 'Вызвать друга', 'lb.open': 'Свободно',
     'lb.offline': 'Таблица сейчас недоступна. Твой прогресс сохранён на этом устройстве.',
     'qz.rateOff': 'Сервер рейтинга не отвечает — этот раунд засчитан на этом устройстве.',
-    'pf.nameMany': 'Сегодня имя менялось уже 5 раз. Попробуй завтра.',
+    'pf.nameMany': 'Сегодня имя менялось уже 5 раз. Попробуй завтра.', 'pf.nameSave': 'Сохранить',
+    'pf.nameRules': '3–20 символов: буквы (á ǵ ı ń ó ú и кириллица тоже), цифры или _. Без пробелов.',
+    'pf.nameBad': 'Такое имя не подходит: нужно 3–20 букв, цифр или _, без пробелов.',
+    'qz.rateL': 'Рейтинг', 'qz.rateTop': '#{n} в топе', 'qz.rateSign': 'Войди, чтобы получить рейтинг',
     'lb.playQuiz': 'Сыграть раунд квиза',
     'lb.errorH': 'Таблица не загрузилась', 'lb.errorP': 'Проверь интернет и попробуй ещё раз.', 'lb.retry': 'Ещё раз',
     'lb.loading': 'Загружаем таблицу…', 'lb.chipStreak': 'Моя серия: {n}', 'lb.chipRating': 'Мой рейтинг: {n}',
@@ -1650,8 +1658,20 @@
     });
     return [...out];
   }
-  // a loanword answers itself ("Supermarket" -> "Supermarket"): never asked as a question, still fine as a wrong option
-  function isGiveaway(w) { const k = foldKey(w.kk); return [w.en, w.ru].some(m => textVariants(m).includes(k)); }
+  // a loanword answers itself ("Supermarket" = "Supermarket", "Tekst" ~ "Text", "Gazeta" = "Газета"): never asked as a
+  // question, still fine as a wrong option. The same rule for duels: qq_giveaway() in 04c_duel_loanwords.sql
+  const RU_LATIN = { а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'yo', ж: 'j', з: 'z', и: 'i', й: 'y', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'x', ц: 'c', ч: 'ch', ш: 'sh', щ: 'sh', ъ: '', ы: 'i', ь: '', э: 'e', ю: 'yu', я: 'ya' };
+  const ruLatin = s => String(s || '').toLowerCase().replace(/[а-яё]/g, c => RU_LATIN[c]);
+  function near1(a, b) {   // equal, or one letter added, dropped or changed
+    if (Math.abs(a.length - b.length) > 1) return false;
+    let i = 0;
+    while (i < a.length && a[i] === b[i]) i++;
+    return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i);
+  }
+  function isGiveaway(w) {
+    const k = foldKey(w.kk);
+    return textVariants(w.ru).includes(k) || textVariants(ruLatin(w.ru)).includes(k) || textVariants(w.en).some(v => near1(k, v));
+  }
 
   function buildTranslatorIndex() {
     TRANS_INDEX = { kk: new Map(), en: new Map(), ru: new Map() };
@@ -3488,6 +3508,7 @@
       if (!$('#quizResult').hidden) renderQuizResult();
     });
     PROGRESS_REDRAW.push(renderQuizIntro);
+    ACCOUNT_REDRAW.push(() => { quizGuestLine(); renderQuizRating(); renderQuizRated(); });   // sign-in may resolve after the round began
   }
 
   // the intro card's two small facts + the "Review my mistakes" button (only when there are some)
@@ -3599,6 +3620,7 @@
       return;
     }
     const asks = order || state.quiz.pool.filter(w => !isGiveaway(w));
+    if (asks.length < 4) asks.push(...shuffle(state.quiz.pool.filter(w => !asks.includes(w))).slice(0, 4 - asks.length));   // a topic made of loanwords (Tech & Gadgets): still 4 questions
     const size = order ? order.length : Math.min(QUIZ_ROUND, asks.length);
     state.quiz.round = { size, order: order || shuffle(asks).slice(0, size), index: -1, result: null, log: [] };
     updateQuizScoreboard.last = null;   // a new round: nothing to bump from
@@ -3607,8 +3629,7 @@
     $('#quizBurst').replaceChildren();
     $('#quizStage').hidden = false;
     $('#view-quiz').classList.add('is-playing');
-    $('#quizRateGuest').hidden = !(RATING_ON && !ACCOUNT.user);
-    $('#quizRateGuest').textContent = t('qz.rateGuest');   // (the "rating server isn't answering" notice used this line)
+    quizGuestLine();
     renderQuizRating();
     updateQuizScoreboard();
     nextQuizQuestion();
@@ -3766,6 +3787,7 @@
     $('#quizStage').hidden = true;
     $('#quizResult').hidden = false;
     renderQuizResult();   // the heading stays aside (is-playing) on the result too
+    quizRatedPlace();
     const panel = $('#quizResult');
     // the card's top just under the navbar (island or bar) + 16px — never under it
     const navEl = $('.ui-nav .nav-inner'), navB = navEl ? navEl.getBoundingClientRect().bottom : 0, top = panel.getBoundingClientRect().top;
@@ -3788,6 +3810,7 @@
     $('#quizResultBest').textContent = res.isNew ? t('quiz.newBest')
       : best ? t('quiz.best', { n: fmtNum(best.score), total: fmtNum(best.size) }) : '';
     $('#quizResultBest').classList.toggle('is-new', res.isNew);
+    renderQuizRated();
     // the round's words, so a round still teaches: the word — its meaning (both languages), right / wrong
     $('#quizLog').innerHTML = r.log.map(a => {
       const [[m1], [m2]] = meanings(a.w);
@@ -3823,6 +3846,30 @@
   }
 
   // ---- the Elo rating in the quiz (Part 4) — OFF until 03_rating.sql is applied (RATING_ON) ----
+  const quizGuest = () => RATING_ON && !ACCOUNT.user && !hasStoredSession();
+  function quizGuestLine() {   // (the "rating server isn't answering" notice uses this line too)
+    $('#quizRateGuest').hidden = !quizGuest();
+    $('#quizRateGuest').textContent = t('qz.rateGuest');
+  }
+  // the result's rating line (NEXT_MESSAGE_17): "Rating 1,000 → 1,157? (+157) · #1 on Top →", a guest: "Sign in to
+  // get a rating". round.rate = {from, to, prov} from submit_answer; round.sent = the answers still on their way
+  function renderQuizRated() {
+    const el = $('#quizResultRate'), r = state.quiz.round;
+    if (!el || !r || !r.result) return;
+    const x = r.rate, place = r.place;
+    el.hidden = false;
+    if (quizGuest()) { setHTML(el, `<button type="button" class="ui-link" data-open-auth="create">${escapeHtml(t('qz.rateSign'))} ${icon('arrow-right')}</button>`); return; }
+    if (!x) { el.hidden = !r.rateOff; setHTML(el, escapeHtml(t('qz.rateOff'))); return; }
+    const d = x.to - x.from, q = x.prov ? '?' : '';
+    setHTML(el, `<span>${escapeHtml(t('qz.rateL'))} ${d ? `${fmtNum(x.from)} → ` : ''}<b>${fmtNum(x.to)}${q}</b>${d ? ` <span class="qz-rate-d ${d > 0 ? 'is-up' : 'is-down'}">(${d > 0 ? '+' : '−'}${fmtNum(Math.abs(d))})</span>` : ''}</span>`
+      + `<a class="ui-link" href="leaderboard.html">${escapeHtml(place ? t('qz.rateTop', { n: fmtNum(place) }) : t('pf.openTop'))} ${icon('arrow-right')}</a>`);
+  }
+  function quizRatedPlace() {   // my place, once the round's last answer is counted
+    const r = state.quiz.round;
+    if (!RATING_ON || !ACCOUNT.user || !r) return;
+    Promise.all(r.sent || []).then(() => r.rate && sbWithin(loadSupabase().then(sb => sb.rpc('my_rank'))))
+      .then(m => { if (m && m.data) r.place = m.data.place; if (state.quiz.round === r) renderQuizRated(); }).catch(() => {});
+  }
   function renderQuizRating() {
     const box = $('#quizRating'), p = ACCOUNT.profile;
     if (!box) return;
@@ -3832,18 +3879,21 @@
   }
   function quizRate(word, lang, chosen) {
     if (!RATING_ON || !ACCOUNT.user) return;
-    sbWithin(loadSupabase().then(sb => sb.rpc('submit_answer', { p_word_id: wordId(word), p_lang: lang, p_chosen: chosen }))).then(({ data, error }) => {
+    const r = state.quiz.round;
+    const sent = sbWithin(loadSupabase().then(sb => sb.rpc('submit_answer', { p_word_id: wordId(word), p_lang: lang, p_chosen: chosen }))).then(({ data, error }) => {
       if (error && !/unknown_word|cooldown/.test(error.message || '')) throw error;
       if (error || !data || !ACCOUNT.profile) return;
       ACCOUNT.profile.rating = data.rating;
       ACCOUNT.profile.rated_count = data.rated_count;
-      renderQuizRating();
+      r.rate = { from: r.rate ? r.rate.from : data.rating - (data.delta || 0), to: data.rating, prov: data.rated_count < 20 };
+      renderQuizRating(); renderQuizRated();
       if (!data.rated || !data.delta) return;   // the same word within 24 h / the hourly cap: plain practice
       const d = $('#quizDelta');
       d.textContent = (data.delta > 0 ? '+' : '−') + fmtNum(Math.abs(data.delta));
       d.className = 'qz-delta ' + (data.delta > 0 ? 'is-up' : 'is-down');
       replay(d, 'is-flash');
-    }).catch(() => { const g = $('#quizRateGuest'); if (g && g.hidden) { g.textContent = t('qz.rateOff'); g.hidden = false; } });
+    }).catch(() => { r.rateOff = true; const g = $('#quizRateGuest'); if (g && g.hidden) { g.textContent = t('qz.rateOff'); g.hidden = false; } });
+    (r.sent = r.sent || []).push(sent);
   }
 
   // ===== LEADERBOARD (D2 v2, NEXT_MESSAGE_9; leaderboard.html + css/leaderboard.css) =====
@@ -3883,7 +3933,7 @@
       }
     });
     LANG_REDRAW.push(() => renderLB());
-    ACCOUNT_REDRAW.push(() => { if (LB_SAMPLE) renderLB(); else if (lb.status !== 'loading') lbLoad(); });
+    ACCOUNT_REDRAW.push(() => { if (LB_SAMPLE || lb.who === accUid()) renderLB(); else if (!lb.busy) lbLoad(); });   // a load in flight looks again when it ends
     PROGRESS_REDRAW.push(() => renderLB());
     addEventListener('resize', lbThumb, { passive: true });
     setInterval(lbCountdown, 30000);
@@ -3903,7 +3953,7 @@
     ['ulpan', 1163, 97, 12, 51, 11], ['Sardor', 1120, 6, 0, 6, 74], ['Shakhzoda', 1094, 82, 3, 18, -6],
     ['Mira', 1032, 61, 1, 27, 5],
   ];
-  function lbMyName() { return LB_SAMPLE ? (ACCOUNT.profile && ACCOUNT.profile.username) || t('lb.you') : (ACCOUNT.profile || {}).username || ''; }
+  function lbMyName() { return accName() || t('lb.you'); }
   function lbSample(variant) {
     const meName = lbMyName();
     let people = LB_PEOPLE.map(([name, rating, answers, streak, points, change]) => ({
@@ -3928,7 +3978,7 @@
     return { rating, week, myRank };
   }
   function lbVariant() { try { return LB_SAMPLE ? new URLSearchParams(location.search).get('lb') || '' : ''; } catch (e) { return ''; } }
-  const lbGuest = () => LB_SAMPLE ? lbVariant() === 'guest' : !ACCOUNT.user;
+  const lbGuest = () => LB_SAMPLE ? lbVariant() === 'guest' : !ACCOUNT.user && !hasStoredSession();
 
   async function lbLoad() {
     if (!lb.data) { lb.status = 'loading'; renderLB(); }   // a reload (account change) keeps the board on screen
@@ -3939,17 +3989,20 @@
       if (v === 'error') { lb.status = 'error'; renderLB(); return; }
       lb.data = lbSample(v); lb.status = 'ok'; renderLB(); return;
     }
+    lb.busy = true;
     try {
       const sb = await sbWithin(loadSupabase());
       const [a, w, m] = await sbWithin(Promise.all([
         sb.rpc('leaderboard', { p_limit: LB_LIMIT }), sb.rpc('leaderboard_week', { p_limit: LB_LIMIT }),
-        ACCOUNT.user ? sb.rpc('my_rank') : Promise.resolve({ data: null }),
+        accountReady.then(() => { lb.who = accUid(); return lb.who ? sb.rpc('my_rank') : { data: null }; }),   // who is here decides it, so wait for that
       ]));
       if (a.error || w.error) throw a.error || w.error;
       const withId = r => ({ ...r, id: 'u_' + r.username });
       lb.data = { rating: (a.data || []).map(withId), week: (w.data || []).map(withId), myRank: m.data || null };
       lb.status = 'ok';
     } catch (e) { lb.status = 'error'; }
+    lb.busy = false;
+    if (lb.status === 'ok' && lb.who !== accUid()) { lbLoad(); return; }   // signed in / out meanwhile
     renderLB();
   }
 
@@ -4175,13 +4228,14 @@
   // THE local duel record (NEXT_MESSAGE_11 §1): every count, empty state and list (lobby, profile)
   // comes from this one history, so they can never disagree. DUEL_BOT keeps only the bot's level.
   const DUEL_KEEP = 200;
+  const duRes = h => (h.walk || h.my > h.their ? 'won' : h.my < h.their ? 'lost' : 'draw');   // walk = they left: mine whatever the score
   function duRecord() {
     let all = []; try { all = JSON.parse(localStorage.getItem(DUEL_HIST) || '[]'); } catch (e) {}
     if (!Array.isArray(all)) all = [];
     all = all.filter(h => h && typeof h.opp === 'string' && Number.isFinite(h.my) && Number.isFinite(h.their));
     const r = { all, recent: all.slice(0, 5), games: all.length, won: 0, lost: 0, draw: 0, botGames: 0, botWins: 0 };
     all.forEach(h => {
-      const res = h.my > h.their ? 'won' : h.my < h.their ? 'lost' : 'draw';
+      const res = duRes(h);
       r[res]++;
       if (h.bot) { r.botGames++; if (res === 'won') r.botWins++; }
     });
@@ -4193,9 +4247,8 @@
   function duClear() { du.timers.forEach(clearTimeout); du.timers = []; clearInterval(du.step); }
   function duLater(fn, ms) { du.timers.push(setTimeout(fn, ms)); }
   function duMe() {
-    const p = ACCOUNT.profile;
     let nick = ''; try { nick = localStorage.getItem(DUEL_NICK) || ''; } catch (e) {}
-    const name = (p && p.username) || nick || t('duel.you');
+    const name = accName() || nick || t('duel.you');
     return { name, id: 'u_' + name };
   }
   const duNickOk = s => /^[A-Za-zÁáǴǵÍıŃńÓóÚúА-Яа-яЁё0-9_ ]{2,20}$/.test((s || '').trim());   // = duel_nick_ok() in 04
@@ -4272,7 +4325,9 @@
       return;
     }
     if (act === 'share' && navigator.share) { navigator.share({ title: t('duel.h'), text: t('duel.shareText'), url: $('#duLink').value }).catch(() => {}); return; }
-    if (act === 'exit') { duNetStop(); duClear(); if (du.match) du.match.live = false; du.match = null; du.screen = 'lobby'; duRender(); history.replaceState(null, '', 'duel.html'); return; }
+    if (act === 'exit' || act === 'exit-no') { du.leaving = act === 'exit'; $('#duLeave').innerHTML = duLeaveHtml(); $('#duLeave [data-du]').focus(); return; }
+    if (act === 'finish-bot') { duFinishWithBot(); return; }
+    if (act === 'exit-yes') { duNetStop(); duClear(); if (du.match) du.match.live = false; du.match = null; du.screen = 'lobby'; duRender(); history.replaceState(null, '', 'duel.html'); return; }
     if (act === 'opt') duAnswer('me', +a.dataset.i);
   }
   // guests type a nickname only when a real person will see it (friend / random / join), never for the bot
@@ -4364,7 +4419,7 @@
     const m = du.match;
     m.live = false;
     const [a, b] = m.score;
-    if (m.mode === 'bot') {   // the bot's level follows the learner: +1 after a win, −1 after a loss by 3 or more
+    if (m.mode === 'bot' && !m.cont) {   // the bot's level follows the learner: +1 after a win, −1 after a loss by 3 or more
       const bot = duBot();
       m.levelFrom = bot.level;
       if (a > b) bot.level = Math.min(5, bot.level + 1);
@@ -4372,6 +4427,11 @@
       m.levelTo = bot.level;
       duBotSave(bot);
     }
+    du.screen = 'result'; duKeep(m); duRender();
+    feedbackMoment(2600);
+  }
+  // a played match: the words to review, the day's practice, the local history
+  function duKeep(m) {
     // learning: every word I did not take (they took it, nobody did, or I missed) goes to "My mistakes"
     // and to quiz.html?review=duel
     const now = Date.now(), missed = m.log.filter(l => l.winner !== 'me' && l.word && l.word.w.category).map(l => wordId(l.word.w));
@@ -4379,12 +4439,11 @@
     missed.forEach(id => { mk[id] = now; });
     m.missed = missed;
     try { localStorage.setItem(DUEL_REVIEW, JSON.stringify(missed)); } catch (e) {}
-    du.screen = 'result'; duRender();
     recordPractice();   // a duel is practice: it keeps the day streak (and saves the mistakes above)
-    feedbackMoment(2600);
+    if (m.cont) return;   // the rest of a duel they left, played with the bot: that duel is in the history already
     try {
       const h = JSON.parse(localStorage.getItem(DUEL_HIST) || '[]');
-      h.unshift({ opp: m.opp.name, my: m.score[0], their: m.score[1], at: Date.now(), bot: m.mode === 'bot', code: m.code || undefined });
+      h.unshift({ opp: m.opp.name, my: m.score[0], their: m.score[1], at: Date.now(), bot: m.mode === 'bot', code: m.code || undefined, walk: m.walk || undefined });
       localStorage.setItem(DUEL_HIST, JSON.stringify(h.slice(0, DUEL_KEEP)));
     } catch (e) {}
   }
@@ -4400,6 +4459,7 @@
     // the same screen drawn again (language, account) keeps still: same HTML = no DOM change, new HTML = no
     // entry animation (NEXT_MESSAGE_15 §3); the countdown and the rounds always draw anew
     const live = s === 'countdown' || s === 'round';
+    if (!live) du.leaving = false;
     v.classList.toggle('no-enter', !live && v.dataset.drawn === s);
     v.dataset.drawn = s;
     if (live) v.__html = null;
@@ -4411,9 +4471,10 @@
     else if (s === 'countdown') v.innerHTML = duCountHtml();
     else if (s === 'round') { v.innerHTML = duRoundHtml(); duTimeBar(); }
     else if (s === 'result') setHTML(v, duResultHtml());
+    else if (s === 'left') setHTML(v, duLeftHtml());
     else if (s.startsWith('net-')) setHTML(v, duNetPanelHtml(s));
     else setHTML(v, duEdgeHtml(s));
-    if (s === 'round') { const f = $('#duelView .qz-opt'); if (f && document.activeElement && document.activeElement.closest('#duelView')) f.focus({ preventScroll: true }); }
+    if (s === 'round') { const f = $('#duelView .qz-opt'); if (f && !du.leaving && document.activeElement && document.activeElement.closest('#duelView')) f.focus({ preventScroll: true }); }
   }
 
   function duLobbyHtml() {
@@ -4449,7 +4510,7 @@
             <li class="du-how-i">${icon('bolt')}<span>${escapeHtml(t('duel.how2'))}</span></li>
             <li class="du-how-i">${icon('lock')}<span>${escapeHtml(t('duel.how3'))}</span></li></ol></div>
           ${hist.length ? `<div class="ui-card du-recent"><h2 class="du-recent-h">${escapeHtml(t('duel.recent'))}</h2><ol class="du-recent-l">${hist.map(h => {
-            const res = h.my > h.their ? 'won' : h.my < h.their ? 'lost' : 'draw';
+            const res = duRes(h);
             return `<li class="du-rec">${avatarHTML({ name: h.opp, id: 'u_' + h.opp }, 36)}<span class="du-rec-t"><b class="du-rec-n">${escapeHtml(h.opp)}${h.bot ? ` <span class="du-bot-tag">${escapeHtml(t('duel.botTag'))}</span>` : ''}</b><span class="du-rec-s is-${res}">${escapeHtml(t('duel.' + res))} · ${fmtNum(h.my)} – ${fmtNum(h.their)}</span></span><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm fx-press" data-du="rematch" data-opp="${escapeAttr(h.opp)}"${h.bot ? ' data-bot' : ''}>${escapeHtml(t('duel.rematch'))}</button></li>`;
           }).join('')}</ol></div>` : ''}
         </aside>
@@ -4528,8 +4589,13 @@
       <div class="ui-card qz-q du-q"><i class="du-qtime" id="duQTime" aria-hidden="true"></i><span class="ui-kicker">${escapeHtml(t('quiz.whatMean'))}</span><span class="qz-word" lang="kaa">${klHtml(word.w.kk)}</span><span class="du-strip" id="duStrip" aria-hidden="true"></span></div>
       <div class="qz-opts du-opts" role="group" aria-label="${escapeAttr(t('quiz.whatMean'))}">${word.opts.map((o, i) => `<button type="button" class="qz-opt fx-press${MOTION_OK ? ' opt-in' : ''}" style="--i:${i}" data-du="opt" data-i="${i}"><span class="qz-l" aria-hidden="true">${'ABCD'[i]}</span><span class="qz-t">${escapeHtml(o)}</span></button>`).join('')}</div>
       <p class="du-status" id="duStatus" role="status"></p>
-      <button type="button" class="ui-link du-exit" data-du="exit">${icon('x')} ${escapeHtml(t('duel.exit'))}</button>
+      <div class="du-leave" id="duLeave">${duLeaveHtml()}</div>
     </div>`;
+  }
+  // "Leave the duel" asks once, in its own place (the next word may come meanwhile: du.leaving keeps the question)
+  function duLeaveHtml() {
+    return du.leaving ? `<span class="du-leave-q" role="status">${escapeHtml(t('duel.leaveQ'))}</span><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm fx-press" data-du="exit-no">${escapeHtml(t('duel.stay'))}</button><button type="button" class="ui-btn ui-btn--sm fx-press du-leave-yes" data-du="exit-yes">${escapeHtml(t('duel.leaveYes'))}</button>`
+      : `<button type="button" class="ui-link du-exit" data-du="exit">${icon('x')} ${escapeHtml(t('duel.exit'))}</button>`;
   }
   // the time bar drains (transform only) from what is left of the 15 s
   function duTimeBar() {
@@ -4605,10 +4671,15 @@
     </div>`;
   }
 
+  function duLeftHtml() {
+    const m = du.match, [a, b] = m.score, more = DUEL_N - m.log.length;
+    return `<div class="du-panel du-edge">${duVsHtml(m.me, m.opp)}<h2 class="du-h2">${escapeHtml(t('duel.leftH', { name: m.opp.name }))}</h2>
+      <p class="du-res-s" aria-label="${escapeAttr(`${a} – ${b}`)}">${fmtNum(a)} – ${fmtNum(b)}</p>
+      <p class="du-edge-p" role="status">${escapeHtml(t('duel.leftWin', { name: m.opp.name }))}</p>
+      <div class="du-actions">${more > 0 ? `<button type="button" class="ui-btn ui-btn--primary fx-press" data-du="finish-bot">${escapeHtml(t('duel.finishBot'))} ${icon('arrow-right')}</button>` : ''}<button type="button" class="ui-btn ui-btn--ghost fx-press" data-du="lobby">${escapeHtml(t('duel.backDuel'))}</button></div></div>`;
+  }
   function duEdgeHtml(kind) {
-    const opp = (du.match && du.match.opp) || duOpp('Aruzhan');
     const E = {
-      left: ['users-s', t('duel.leftH', { name: opp.name }), t('duel.leftP'), 'lobby', 'duel.newDuel'],
       expired: ['clock', t('duel.expiredH'), t('duel.expiredP'), 'lobby', 'duel.newDuel'],
       used: ['link', t('duel.usedH'), t('duel.usedP'), 'lobby', 'duel.newDuel'],
       othertab: ['rotate-clockwise', t('duel.tabH'), t('duel.tabP'), 'here', 'duel.playHere'],
@@ -4625,7 +4696,7 @@
       const who = ['me', 'opp', 'me', null, 'me', 'opp', 'me', 'opp', 'me', 'opp'];
       return { m, who };
     };
-    if (s === 'round') { const { m, who } = fake(); m.log = who.slice(0, 3).map((w, i) => ({ word: m.words[i], winner: w })); du.match = m; du.screen = 'round'; duRender(); return; }
+    if (s === 'round' || s === 'left') { const { m, who } = fake(); m.log = who.slice(0, 3).map((w, i) => ({ word: m.words[i], winner: w })); du.match = m; du.screen = s; duRender(); return; }
     if (s.startsWith('result')) {
       const { m, who } = fake(), res = s.split('-')[1];
       const seq = res === 'win' ? who : res === 'lose' ? who.map(w => w === 'me' ? 'opp' : w === 'opp' ? 'me' : w) : ['me', 'opp', 'me', 'opp', null, 'me', 'opp', 'me', 'opp', null];
@@ -4663,10 +4734,12 @@
     playAsync(code) { return this.seat('duel_play_async', code); },
     asyncNext(code) { return this.seat('duel_async_next', code); },
     rematch(code) { return this.seat('duel_rematch', code); },
-    async listen(code, onPing) {
+    async listen(code, onPing, onHere, onJoin) {
       const sb = await loadSupabase();
       const ch = sb.channel('duel:' + code);
-      ch.on('broadcast', { event: '*' }, msg => onPing(msg)).subscribe();
+      ch.on('broadcast', { event: '*' }, msg => onPing(msg))
+        .on('presence', { event: 'sync' }, () => onHere(Object.values(ch.presenceState()).flat().map(x => x.seat)))
+        .subscribe(st => { if (st === 'SUBSCRIBED') onJoin(); });
       return ch;
     },
   };
@@ -4702,7 +4775,8 @@
     DuelNet.listen(code, msg => {
       if (msg && msg.event === 'rematch' && msg.payload && msg.payload.code) duNetFollow(msg.payload.code, code);
       else duPull();
-    }).then(ch => { if (du.net === n) n.ch = ch; else ch.unsubscribe(); }).catch(() => {});   // no Realtime: the poll still works
+    }, seats => { if (du.net === n) duHere(seats); }, () => { n.tracked = 0; duTrack(); })
+      .then(ch => { if (du.net === n) { n.ch = ch; duTrack(); } else ch.unsubscribe(); }).catch(() => {});   // no Realtime: the poll still works
   }
   async function duPull() {
     const n = du.net;
@@ -4747,13 +4821,46 @@
     history.replaceState(null, '', 'duel.html?d=' + code);
     du.screen = 'net-load'; duRender(); duNetWatch(code);
   }
+  // THEY LEFT (NEXT_MESSAGE_17): both seats are present on the duel's Realtime channel. Seen once and then gone
+  // for 3 s (a reload comes back sooner) while the duel is live = they left: my win, at once.
+  // shortcut: the server is not told, so somebody who returns later finds nobody there; add a duel_leave RPC if that matters
+  const DUEL_GONE_MS = 3000;
+  function duTrack() {
+    const n = du.net;
+    if (n && n.ch && n.ch.state === 'joined' && n.seat && n.tracked !== n.seat) { n.tracked = n.seat; n.ch.track({ seat: n.seat }); }
+  }
+  function duHere(seats) {
+    const n = du.net;
+    if (!n || !n.seat) return;
+    if (seats.includes(3 - n.seat)) { n.seen = true; n.gone = 0; return; }
+    if (n.seen && !n.gone) { n.gone = Date.now(); setTimeout(duGone, DUEL_GONE_MS + 50); }
+  }
+  function duGone() {
+    const n = du.net, m = du.match;
+    if (!n || n.done || !n.gone || Date.now() - n.gone < DUEL_GONE_MS || !m || m.mode !== 'net' || m.async || !m.live || !/^(countdown|round)$/.test(du.screen)) return;
+    duNetStop(); duClear();
+    m.live = false; m.walk = true;
+    history.replaceState(null, '', 'duel.html');
+    if (m.log.length) duKeep(m);
+    du.screen = 'left'; duRender();
+    scrollTo({ top: 0, behavior: 'instant' });
+  }
+  // the words that are left, against the bot, from the same score
+  function duFinishWithBot() {
+    const was = du.match, played = was.log.length, fresh = duPickWords(was.lang);
+    duClear();
+    du.match = { mode: 'bot', cont: true, live: true, me: duMe(), opp: duOpp(t('duel.botName')), lang: was.lang, n: played, score: was.score.slice(), log: was.log.slice(),
+      words: Array.from({ length: DUEL_N }, (_, i) => (i < played ? was.log[i].word : fresh[i])), round: null, level: duBot().level };
+    if (du.chan) du.chan.postMessage('busy');
+    duCountdown(3);
+  }
   // the server's state → the screens
   function duSync(st) {
     const n = du.net;
     if (!n || n.done || !st || st.code !== n.code) return;
     n.off = Date.parse(st.now) - Date.now(); n.lang = st.lang;
     const ps = st.players || [];
-    n.seat = st.me; n.mine = ps.find(p => p.me) || null; n.them = ps.find(p => !p.me) || null; n.host = ps[0] || null;
+    n.seat = st.me; duTrack(); n.mine = ps.find(p => p.me) || null; n.them = ps.find(p => !p.me) || null; n.host = ps[0] || null;
     if (!st.me) {   // a visitor with the link
       if (st.can_join) { if (du.screen !== 'nick') { du.screen = 'join'; duRender(); } return; }
       duNetStop(); du.screen = st.status === 'expired' ? 'expired' : 'used'; duRender(); return;
@@ -4777,6 +4884,7 @@
   function duLive(st) {
     const n = du.net, r = st.round, m = duNetMatch();
     if (!r) return;
+    if (n.gone) { duGone(); if (du.net !== n) return; }   // they left before Start
     const sc = seat => ((st.players || []).find(p => p.seat === seat) || {}).score || 0;
     m.score = [sc(n.seat), sc(3 - n.seat)];
     // a closed round not shown yet: the reveal
@@ -4903,7 +5011,7 @@
   // DATA: local PROGRESS / Sózle / duel stats; the rating is SAMPLE data while LB_SAMPLE is on (said
   // on the card), then my_rank() + leaderboard(). Test switch: ?pstate=guest|signed|empty|loading|error.
   const RENAME_ON = true;     // set_username (05_profile.sql, applied 2026-12-11)
-  const pf = { y: 0, m: 0, confirmDel: false, pstate: '' };
+  const pf = { y: 0, m: 0, confirmDel: false, pstate: '', rename: null };   // rename = {val, err, busy} while the name field is open
 
   function initProfilePage() {
     const now = new Date();
@@ -4911,6 +5019,9 @@
     try { pf.pstate = new URLSearchParams(location.search).get('pstate') || ''; } catch (e) {}
     const page = $('#pfPage');
     page.addEventListener('click', pfClick);
+    page.addEventListener('input', e => { if (pf.rename && e.target.id === 'pfName') pf.rename.val = e.target.value; });
+    page.addEventListener('submit', e => { e.preventDefault(); if (pf.rename) pfRenameSave(); });
+    page.addEventListener('keydown', e => { if (e.key === 'Escape' && pf.rename) pfRenameClose(); });
     // months swipe on phones (and with a mouse drag)
     let x0 = null;
     page.addEventListener('pointerdown', e => { if (e.target.closest('.pf-cal')) x0 = e.clientX; });
@@ -4928,7 +5039,8 @@
   // the real rating for the signed-in learner: my_rank() + the board (for "N points to pass X"), once per
   // account; unreachable = the local numbers + the one "Try again" note
   function pfLoadRank() {
-    if (!ACCOUNT.user || pf.rankFor === ACCOUNT.user.id) return;
+    if (!ACCOUNT.user) { if (ACCOUNT.known) pf.rankErr = true; return; }   // a stored session, but the server can't be reached
+    if (pf.rankFor === ACCOUNT.user.id) return;
     pf.rankFor = ACCOUNT.user.id; pf.rankErr = false; pf.real = null;
     sbWithin(loadSupabase().then(sb => Promise.all([sb.rpc('my_rank'), sb.rpc('leaderboard', { p_limit: LB_LIMIT })])))
       .then(([m, b]) => { if (m.error || b.error) throw m.error || b.error; pf.real = { rank: m.data, rows: (b.data || []).map(r => ({ ...r, id: 'u_' + r.username })) }; })
@@ -5005,7 +5117,7 @@
     const signed = !guest && mode !== 'empty' ? true : false;
     // me + the rating (sample data while LB_SAMPLE)
     let nick = ''; try { nick = localStorage.getItem(DUEL_NICK) || ''; } catch (e) {}
-    const name = (ACCOUNT.profile && ACCOUNT.profile.username) || (guest || empty ? nick : '') || (guest || empty ? t('pf.guestName') : t('lb.you'));
+    const name = accName() || (guest || empty ? nick || t('pf.guestName') : t('lb.you'));
     const me = { name, id: 'u_me' };
     const sample = LB_SAMPLE && signed ? lbSample('') : null;
     if (signed && !sample && mode === 'signed') pfLoadRank();
@@ -5085,7 +5197,7 @@
     const duelsCard = `<div class="ui-card pf-card pf-duels"><div class="pf-card-top"><span class="ui-kicker">${escapeHtml(t('pf.duelsH'))}</span><a class="ui-link" href="duel.html">${escapeHtml(t('duel.h'))} ${icon('arrow-right')}</a></div>
       ${duelGames ? `<p class="pf-p">${escapeHtml(t(duelDraws ? 'pf.wld' : 'pf.wl', { w: fmtNum(duelWins), l: fmtNum(duelLost), d: fmtNum(duelDraws) }))} · <span class="pf-level">${escapeHtml(t('pf.botLevel', { n: fmtNum(bot.level) }))}</span></p>` : `<p class="pf-p">${escapeHtml(t('pf.noDuels'))}</p><a class="ui-btn ui-btn--primary fx-press" href="duel.html">${escapeHtml(t('pf.firstDuel'))} ${icon('arrow-right')}</a>`}
       ${hist.length ? `<ol class="du-recent-l pf-recent">${hist.map(h => {
-        const res = h.my > h.their ? 'won' : h.my < h.their ? 'lost' : 'draw';
+        const res = duRes(h);
         return `<li class="du-rec">${avatarHTML({ name: h.opp, id: 'u_' + h.opp }, 36)}<span class="du-rec-t"><b class="du-rec-n">${escapeHtml(h.opp)}${h.bot ? ` <span class="du-bot-tag">${escapeHtml(t('duel.botTag'))}</span>` : ''}</b><span class="du-rec-s is-${res}">${escapeHtml(t('duel.' + res))} · ${fmtNum(h.my)} – ${fmtNum(h.their)}</span></span><a class="ui-btn ui-btn--ghost ui-btn--sm fx-press" href="duel.html?${h.bot ? 'bot' : 'vs'}=${encodeURIComponent(h.opp)}">${escapeHtml(t('duel.rematch'))}</a></li>`;
       }).join('')}</ol>` : ''}
       ${duelReview.length ? `<a class="ui-btn ui-btn--ghost ui-btn--block fx-press" href="quiz.html?review=duel">${icon('rotate-clockwise')} ${escapeHtml(t('pf.duelWords', { n: fmtNum(duelReview.length) }))}</a>` : ''}</div>`;
@@ -5098,7 +5210,11 @@
       <div class="pf-set"><span class="pf-set-l">${escapeHtml(t('pf.theme'))}</span>${seg('theme', theme, [['dark', t('pf.dark')], ['light', t('pf.light')]])}</div>
       <div class="pf-set"><span class="pf-set-l">${escapeHtml(t('pf.uiLang'))}</span>${seg('ulang', LANG, [['en', 'English'], ['ru', 'Русский']])}</div>
       ${signed && !loading ? `<div class="pf-account"><span class="pf-set-l">${escapeHtml(t('pf.accountH'))}</span>
-        ${pf.confirmDel ? `<p class="pf-warn">${escapeHtml(t('profile.deleteConfirm'))}</p><div class="pf-row"><button type="button" class="ui-btn ui-btn--sm fx-press pf-danger" data-pf="delete-yes">${escapeHtml(t('profile.deleteYes'))}</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm fx-press" data-pf="delete-no">${escapeHtml(t('profile.cancel'))}</button></div>`
+        ${pf.rename ? `<form class="pf-rename" novalidate><label class="pf-rename-l" for="pfName">${escapeHtml(t('pf.rename'))}</label>
+            <input class="ui-input" id="pfName" maxlength="20" autocomplete="nickname" autocapitalize="off" spellcheck="false" value="${escapeAttr(pf.rename.val)}" aria-describedby="pfNameHint pfNameErr"${pf.rename.err ? ' aria-invalid="true"' : ''}>
+            <small id="pfNameHint">${escapeHtml(t('pf.nameRules'))}</small><p class="pf-warn" id="pfNameErr" role="alert"${pf.rename.err ? '' : ' hidden'}>${pf.rename.err ? escapeHtml(t(pf.rename.err)) : ''}</p>
+            <div class="pf-row"><button type="submit" class="ui-btn ui-btn--primary ui-btn--sm fx-press"${pf.rename.busy ? ' disabled' : ''}>${escapeHtml(t('pf.nameSave'))}</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm fx-press" data-pf="rename-no">${escapeHtml(t('profile.cancel'))}</button></div></form>`
+          : pf.confirmDel ? `<p class="pf-warn">${escapeHtml(t('profile.deleteConfirm'))}</p><div class="pf-row"><button type="button" class="ui-btn ui-btn--sm fx-press pf-danger" data-pf="delete-yes">${escapeHtml(t('profile.deleteYes'))}</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm fx-press" data-pf="delete-no">${escapeHtml(t('profile.cancel'))}</button></div>`
           : `<div class="pf-row">${RENAME_ON ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm fx-press" data-pf="rename">${escapeHtml(t('pf.rename'))}</button>` : ''}<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm fx-press" data-pf="signout">${escapeHtml(t('profile.signOut'))}</button><button type="button" class="ui-link pf-del" data-pf="delete">${escapeHtml(t('profile.delete'))}</button></div>`}</div>` : ''}
     </div>`;
     if (v.firstChild) v.classList.add('no-enter');   // the cards come in once per page load (§3)
@@ -5120,6 +5236,7 @@
     const act = b.dataset.pf, val = b.dataset.val;
     if (act === 'prev') pfMonth(-1);
     if (act === 'next') pfMonth(1);
+    if (act === 'retry' && !ACCOUNT.user && hasStoredSession() && !pf.pstate) { location.reload(); return; }
     if (act === 'retry') { pf.pstate = ''; pf.rankErr = false; pf.rankFor = null; renderProfile(); }
     if (act === 'goal') { PROGRESS.goal = +val; saveProgress(); renderProfile(); }
     if (act === 'alang') { try { localStorage.setItem(QUIZ_LANG_KEY, val); } catch (er) {} renderProfile(); }
@@ -5142,11 +5259,32 @@
       onSignedOut();
       renderProfile();
     }
-    if (act === 'rename' && RENAME_ON) {
-      const nameNow = (ACCOUNT.profile || {}).username || '', next = (prompt(t('pf.rename'), nameNow) || '').trim();
-      if (!next || next === nameNow) return;
-      try { const sb = await loadSupabase(); const { error } = await sb.rpc('set_username', { p_name: next }); if (error) throw error; await loadProfile(); renderProfile(); }
-      catch (err) { alert(authError(err)); }
+    if (act === 'rename' && RENAME_ON) { pf.rename = { val: accName(), err: '' }; renderProfile(); $('#pfName').select(); }
+    if (act === 'rename-no') pfRenameClose();
+  }
+  function pfRenameClose() { pf.rename = null; renderProfile(); const b = $('[data-pf="rename"]'); if (b) b.focus(); }
+  // the server's rules (username_ok, set_username) decide; the same check here only saves a trip. Its errors
+  // show under the field. ?fakeauth=1 gets faked answers: "taken" / "many" = that error, anything else is accepted
+  async function pfRenameSave() {
+    const r = pf.rename, next = r.val.trim();
+    if (r.busy) return;
+    if (next === accName()) { pfRenameClose(); return; }
+    r.err = ''; r.busy = true;
+    try {
+      if (!USERNAME_RE.test(next)) throw new Error('bad_name');
+      if (FAKE_AUTH) {
+        if (/^(taken|many)$/i.test(next)) throw new Error(/^t/i.test(next) ? 'username_taken' : 'too_many_changes');
+        ACCOUNT.profile.username = next;
+      } else {
+        const { error } = await sbWithin(loadSupabase().then(sb => sb.rpc('set_username', { p_name: next })));
+        if (error) throw error;
+        ACCOUNT.profile = { ...ACCOUNT.profile, username: next };
+        writeJSON(PROFILE_CACHE, ACCOUNT.profile);
+      }
+      pf.rename = null; renderAuthBtn(); pfRenameClose();
+    } catch (err) {
+      r.busy = false; r.err = /too_many/.test(err.message || '') ? 'pf.nameMany' : /bad_name/.test(err.message || '') ? 'pf.nameBad' : /username_taken/.test(err.message || '') ? 'auth.err.taken' : 'auth.err.network';
+      renderProfile(); const f = $('#pfName'); if (f) f.focus();
     }
   }
 
@@ -5513,7 +5651,12 @@
   const PROFILE_CACHE = 'qaraqalpaq_profile';   // {username, rating, rated_count} — draws the avatar before the library arrives
   const SYNC_KEY = 'qaraqalpaq_sync';           // {uid, dirty, at}
   const USERNAME_RE = /^[A-Za-zÁáǴǵÍıŃńÓóÚúА-Яа-яЁё0-9_]{3,20}$/;
-  const hasStoredSession = () => { try { return !!localStorage.getItem(SB_STORE); } catch (e) { return false; } };
+  // ?fakeauth=1, localhost only (NEXT_MESSAGE_15 / 17): replays a signed-in load: a stored session + cached profile,
+  // sign-in resolved after 1.5 s. Its library client has its own empty storage, so a real session is never touched.
+  // 2 = the cloud copy has one more learned word (tests PROGRESS_REDRAW)
+  const FAKE_AUTH = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /^[12]$/.test(new URLSearchParams(location.search).get('fakeauth') || '') ? new URLSearchParams(location.search).get('fakeauth') : '';
+  const FAKE_MS = 1500;
+  const hasStoredSession = () => { if (FAKE_AUTH) return true; try { return !!localStorage.getItem(SB_STORE); } catch (e) { return false; } };
   // the stored access token, for plain fetches (usage stats) — only while it is valid
   function storedAccessToken() {
     try {
@@ -5533,7 +5676,7 @@
       s.onload = () => {
         try {
           sbClient = window.supabase.createClient(QQ.supabaseUrl, QQ.supabaseKey, {
-            auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: SB_STORE },
+            auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: FAKE_AUTH ? 'sb-fakeauth' : SB_STORE },
           });
           resolve(sbClient);
         } catch (e) { reject(e); }
@@ -5544,8 +5687,14 @@
     return sbLoading;
   }
 
-  const ACCOUNT = { user: null, profile: null };
-  const ACCOUNT_REDRAW = [];
+  // known = sign-in is resolved (a guest: at once; a stored session: once the server answered). Pages that need
+  // to know WHO is here wait for accountReady; until then they show the cached name (accName()), never "You".
+  const ACCOUNT = { user: null, profile: null, known: false };
+  let accountResolve; const accountReady = new Promise(r => { accountResolve = r; });
+  const cachedProfile = () => FAKE_AUTH ? { username: 'Test_M' } : hasStoredSession() ? readJSON(PROFILE_CACHE, null) : null;
+  const accName = () => ((ACCOUNT.profile || cachedProfile() || {}).username) || '';
+  const accUid = () => (ACCOUNT.user ? ACCOUNT.user.id : '');
+  const ACCOUNT_REDRAW = [];   // pages that show account data: run ONCE when sign-in resolves, then only on a real change
   // THE LETTER AVATAR (NEXT_MESSAGE_9): one helper for every place a person is shown (navbar,
   // leaderboard, profile, duel), so they look the same everywhere. A stable hash of the id picks
   // one of 6 muted disc tones (ui.css 5c); the letter is the Karakalpak capital (Í for ı) with the
@@ -5557,7 +5706,7 @@
     const letter = name === '?' ? '?' : klHtml(upKaa(Array.from(name)[0]));
     const tone = cls && /(^|\s)is-me(\s|$)/.test(cls) ? 0 : h % 6;   // me = always the blue disc (blue = me in the duel)
     return `<span class="ui-av${cls ? ' ' + cls : ''}" data-tone="${tone}"${size ? ` style="--s:${size}px"` : ''} aria-hidden="true">${letter}</span>`;
-  }   // pages that show account data redraw when it changes (the leaderboard)
+  }
   const readJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
   const writeJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 
@@ -5658,31 +5807,38 @@
     }
   }
   async function loadProfile() {
-    const { data, error } = await sbClient.rpc('my_profile');
+    const { data, error } = await sbWithin(sbClient.rpc('my_profile'));
     if (error) throw error;
     if (data) { ACCOUNT.profile = data; writeJSON(PROFILE_CACHE, data); }
     renderAuthBtn();
   }
   async function onSignedIn(user, firstOnThisDevice) {
     ACCOUNT.user = user;
-    renderAuthBtn();
     try { await loadProfile(); } catch (e) {}
+    accountKnown();
     try { await pullProgress(firstOnThisDevice); } catch (e) {}
     renderStreakPop();
   }
   function onSignedOut() {
     ACCOUNT.user = null; ACCOUNT.profile = null;
     try { localStorage.removeItem(PROFILE_CACHE); localStorage.removeItem(SYNC_KEY); } catch (e) {}
-    renderAuthBtn();
+    accountKnown();
     renderStreakPop();
   }
 
   // ---- the button in the header ----
-  let authKey = null;   // who the pages were last drawn for: ACCOUNT_REDRAW runs only when it changes
+  let authKey = null;   // who the pages were last drawn for
+  // the one place the pages hear about the account: once when sign-in goes from unknown to known, later
+  // only when the person or the name really changes
+  function accountKnown() {
+    ACCOUNT.known = true;
+    renderAuthBtn();
+    accountResolve();
+  }
   function renderAuthBtn() {
     const b = $('#authBtn');
     if (!b) return;
-    const prof = ACCOUNT.profile || (hasStoredSession() ? readJSON(PROFILE_CACHE, null) : null);
+    const prof = ACCOUNT.profile || cachedProfile();
     if (prof && prof.username) {
       const letter = Array.from(prof.username)[0].toLocaleUpperCase(LANG === 'ru' ? 'ru' : 'en').replace('I', prof.username[0] === 'ı' ? 'Í' : 'I');
       b.className = 'auth-btn is-user is-ready';
@@ -5693,9 +5849,10 @@
       b.textContent = t('auth.signIn');
       b.removeAttribute('aria-label');
     }
-    const key = (ACCOUNT.user ? ACCOUNT.user.id : '') + '|' + ((prof && prof.username) || '');
-    if (authKey !== null && key !== authKey) ACCOUNT_REDRAW.forEach(f => { try { f(); } catch (e) { console.error(e); } });
+    const key = accUid() + '|' + accName();
+    if (!ACCOUNT.known || key === authKey) return;
     authKey = key;
+    ACCOUNT_REDRAW.forEach(f => { try { f(); } catch (e) { console.error(e); } });
   }
 
   // ---- the sign-in / create-account window ----
@@ -5827,7 +5984,7 @@
   // ---- the profile menu (avatar) ----
   let profilePop = null;
   function drawProfilePop(confirming) {
-    const p = ACCOUNT.profile || readJSON(PROFILE_CACHE, {}) || {};
+    const p = ACCOUNT.profile || cachedProfile() || {};
     const provisional = (p.rated_count || 0) < 20;
     profilePop.innerHTML = `
       <a class="pp-profile" href="profile.html">${icon('users-s')}<span>${escapeHtml(t('pf.title'))}</span>${icon('arrow-right', 'pp-go')}</a>
@@ -5895,21 +6052,18 @@
   function initAccounts() {
     const b = $('#authBtn');
     if (!b || !QQ.supabaseUrl) { if (b) b.remove(); return; }
-    // ?fakeauth=1, localhost only: replays a signed-in load (cached profile, session resolved
-    // ~250 ms, cloud sync ~600 ms) so tests see what Musa sees (NEXT_MESSAGE_15 §0)
-    const fake = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).get('fakeauth');
-    if (fake === '1' || fake === '2') {   // 2 = the cloud copy has one more learned word (tests PROGRESS_REDRAW)
-      ACCOUNT.user = { id: 'fake-uid' }; ACCOUNT.profile = { username: 'Test_M' };
-      setTimeout(renderAuthBtn, 250);
+    if (FAKE_AUTH) {
+      setTimeout(() => { ACCOUNT.user = { id: 'fake-uid' }; ACCOUNT.profile = { username: 'Test_M', rating: 1000, rated_count: 0 }; accountKnown(); }, FAKE_MS);
       setTimeout(() => {
         const b = JSON.parse(JSON.stringify(localBundle()));
-        if (fake === '2' && WORDS.length) b.progress.learned[wordId(WORDS[0])] = { at: Date.now() };
+        if (FAKE_AUTH === '2' && WORDS.length) b.progress.learned[wordId(WORDS[0])] = { at: Date.now() };
         applyBundle(b);
-      }, 600);
+      }, FAKE_MS + 350);
     }
+    if (!hasStoredSession()) accountKnown();   // a guest: known at once
     renderAuthBtn();
     LANG_REDRAW.push(renderAuthBtn);
-    b.addEventListener('click', () => (ACCOUNT.user || (hasStoredSession() && readJSON(PROFILE_CACHE, null)) ? toggleProfilePop() : openAuth('in')));
+    b.addEventListener('click', () => (ACCOUNT.user || cachedProfile() ? toggleProfilePop() : openAuth('in')));
     document.addEventListener('click', e => {
       // composedPath, not contains(): the menu redraws itself on "Delete account", so the
       // pressed button is already detached when this runs — it must not count as "outside"
@@ -5921,13 +6075,13 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && profilePop && !profilePop.hidden) { toggleProfilePop(false); b.focus(); } });
     window.addEventListener('resize', () => { if (profilePop && !profilePop.hidden) placeProfilePop(); });
     // already signed in on this device: load the library and sync quietly
-    if (hasStoredSession()) {
+    if (hasStoredSession() && !FAKE_AUTH) {
       loadSupabase().then(async sb => {
         const { data } = await sb.auth.getSession();
         if (data && data.session) await onSignedIn(data.session.user, false);
         else onSignedOut();
         sb.auth.onAuthStateChange((ev, session) => { if (ev === 'SIGNED_OUT') onSignedOut(); else if (session) ACCOUNT.user = session.user; });
-      }).catch(() => {});
+      }).catch(() => accountKnown());   // the server can't be reached: the cached name stays, pages show their "try again"
     }
     // leave with unsent changes: try once more
     document.addEventListener('visibilitychange', () => { if (document.hidden && ACCOUNT.user && readJSON(SYNC_KEY, {}).dirty) pushProgress(); });
