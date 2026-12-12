@@ -2455,17 +2455,30 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
   }
   // what exactly is wrong with a name ('' = nothing). The rule itself is USERNAME_RE only
   function nameProblem(name) {
+    name = name.trim();   // the outer spaces go when the field is left (nameSpaces)
     const bad = Array.from(name).find(c => !USERNAME_RE.test(c.repeat(3)));
     if (bad) return t('name.char', { c: bad });
     return USERNAME_RE.test(name) ? '' : t(name.length < 3 ? 'name.short' : 'name.long');
   }
-  // a space in a name becomes "_" at once, the caret stays, the hint under the field says so
-  function nameSpaces(input) {
-    if (!/\s/.test(input.value)) return;
-    const at = input.selectionStart;
-    input.value = input.value.replace(/\s/g, '_');
-    input.setSelectionRange(at, at);
-    $(`#${input.id}Hint`).textContent = t('name.spaces');
+  // spaces BETWEEN two characters become one "_" (the caret stays, the hint under the field says so); outer ones
+  // never do (Android adds a space after a suggested word) and go with done = the field is left or sent.
+  // nameRaw = the same text with our "_" still as spaces, so a "_" the person typed is never taken for ours
+  function nameSpaces(input, done) {
+    const now = input.value, old = input.nameShown || '', was = input.nameRaw || '', max = Math.min(now.length, old.length);
+    let a = 0, z = 0;   // the unchanged start and end
+    while (a < max && now[a] === old[a]) a++;
+    while (z < max - a && now[now.length - 1 - z] === old[old.length - 1 - z]) z++;
+    let raw = (was.slice(0, a) + now.slice(a, now.length - z) + was.slice(was.length - z)).replace(/(\S)\s+(?=\S)/g, '$1 ');
+    if (done) raw = raw.trim();
+    const shown = raw.replace(/(\S)\s(?=\S)/g, '$1_'), spaced = shown !== raw;
+    input.nameRaw = raw; input.nameShown = shown;
+    if (shown !== now) {
+      const at = input.selectionStart - (now.length - shown.length);
+      input.value = shown;
+      if (!done) input.setSelectionRange(at, at);
+    }
+    if (spaced) $(`#${input.id}Hint`).textContent = t('name.spaces');
+    return spaced;
   }
   function authProblem(input) {
     const v = input.value;
@@ -2481,6 +2494,7 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
   }
   function onAuthLeave(e) {
     const f = e.target;
+    if (f.name === 'username') nameSpaces(f, true);
     // leaving for a button (submit, a tab, ×): an error now would move the button away from under the pointer
     if (f.tagName !== 'INPUT' || !f.value || (e.relatedTarget && e.relatedTarget.closest('button'))) return;
     f.dataset.left = '1';
@@ -2568,7 +2582,7 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
     const msg = form.querySelector('.auth-msg');
     const btn = form.querySelector('.auth-submit');
     const say = (text, ok) => { msg.textContent = text; msg.classList.toggle('is-ok', !!ok); };
-    if (create) nameSpaces(form.username);   // filled in by the browser without an input event
+    if (create) nameSpaces(form.username, true);   // Enter sends without leaving the field; the browser fills in without an input event
     const wrong = $$('input', form).filter(f => { f.dataset.left = '1'; const text = authProblem(f); fieldError(f, text); return text; });
     if (wrong.length) { say(''); wrong[0].focus(); return; }
     const email = form.email.value.trim(), password = form.password.value;

@@ -24,12 +24,14 @@
     page.addEventListener('input', e => {
       const r = pf.rename, f = e.target;
       if (!r || f.id !== 'pfName') return;
-      if (/\s/.test(f.value)) { nameSpaces(f); r.spaced = true; }
+      if (nameSpaces(f)) r.spaced = true;
       r.val = f.value; r.err = '';
       fieldError(f, pfNameErr());
     });
     page.addEventListener('focusout', e => {   // the same moments as in the sign-in window (onAuthLeave)
-      if (!pf.rename || e.target.id !== 'pfName' || !e.target.value || (e.relatedTarget && e.relatedTarget.closest('button'))) return;
+      if (!pf.rename || e.target.id !== 'pfName') return;
+      nameSpaces(e.target, true); pf.rename.val = e.target.value;
+      if (!e.target.value || (e.relatedTarget && e.relatedTarget.closest('button'))) return;
       pf.rename.left = true;
       fieldError(e.target, pfNameErr());
     });
@@ -291,8 +293,10 @@
   // the server's rules (username_ok, set_username) decide; the same check here only saves a trip. Its errors
   // show under the field. ?fakeauth=1 gets faked answers: "taken" / "many" = that error, anything else is accepted
   async function pfRenameSave() {
-    const r = pf.rename, next = r.val, f = $('#pfName');
+    const r = pf.rename, f = $('#pfName');
     if (r.busy) return;
+    nameSpaces(f, true);
+    const next = r.val = f.value;
     if (next === accName()) { pfRenameClose(); return; }
     r.err = ''; r.left = true;
     fieldError(f, pfNameErr());
