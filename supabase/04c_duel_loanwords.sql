@@ -1,9 +1,10 @@
 -- 04c_duel_loanwords.sql (NEXT_MESSAGE_17 §0.5) — duels never ask a loanword that answers itself, the same rule as
 -- the quiz (app.js isGiveaway): the text equals a translation ("Supermarket"), is ONE letter from the English
--- ("Limon" / "Lemon"), or is the Russian word in Latin letters ("Gazeta" = "Газета").
+-- ("Limon" / "Lemon"), contains it or sits inside it (English only, the shorter one at least 4 letters:
+-- "Fortepiano" / "Piano", "Tramvay" / "Tram"), or is the Russian word in Latin letters ("Gazeta" = "Газета").
 -- Run AFTER 04b_duel_fix.sql (04b has an older duel_new; running 04b again later would bring it back — then run
 -- this file again). Changes only duel_new (+ three small helper functions). Safe to run again.
--- Check after it (either language: 214 of 1308, = `node .tmp/n17/giveaway.js`; per language: run the two counts):
+-- Check after it (of 1308 words, = `node .tmp/n17/giveaway.js`): English answers 54, Russian 206, either 214:
 --   select count(*) from public.words where active and public.qq_giveaway(kk, en, null);   -- English answers
 --   select count(*) from public.words where active and public.qq_giveaway(kk, null, ru);   -- Russian answers
 
@@ -39,7 +40,9 @@ language sql immutable set search_path = '' as $$
         'абвгдежзийклмнопрстуфхцыэъь', 'abvgdejziyklmnoprstufxcie')) as lat
     from v
   )
-  select coalesce(bool_or(k = public.qq_fold(p_kk) or (lang = 'ru' and lat = public.qq_fold(p_kk)) or (lang = 'en' and (public.qq_near(public.qq_fold(p_kk), k) or public.qq_near(replace(public.qq_fold(p_kk), 'ks', 'x'), k)))), false)
+  select coalesce(bool_or(k = public.qq_fold(p_kk) or (lang = 'ru' and lat = public.qq_fold(p_kk)) or (lang = 'en' and exists (
+    select 1 from unnest(array[public.qq_fold(p_kk), replace(public.qq_fold(p_kk), 'ks', 'x')]) kk
+    where public.qq_near(kk, k) or (least(length(kk), length(k)) >= 4 and (strpos(kk, k) > 0 or strpos(k, kk) > 0))))), false)
   from f where k <> '';
 $$;
 

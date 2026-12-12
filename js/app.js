@@ -327,7 +327,7 @@
     'h.mine': '{n} {words} learned · {d} {days} this month', 'h.days.one': 'day', 'h.days.many': 'days', 'td.sub': 'Here’s your plan for today.',
     'req.link': 'Missing a word or spotted a mistake?', 'footer.about': 'About',
     // ABOUT (home, #about). about.story = 2–3 sentences by Musa; about.kk = one line in Karakalpak (the same in EN and RU), about.kkTr = its translation
-    'about.h': 'Who made this, and why', 'about.story': '[Musa’s text]', 'about.kk': '[Karakalpak line]', 'about.kkTr': '[translation]',
+    'about.h': 'Who made this, and why', 'about.story': 'Hi, I’m Musa. I built Qaraqalpaq Tili because I couldn’t find a simple, modern way to learn Karakalpak online, so I made one. It’s free, and I keep adding words and new ways to practice. If a word is missing or wrong, write to me on Telegram.', 'about.kk': 'Xosh keldińiz!', 'about.kkTr': 'Welcome!',
     'about.checked': 'Every word is checked by a native speaker from Nukus.',
     'about.phrases.one': 'phrase', 'about.phrases.many': 'phrases', 'about.topics.one': 'topic', 'about.topics.many': 'topics',
     'h.letters': 'Karakalpak letters — tap to type', 'h.lettersAria': 'Type {l} into the translator',
@@ -767,7 +767,7 @@
     // HOME (redesign 2026-12-01)
     'h.mine': '{n} {words} выучено · {d} {days} практики в этом месяце', 'h.days.one': 'день', 'h.days.few': 'дня', 'h.days.many': 'дней', 'td.sub': 'Вот план на сегодня.',
     'req.link': 'Нет нужного слова или нашлась ошибка?', 'footer.about': 'О сайте',
-    'about.h': 'Кто это сделал и зачем', 'about.story': '[Текст Мусы]', 'about.kk': '[Karakalpak line]', 'about.kkTr': '[перевод]',
+    'about.h': 'Кто это сделал и зачем', 'about.story': 'Привет, я Муса. Я сделал Qaraqalpaq Tili, потому что не нашёл простого и современного способа учить каракалпакский онлайн, и решил сделать его сам. Сайт бесплатный, и я продолжаю добавлять слова и новые режимы. Если какого-то слова нет или в нём ошибка, напишите мне в Telegram.', 'about.kk': 'Xosh keldińiz!', 'about.kkTr': 'Добро пожаловать!',
     'about.checked': 'Каждое слово проверил носитель языка из Нукуса.',
     'about.phrases.one': 'фраза', 'about.phrases.few': 'фразы', 'about.phrases.many': 'фраз', 'about.topics.one': 'тема', 'about.topics.few': 'темы', 'about.topics.many': 'тем',
     'h.letters': 'Каракалпакские буквы — нажми, чтобы напечатать', 'h.lettersAria': 'Напечатать {l} в переводчике',
@@ -1712,7 +1712,9 @@
   function isGiveaway(w, lang) {
     const k = foldKey(w.kk);
     const kx = k.replace(/ks/g, 'x');   // "Tekst" ~ "Text", "Taksi" = "Taxi"
-    const en = () => textVariants(w.en).some(v => near1(k, v) || near1(kx, v));
+    // one inside the other, the shorter at least 4 letters: "Fortepiano" / "Piano", "Tramvay" / "Tram" (English only)
+    const inside = (a, b) => Math.min(a.length, b.length) >= 4 && (a.includes(b) || b.includes(a));
+    const en = () => textVariants(w.en).some(v => [k, kx].some(x => near1(x, v) || inside(x, v)));
     const ru = () => textVariants(w.ru).includes(k) || textVariants(ruLatin(w.ru)).includes(k);
     return lang === 'en' ? en() : lang === 'ru' ? ru() : en() || ru();
   }
@@ -5079,7 +5081,8 @@
     if (!ACCOUNT.user) { if (ACCOUNT.known) pf.rankErr = true; return; }   // a stored session, but the server can't be reached
     if (pf.rankFor === ACCOUNT.user.id) return;
     pf.rankFor = ACCOUNT.user.id; pf.rankErr = false; pf.real = null;
-    const load = () => sbWithin(loadSupabase().then(sb => Promise.all([sb.rpc('my_rank'), sb.rpc('leaderboard', { p_limit: LB_LIMIT })])))
+    const fake = FAKE_AUTH && lbSample('');   // ?fakeauth= has no server session: the sample board (#14 of 25, 1,371)
+    const load = () => fake ? Promise.resolve([{ data: fake.myRank }, { data: fake.rating }]) : sbWithin(loadSupabase().then(sb => Promise.all([sb.rpc('my_rank'), sb.rpc('leaderboard', { p_limit: LB_LIMIT })])))
       .then(([m, b]) => { if (m.error || b.error) throw m.error || b.error; return [m, b]; });
     load().catch(load)   // a slow first page load: once more by itself before the error note
       .then(([m, b]) => { pf.real = { rank: m.data, rows: (b.data || []).map(r => ({ ...r, id: 'u_' + r.username })) }; })
@@ -5090,15 +5093,19 @@
     if (pf.pstate) return pf.pstate;
     return ACCOUNT.user || hasStoredSession() ? 'signed' : 'guest';
   }
+  // ?fakeauth= (localhost): a sample 7-day streak and a few duels, only shown, never saved over the real progress
+  const pfFakeDays = () => Array.from({ length: 7 }, (_, i) => localDateStr(new Date(Date.now() - (6 - i) * 86400000)));
+  const pfDays = () => FAKE_AUTH ? pfFakeDays() : PROGRESS.practiceDays || [];
+  const PF_FAKE_DUELS = { recent: [{ opp: 'Azamat', my: 6, their: 4 }, { opp: 'Madina', my: 3, their: 5 }, { opp: 'Jasur', my: 7, their: 2 }], games: 3, won: 2, lost: 1, draw: 0 };
   function pfFirstDay() {
-    const days = (PROGRESS.practiceDays || []).slice().sort();
+    const days = pfDays().slice().sort();
     const learnedAt = Object.values(PROGRESS.learned || {}).map(e => e && e.at).filter(Boolean);
     const fromLearned = learnedAt.length ? localDateStr(new Date(Math.min(...learnedAt))) : null;
     return [days[0], fromLearned].filter(Boolean).sort()[0] || null;
   }
   // the longest run of days kept (practice or a rest day), at least the live streak
   function pfBestStreak() {
-    const set = new Set([...(PROGRESS.practiceDays || []), ...(PROGRESS.restDays || [])]);
+    const set = new Set([...pfDays(), ...(PROGRESS.restDays || [])]);
     const days = [...set].sort();
     let best = 0, run = 0, prev = null;
     days.forEach(s => {
@@ -5125,7 +5132,7 @@
   // day / future = a dim number, no ring
   function pfCalHtml() {
     const today = todayStr(), y = pf.y, m = pf.m, first = pfFirstDay() || today;
-    const practiced = new Set(PROGRESS.practiceDays || []), perfect = new Set(PROGRESS.perfectDays || []), rest = new Set(PROGRESS.restDays || []);
+    const practiced = new Set(pfDays()), perfect = new Set(PROGRESS.perfectDays || []), rest = new Set(PROGRESS.restDays || []);
     const lead = (new Date(y, m, 1).getDay() + 6) % 7, n = new Date(y, m + 1, 0).getDate();
     const names = t('streak.wd').split(',');
     const now = new Date(), isNow = y === now.getFullYear() && m === now.getMonth();
@@ -5168,9 +5175,9 @@
     const learned = empty ? 0 : Object.keys(PROGRESS.learned || {}).filter(id => WORD_IDS.has(id)).length;
     const qb = empty ? null : PROGRESS.quizBestRound;
     const sz = empty ? { played: 0, won: 0, maxStreak: 0 } : loadSozleStats();
-    const bot = duBot(), rec = empty ? { recent: [], games: 0, won: 0, lost: 0, draw: 0 } : duRecord();
+    const bot = duBot(), rec = empty ? { recent: [], games: 0, won: 0, lost: 0, draw: 0 } : FAKE_AUTH ? PF_FAKE_DUELS : duRecord();
     const duelGames = rec.games, duelWins = rec.won, duelLost = rec.lost, duelDraws = rec.draw;
-    const streak = empty ? 0 : currentStreak(), best = empty ? 0 : pfBestStreak(), lit = !empty && streakDoneToday();
+    const streak = empty ? 0 : FAKE_AUTH ? 7 : currentStreak(), best = empty ? 0 : pfBestStreak(), lit = !empty && (!!FAKE_AUTH || streakDoneToday());
     const mistakes = empty ? 0 : recentMistakes().length;
     const hist = rec.recent;
     let duelReview = []; try { duelReview = empty ? [] : JSON.parse(localStorage.getItem(DUEL_REVIEW) || '[]'); } catch (e) {}
@@ -5216,7 +5223,7 @@
     // the stat tiles (ui.css 5f)
     // has = something to count (a lost duel still shows "0 won · 1 lost", not an invitation)
     const tile = (o, n, suffix, label, href, invite, has = !!n) => `<a class="ui-card h-tile fx-card fx-press" href="${href}">${FX_LAYERS}${o.startsWith('<') ? o : obj3d(o)}${has ? `<b class="h-num">${fmtNum(n)}${suffix}</b>` : `<b class="h-invite">${escapeHtml(invite)}</b>`}<span>${escapeHtml(label)}</span></a>`;
-    const d30 = localDateStr(new Date(Date.now() - 29 * 86400000)), days30 = empty ? 0 : (PROGRESS.practiceDays || []).filter(d => d >= d30).length;
+    const d30 = localDateStr(new Date(Date.now() - 29 * 86400000)), days30 = empty ? 0 : pfDays().filter(d => d >= d30).length;
     const todayN = empty ? 0 : wordsLearnedToday(), monday = parseDay(mondayOf(todayStr())).getTime();
     const weekN = Object.entries(PROGRESS.learned || {}).filter(([id, e]) => countsAsWord(id) && e && e.at >= monday).length;
     const szMini = '<span class="ui-obj pf-sz" aria-hidden="true"><span class="sz-word"><i class="g">S</i><i class="y">Ó</i><i>Z</i></span></span>';

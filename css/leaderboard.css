@@ -209,8 +209,13 @@
   .lb-side { display: none; }
   .lb-pin { display: none; }   /* the bar below does this job on phones */
   .lb-phonebar {
-    display: block; position: fixed; z-index: var(--z-pop); left: 12px; right: 12px;
-    bottom: calc(8px + var(--tabbar-h));
+    display: block; position: fixed; z-index: calc(var(--z-tab) - 1); left: 12px; right: 12px;
+    bottom: calc(var(--tabbar-h) - 10px);   /* 8px above the bar (--tabbar-h also counts the raised Duel) */
+  }
+  /* the list fades into the page's colour from 24px above the card to the screen's edge: the card and the bar read as one */
+  .lb-phonebar::before {
+    content: ''; position: absolute; z-index: -1; inset: -24px -12px calc(10px - var(--tabbar-h)); pointer-events: none;
+    background: linear-gradient(180deg, transparent, var(--bg) 48px);
   }
   .lb-phonebar[hidden] { display: none; }
   .lb-bar-in {
