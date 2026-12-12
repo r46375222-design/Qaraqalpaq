@@ -318,3 +318,40 @@
 /* wide screens (NEXT_MESSAGE_6): the headline grows from 1280px — ~4.9rem at 1536px (Musa's screen),
    5rem max; continuous with 4.9vw at 1280px, so nothing changes below */
 @media (min-width: 1280px) { :root { --fs-h1: clamp(2.4rem, 6.125vw - 0.98rem, 5rem); } }
+
+/* =====================================================================
+   THE COZY LOOK (NEXT_MESSAGE_17 §2) — <html class="cozy">, on by default; ?cozy=0 takes the class off
+   (head THEME script, remembered). Warmer neutrals, calmer type, one level of boxes: a box inside a card has no
+   outline, only one tone step (--inner). The accents, silver letters and the light page colour stay.
+   The few switches tokens can't carry are in ui.css ("COZY").
+   ===================================================================== */
+:root.cozy {
+  --fw-heavy: 800; --fw-bold: 700; --fw-semi: 600;
+  --fs-h2: clamp(1.35rem, 2.7vw, 1.8rem);
+  --kicker: 600 0.8125rem/1.35 var(--font-display); --kicker-tt: none; --kicker-ls: 0;
+}
+:root.cozy:not([data-theme="light"]) {
+  --bg: #151518; --surface: #1d1d22; --surface-2: #26262c; --surface-3: #2c2c33; --surface-sunken: #26262c; --inner: #26262c;
+  --text: #f5f2ed; --text-body: #d9d5cf; --text-dim: #b7b1a8; --text-faint: #99938b;   /* on --surface: 15 / 11.5 / 7.8 / 5.5 : 1 */
+  --glass: linear-gradient(160deg, rgba(255, 250, 242, 0.07), rgba(255, 250, 242, 0.02)); --glass-base: rgba(21, 21, 24, 0.62);
+  --glass-smoke: linear-gradient(180deg, rgba(38, 38, 43, 0.8), rgba(22, 22, 26, 0.88));
+  --nav-bar: rgba(21, 21, 24, 0.66); --nav-island: linear-gradient(180deg, rgba(38, 38, 43, 0.94), rgba(22, 22, 26, 0.96));
+  --line: rgba(255, 246, 235, 0.09); --line-strong: rgba(255, 246, 235, 0.15);
+  --tint-1: rgba(255, 246, 235, 0.035); --tint: rgba(255, 246, 235, 0.06); --tint-2: rgba(255, 246, 235, 0.1);
+  --track: rgba(255, 246, 235, 0.1);
+  --cta-ghost-face: rgba(29, 29, 34, 0.7); --ink: #151518; --fold-c2: #151518;
+  --light: radial-gradient(70% 60% at 50% -8%, rgba(96, 132, 230, 0.17) 0%, rgba(96, 132, 230, 0.05) 45%, rgba(96, 132, 230, 0) 80%);
+  --ambient: radial-gradient(60% 45% at 50% 0%, rgba(96, 132, 230, 0.04), transparent 70%), radial-gradient(55% 50% at 100% 100%, rgba(200, 150, 110, 0.035), transparent 70%);
+  --pod-face: linear-gradient(180deg, #222228 0%, #1a1a1f 55%, #141417 100%); --pod-floor: linear-gradient(180deg, #101013 0%, rgba(16, 16, 19, 0.6) 60%, rgba(16, 16, 19, 0) 100%);
+}
+:root.cozy[data-theme="light"] {
+  --surface: #ffffff; --surface-2: #f3f4f7; --surface-3: #ffffff; --surface-sunken: #f3f4f7; --inner: #f3f4f7;
+  --text: #1f1e24; --text-body: #2b2a30; --text-dim: #4b4951; --text-faint: #615f68;   /* on white 16 / 14 / 8.9 / 6.3, --text-dim on --bg 6.9 : 1 */
+  --glass: linear-gradient(#ffffff, #ffffff); --glass-base: #ffffff; --glass-edge: rgba(30, 24, 18, 0.05);
+  --glass-smoke: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(250, 250, 251, 0.97)); --glass-rim: rgba(30, 24, 18, 0.08);
+  --nav-bar: rgba(244, 245, 248, 0.82); --nav-island: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(249, 249, 251, 0.97));
+  --line: rgba(30, 24, 18, 0.08); --line-strong: rgba(30, 24, 18, 0.15);
+  --tint-1: rgba(30, 24, 18, 0.028); --tint: rgba(30, 24, 18, 0.045); --tint-2: rgba(30, 24, 18, 0.075); --track: rgba(30, 24, 18, 0.08);
+  --sh-card: 0 1px 2px rgba(30, 24, 18, 0.06), 0 10px 28px rgba(30, 24, 18, 0.07);
+  --sh-float: 0 1px 2px rgba(30, 24, 18, 0.06), 0 18px 44px rgba(30, 24, 18, 0.1); --sh-deep: 0 30px 70px -24px rgba(30, 24, 18, 0.3);
+}

@@ -922,3 +922,25 @@ html.ui .nav.menu-open .nav-links { opacity: 1; pointer-events: auto; }
    (.anim-off), and the whole page while the tab is hidden */
 .anim-off, .anim-off::before, .anim-off::after,
 html.tab-hidden *, html.tab-hidden *::before, html.tab-hidden *::after { animation-play-state: paused !important; }
+
+/* ---------- COZY (NEXT_MESSAGE_17 §2): what the tokens can't say. One level of boxes: inside a card a box is one tone
+   step (--inner), no outline, and never a third box in it ---------- */
+.cozy body { color: var(--text-body); }
+.cozy :is(.ui-head p, .h-sub, .h-mean2, .h-mode p, .h-about-story, .h-about-kk span, .h-about-check, .td-streak-t small, .td-rest, .pf-p, .du-edge-p, .rq-p) { color: var(--text-body); }
+.cozy .ui-head p { font-size: 1rem; line-height: 1.6; }
+.cozy :is(.td-task, .td-goal, .qz-fact, .lb-fact, .h-next li, .h-samples > span, .dc-prog, .qz-log li, .du-w, .du-rec) { background: var(--inner); border-color: transparent; box-shadow: none; }
+.cozy .td-pick { padding: 0; background: none; box-shadow: none; }
+.cozy .td-goal[aria-pressed="true"] { background: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--accent-light); }
+.cozy .h-mini > div { border-color: transparent; box-shadow: var(--sh-card); }
+html.ui.cozy .tr-panes { gap: 10px; background: none; border: 0; border-radius: 0; overflow: visible; }
+html.ui.cozy .tr-pane { border: 0; border-radius: 20px; background: var(--inner); }
+html.ui.cozy .tr-pane-src:focus-within { box-shadow: inset 0 0 0 2px var(--accent-light); }
+.cozy .h-week { margin-top: 22px; padding-top: 0; border-top: 0; }
+.cozy .ui-day:not(.is-on):not(.is-today) { box-shadow: none; background: var(--inner); }
+.cozy .ui-day.is-future { opacity: 0.55; }
+.cozy .h-phrase, .cozy .td-left { border-color: var(--line); }
+@media (hover: hover) { .cozy .td-task:hover { background: var(--tint-2); } }
+html.ui.cozy .translator { box-shadow: var(--sh-card); }
+html.ui.cozy .tr-output { background: none; }
+@media (min-width: 769px) { .cozy .ui-sec { padding-top: 56px; } html.ui.cozy :is(.tr-pane, .tr-pane-src textarea, .tr-output) { min-height: 224px; } }
+:root.cozy[data-theme="light"] .ui-obj.is-warm img { filter: var(--obj-carnelian) drop-shadow(0 8px 12px rgba(120, 60, 34, 0.2)); }   /* the dark theme's black shadow sat heavy on the white card */
