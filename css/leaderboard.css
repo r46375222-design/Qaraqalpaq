@@ -65,7 +65,7 @@
 .is-1 .lb-num { font-size: 3.4rem; }
 .is-skel .lb-seat.is-empty .lb-seat-top { opacity: 0.45; }
 /* the room of what app.js draws is kept, so nothing below jumps (the skeleton: between a free spot and a player) */
-.lb-sub:empty { min-height: 23px; } .lb-list:empty { min-height: 453px; } .is-skel .is-1 .lb-seat-top { min-height: 126px; align-content: end; }
+.lb-sub:empty { min-height: 23px; } .lb-list:empty { min-height: 453px; } .is-1 .lb-seat-top { min-height: 136px; align-content: end; }
 
 /* ---------- the list ---------- */
 .lb-list { margin-top: 12px; padding: 10px; }
@@ -103,6 +103,7 @@
 
 /* states: empty / few, error */
 .lb-state { padding: 26px 16px 22px; display: grid; justify-items: center; gap: 8px; text-align: center; }
+.lb-first, .lb-note { min-height: 431px; align-content: center; }   /* the skeleton's height (with the card's padding and border): the footer stays where it was */
 .lb-state > .ph { width: 44px; height: 44px; color: var(--text-dim); }
 .lb-state > h2 { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.2rem; }
 .lb-state > p { max-width: 360px; font-size: 0.92rem; color: var(--text-dim); }
@@ -123,6 +124,12 @@
 /* ---------- the side: my place + how the rating works ---------- */
 .lb-side { display: grid; gap: 14px; align-content: start; }
 .lb-me, .lb-how { padding: 22px; display: grid; gap: 14px; }
+/* my own row is on screen (lbWatchMe): the card / the phone bar fades out, "How the rating works" takes its place */
+.lb-me, .lb-phonebar { transition: opacity 0.15s ease, visibility 0.15s; }
+.lb-how { transition: translate 0.15s ease; }
+.is-off > .lb-me, .lb-phonebar.is-off { opacity: 0; visibility: hidden; }
+.is-off > .lb-me + .lb-how { translate: 0 calc(-1 * var(--me-h, 0px)); }
+@media (prefers-reduced-motion: reduce) { .lb-me, .lb-how, .lb-phonebar { transition: none; } }
 .lb-me-who { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .lb-me-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.1rem; }
 .lb-me-place { display: flex; align-items: baseline; gap: 8px; }
@@ -185,7 +192,8 @@
   .lb-num { font-size: 4rem; } .is-1 .lb-num { font-size: 5rem; }
   .lb-floor { height: 30px; margin: 0; }
   .lb-list { margin-top: 18px; padding: 14px; }
-  .is-skel .is-1 .lb-seat-top { min-height: 150px; }
+  .is-1 .lb-seat-top { min-height: 161px; }
+  .lb-first, .lb-note { min-height: 442px; }
   .lb-row { min-height: 66px; grid-template-columns: 34px 40px minmax(0, 1fr) 116px 92px 86px; gap: 14px; }
   .lb-ans { display: inline; }
   .lb-mval, .lb-mchg, .lb-mchg-dot { display: none; }
@@ -241,6 +249,7 @@
   .lb-chip { padding: 0 8px; gap: 4px; }
   .lb-row { gap: 10px; padding: 8px 6px; grid-template-columns: 22px 40px minmax(0, 1fr) auto; }
   .lb-pav :is(.ui-av, .lb-open) { --s: 48px; } .is-1 .lb-pav :is(.ui-av, .lb-open) { --s: 58px; }
+  .is-1 .lb-seat-top { min-height: 128px; }
   .lb-duel { padding: 0 12px; }
 }
 

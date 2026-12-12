@@ -773,7 +773,7 @@
     // HOME (redesign 2026-12-01)
     'h.mine': '{n} {words} выучено · {d} {days} практики в этом месяце', 'h.days.one': 'день', 'h.days.few': 'дня', 'h.days.many': 'дней', 'td.sub': 'Вот план на сегодня.',
     'req.link': 'Нет нужного слова или нашлась ошибка?', 'footer.about': 'О сайте',
-    'about.h': 'Кто это сделал и зачем', 'about.story': 'Привет, я Муса. Я сделал Qaraqalpaq Tili, потому что не нашёл простого и современного способа учить каракалпакский онлайн, и решил сделать его сам. Сайт бесплатный, и я продолжаю добавлять слова и новые режимы. Если какого-то слова нет или в нём ошибка, напишите мне в Telegram.', 'about.kk': 'Xosh keldińiz!', 'about.kkTr': 'Добро пожаловать!',
+    'about.h': 'Кто это сделал и зачем', 'about.story': 'Привет, я Муса. Я сделал Qaraqalpaq Tili, потому что не нашёл простого и современного способа учить каракалпакский онлайн, и решил сделать его сам. Сайт бесплатный, и я продолжаю добавлять слова и новые режимы. Если какого-то слова нет или в нём ошибка, напиши мне в Telegram.', 'about.kk': 'Xosh keldińiz!', 'about.kkTr': 'Добро пожаловать!',
     'about.checked': 'Каждое слово проверил носитель языка из Нукуса.',
     'about.phrases.one': 'фраза', 'about.phrases.few': 'фразы', 'about.phrases.many': 'фраз', 'about.topics.one': 'тема', 'about.topics.few': 'темы', 'about.topics.many': 'тем',
     'h.letters': 'Каракалпакские буквы — нажми, чтобы напечатать', 'h.lettersAria': 'Напечатать {l} в переводчике',
@@ -1566,8 +1566,8 @@
       if (!NO_WORDS) WORD_IDS = new Set(WORDS.map(wordId));   // learned words that were deleted do not count (v132)
       init();
       // the sentence engine (v135, 108 KB) comes when the page has loaded and the browser is idle, or as soon as
-      // the translator gets the focus (initTranslator)
-      if (HAS_TR) { if (document.readyState === 'complete') idle(loadSentenceEngine); else addEventListener('load', () => idle(loadSentenceEngine), { once: true }); }
+      // the translator gets the focus (initTranslator). Dictionary: only on that focus or a first sentence, its own search does not use it
+      if (HAS_TR && !/\bpage-dictionary\b/.test(document.body.className)) { if (document.readyState === 'complete') idle(loadSentenceEngine); else addEventListener('load', () => idle(loadSentenceEngine), { once: true }); }
     })
     .catch(err => {
       console.error('Failed to load dictionary data', err);
@@ -1783,7 +1783,7 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
     ['nukus_dev', 1655, 702, 3, 41, -12], ['Gulnara', 1655, 655, 0, 0, 0], ['Jasur', 1598, 540, 1, 57, 9],
     ['Áliya', 1561, 498, 12, 104, 37], ['Madina', 1540, 430, 47, 73, 22], ['Nurlan B.', 1502, 401, 0, 12, -8],
     ['qyzyl_qum', 1477, 388, 3, 66, 14], ['Kamila', 1450, 350, 12, 29, -3], ['Ǵayrat', 1431, 312, 1, 118, 52],
-    ['Bakhtiyar', 1398, 290, 0, 8, -15], [null, 1371, 233, 3, 64, 21], ['Zarina', 1356, 214, 12, 47, 6],
+    ['Bakhtiyar', 1398, 290, 0, 8, -15], [null, 1371, 233, 7, 64, 21], ['Zarina', 1356, 214, 12, 47, 6],
     ['aral_wind', 1340, 198, 1, 91, 28], ['Rustam', 1302, 176, 0, 0, 0], ['Ómirbek', 1288, 9, 3, 9, 88],
     ['Aygul', 1251, 141, 47, 35, -4], ['Timur_07', 1212, 14, 1, 14, 61], ['Daniyar', 1190, 118, 0, 22, -19],
     ['ulpan', 1163, 97, 12, 51, 11], ['Sardor', 1120, 6, 0, 6, 74], ['Shakhzoda', 1094, 82, 3, 18, -6],
@@ -1801,7 +1801,7 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
     if (variant === 'few') people = people.slice(0, 2);
     if (variant === 'me-out') {
       people = people.filter(p => !p.is_me);
-      people.push({ id: 'u_me', username: meName, rating: 942, rated_count: 31, provisional: false, streak: 3, points: 6, week_change: -9, is_me: true, outPlace: 61, outWeek: 44 });
+      people.push({ id: 'u_me', username: meName, rating: 942, rated_count: 31, provisional: false, streak: 7, points: 6, week_change: -9, is_me: true, outPlace: 61, outWeek: 44 });
     }
     const rank = (list, key) => list.map(p => ({ ...p, place: p.outPlace && key === 'rating' ? p.outPlace : p.outWeek && key === 'points' ? p.outWeek : 1 + list.filter(q => !q.outPlace && q[key] > p[key]).length }))
       .sort((a, b) => a.place - b.place || a.username.localeCompare(b.username));

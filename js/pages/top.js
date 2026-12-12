@@ -37,7 +37,7 @@
     LANG_REDRAW.push(() => renderLB());
     ACCOUNT_REDRAW.push(() => { if (LB_SAMPLE || lb.who === accUid()) renderLB(); else if (!lb.busy) lbLoad(); });   // a load in flight looks again when it ends
     PROGRESS_REDRAW.push(() => renderLB());
-    addEventListener('resize', lbThumb, { passive: true });
+    addEventListener('resize', () => { lbThumb(); lbWatchMe(); }, { passive: true });
     setInterval(lbCountdown, 30000);
     lbLoad();
   }
@@ -123,6 +123,7 @@
     setHTML(bar, lbBarHtml(guest, rows, meRow));
     bar.hidden = guest && inTop.length < 3;   // the invitation card already says "Sign in"; the bar would cover it
     lbCountdown();
+    lbWatchMe();
 
     // the entrance, once per page load
     if (!lb.entered) {
@@ -148,6 +149,20 @@
         r.addEventListener('transitionend', () => { r.style.transition = ''; }, { once: true });
       });
     }
+  }
+
+  // "my place" (the side card, the phone bar) steps aside while my own row or podium seat is on screen
+  let lbMeIO = null;
+  function lbWatchMe() {
+    if (lbMeIO) lbMeIO.disconnect();
+    const side = $('#lbMe'), bar = $('#lbBar'), card = $('.lb-me', side);
+    const row = lb.status === 'ok' && ($('#lbPodium .lb-seat.is-me .lb-seat-top') || $('#lbList .lb-row.is-me:not(.is-pinned)'));
+    const off = on => { side.classList.toggle('is-off', on); bar.classList.toggle('is-off', on); };
+    if (!row) { off(false); return; }
+    if (card) side.style.setProperty('--me-h', card.offsetHeight + 14 + 'px');   // "How the rating works" moves up by the card + the gap
+    const under = bar.offsetHeight ? Math.max(0, Math.round(innerHeight - bar.getBoundingClientRect().top)) : 0;   // behind the phone bar = not seen
+    lbMeIO = new IntersectionObserver(es => off(es[es.length - 1].isIntersecting), { rootMargin: `-70px 0px -${under}px`, threshold: 0.6 });
+    lbMeIO.observe(row);
   }
 
   // numbers count up over 700 ms (tabular figures, so nothing jitters)
