@@ -6,7 +6,7 @@
    materials + the winner's qalpaq (ui.css 5e) and the letter avatars (ui.css 5c), so Top and Duel
    look like one game. NEVER a broad span / b / i selector (Karakalpak letters are .kl spans).
    ===================================================================== */
-.du { max-width: calc(720px + 2 * var(--gutter)); padding-top: 28px; padding-bottom: var(--sp-8); }
+.du { max-width: calc(720px + 2 * var(--gutter)); padding-top: 28px; }
 .du-net {
   position: sticky; top: 76px; z-index: 5; margin: 0 auto 14px; width: fit-content; max-width: 100%; display: flex; align-items: center; gap: 8px;
   padding: 10px 16px; border-radius: var(--r-pill); background: var(--glass-smoke); box-shadow: inset 0 0 0 1px var(--bad), var(--sh-float); font-size: 0.88rem; color: var(--text-dim);
@@ -245,7 +245,8 @@ html.du-game .footer { display: none; }
 }
 /* ---------- phones: a round fits 390 × 700; room for the tab bar (D6) ---------- */
 @media (max-width: 768px) {
-  .du { padding-top: 14px; padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .du { padding-top: 14px; }
+  html.du-game .du { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
   .du-q { margin-top: 10px; padding: 18px 14px 26px; border-radius: var(--r-lg); }
   .du-q .qz-word { font-size: clamp(2rem, 9vw, 2.6rem); }
   .du-opts { margin-top: 18px; gap: 8px; }

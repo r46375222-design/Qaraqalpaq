@@ -86,6 +86,7 @@ html.ui :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 /* ---------- 3. LAYOUT ---------- */
 .ui-wrap { max-width: var(--wrap); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
 .ui-sec { padding-top: var(--sp-9); }
+html.ui main { padding-bottom: 0; }   /* the footer's margin is the gap (styles.css added 110px) */
 .ui-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-4); margin-bottom: var(--sp-5); }
 .ui-head h2 { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: var(--fs-h2); letter-spacing: -0.6px; color: var(--text); }
 .ui-head p { margin-top: 6px; max-width: 620px; font-size: 0.95rem; color: var(--text-dim); }
@@ -174,7 +175,9 @@ html.ui .nav-link.active::after, .nv-cur::after {
 .nav-links.is-hovering .nv-cur, html.ui .nav-links.is-hovering .nav-link.active::before, html.ui .nav-links.is-hovering .nav-link.active::after { opacity: 0; }
 /* page changes (Chrome 126+): the nav stands still, the pill + line glide to the new link, the content cross-fades */
 @view-transition { navigation: auto; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: 160ms; }
+/* the new page fades in OVER the still old one; the default (both fade, added together) gave one over-bright frame on the bars */
+::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: mo-fade-in 160ms ease; mix-blend-mode: normal; }
 ::view-transition-group(nav-current) { animation-duration: 0.38s; animation-timing-function: var(--ease-out); }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 
@@ -220,20 +223,17 @@ html.ui .auth-btn:not(.is-user)::after {
   .light-play.light-go .ui-nav .nav-inner > :not(.nv-island):not(.brand), .light-play.light-go .ui-nav::before { animation-play-state: running; }
   .light-play .ui-nav .nav-inner > .nav-links { animation-delay: 0.08s; }
   .light-play .ui-nav .nav-inner > .streak-badge { animation-delay: 0.16s; }
-  .light-play .ui-nav .nav-inner > .auth-btn, .light-play .ui-nav .nav-inner > .nav-help, .light-play .ui-nav .nav-inner > .nav-toggle { animation-delay: 0.22s; }
+  .light-play .ui-nav .nav-inner > .auth-btn, .light-play .ui-nav .nav-inner > .nav-help { animation-delay: 0.22s; }
 }
 @keyframes mo-nav-in { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
 @keyframes mo-fade-in { from { opacity: 0; } to { opacity: 1; } }
-/* phones: the indicator is off (links live in the menu; the tab bar gets its own glow line);
-   touch targets 44px; the menu is a dark surface */
+/* phones: the links are in the tab bar (below, "TAB BAR"); touch targets 44px */
 @media (max-width: 768px) {
   .nv-ind, html.ui .nv-cur { display: none; }
   html.ui .nav-link.active::before, html.ui .nav-link.active::after { content: none; }
   html.ui .nav .brand { min-height: var(--touch); min-width: var(--touch); justify-content: center; }
   html.ui .streak-badge, html.ui .auth-btn, html.ui .nav-help { height: var(--touch); }
   html.ui .auth-btn.is-user, html.ui .nav-help { width: var(--touch); }
-  html.ui .nav-toggle { width: var(--touch); height: var(--touch); padding: 13px 8px; box-sizing: border-box; justify-content: center; }
-  html.ui .nav-links { background: var(--surface); border-color: var(--line); }
 }
 
 /* ---------- 5. BUTTONS ----------
@@ -789,7 +789,7 @@ html.ui .feedback-sub .ui-link { display: inline; min-height: 0; padding: 0; bor
 @media (max-width: 768px) { .ui-learn { top: 0; right: 0; } }
 
 /* ---------- 15. FOOTER ---------- */
-html.ui .footer { position: relative; z-index: var(--z-main); margin-top: var(--sp-9); padding: 40px var(--gutter) 56px; background: none; border-top: 1px solid var(--line); color: var(--text-dim); text-align: center; }
+html.ui .footer { position: relative; z-index: var(--z-main); margin-top: 56px; padding: 40px var(--gutter) 56px; background: none; border-top: 1px solid var(--line); color: var(--text-dim); text-align: center; }
 html.ui .footer-brand span { color: var(--text); font-family: var(--font-display); font-weight: var(--fw-bold); letter-spacing: 0.6px; }
 html.ui .footer-contact a, html.ui .footer-guide { color: var(--accent-light); white-space: nowrap; }
 
@@ -898,9 +898,6 @@ html.ui[data-theme="light"] .tour-ask-yes, html.ui[data-theme="light"] .tour-nex
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, fill 0.2s ease, stroke 0.2s ease, filter 0.2s ease !important;
   }
 }
-/* the phone menu opened while the one-time tour note shows: the nav is dimmed then (.tour-on),
-   but an OPEN menu must be fully readable */
-html.ui .nav.menu-open .nav-links { opacity: 1; pointer-events: auto; }
 /* the header on narrow computer screens (769–1100px): EN / RU + the theme button + streak + Sign in +
    "?" must fit — the links tighten (the brand text already hides at 769–920px, styles.css) */
 @media (max-width: 1100px) and (min-width: 769px) {
@@ -917,6 +914,69 @@ html.ui .nav.menu-open .nav-links { opacity: 1; pointer-events: auto; }
 @media (max-width: 1279px) and (min-width: 769px) {
   html.ui .ui-nav .brand-name { display: none; }
 }
+
+/* ---------- TAB BAR (NEXT_MESSAGE_18 §1, mock-up B) ----------
+   Phones (<= 768px): a floating glass bar, the Duel raised in the middle, "Learn" opens .tb-sheet. Static markup in
+   every page; app.js "TAB BAR" only toggles html.tb-open (the sheet) and html.kb-open (the on-screen keyboard).
+   --tabbar-h = the room it takes at the bottom (0 while hidden): the page, the Top bar and the feedback card use it. */
+.tb, .tb-veil { display: none; }
+@media (max-width: 768px) {
+  html.ui { --tabbar-h: calc(86px + max(12px, env(safe-area-inset-bottom))); }
+  /* hidden while you play: a quiz round, a Sózle game (until the end panel), a duel */
+  html.ui:is(.du-game, :has(#view-quiz.is-playing #quizResult[hidden]), :has(#sozlePanel[hidden])) { --tabbar-h: 0px; }
+  html.ui body { padding: 0 env(safe-area-inset-right) var(--tabbar-h) env(safe-area-inset-left); }
+  .tb {
+    position: fixed; z-index: var(--z-tab); left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); height: 68px; padding: 0 6px;
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-radius: 26px;
+    background: var(--nav-island); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    box-shadow: inset 0 0 0 1px var(--glass-rim), inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 14px 40px rgba(0, 0, 0, 0.24);
+    transition: transform 0.25s ease, visibility 0s;
+  }
+  html:is(.kb-open, .du-game, :has(#view-quiz.is-playing #quizResult[hidden]), :has(#sozlePanel[hidden])) .tb { transform: translateY(calc(100% + 50px)); visibility: hidden; transition-delay: 0s, 0.25s; }
+  .tb > :is(a, button) {
+    position: relative; display: grid; justify-items: center; align-content: end; gap: 3px; min-width: 0; padding: 0 0 9px; border: 0; background: none;
+    color: var(--text-dim); font: 600 var(--fs-tab)/1.2 var(--font-display); letter-spacing: -0.02em; text-decoration: none; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .tb > .on, html.tb-open #tbLearn { color: var(--text); }
+  .tb-ic { display: grid; }
+  .tb .ico { width: 24px; height: 24px; }
+  .tb :focus-visible { outline: 2px solid var(--focus); outline-offset: -3px; border-radius: 18px; }
+  /* the glowing line of the active tab; it glides to the new tab on a page change, like the header's pill */
+  .tb > .on:not(.mid)::after {
+    content: ''; position: absolute; bottom: 3px; width: 26px; height: 3px; border-radius: 3px; background: var(--accent-light); box-shadow: 0 0 10px var(--accent-glow);
+    view-transition-name: tab-current;
+  }
+  /* Duel: 50px + a 3px ring in the bar's colour, 14px above the bar */
+  .tb .mid { color: var(--text); }
+  .tb .mid > span:last-child { position: relative; }
+  .tb .mid .tb-ic {
+    position: absolute; top: -11px; left: 50%; width: 50px; height: 50px; margin-left: -25px; place-items: center; border-radius: 50%; color: #fff;
+    background: linear-gradient(180deg, #5c7bff, var(--accent)); box-shadow: 0 0 0 3px var(--tb-face), 0 8px 24px rgba(61, 96, 232, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    transition: transform 0.15s ease;
+  }
+  .tb .mid .ico { width: 26px; height: 26px; }
+  .tb .mid:active .tb-ic { transform: scale(0.94); }
+  .tb .mid.on .tb-ic { box-shadow: 0 0 0 3px var(--tb-face), 0 0 26px 2px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+  .tb-n { position: absolute; top: 6px; left: calc(50% + 7px); min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: var(--accent-warm); color: #fff; font: 700 12px/18px var(--font-display); letter-spacing: 0; text-align: center; box-shadow: 0 0 0 2px var(--tb-face); }
+  .tb-n:empty { display: none; }
+
+  .tb-sheet {
+    position: absolute; left: 0; right: 0; bottom: calc(100% + 24px); display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px; border-radius: 24px;
+    background: var(--surface); box-shadow: inset 0 0 0 1px var(--line), var(--sh-deep);
+    opacity: 0; transform: translateY(16px); visibility: hidden; transition: opacity 0.18s ease, transform 0.22s ease, visibility 0s 0.2s;
+  }
+  .tb-open .tb-sheet { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+  .tb-sheet a { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 14px; border-radius: 16px; background: var(--inner, var(--surface-2)); color: var(--text); font: 700 0.95rem/1.2 var(--font-display); text-decoration: none; }
+  .tb-sheet a[aria-current] { background: var(--accent-soft); }
+  .tb-set { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; padding: 4px 4px 0; }
+  .tb-set .ui-lang, .tb-set .ui-theme { margin: 0; }
+  .tb-veil { position: fixed; z-index: calc(var(--z-tab) - 1); inset: 0; display: block; background: rgba(10, 10, 12, 0.45); opacity: 0; visibility: hidden; transition: opacity 0.18s ease, visibility 0s 0.18s; }
+  .tb-open .tb-veil { opacity: 1; visibility: visible; transition-delay: 0s; }
+
+  html.ui .feedback-card { bottom: calc(20px + var(--tabbar-h)); }
+}
+::view-transition-group(tab-current) { animation-duration: 0.3s; animation-timing-function: var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { .tb, .tb-sheet, .tb-veil, .tb .mid .tb-ic { transition: none; } }
 
 /* NEXT_MESSAGE_13 §3 — the page rests: app.js uiAnimRest() marks infinite animations that are off-screen
    (.anim-off), and the whole page while the tab is hidden */

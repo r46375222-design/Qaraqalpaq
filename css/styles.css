@@ -33,8 +33,6 @@ select {font-family: inherit;}
 .nav-link {font-family: var(--font-display); font-weight: 500; font-size: 0.88rem; padding: 10px 18px; border-radius: 999px; color: rgba(255, 255, 255, 0.8); text-decoration: none; transition: all 0.2s ease;}
 .nav-link:hover {color: #ffffff; background: var(--overlay-soft);}
 .nav-link.active {color: #ffffff;}
-.nav-toggle {display: none; flex-direction: column; gap: 5px; width: 28px;}
-.nav-toggle span {display: block; height: 2.5px; width: 100%; background: var(--text); border-radius: 2px;}
 .nav-links {margin-left: auto;}
 .nav-help {position: relative; flex-shrink: 0; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid var(--teal-soft-border); background: var(--teal-soft); color: var(--teal-light); font-family: var(--font-display); font-weight: 800; font-size: 0.95rem; line-height: 1; transition: background-color 0.18s ease, color 0.18s ease, opacity 0.3s ease;}
 .nav-help:hover,
@@ -159,10 +157,6 @@ main {padding-top: 90px; background: var(--bg); padding-bottom: 110px;}
 @media (max-width: 768px) {
   .nav-links {display: none;}
   .nav-help {margin-left: auto; width: 38px; height: 38px;}
-  .nav-toggle {display: flex; padding: 12px 4px; margin: -12px -4px;}
-  .nav.menu-open .nav-links {display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg-soft); padding: 14px 24px 20px; border-bottom: 1px solid var(--border);}
-  .nav.menu-open .nav-link {width: 100%; padding: 14px 18px; text-align: left;}
-  .nav.menu-open .ui-lang {align-self: flex-start; margin: 10px 0 0 14px;}
   .ui-lang-opt {font-size: 0.8rem; padding: 11px 16px;}
   .hero {padding: 70px 18px 80px;}
   .stat {flex: 1 1 calc(50% - 8px);}
@@ -459,11 +453,9 @@ body.page-dictionary .wordreq-section {padding: 60px 0 0;}
 .tour-hole.is-lit .tour-ring {opacity: 1; transform: none; transition: opacity 0.26s ease, transform 0.36s cubic-bezier(0.2, 0.9, 0.3, 1);}
 .nav.tour-on {z-index: 1095;}
 .nav .brand,
-.nav .nav-links,
-.nav .nav-toggle {transition: opacity 0.22s ease;}
+.nav .nav-links {transition: opacity 0.22s ease;}
 .nav.tour-on .brand,
-.nav.tour-on .nav-links,
-.nav.tour-on .nav-toggle {opacity: 0.4; pointer-events: none;}
+.nav.tour-on .nav-links {opacity: 0.4; pointer-events: none;}
 .tour-card {position: absolute; z-index: 1092; width: 320px; max-width: calc(100vw - 24px); padding: 15px 16px 12px; background: var(--bg-elevated-2); border: 1px solid var(--border-strong); border-radius: 16px; box-shadow: 0 18px 44px -12px rgba(0, 0, 0, 0.8); touch-action: manipulation; opacity: 0; transform: translateY(8px); transition: opacity 0.14s ease, transform 0.14s ease; will-change: opacity, transform;}
 .tour-card.is-in {opacity: 1; transform: none; transition: opacity 0.24s ease 0.05s, transform 0.34s cubic-bezier(0.2, 0.9, 0.3, 1) 0.05s;}
 .tour-card.is-below::before,
@@ -523,7 +515,6 @@ body.page-dictionary .wordreq-section {padding: 60px 0 0;}
 .tour-ask.is-in .tour-ask-box,
 .nav .brand,
 .nav .nav-links,
-.nav .nav-toggle,
 .nav-help {transition: none;}
   .tour-card,
 .tour-ring,
@@ -557,13 +548,9 @@ body.page-dictionary .wordreq-section {padding: 60px 0 0;}
   .sozle-row.shake {animation: mo-shake 0.3s ease-in-out;}
   #sozlePanel.panel-in {animation: mo-panel-in 0.25s ease-out;}
 }
-@media (prefers-reduced-motion: no-preference) and (max-width: 768px) {
-  .nav.menu-open .nav-links {animation: mo-menu-in 0.2s ease-out backwards;}
-}
 @keyframes mo-reveal {from { opacity: 0; transform: translateY(12px); }}
 @keyframes mo-msg-in {from { opacity: 0; transform: translateY(-4px); }}
 @keyframes mo-pop {0% { transform: scale(1); } 40% { transform: scale(1.08); } 100% { transform: scale(1); }}
-@keyframes mo-menu-in {from { opacity: 0; transform: translateY(-6px); }}
 @keyframes mo-tr-new {from { opacity: 0; transform: translateY(6px); }}
 @keyframes mo-card-in {from { opacity: 0; transform: translateY(8px); }}
 @keyframes mo-badge {from { opacity: 0; transform: scale(0.5); }}

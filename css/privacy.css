@@ -1,6 +1,6 @@
 /* PRIVACY (redesign D5, 2026-12-11) — layout only; values from tokens.css, pieces from ui.css.
    Phones: head → the index card → the text. Desktop: the index is a sticky column left of the text. */
-.pv { max-width: calc(1040px + 2 * var(--gutter)); padding-top: 40px; padding-bottom: var(--sp-9); }
+.pv { max-width: calc(1040px + 2 * var(--gutter)); padding-top: 40px; }
 .pv-head { max-width: 680px; }
 .pv-h1 { margin-top: 10px; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: clamp(2.2rem, 5vw, 3.2rem); line-height: 1.05; letter-spacing: var(--tracking-tight); color: var(--text); }
 .pv-lead { margin-top: 14px; font-size: var(--fs-lg); line-height: 1.6; color: var(--text-dim); }

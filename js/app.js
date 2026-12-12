@@ -41,8 +41,8 @@
   const LANG_KEY = 'qaraqalpaq_lang';
   const STRINGS_EN = {
     // nav and footer (every page)
-    'nav.home': 'Home', 'nav.dictionary': 'Dictionary', 'nav.flashcards': 'Flashcards', 'nav.quiz': 'Quiz', 'nav.top': 'Top', 'nav.duel': 'Duel',
-    'a11y.logo': 'Qaraqalpaq Tili logo', 'a11y.help': 'How to use this site', 'a11y.menu': 'Menu',
+    'nav.home': 'Home', 'nav.dictionary': 'Dictionary', 'nav.flashcards': 'Flashcards', 'nav.quiz': 'Quiz', 'nav.top': 'Top', 'nav.duel': 'Duel', 'nav.learn': 'Learn', 'nav.me': 'Me',
+    'a11y.logo': 'Qaraqalpaq Tili logo', 'a11y.help': 'How to use this site', 'a11y.tabs': 'Main menu',
     'a11y.skip': 'Skip to content', 'a11y.trInput': 'Text to translate', 'a11y.reqWord': 'The missing word', 'a11y.reqNote': 'Details (optional)', 'a11y.fbComment': 'Your comment',
     'a11y.toRu': 'Switch to Russian', 'a11y.toEn': 'Switch to English',
     'a11y.toLight': 'Switch to the light theme', 'a11y.toDark': 'Switch to the dark theme',   // redesign: the sun / moon button
@@ -392,10 +392,10 @@
     'nav.home': 'Главная',
     'nav.dictionary': 'Словарь',
     'nav.flashcards': 'Карточки',
-    'nav.quiz': 'Квиз', 'nav.top': 'Топ', 'nav.duel': 'Дуэль',
+    'nav.quiz': 'Квиз', 'nav.top': 'Топ', 'nav.duel': 'Дуэль', 'nav.learn': 'Учёба', 'nav.me': 'Я',
     'a11y.logo': 'Логотип Qaraqalpaq Tili',
     'a11y.help': 'Как пользоваться сайтом',
-    'a11y.menu': 'Меню',
+    'a11y.tabs': 'Главное меню',
     'a11y.skip': 'К содержимому', 'a11y.trInput': 'Текст для перевода', 'a11y.reqWord': 'Слово, которого нет', 'a11y.reqNote': 'Подробности (необязательно)', 'a11y.fbComment': 'Твой комментарий',
     'a11y.toRu': 'Переключить на русский',
     'a11y.toLight': 'Включить светлую тему', 'a11y.toDark': 'Включить тёмную тему',
@@ -951,8 +951,7 @@
       });
     });
     document.documentElement.lang = LANG;   // also moves the light of the EN / RU switch (CSS)
-    const sw = $('#uiLang');
-    if (sw) sw.setAttribute('aria-label', t(LANG === 'en' ? 'a11y.toRu' : 'a11y.toEn'));
+    $$('.ui-lang').forEach(sw => sw.setAttribute('aria-label', t(LANG === 'en' ? 'a11y.toRu' : 'a11y.toEn')));   // two: the header's, the phone sheet's
   }
   // the parts of a page that app.js draws itself register here and are redrawn on a switch
   const LANG_REDRAW = [];
@@ -976,10 +975,10 @@
   // the EN / RU switch: a click anywhere on it (Enter / Space too — it is a button) flips the
   // language; ← and → pick a side
   document.addEventListener('click', e => {
-    if (e.target.closest && e.target.closest('#uiLang')) setLang(LANG === 'en' ? 'ru' : 'en');
+    if (e.target.closest && e.target.closest('.ui-lang')) setLang(LANG === 'en' ? 'ru' : 'en');
   });
   document.addEventListener('keydown', e => {
-    if (!e.target.closest || !e.target.closest('#uiLang')) return;
+    if (!e.target.closest || !e.target.closest('.ui-lang')) return;
     if (e.key === 'ArrowLeft') { e.preventDefault(); setLang('en'); }
     if (e.key === 'ArrowRight') { e.preventDefault(); setLang('ru'); }
   });
@@ -1576,7 +1575,7 @@
 
   function init() {
     setupNavActive();
-    setupNavToggle();
+    setupTabBar();
     if ($('#translatorInput')) initTranslator(); // dictionary page AND home page
     if ($('#homeWotd')) initHome();              // the redesigned home page (2026-12-01)
     if ($('#wordGrid')) initDictionaryPage();
@@ -1632,10 +1631,39 @@
     const page = file.replace('.html', '') || 'index';
     $$('.nav-link').forEach(a => a.classList.toggle('active', a.dataset.page === page));
   }
-  function setupNavToggle() {
-    const toggle = $('#navToggle');
-    if (!toggle) return;
-    toggle.addEventListener('click', () => $('.nav').classList.toggle('menu-open'));
+
+  // ===== TAB BAR (phones, NEXT_MESSAGE_18 §1) =====
+  // The bar is static markup in every page (no flash on a page change) and CSS alone hides it during a quiz
+  // round, a Sózle game and a duel. Here: the "Learn" sheet, and stepping aside for the on-screen keyboard.
+  // The streak number = renderStreakBadge, "Me" for a guest = initAccounts.
+  function setupTabBar() {
+    const bar = $('#tabBar'), btn = $('#tbLearn');
+    if (!bar) return;
+    const root = document.documentElement;
+    const isOpen = () => root.classList.contains('tb-open');
+    const set = open => { root.classList.toggle('tb-open', open); btn.setAttribute('aria-expanded', String(open)); };
+    const veil = document.createElement('div');
+    veil.className = 'tb-veil';
+    bar.before(veil);
+    btn.addEventListener('click', () => set(!isOpen()));
+    document.addEventListener('click', e => { if (isOpen() && !bar.contains(e.target)) set(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) { set(false); btn.focus(); } });
+    window.addEventListener('pageshow', e => { if (e.persisted) set(false); });   // Back to a page left through the sheet
+    // the keyboard is open = a field has focus and the visible height fell by a quarter (the height alone also
+    // changes with the browser's own bars, the focus alone stays after Android's Back closes the keyboard)
+    const vv = window.visualViewport;
+    if (!vv) return;
+    let w = 0, h = 0;
+    const kb = () => {
+      const now = vv.height * vv.scale, a = document.activeElement;
+      if (innerWidth !== w) { w = innerWidth; h = 0; }   // the phone was turned
+      h = Math.max(h, now);
+      root.classList.toggle('kb-open', now < h * 0.75 && !!a && a.matches('input, textarea'));
+    };
+    kb();
+    vv.addEventListener('resize', kb);
+    document.addEventListener('focusin', kb);
+    document.addEventListener('focusout', () => setTimeout(kb, 0));
   }
 
   // ===== TRANSLATOR (dictionary-based, no external APIs) =====
@@ -2851,7 +2879,7 @@
     document.addEventListener('keydown', e => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.target && /^(input|textarea|select)$/i.test(e.target.tagName)) return; // don't steal typing from forms
-      if (e.target && e.target.closest && e.target.closest('#navHelp, #tourCard, #tourAsk, #footerGuide, #uiLang, #streakBadge, #streakPop, #authBtn, #authModal, #profilePop')) return; // the guide, the EN / RU switch, the streak or the account, not the game
+      if (e.target && e.target.closest && e.target.closest('#navHelp, #tourCard, #tourAsk, #footerGuide, #uiLang, #tabBar, #streakBadge, #streakPop, #authBtn, #authModal, #profilePop')) return; // the guide, the EN / RU switch, the streak or the account, not the game
       if (e.key === 'Enter') {
         // Enter always submits the guess — it never "presses" a focused on-screen key
         if (e.target && e.target.closest && e.target.closest('.sozle-key')) e.preventDefault();
@@ -3242,7 +3270,7 @@
       if (e.ctrlKey || e.metaKey || e.altKey || $('#fcPlay').hidden) return;
       const tag = (e.target && e.target.tagName) || '';
       if (/^(input|textarea|select)$/i.test(tag)) return;   // the topic select uses the arrows itself
-      if (e.target.closest && e.target.closest('#uiLang, #uiTheme, #streakBadge, #streakPop, #authBtn, #authModal, #profilePop, .feedback-card, .tour-cap')) return;
+      if (e.target.closest && e.target.closest('#uiLang, #uiTheme, #tabBar, #streakBadge, #streakPop, #authBtn, #authModal, #profilePop, .feedback-card, .tour-cap')) return;
       if (e.key === 'ArrowRight') stepFlashcard(1);
       else if (e.key === 'ArrowLeft') stepFlashcard(-1);
       else if (e.key === 'k' || e.key === 'K' || e.key === 'к' || e.key === 'К') fcAnswer(true);
@@ -6095,6 +6123,8 @@
     renderAuthBtn();
     LANG_REDRAW.push(renderAuthBtn);
     b.addEventListener('click', () => (ACCOUNT.user || cachedProfile() ? toggleProfilePop() : openAuth('in')));
+    const me = $('#tabBar [data-tab="me"]');   // a guest's "Me" = the sign-in window
+    if (me) me.addEventListener('click', e => { if (!ACCOUNT.user && !cachedProfile()) { e.preventDefault(); openAuth('in'); } });
     document.addEventListener('click', e => {
       // composedPath, not contains(): the menu redraws itself on "Delete account", so the
       // pressed button is already detached when this runs — it must not count as "outside"
@@ -6149,6 +6179,8 @@
       b.classList.toggle('is-lit', streakDoneToday());
     }
     b.dataset.n = n;
+    const tb = $('#tbStreak');
+    if (tb) tb.textContent = n ? fmtNum(n) : '';   // the phone tab bar, on Home (empty = hidden)
     b.setAttribute('aria-label', t('a11y.streak', { n: fmtNum(n) }));
     b.classList.add('is-ready');
     renderStreakPop();
@@ -6557,7 +6589,6 @@
     function open(viaKeyboard, from) {
       if (active) return;
       hideAsk();
-      if (nav) nav.classList.remove('menu-open'); // the phone menu would cover the page
       steps = collect();
       if (!steps.length) return;
       if (!ui) build();
@@ -6712,7 +6743,7 @@
     function offer(tries) {
       if (active || recall(page) || root.classList.contains('guide-done')) return; // "?" was pressed meanwhile
       if (!appReady) { if (tries > 0) setTimeout(() => offer(tries - 1), 250); return; } // words still loading
-      if (nav && nav.classList.contains('menu-open')) return; // busy with the menu — next time
+      if (root.classList.contains('tb-open')) return; // busy with the Learn sheet — next time
       if (visible(btn)) showAsk(); // only ever the note: the tour itself waits for a yes
     }
     const askedOnce = () => recall('asked') || GUIDE_PAGES.some(p => recall(p));   // any page's note or tour = asked
@@ -6957,9 +6988,9 @@
   // the first paint; a click switches and REMEMBERS the choice (qaraqalpaq_theme); without a choice
   // the page follows the system setting live. A 200 ms colour change (html.theme-anim), none on load.
   function uiTheme() {
-    const d = document.documentElement, btn = $('#uiTheme');
+    const d = document.documentElement, btns = $$('.ui-theme');   // the header's, the phone sheet's
     const meta = $('meta[name="theme-color"]');
-    const label = () => { if (btn) btn.setAttribute('aria-label', t(d.dataset.theme === 'light' ? 'a11y.toDark' : 'a11y.toLight')); };
+    const label = () => btns.forEach(b => b.setAttribute('aria-label', t(d.dataset.theme === 'light' ? 'a11y.toDark' : 'a11y.toLight')));
     const apply = (theme, animate) => {
       if (animate && MOTION_OK) { d.classList.add('theme-anim'); clearTimeout(apply.t); apply.t = setTimeout(() => d.classList.remove('theme-anim'), 260); }
       d.setAttribute('data-theme', theme);
@@ -6968,11 +6999,11 @@
     };
     label();
     LANG_REDRAW.push(label);
-    if (btn) btn.addEventListener('click', () => {
+    btns.forEach(b => b.addEventListener('click', () => {
       const next = d.dataset.theme === 'light' ? 'dark' : 'light';
       try { localStorage.setItem('qaraqalpaq_theme', next); } catch (e) {}
       apply(next, true);
-    });
+    }));
     const sys = matchMedia('(prefers-color-scheme: light)');
     const follow = () => { let saved = null; try { saved = localStorage.getItem('qaraqalpaq_theme'); } catch (e) {} if (saved !== 'light' && saved !== 'dark') apply(sys.matches ? 'light' : 'dark', true); };
     if (sys.addEventListener) sys.addEventListener('change', follow);

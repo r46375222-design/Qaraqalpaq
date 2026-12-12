@@ -7,7 +7,7 @@
    Values from tokens.css (--pod-*, --av-*); avatars = .ui-av (ui.css 5c).
    NEVER a broad span / b / i selector: names hold Karakalpak letters — every piece has a class.
    ===================================================================== */
-.lb { max-width: calc(1180px + 2 * var(--gutter)); padding-top: 28px; padding-bottom: var(--sp-8); }
+.lb { max-width: calc(1180px + 2 * var(--gutter)); padding-top: 28px; }
 
 /* ---------- top: the title | the switch + my chips ---------- */
 .lb-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
@@ -198,7 +198,8 @@
   .lb-meta .lb-ans { display: none; }
 }
 @media (max-width: 768px) {
-  .lb { padding-top: 18px; padding-bottom: calc(150px + env(safe-area-inset-bottom)); }   /* the bar + the tab-bar space (D6) */
+  .lb { padding-top: 18px; }
+  .page-leaderboard:has(.lb-phonebar:not([hidden])) .footer { padding-bottom: 120px; }   /* the place bar floats over the tab bar */
   .lb-top { flex-direction: column-reverse; align-items: stretch; gap: 16px; }
   .lb-controls { justify-content: space-between; }
   .lb-tab { min-width: 0; }
@@ -209,7 +210,7 @@
   .lb-pin { display: none; }   /* the bar below does this job on phones */
   .lb-phonebar {
     display: block; position: fixed; z-index: var(--z-pop); left: 12px; right: 12px;
-    bottom: calc(12px + env(safe-area-inset-bottom) + var(--tabbar-h, 0px));
+    bottom: calc(8px + var(--tabbar-h));
   }
   .lb-phonebar[hidden] { display: none; }
   .lb-bar-in {

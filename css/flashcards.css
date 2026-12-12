@@ -114,7 +114,7 @@
 
 /* ---------- phones (room for the tab bar, D6) ---------- */
 @media (max-width: 768px) {
-  .fc { padding-top: 24px; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+  .fc { padding-top: 24px; }
   .fc-head { margin-bottom: 16px; }
   .fc-bar { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .fc-prog { padding-bottom: 0; }

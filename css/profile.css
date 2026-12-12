@@ -6,7 +6,7 @@
    the streak block after Odama. Carnelian only in the streak block (it is the streak's colour).
    NEVER a broad span / b / i selector: names hold Karakalpak letters — every piece has a class.
    ===================================================================== */
-.pf { max-width: calc(1080px + 2 * var(--gutter)); padding-top: 28px; padding-bottom: var(--sp-8); }
+.pf { max-width: calc(1080px + 2 * var(--gutter)); padding-top: 28px; }
 .pf-view { display: grid; gap: 16px; }
 
 /* ---------- the header: me on a small podium block ---------- */
@@ -163,7 +163,7 @@
 }
 /* ---------- phones: room for the Profile tab of the tab bar (D6) ---------- */
 @media (max-width: 768px) {
-  .pf { padding-top: 16px; padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .pf { padding-top: 16px; }
   .pf-head, .pf-card, .pf-guest, .pf-note { border-radius: var(--r-lg); }
   .pf-tiles .h-tile { min-height: 140px; }
   .pf-tiles .h-num { padding-top: 58px; }

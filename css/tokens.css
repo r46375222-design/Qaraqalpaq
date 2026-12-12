@@ -8,6 +8,12 @@
      --accent-warm  carnelian  — progress: bars, streak days, today's circle, the live flame
    Switching an accent later = change ONE line below.
    ===================================================================== */
+/* Montserrat, self-hosted (one variable file per script, OFL): the labels of the tab bar swapped fonts on every page change while it came from Google.
+   The pages preload latin, + cyrillic when the interface is Russian */
+@font-face { font-family: 'Montserrat'; font-weight: 600 900; font-display: swap; src: url('../public/fonts/montserrat-latin-var.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Montserrat'; font-weight: 600 900; font-display: swap; src: url('../public/fonts/montserrat-latin-ext-var.woff2') format('woff2'); unicode-range: U+0100-0130, U+0132-0151, U+0154-017F, U+01F4-01F5, U+2020, U+20BD; }
+@font-face { font-family: 'Montserrat'; font-weight: 600 900; font-display: swap; src: url('../public/fonts/montserrat-cyrillic-var.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+
 :root {
   /* ---------- the two accents ---------- */
   --accent: #3d5fd6;
@@ -122,6 +128,7 @@
 
   /* ---------- focus + selection ---------- */
   --nav-bar: rgba(18, 21, 28, 0.6);                /* the full-width navbar glass */
+  --tb-face: #1b1d24;                              /* the tab bar's solid tone: the ring around Duel */
   --nav-island: linear-gradient(180deg, rgba(36, 39, 48, 0.94), rgba(18, 20, 26, 0.96));   /* >= 92 %: text never reads through, blur or not (NEXT_MESSAGE_16) */
   --ink: #12141a;                                  /* near-black buttons */
   --focus: var(--accent-light);
@@ -132,6 +139,7 @@
   /* ---------- type ---------- */
   --font-display: 'Montserrat', sans-serif;        /* headings, numbers, buttons, Karakalpak words */
   --font-body: 'Inter', sans-serif;
+  --fs-tab: 0.875rem;
   --fs-xs: 0.72rem;   --fs-sm: 0.86rem;   --fs-md: 1rem;   --fs-lg: 1.15rem;   --fs-xl: 1.4rem;
   --fs-h2: clamp(1.5rem, 3vw, 2rem);
   --fs-h1: clamp(2.4rem, 4.9vw, 4.4rem);           /* from 1280px it grows faster: see the media query at the end */
@@ -186,7 +194,7 @@
   --t-fast: 0.14s; --t-base: 0.3s; --t-slow: 0.6s;
 
   /* ---------- layers ---------- */
-  --z-light: 0; --z-grain: 1; --z-main: 2; --z-nav: 100; --z-pop: 160; --z-modal: 1000;
+  --z-light: 0; --z-grain: 1; --z-main: 2; --z-nav: 100; --z-tab: 110; --z-pop: 160; --z-modal: 1000;
 }
 
 /* the second background option (NEXT_MESSAGE_13 §2, test ?bg=2 → html[data-bg="2"] from the head THEME script):
@@ -284,6 +292,7 @@
   --ok: #2f7a55; --ok-hi: #276b4a; --ok-soft: rgba(47, 122, 85, 0.1);      /* -hi = the text shade: >= 4.5:1 on white */
   --bad: #b4483a; --bad-hi: #a23f32; --bad-soft: rgba(180, 72, 58, 0.09);
   --nav-bar: rgba(238, 241, 245, 0.78);
+  --tb-face: #edf0f4;
   --nav-island: linear-gradient(180deg, rgba(241, 243, 247, 0.94), rgba(232, 236, 241, 0.96));
 
   --focus: var(--accent-light);
@@ -335,7 +344,7 @@
   --text: #f5f2ed; --text-body: #d9d5cf; --text-dim: #b7b1a8; --text-faint: #99938b;   /* on --surface: 15 / 11.5 / 7.8 / 5.5 : 1 */
   --glass: linear-gradient(160deg, rgba(255, 250, 242, 0.07), rgba(255, 250, 242, 0.02)); --glass-base: rgba(21, 21, 24, 0.62);
   --glass-smoke: linear-gradient(180deg, rgba(38, 38, 43, 0.8), rgba(22, 22, 26, 0.88));
-  --nav-bar: rgba(21, 21, 24, 0.66); --nav-island: linear-gradient(180deg, rgba(38, 38, 43, 0.94), rgba(22, 22, 26, 0.96));
+  --nav-bar: rgba(21, 21, 24, 0.66); --tb-face: #1e1e22; --nav-island: linear-gradient(180deg, rgba(38, 38, 43, 0.94), rgba(22, 22, 26, 0.96));
   --line: rgba(255, 246, 235, 0.09); --line-strong: rgba(255, 246, 235, 0.15);
   --tint-1: rgba(255, 246, 235, 0.035); --tint: rgba(255, 246, 235, 0.06); --tint-2: rgba(255, 246, 235, 0.1);
   --track: rgba(255, 246, 235, 0.1);
@@ -349,7 +358,7 @@
   --text: #1f1e24; --text-body: #2b2a30; --text-dim: #4b4951; --text-faint: #615f68;   /* on white 16 / 14 / 8.9 / 6.3, --text-dim on --bg 6.9 : 1 */
   --glass: linear-gradient(#ffffff, #ffffff); --glass-base: #ffffff; --glass-edge: rgba(30, 24, 18, 0.05);
   --glass-smoke: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(250, 250, 251, 0.97)); --glass-rim: rgba(30, 24, 18, 0.08);
-  --nav-bar: rgba(244, 245, 248, 0.82); --nav-island: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(249, 249, 251, 0.97));
+  --nav-bar: rgba(244, 245, 248, 0.82); --tb-face: #fcfcfd; --nav-island: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(249, 249, 251, 0.97));
   --line: rgba(30, 24, 18, 0.08); --line-strong: rgba(30, 24, 18, 0.15);
   --tint-1: rgba(30, 24, 18, 0.028); --tint: rgba(30, 24, 18, 0.045); --tint-2: rgba(30, 24, 18, 0.075); --track: rgba(30, 24, 18, 0.08);
   --sh-card: 0 1px 2px rgba(30, 24, 18, 0.06), 0 10px 28px rgba(30, 24, 18, 0.07);

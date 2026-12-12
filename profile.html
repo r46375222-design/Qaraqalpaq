@@ -2,7 +2,7 @@
 <html lang="en" class="ui cozy i18n-on">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#151518">
 <title>My profile — Qaraqalpaq Tili</title>
@@ -26,7 +26,9 @@
 <meta name="twitter:image" content="https://qaraqalpaq.vercel.app/public/og-image.jpg?v=133">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" href="public/fonts/montserrat-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(localStorage.getItem('qaraqalpaq_lang')==='ru')document.head.insertAdjacentHTML('beforeend','<link rel="preload" href="public/fonts/montserrat-cyrillic-var.woff2" as="font" type="font/woff2" crossorigin>')}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css?v=137">
 <!-- the redesign (2026-12-01): tokens → shared components → this page's layout (design/MASTER.md) -->
 <link rel="stylesheet" href="css/tokens.css?v=138">
@@ -64,9 +66,6 @@
     <button type="button" class="streak-badge" id="streakBadge" aria-label="Day streak"></button>
     <button type="button" class="auth-btn" id="authBtn" aria-haspopup="dialog"></button>
     <button class="nav-help" id="navHelp" type="button" aria-label="How to use this site" data-i18n-attr="aria-label:a11y.help" aria-expanded="false">?</button>
-    <button class="nav-toggle" id="navToggle" aria-label="Menu" data-i18n-attr="aria-label:a11y.menu">
-      <span></span><span></span><span></span>
-    </button>
   </div>
 </header>
 
@@ -89,6 +88,22 @@
     <p class="footer-contact"><span data-i18n="footer.questions">Questions?</span> <a href="https://t.me/MusXD" target="_blank" rel="noopener">@MusXD</a><span class="footer-sep" aria-hidden="true">·</span><button type="button" class="footer-guide" id="footerGuide" title="A quick tour of this page" data-i18n-attr="title:footer.guideTitle" data-i18n="footer.guide">Guide</button><span class="footer-sep" aria-hidden="true">·</span><a href="/#about" data-i18n="footer.about">About</a><span class="footer-sep" aria-hidden="true">·</span><a href="privacy.html" data-i18n="footer.privacy">Privacy</a></p>
   </div>
 </footer>
+
+<!-- phones (<= 768px): the tab bar (ui.css + app.js "TAB BAR"). The same markup on every page, only class="on" + aria-current move -->
+<nav class="tb" id="tabBar" aria-label="Main menu" data-i18n-attr="aria-label:a11y.tabs">
+  <a href="index.html" data-tab="home"><span class="tb-ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l-2 0l9 -9l9 9l-2 0M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></svg></span><span data-i18n="nav.home">Home</span><b class="tb-n" id="tbStreak" aria-hidden="true"></b></a>
+  <button type="button" id="tbLearn" aria-expanded="false" aria-controls="tbSheet"><span class="tb-ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 9l-10 -4l-10 4l10 4l10 -4v6M6 10.6v5.4a6 3 0 0 0 12 0v-5.4"/></svg></span><span data-i18n="nav.learn">Learn</span></button>
+  <div class="tb-sheet" id="tbSheet">
+    <a href="flashcards.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 9.7a2.7 2.7 0 0 1 2.7 -2.7h8.6a2.7 2.7 0 0 1 2.7 2.7v8.6a2.7 2.7 0 0 1 -2.7 2.7h-8.6a2.7 2.7 0 0 1 -2.7 -2.7zM4 16.7a2 2 0 0 1 -1 -1.7v-10c0 -1.1 .9 -2 2 -2h10c.8 0 1.2 .4 1.5 1"/></svg><span data-i18n="nav.flashcards">Flashcards</span></a>
+    <a href="quiz.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3M9.7 17l4.6 0"/></svg><span data-i18n="nav.quiz">Quiz</span></a>
+    <a href="dictionary.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0M3 6l0 13M12 6l0 13M21 6l0 13"/></svg><span data-i18n="nav.dictionary">Dictionary</span></a>
+    <a href="game.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h7v7h-7zM13 4h7v7h-7zM4 13h7v7h-7zM13 13h7v7h-7z"/></svg><span>Sózle</span></a>
+    <div class="tb-set"><button type="button" class="ui-lang" aria-label="Switch to Russian"><span class="ui-lang-thumb" aria-hidden="true"></span><span class="ui-lang-opt ui-lang-en" lang="en">EN</span><span class="ui-lang-opt ui-lang-ru" lang="ru">RU</span></button><button type="button" class="ui-theme" aria-label="Switch to light theme"><svg class="ico ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7"/></svg><svg class="ico ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/></svg></button></div>
+  </div>
+  <a class="mid" href="duel.html" data-tab="duel"><span class="tb-ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 3v5l-11 9l-4 4l-3 -3l4 -4l9 -11zM5 13l6 6M14.32 17.32l3.68 3.68l3 -3l-3.365 -3.365M10 5.5l-2 -2.5h-5v5l3 2.5"/></svg></span><span data-i18n="nav.duel">Duel</span></a>
+  <a href="leaderboard.html" data-tab="top"><span class="tb-ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 21l8 0M12 17l0 4M7 4l10 0M17 4v8a5 5 0 0 1 -10 0v-8M3 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M17 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/></svg></span><span data-i18n="nav.top">Top</span></a>
+  <a class="on" href="profile.html" aria-current="page" data-tab="me"><span class="tb-ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/></svg></span><span data-i18n="nav.me">Me</span></a>
+</nav>
 
 <script defer src="js/config.js?v=137"></script>
 <script defer src="js/app.js"></script>
