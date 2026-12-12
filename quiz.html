@@ -27,11 +27,11 @@
 <link rel="preload" href="public/fonts/montserrat-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="public/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{if(localStorage.getItem('qaraqalpaq_lang')==='ru')document.head.insertAdjacentHTML('beforeend','<link rel="preload" href="public/fonts/montserrat-cyrillic-var.woff2" as="font" type="font/woff2" crossorigin>')}catch(e){}</script>
-<link rel="stylesheet" href="css/styles.css?v=140">
+<link rel="stylesheet" href="css/styles.css?v=141">
 <!-- the redesign (2026-12-01): tokens → shared components → this page's layout (design/MASTER.md) -->
-<link rel="stylesheet" href="css/tokens.css?v=140">
-<link rel="stylesheet" href="css/ui.css?v=140">
-<link rel="stylesheet" href="css/quiz.css?v=140">
+<link rel="stylesheet" href="css/tokens.css?v=141">
+<link rel="stylesheet" href="css/ui.css?v=141">
+<link rel="stylesheet" href="css/quiz.css?v=141">
 <script>/* the tours of all five pages have been opened → no "?" in the nav (before the first paint; same list as GUIDE_PAGES in core.js) */try{if(['index','dictionary','flashcards','quiz','game','leaderboard','duel','profile'].every(function(p){return localStorage.getItem('qaraqalpaq_guide_'+p)==='seen'}))document.documentElement.className+=' guide-done'}catch(e){}/* the interface language, before the first paint (the EN / RU switch is drawn on the right side at once) */try{if(localStorage.getItem('qaraqalpaq_lang')==='ru')document.documentElement.lang='ru'}catch(e){}</script>
 <script>/* THE THEME, before the first paint (no flash): the visitor's remembered choice (sun / moon button), otherwise their system setting. Same script on every redesigned page. */(function(){var d=document.documentElement,t;try{t=localStorage.getItem('qaraqalpaq_theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.setAttribute('data-theme',t);try{if(localStorage.getItem('qaraqalpaq_profile')&&Object.keys(localStorage).some(function(k){return /^sb-.+-auth-token$/.test(k)}))d.classList.add('has-user')}catch(e){}/* signed in: the navbar keeps the avatar's width before js/pages/quiz.js (NEXT_MESSAGE_15 §2) */var g=(location.search.match(/[?&]bg=([12])/)||[])[1];if(g)d.setAttribute('data-bg',g);/* ?bg=2 = the second background option (NEXT_MESSAGE_13) */var z=(location.search.match(/[?&]cozy=([01])/)||[])[1];try{if(z)localStorage.setItem('qaraqalpaq_cozy',z);else z=localStorage.getItem('qaraqalpaq_cozy')}catch(e){}if(z==='0')d.classList.remove('cozy');/* ?cozy=0 = the look before NEXT_MESSAGE_17, remembered; ?cozy=1 = back */var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#dfe3ea':z==='0'?'#12151c':'#151518'})();</script>
 <script>/* THE STUDIO LIGHT switches on (css/ui.css §2): "lamp" on the first visit of a browser session, "warm" on a reload and always in the light theme; moving between pages in a session it is already on; reduced motion: simply on. Held at "off" until the page has painted and the fonts are in (max 0.6 s), so it is SEEN switching on; a 2.5 s safety net. Only the light animates, never the text. Same script on every redesigned page. */(function(){var d=document.documentElement;try{var n=performance.getEntriesByType('navigation')[0],again=!!n&&n.type==='reload',seen=sessionStorage.getItem('qaraqalpaq_light'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!still&&(again||!seen)){d.className+=' light-play on-'+(again||d.getAttribute('data-theme')==='light'?'warm':'lamp');var go=function(){d.classList.add('light-go')};document.addEventListener('DOMContentLoaded',function(){Promise.race([document.fonts?document.fonts.ready:0,new Promise(function(r){setTimeout(r,600)})]).then(function(){requestAnimationFrame(function(){requestAnimationFrame(go)})})});setTimeout(go,2500)}sessionStorage.setItem('qaraqalpaq_light','1')}catch(e){}})();</script>
@@ -175,8 +175,8 @@
   <a href="profile.html" data-tab="me"><span class="tb-ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/></svg></span><span data-i18n="nav.me">Me</span></a>
 </nav>
 
-<script defer src="js/config.js?v=140"></script>
-<script defer src="js/core.js?v=140"></script>
-<script defer src="js/pages/quiz.js?v=140"></script>
+<script defer src="js/config.js?v=141"></script>
+<script defer src="js/core.js?v=141"></script>
+<script defer src="js/pages/quiz.js?v=141"></script>
 </body>
 </html>
