@@ -203,8 +203,9 @@
     'lb.offline': 'The board is offline right now. Your progress is safe on this device.',
     'qz.rateOff': 'The rating server isn’t answering — this round counts on this device.',
     'pf.nameMany': 'That’s 5 name changes today. Try again tomorrow.', 'pf.nameSave': 'Save',
-    'pf.nameRules': '3–20 characters: letters (á ǵ ı ń ó ú and Cyrillic too), digits or _. No spaces.',
-    'pf.nameBad': 'That name doesn’t fit: use 3–20 letters, digits or _, without spaces.',
+    'pf.nameRules': '3–20 characters: letters (á ǵ ı ń ó ú and Cyrillic too), digits or _.',
+    'name.short': 'At least 3 characters', 'name.long': 'At most 20 characters',
+    'name.char': '“{c}” isn’t allowed. Use letters, digits or _', 'name.spaces': 'Spaces become _',
     'qz.rateL': 'Rating', 'qz.rateTop': '#{n} on Top', 'qz.rateSign': 'Sign in to get a rating',
     'lb.playQuiz': 'Play a quiz round',
     'lb.errorH': 'The board didn’t load', 'lb.errorP': 'Check the connection and try again.', 'lb.retry': 'Try again',
@@ -270,7 +271,7 @@
     'auth.checkMail': 'Almost done: open the link in the e-mail we sent to {email}.',
     'auth.err.invalid': 'Wrong e-mail or password.', 'auth.err.exists': 'There is already an account with this e-mail — sign in instead.',
     'auth.err.taken': 'This name is taken — try another one.', 'auth.err.nameFormat': 'The name needs 3–20 letters, digits or _.',
-    'auth.err.email': 'Check the e-mail address.', 'auth.err.password': 'The password needs at least 8 characters.',
+    'auth.err.email': 'Check the e-mail address', 'auth.err.password': 'At least 8 characters',
     'auth.err.rate': 'Too many tries. Wait a minute and try again.', 'auth.err.network': 'No connection. Try again.',
     'auth.err.generic': 'Something went wrong. Try again.',
     'a11y.profile': 'Your profile: {name}',
@@ -608,8 +609,9 @@
     'lb.offline': 'Таблица сейчас недоступна. Твой прогресс сохранён на этом устройстве.',
     'qz.rateOff': 'Сервер рейтинга не отвечает — этот раунд засчитан на этом устройстве.',
     'pf.nameMany': 'Сегодня имя менялось уже 5 раз. Попробуй завтра.', 'pf.nameSave': 'Сохранить',
-    'pf.nameRules': '3–20 символов: буквы (á ǵ ı ń ó ú и кириллица тоже), цифры или _. Без пробелов.',
-    'pf.nameBad': 'Такое имя не подходит: нужно 3–20 букв, цифр или _, без пробелов.',
+    'pf.nameRules': '3–20 символов: буквы (á ǵ ı ń ó ú и кириллица тоже), цифры или _.',
+    'name.short': 'Минимум 3 символа', 'name.long': 'Максимум 20 символов',
+    'name.char': '«{c}» нельзя. Используй буквы, цифры или _', 'name.spaces': 'Пробел заменяется на _',
     'qz.rateL': 'Рейтинг', 'qz.rateTop': '#{n} в топе', 'qz.rateSign': 'Войди, чтобы получить рейтинг',
     'lb.playQuiz': 'Сыграть раунд квиза',
     'lb.errorH': 'Таблица не загрузилась', 'lb.errorP': 'Проверь интернет и попробуй ещё раз.', 'lb.retry': 'Ещё раз',
@@ -686,7 +688,7 @@
     'auth.checkMail': 'Почти готово: открой ссылку из письма на {email}.',
     'auth.err.invalid': 'Неверный e-mail или пароль.', 'auth.err.exists': 'Аккаунт с этим e-mail уже есть — просто войди.',
     'auth.err.taken': 'Это имя уже занято — попробуй другое.', 'auth.err.nameFormat': 'В имени нужно 3–20 букв, цифр или _.',
-    'auth.err.email': 'Проверь адрес e-mail.', 'auth.err.password': 'В пароле нужно минимум 8 символов.',
+    'auth.err.email': 'Проверь адрес e-mail', 'auth.err.password': 'Минимум 8 символов',
     'auth.err.rate': 'Слишком много попыток. Подожди минуту и попробуй снова.', 'auth.err.network': 'Нет связи. Попробуй ещё раз.',
     'auth.err.generic': 'Что-то пошло не так. Попробуй ещё раз.',
     'a11y.profile': 'Твой профиль: {name}',
@@ -2442,6 +2444,49 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
     if (/network|fetch|failed to fetch|load failed/.test(m)) return t('auth.err.network');
     return t('auth.err.generic');
   }
+  // ---- a field's own error (the sign-in window, Profile → Change name): the text stands right under its field,
+  // never at the bottom of the form: there a wrong name read as a wrong password (NEXT_MESSAGE_24) ----
+  // markup: <input id="X"> + <small id="XHint"> (optional) + <p class="field-err">, siblings; '' = the field is fine
+  function fieldError(input, text) {
+    const p = input.parentNode.querySelector('.field-err');
+    p.textContent = text;
+    p.hidden = !text;
+    if (text) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+  }
+  // what exactly is wrong with a name ('' = nothing). The rule itself is USERNAME_RE only
+  function nameProblem(name) {
+    const bad = Array.from(name).find(c => !USERNAME_RE.test(c.repeat(3)));
+    if (bad) return t('name.char', { c: bad });
+    return USERNAME_RE.test(name) ? '' : t(name.length < 3 ? 'name.short' : 'name.long');
+  }
+  // a space in a name becomes "_" at once, the caret stays, the hint under the field says so
+  function nameSpaces(input) {
+    if (!/\s/.test(input.value)) return;
+    const at = input.selectionStart;
+    input.value = input.value.replace(/\s/g, '_');
+    input.setSelectionRange(at, at);
+    $(`#${input.id}Hint`).textContent = t('name.spaces');
+  }
+  function authProblem(input) {
+    const v = input.value;
+    if (input.name === 'username') return nameProblem(v);
+    if (input.name === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : t('auth.err.email');
+    return v.length < 8 ? t('auth.err.password') : '';
+  }
+  // while typing: an error shows only in a field that was left once (or after submit) and goes as soon as it is fixed
+  function onAuthInput(e) {
+    const f = e.target;
+    if (f.name === 'username') nameSpaces(f);
+    fieldError(f, f.dataset.left ? authProblem(f) : '');
+  }
+  function onAuthLeave(e) {
+    const f = e.target;
+    // leaving for a button (submit, a tab, ×): an error now would move the button away from under the pointer
+    if (f.tagName !== 'INPUT' || !f.value || (e.relatedTarget && e.relatedTarget.closest('button'))) return;
+    f.dataset.left = '1';
+    const text = authProblem(f);
+    if (text) fieldError(f, text);   // never cleared here: "this name is taken" stays until the name changes
+  }
   function buildAuthModal() {
     const wrap = document.createElement('div');
     wrap.className = 'auth-modal';
@@ -2459,6 +2504,8 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
       }
     });
     wrap.addEventListener('submit', onAuthSubmit);
+    wrap.addEventListener('input', onAuthInput);
+    wrap.addEventListener('focusout', onAuthLeave);
     wrap.addEventListener('click', e => {
       const tab = e.target.closest('[data-auth-tab]');
       if (tab) drawAuth(tab.dataset.authTab);
@@ -2468,6 +2515,10 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
   function drawAuth(mode, msg) {
     authModal.dataset.mode = mode;
     const create = mode === 'create';
+    // <label> outside the messages, so a screen reader hears the name, then the hint and the error as the description
+    const field = (id, label, attrs, hint) => `<div class="auth-field"><label for="${id}"><span>${escapeHtml(label)}</span></label>
+            <input id="${id}" ${attrs} required aria-describedby="${hint ? id + 'Hint ' : ''}${id}Err">
+            ${hint ? `<small id="${id}Hint">${escapeHtml(hint)}</small>` : ''}<p class="field-err" id="${id}Err" role="alert" hidden></p></div>`;
     authModal.innerHTML = `
       <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
         <button type="button" class="auth-x" data-auth-close aria-label="${escapeHtml(t('auth.close'))}">${icon('x')}</button>
@@ -2478,14 +2529,9 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
           <button type="button" role="tab" data-auth-tab="create" aria-selected="${create}" class="${create ? 'on' : ''}">${escapeHtml(t('auth.tabCreate'))}</button>
         </div>
         <form class="auth-form" novalidate>
-          ${create ? `<label class="auth-field"><span>${escapeHtml(t('auth.username'))}</span>
-            <input name="username" autocomplete="username" maxlength="20" required spellcheck="false" autocapitalize="off">
-            <small>${escapeHtml(t('auth.usernameHint'))}</small></label>` : ''}
-          <label class="auth-field"><span>${escapeHtml(t('auth.email'))}</span>
-            <input name="email" type="email" autocomplete="email" required spellcheck="false" autocapitalize="off"></label>
-          <label class="auth-field"><span>${escapeHtml(t('auth.password'))}</span>
-            <input name="password" type="password" autocomplete="${create ? 'new-password' : 'current-password'}" minlength="8" required>
-            ${create ? `<small>${escapeHtml(t('auth.passwordHint'))}</small>` : ''}</label>
+          ${create ? field('auName', t('auth.username'), 'name="username" autocomplete="username" spellcheck="false" autocapitalize="off"', t('auth.usernameHint')) : ''}
+          ${field('auMail', t('auth.email'), 'name="email" type="email" autocomplete="email" spellcheck="false" autocapitalize="off"')}
+          ${field('auPass', t('auth.password'), `name="password" type="password" autocomplete="${create ? 'new-password' : 'current-password'}"`, create && t('auth.passwordHint'))}
           <p class="auth-msg${msg && msg.ok ? ' is-ok' : ''}" role="status" aria-live="polite">${msg ? escapeHtml(msg.text) : ''}</p>
           <button type="submit" class="btn btn-primary auth-submit">${escapeHtml(t(create ? 'auth.submitCreate' : 'auth.submitIn'))}</button>
         </form>
@@ -2522,18 +2568,19 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
     const msg = form.querySelector('.auth-msg');
     const btn = form.querySelector('.auth-submit');
     const say = (text, ok) => { msg.textContent = text; msg.classList.toggle('is-ok', !!ok); };
+    if (create) nameSpaces(form.username);   // filled in by the browser without an input event
+    const wrong = $$('input', form).filter(f => { f.dataset.left = '1'; const text = authProblem(f); fieldError(f, text); return text; });
+    if (wrong.length) { say(''); wrong[0].focus(); return; }
     const email = form.email.value.trim(), password = form.password.value;
-    const username = create ? form.username.value.trim() : '';
-    if (create && !USERNAME_RE.test(username)) { say(t('auth.err.nameFormat')); form.username.focus(); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say(t('auth.err.email')); form.email.focus(); return; }
-    if (password.length < 8) { say(t('auth.err.password')); form.password.focus(); return; }
+    const username = create ? form.username.value : '';
+    const sayAt = (name, text) => { say(''); fieldError(form[name], text); form[name].focus(); };
     btn.disabled = true; say(t('auth.busy'), true);
     try {
       const sb = await loadSupabase();
       if (create) {
         const free = await sb.rpc('username_available', { p_name: username });
         if (free.error) throw free.error;
-        if (!free.data) { say(t('auth.err.taken')); btn.disabled = false; form.username.focus(); return; }
+        if (!free.data) { btn.disabled = false; sayAt('username', t('auth.err.taken')); return; }
         const { data, error } = await sb.auth.signUp({ email, password, options: { data: { username } } });
         if (error) throw error;
         if (!data.session) {   // "Confirm email" is still on in Supabase
@@ -2548,8 +2595,11 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
         await onSignedIn(data.user, true);
       }
     } catch (err) {
-      say(authError(err));
       btn.disabled = false;
+      // the server may refuse one field too: that also goes under the field, everything else to the bottom
+      const text = authError(err);
+      const at = Object.entries({ username: ['auth.err.taken', 'auth.err.nameFormat'], email: ['auth.err.email'], password: ['auth.err.password'] }).find(([, keys]) => keys.some(k => t(k) === text));
+      if (at && form[at[0]]) sayAt(at[0], text); else say(text);
     }
   }
 

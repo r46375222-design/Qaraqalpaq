@@ -13,7 +13,7 @@
   // DATA: local PROGRESS / Sózle / duel stats; the rating is SAMPLE data while LB_SAMPLE is on (said
   // on the card), then my_rank() + leaderboard(). Test switch: ?pstate=guest|signed|empty|loading|error.
   const RENAME_ON = true;     // set_username (05_profile.sql, applied 2026-12-11)
-  const pf = { y: 0, m: 0, confirmDel: false, pstate: '', rename: null };   // rename = {val, err, busy} while the name field is open
+  const pf = { y: 0, m: 0, confirmDel: false, pstate: '', rename: null };   // rename = {val, err (a server error's key), left, spaced, busy} while the name field is open
 
   function initProfilePage() {
     const now = new Date();
@@ -21,7 +21,18 @@
     try { pf.pstate = new URLSearchParams(location.search).get('pstate') || ''; } catch (e) {}
     const page = $('#pfPage');
     page.addEventListener('click', pfClick);
-    page.addEventListener('input', e => { if (pf.rename && e.target.id === 'pfName') pf.rename.val = e.target.value; });
+    page.addEventListener('input', e => {
+      const r = pf.rename, f = e.target;
+      if (!r || f.id !== 'pfName') return;
+      if (/\s/.test(f.value)) { nameSpaces(f); r.spaced = true; }
+      r.val = f.value; r.err = '';
+      fieldError(f, pfNameErr());
+    });
+    page.addEventListener('focusout', e => {   // the same moments as in the sign-in window (onAuthLeave)
+      if (!pf.rename || e.target.id !== 'pfName' || !e.target.value || (e.relatedTarget && e.relatedTarget.closest('button'))) return;
+      pf.rename.left = true;
+      fieldError(e.target, pfNameErr());
+    });
     page.addEventListener('submit', e => { e.preventDefault(); if (pf.rename) pfRenameSave(); });
     page.addEventListener('keydown', e => { if (e.key === 'Escape' && pf.rename) pfRenameClose(); });
     // months swipe on phones (and with a mouse drag)
@@ -224,8 +235,8 @@
       <div class="pf-set"><span class="pf-set-l">${escapeHtml(t('pf.uiLang'))}</span>${seg('ulang', LANG, [['en', 'English'], ['ru', 'Русский']])}</div>
       ${signed && !loading ? `<div class="pf-account"><span class="pf-set-l">${escapeHtml(t('pf.accountH'))}</span>
         ${pf.rename ? `<form class="pf-rename" novalidate><label class="pf-rename-l" for="pfName">${escapeHtml(t('pf.rename'))}</label>
-            <input class="ui-input" id="pfName" maxlength="20" autocomplete="nickname" autocapitalize="off" spellcheck="false" value="${escapeAttr(pf.rename.val)}" aria-describedby="pfNameHint pfNameErr"${pf.rename.err ? ' aria-invalid="true"' : ''}>
-            <small id="pfNameHint">${escapeHtml(t('pf.nameRules'))}</small><p class="pf-warn" id="pfNameErr" role="alert"${pf.rename.err ? '' : ' hidden'}>${pf.rename.err ? escapeHtml(t(pf.rename.err)) : ''}</p>
+            <input class="ui-input" id="pfName" autocomplete="nickname" autocapitalize="off" spellcheck="false" value="${escapeAttr(pf.rename.val)}" aria-describedby="pfNameHint pfNameErr"${pfNameErr() ? ' aria-invalid="true"' : ''}>
+            <small id="pfNameHint">${escapeHtml(t(pf.rename.spaced ? 'name.spaces' : 'pf.nameRules'))}</small><p class="field-err" id="pfNameErr" role="alert"${pfNameErr() ? '' : ' hidden'}>${escapeHtml(pfNameErr())}</p>
             <div class="pf-row"><button type="submit" class="ui-btn ui-btn--primary ui-btn--sm fx-press"${pf.rename.busy ? ' disabled' : ''}>${escapeHtml(t('pf.nameSave'))}</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm fx-press" data-pf="rename-no">${escapeHtml(t('profile.cancel'))}</button></div></form>`
           : pf.confirmDel ? `<p class="pf-warn">${escapeHtml(t('profile.deleteConfirm'))}</p><div class="pf-row"><button type="button" class="ui-btn ui-btn--sm fx-press pf-danger" data-pf="delete-yes">${escapeHtml(t('profile.deleteYes'))}</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm fx-press" data-pf="delete-no">${escapeHtml(t('profile.cancel'))}</button></div>`
           : `<div class="pf-row">${RENAME_ON ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm fx-press" data-pf="rename">${escapeHtml(t('pf.rename'))}</button>` : ''}<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm fx-press" data-pf="signout">${escapeHtml(t('profile.signOut'))}</button><button type="button" class="ui-link pf-del" data-pf="delete">${escapeHtml(t('profile.delete'))}</button></div>`}</div>` : ''}
@@ -276,15 +287,18 @@
     if (act === 'rename-no') pfRenameClose();
   }
   function pfRenameClose() { pf.rename = null; renderProfile(); const b = $('[data-pf="rename"]'); if (b) b.focus(); }
+  const pfNameErr = () => { const r = pf.rename; return r.err ? t(r.err) : r.left ? nameProblem(r.val) : ''; };
   // the server's rules (username_ok, set_username) decide; the same check here only saves a trip. Its errors
   // show under the field. ?fakeauth=1 gets faked answers: "taken" / "many" = that error, anything else is accepted
   async function pfRenameSave() {
-    const r = pf.rename, next = r.val.trim();
+    const r = pf.rename, next = r.val, f = $('#pfName');
     if (r.busy) return;
     if (next === accName()) { pfRenameClose(); return; }
-    r.err = ''; r.busy = true;
+    r.err = ''; r.left = true;
+    fieldError(f, pfNameErr());
+    if (pfNameErr()) { f.focus(); return; }
+    r.busy = true;
     try {
-      if (!USERNAME_RE.test(next)) throw new Error('bad_name');
       if (FAKE_AUTH) {
         if (/^(taken|many)$/i.test(next)) throw new Error(/^t/i.test(next) ? 'username_taken' : 'too_many_changes');
         ACCOUNT.profile.username = next;
@@ -296,7 +310,7 @@
       }
       pf.rename = null; renderAuthBtn(); pfRenameClose();
     } catch (err) {
-      r.busy = false; r.err = /too_many/.test(err.message || '') ? 'pf.nameMany' : /bad_name/.test(err.message || '') ? 'pf.nameBad' : /username_taken/.test(err.message || '') ? 'auth.err.taken' : 'auth.err.network';
-      renderProfile(); const f = $('#pfName'); if (f) f.focus();
+      r.busy = false; r.err = /too_many/.test(err.message || '') ? 'pf.nameMany' : /bad_name/.test(err.message || '') ? 'auth.err.nameFormat' : /username_taken/.test(err.message || '') ? 'auth.err.taken' : 'auth.err.network';
+      renderProfile(); const f2 = $('#pfName'); if (f2) { fieldError(f2, pfNameErr()); f2.focus(); }   // the page may be unchanged for setHTML, the field is not
     }
   }

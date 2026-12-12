@@ -94,6 +94,7 @@ win. This folder is not deployed (`.vercelignore`). Visual reference: the approv
 | `.ui-days` + `.ui-dot` | the streak week |
 | `.ui-day` in a `.ui-hit` | a pressable day circle with a 44px hit area |
 | `.ui-input` | text fields (16px on phones) |
+| `.field-err` | a field's own error (`fieldError()` in core.js): directly under the field, in the hint's place, red border + `aria-invalid`; it names what is wrong, shows only after the field was left once or on submit, goes as soon as it is fixed. Never at the bottom of a form: that spot is for answers of the server about no single field (NEXT_MESSAGE_24) |
 | `.sz-mini`, `.sz-word` | the Sózle squares motif |
 | restyled in place | translator, sign-in window, profile menu, streak pop-up, feedback card, tour, footer, word request |
 
@@ -276,7 +277,7 @@ Rules = 04_duel.sql (10 words, 15 s each, first right answer takes it, wrong = o
 - [x|x] 404.html (D5, 2026-12-11; css/404.css): the qalpaq (logo-mono.svg as a chrome / gunmetal mask, a slow drift; still on reduced motion) over a blue pool, "Error 404" + "This page wandered off", a search that opens dictionary.html?q= (checked), Home / Quiz / Duel; every path starts with "/"
 
 ### Pop-ups, windows, overlays
-- [x|~] Sign in / Create account window (smoked glass, silver tabs + button; checked on screen) — errors / busy / success keep their text
+- [x|~] Sign in / Create account window (smoked glass, silver tabs + button; checked on screen) — every field error under its own field, a space in a name becomes `_` (NEXT_MESSAGE_24; the same in Profile → Change name)
 - [x|x] Profile menu: "My profile" on top, name, rating with "?", streak, Sign out, Delete account + confirm (palette coral, not stock red) — checked on screen 2026-12-11, all targets ≥ 44px
 - [x|x] Streak pop-up (desktop): lit / not lit, week circles, guest hint — checked; light theme pointer now white (was a dark diamond). Phone version (Odama style) = D6
 - [x|x] Tour ("?"): the one-time note + caption steps (smoked glass, silver "Next"); HELP_TIPS index updated; phones: the one-time note docks at the bottom (it covered the h1 / tabs / avatar); light pointers white

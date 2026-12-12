@@ -629,6 +629,11 @@ span.ui-hit { cursor: default; }
 .ui-input::placeholder, html.ui .wordreq-form input::placeholder, html.ui .wordreq-form textarea::placeholder, html.ui .feedback-comment::placeholder { color: var(--text-faint); }
 .ui-input:focus, html.ui .wordreq-form input:focus, html.ui .wordreq-form textarea:focus, html.ui .auth-field input:focus, html.ui .feedback-comment:focus { border-color: var(--accent-light); }
 @media (max-width: 768px) { .ui-input, html.ui .wordreq-form input, html.ui .wordreq-form textarea, html.ui .auth-field input, html.ui .feedback-comment { font-size: 16px; } }
+/* a wrong field (core.js fieldError): red border, its message right under it in the hint's place */
+.ui-input[aria-invalid="true"], html.ui .auth-field input[aria-invalid="true"] { border-color: var(--bad-hi); }
+.ui-input[aria-invalid="true"]:focus, html.ui .auth-field input[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px var(--bad-soft); }
+[aria-invalid="true"] ~ small { display: none; }
+.field-err { font-size: 0.9rem; font-weight: 600; line-height: 1.45; color: var(--bad-hi); overflow-wrap: anywhere; }
 
 /* ---------- 13. THE TRANSLATOR (site markup + app.js), restyled: two big panes ---------- */
 /* bigger (NEXT_MESSAGE_5): typed word 2rem, the translated word 2.6rem heavy (--tr-out-size), meaning
