@@ -3327,8 +3327,8 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
   // Runs only on redesigned pages: <html class="ui"> + css/tokens.css + css/ui.css (rules:
   // design/MASTER.md). What it does — transform / opacity only, nothing when MOTION_OK is false
   // except the always-needed placing:
-  //  - the navbar: a pill + a thin blue glow line glide to the hovered / focused link and back to
-  //    the current page (.nv-ind; built from two caps + a scaled middle, driven by --x --y --w --h);
+  //  - the navbar: a pill with a thin blue glow line glides between the hovered / focused links
+  //    (.nv-ind, one element) and cross-fades with the current page's own pill;
   //    the bar turns into a floating island after 40px of scroll (.ui-nav.is-island);
   //  - cards (.fx-card): the cursor spotlight + border light and a <= 6° tilt (mouse only), a soft
   //    ripple under a finger (.fx-press), magnetic primary buttons (mouse only);
@@ -3346,47 +3346,33 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
     const ind = document.createElement('span');
     ind.className = 'nv-ind';
     ind.setAttribute('aria-hidden', 'true');
-    ind.innerHTML = '<i class="nv-cap nv-cap-l"></i><i class="nv-mid"></i><i class="nv-cap nv-cap-r"></i><i class="nv-line"></i>';
     links.insertBefore(ind, links.firstChild);
-    const page = (location.pathname.split('/').pop() || 'index.html').replace('.html', '') || 'index';
-    const current = () => links.querySelector('.nav-link.active') || links.querySelector(`.nav-link[data-page="${page}"]`);
-    // the current page's pill + line are CSS (.nav-link.active / .nv-cur, ui.css): .nv-ind shows only while
-    // a link is hovered / focused, starting from exactly that spot, and hides again once it is back (§2)
-    let hideT = 0;
-    const setPos = a => {
-      ind.style.setProperty('--x', a.offsetLeft);
-      ind.style.setProperty('--y', a.offsetTop);
-      ind.style.setProperty('--w', a.offsetWidth);
-      ind.style.setProperty('--h', a.offsetHeight);
+    // the current page's pill is CSS (.nav-link.active / .nv-cur, ui.css); this one fades in at the first
+    // hovered / focused link, glides between links, and fades out when the pointer and the focus are gone
+    let at = null;
+    const place = (a, glide) => {
+      at = a;
+      ind.classList.toggle('is-gliding', glide);
+      ind.style.transform = `translate(${a.offsetLeft}px, ${a.offsetTop}px)`;
+      ind.style.width = a.offsetWidth + 'px';
+      ind.style.height = a.offsetHeight + 'px';
+      if (!glide) void ind.offsetWidth;
     };
-    const hide = () => { clearTimeout(hideT); ind.classList.remove('is-on', 'is-ready'); links.classList.remove('is-hovering'); };
     const show = a => {
-      if (!a || !a.offsetWidth) return;
-      clearTimeout(hideT);
-      if (!ind.classList.contains('is-on')) {
-        const c = current();
-        setPos(c && c.offsetWidth ? c : a);   // from the current page's spot (no slide in)
-        ind.classList.add('is-on');
-        links.classList.add('is-hovering');
-        void ind.offsetWidth;
-        ind.classList.add('is-ready');
-      }
-      setPos(a);
+      if (!a || !a.offsetWidth || a === at) return;
+      place(a, !!at);
+      ind.classList.add('is-on');
+      links.classList.add('is-hovering');
     };
-    const back = () => {
-      if (links.matches(':hover') || links.contains(document.activeElement) || !ind.classList.contains('is-on')) return;
-      const c = current();
-      if (!c || !c.offsetWidth || !MOTION_OK) { hide(); return; }
-      setPos(c);
-      clearTimeout(hideT);
-      hideT = setTimeout(hide, 460);   // the 0.45s glide home, then the CSS pill takes over
-    };
-    links.addEventListener('mouseover', e => { const a = e.target.closest('.nav-link'); if (a) show(a); });
-    links.addEventListener('focusin', e => { const a = e.target.closest('.nav-link'); if (a) show(a); });
-    links.addEventListener('mouseleave', back);
-    links.addEventListener('focusout', () => setTimeout(back, 0));
-    addEventListener('resize', hide, { passive: true });
-    LANG_REDRAW.push(hide);   // the links change width with the language
+    const hide = () => { at = null; ind.classList.remove('is-on'); links.classList.remove('is-hovering'); };
+    const settle = () => { const a = links.querySelector('.nav-link:hover') || links.querySelector('.nav-link:focus-visible'); a ? show(a) : hide(); };
+    const measure = () => { if (at) at.offsetWidth ? place(at, false) : hide(); };
+    const over = e => show(e.target.closest('.nav-link'));
+    links.addEventListener('mouseover', over);
+    links.addEventListener('focusin', over);
+    links.addEventListener('mouseleave', settle);
+    links.addEventListener('focusout', () => setTimeout(settle, 0));
+    new ResizeObserver(measure).observe(links);   // the links change width with the window, the language and when the font arrives
   }
 
   function uiNavIsland() {

@@ -108,8 +108,8 @@ main:focus { outline: none; }
 /* ---------- 4. NAVBAR ----------
    Markup: header.nav.ui-nav > .nav-inner (> span.nv-island, .brand, nav.nav-links, …).
    (1) the full-width bar is .ui-nav::before; (2) on scroll (> 40px, app.js) it fades into the
-   floating island .nv-island; (3) a pill + a thin blue glow line (.nv-ind, app.js) glide to the
-   hovered / focused link and back to the current page; (4) the live streak flame flickers;
+   floating island .nv-island; (3) a pill with a thin blue glow line (.nv-ind, core.js) glides between
+   the hovered / focused links; (4) the live streak flame flickers;
    (5) Sign in shines on hover; (6) the bar's PIECES come in with the light. .nav itself never
    animates (an opacity animation on .nav breaks its children's backdrop-filter in Chromium). */
 html.ui .nav.ui-nav { position: sticky; top: 0; z-index: var(--z-nav); background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 0; }
@@ -139,29 +139,21 @@ html.ui .nav-links { position: relative; margin-left: auto; }
 html.ui .nav-link { position: relative; z-index: 1; font-weight: 600; color: var(--text-dim); padding: 9px 15px; background: none !important; transition: color 0.2s ease; }
 html.ui .nav-link.active { color: var(--text); }
 @media (hover: hover) { html.ui .nav-link:hover { color: var(--text); } }
-/* the sliding indicator — transform only: two half-round caps + a middle scaled with scaleX (a
-   scaled pill squashes its ends), all from --x --y --w --h (the link's offsets) */
-.nv-ind { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 0; pointer-events: none; opacity: 0; --x: 0; --y: 0; --w: 100; --h: 40; }
+/* the hover / focus pill (NEXT_MESSAGE_21): ONE element, its line is its own ::after, so nothing can come
+   apart mid-glide (it was caps + a scaled middle + a line, each on a spring). Its look = .nv-cur, below. */
+.nv-ind { left: 0; top: 0; opacity: 0; }
 .nv-ind.is-on { opacity: 1; }
-.nv-ind > i { position: absolute; left: 0; top: 0; display: block; transform-origin: 0 0; }
-.nv-cap, .nv-mid { height: calc(var(--h) * 1px); background: var(--accent-soft); }
-.nv-cap { width: calc(var(--h) * 0.5px); }
-.nv-cap-l { border-radius: 999px 0 0 999px; transform: translate(calc(var(--x) * 1px), calc(var(--y) * 1px)); }
-.nv-cap-r { border-radius: 0 999px 999px 0; transform: translate(calc((var(--x) + var(--w) - var(--h) * 0.5) * 1px), calc(var(--y) * 1px)); }
-.nv-mid { width: 100px; transform: translate(calc((var(--x) + var(--h) * 0.5) * 1px), calc(var(--y) * 1px)) scaleX(calc((var(--w) - var(--h)) / 100)); }
-.nv-line {
-  width: 100px; height: 2px; border-radius: 2px; background: var(--accent);
-  box-shadow: 0 0 8px 1px var(--accent-glow), 0 0 18px 2px rgba(96, 132, 230, 0.3);
-  transform: translate(calc((var(--x) + var(--w) * 0.22) * 1px), calc((var(--y) - 1) * 1px)) scaleX(calc(var(--w) * 0.56 / 100));
+@media (prefers-reduced-motion: no-preference) {
+  .nv-ind, .nv-cur, html.ui .nav-link.active::before, html.ui .nav-link.active::after { transition: opacity 120ms ease; }
+  .nv-ind.is-gliding { transition: opacity 120ms ease, transform 280ms cubic-bezier(0.2, 0.7, 0.2, 1), width 280ms cubic-bezier(0.2, 0.7, 0.2, 1), height 280ms cubic-bezier(0.2, 0.7, 0.2, 1); }
 }
-@media (prefers-reduced-motion: no-preference) { .nv-ind.is-ready > i { transition: transform 0.45s var(--ease-spring); } }
 /* THE CURRENT PAGE (NEXT_MESSAGE_15 §2): its pill + line are CSS, there from the first painted frame (no fade).
-   .nv-ind (app.js) only shows on hover / focus, starting from this exact spot, and hides it meanwhile.
+   .nv-ind (core.js) only shows on hover / focus; the two cross-fade, never both at rest.
    Chrome: a real element (.nv-cur, last child of #navLinks) tied to the link by anchor positioning, so the
    cross-document view transition can glide it to the new page's link; elsewhere the link's own ::before / ::after. */
-html.ui .nav-link.active::before, .nv-cur { content: ''; position: absolute; z-index: -1; border-radius: 999px; background: var(--accent-soft); pointer-events: none; }
+html.ui .nav-link.active::before, .nv-cur, .nv-ind { content: ''; position: absolute; z-index: -1; border-radius: 999px; background: var(--accent-soft); pointer-events: none; }
 html.ui .nav-link.active::before { inset: 0; }
-html.ui .nav-link.active::after, .nv-cur::after {
+html.ui .nav-link.active::after, .nv-cur::after, .nv-ind::after {
   content: ''; position: absolute; top: -1px; left: 22%; width: 56%; height: 2px; border-radius: 2px; background: var(--accent);
   box-shadow: 0 0 8px 1px var(--accent-glow), 0 0 18px 2px rgba(96, 132, 230, 0.3);
 }
