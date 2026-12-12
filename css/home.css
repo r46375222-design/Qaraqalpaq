@@ -45,7 +45,6 @@
 .td-streak-t small { display: block; margin-top: 8px; max-width: 280px; font-size: max(0.82rem, var(--fs-min)); line-height: 1.45; color: var(--text-dim); }
 .td-week .tw-dot { --tw-s: 40px; font-size: max(0.8rem, var(--fs-min)); }
 .td-week .tw-dot .ico { width: 18px; height: 18px; }
-.td-week .tw-pip { width: 9px; height: 9px; }
 .td-week .tw-wd { font-size: var(--fs-xs); color: var(--text-dim); }
 .td-week .tw-day.is-now .tw-wd { color: var(--text); }
 .td-rest { margin-top: -2px; display: flex; align-items: center; gap: 10px; font-size: max(0.82rem, var(--fs-min)); line-height: 1.4; color: var(--text-dim); }

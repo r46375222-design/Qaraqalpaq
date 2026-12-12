@@ -17,6 +17,7 @@ win. This folder is not deployed (`.vercelignore`). Visual reference: the approv
   that order (copy them from index.html); first thing in `<body>`: `<div class="studio-light" aria-hidden="true"></div>`;
   header = `header.nav.ui-nav` with `<span class="nv-island" aria-hidden="true"></span>` as the
   first child of `.nav-inner`.
+- SCRIPTS since v138: there is no app.js any more. `js/core.js` (every page: language, storage, streak, account, navbar, UI layer, shared helpers) → `js/translator.js` (Home, Dictionary) → `js/pages/<page>.js`. Plain `defer` scripts, one shared global scope, no build step; `init()` runs after all of them. Where this file says app.js "BLOCK", grep the block name in `js/`. Code used by two or more pages goes to core.js. Every local script and style tag carries the same `?v=`: vercel.json caches versioned /js and /css for a year, so a release WITHOUT a bump does not reach returning visitors. A changed picture in public/3d needs a new file name.
 - app.js "UI LAYER" runs only on `html.ui`: navbar indicator + island, card light / spotlight /
   tilt, touch ripples, count-up numbers (`data-to`), filling bars
   (`.ui-bar`), the hero word's highlighter stroke (`uiMark`). Page code goes in its own app.js block (e.g. "HOME").
@@ -296,7 +297,7 @@ Rules = 04_duel.sql (10 words, 15 s each, first right answer takes it, wrong = o
 ### Performance + flaws (NEXT_MESSAGE_13 §3–4, 2026-12-11)
 - [x] The page rests: app.js `uiAnimRest` (one IntersectionObserver: infinite animations `.anim-off` off-screen, ≤ 2 floating objects at once; `html.tab-hidden`), Glass Fold freezes after 8 s without the pointer + still frame on reduced motion / Save-Data / ≤ 4 cores, island = IntersectionObserver on a 40px marker, no layout reads on scroll, blur 10 / 12 px (no saturate), `content-visibility` on dictionary cards
 - [x] Loading: styles.css pruned by `.tmp/n13/deadcss.py` (154 → 68 KB, pixel-diffed on all 10 pages), dead JS + 71 strings out, words.json skipped on Top / privacy / 404 + cached in localStorage by `?v=`, phrases only with a translator, Inter 400/600/700/900 only, dictionary scripts deferred
-- [ ] NOT done: app.js split into core + page files (core + page ≤ 150 KB), styles.css ≤ 40 KB (the rest are live classes overridden by ui.css — needs a per-rule look), home words.json lazy (the hero's Word of the day needs it at once)
+- [x] app.js split DONE in NEXT_MESSAGE_19 (v138; core.js 270 KB raw, page files 13–55 KB). The old target: app.js split into core + page files (core + page ≤ 150 KB), styles.css ≤ 40 KB (the rest are live classes overridden by ui.css — needs a per-rule look), home words.json lazy (the hero's Word of the day needs it at once)
 - [x|x] §4: one day mark (`dayMark`) for the week row, streak pop-up and profile calendar — a missed day is an empty outline, no "!"; the tour note asks once per SITE (`qaraqalpaq_guide_asked`); flashcards open on the plan topic (`homeTopics().rec`), "All words" last, `?cat=` wins
 
 ### Cleanup (last, before the merge)

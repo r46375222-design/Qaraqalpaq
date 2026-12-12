@@ -139,7 +139,6 @@ html.ui .nav-links { position: relative; margin-left: auto; }
 html.ui .nav-link { position: relative; z-index: 1; font-weight: 600; color: var(--text-dim); padding: 9px 15px; background: none !important; transition: color 0.2s ease; }
 html.ui .nav-link.active { color: var(--text); }
 @media (hover: hover) { html.ui .nav-link:hover { color: var(--text); } }
-html.ui .tubelight-indicator { display: none; }
 /* the sliding indicator — transform only: two half-round caps + a middle scaled with scaleX (a
    scaled pill squashes its ends), all from --x --y --w --h (the link's offsets) */
 .nv-ind { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 0; pointer-events: none; opacity: 0; --x: 0; --y: 0; --w: 100; --h: 40; }
@@ -261,7 +260,6 @@ html.ui .btn.btn-primary::before { display: none; }
 .ui-btn.is-still:active { transform: translateY(2px); }
 @media (hover: hover) { .ui-btn.is-still:hover { filter: none; } }
 .ui-btn--block { width: 100%; padding: 16px 24px; font-size: 1rem; }
-html.ui .btn.btn-outline { background: var(--tint); color: var(--text); border: 0; box-shadow: inset 0 0 0 1px var(--line-strong); }
 /* the round arrow button at the foot of a card; the arrow slides out and back in */
 .ui-go {
   flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; overflow: hidden;
@@ -472,7 +470,6 @@ html.ui .auth-btn.is-user .ui-av { --s: 38px; }
 
 /* ---------- 5f. STAT TILES (home progress, profile): a card with a 3D object, a big chunky number + a label;
    a first-time visitor sees an invitation (.h-invite) instead of a zero ---------- */
-.h-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .h-tile { min-height: 196px; padding: 18px; display: flex; flex-direction: column; border-radius: 26px; color: var(--text); }
 .h-tile.fx-card > .ui-obj { position: absolute; top: 14px; right: 16px; width: 92px; }
 .h-num { display: block; margin-top: auto; padding-top: 96px; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: var(--fs-num); line-height: 1; letter-spacing: -1.5px; color: var(--text); }
@@ -482,7 +479,6 @@ html.ui .auth-btn.is-user .ui-av { --s: 38px; }
 .h-invite { display: block; margin-top: auto; padding-top: 92px; max-width: 70%; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: var(--fs-lg); line-height: 1.2; color: var(--text); }
 .h-invite::after { content: '\00a0→'; color: var(--accent-light); }   /* a no-break space: the arrow never sits alone */
 @media (max-width: 768px) {
-  .h-tiles { gap: 8px; }
   .h-tile { min-height: 150px; padding: 12px; border-radius: 22px; }
   .h-tile.fx-card > .ui-obj { width: 56px; top: 10px; right: 10px; }
   .h-num { padding-top: 64px; font-size: 1.9rem; }
@@ -505,7 +501,6 @@ html.ui .auth-btn.is-user .ui-av { --s: 38px; }
 .ui-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--r-pill); font-size: max(0.74rem, var(--fs-min)); font-weight: var(--fw-semi); background: var(--tint); color: var(--text); }
 .ui-chip--outline { background: transparent; box-shadow: inset 0 0 0 1px var(--chip-ring, rgba(195, 200, 208, 0.5)); color: var(--silver-hi); }
 [data-theme="light"] .ui-chip--outline { --chip-ring: var(--line-strong); }
-.ui-chip--lg { padding: 10px 14px; font-size: max(0.86rem, var(--fs-min)); }
 
 /* ---------- 7. CARDS + their effects ----------
    .ui-card = graphite card, neutral at rest. .ui-card--glass = the glassy word card.
@@ -612,19 +607,8 @@ a.ui-card { text-decoration: none; }
   .fx-on .ui-bar.is-in i { transform: scaleX(var(--f, 0)); }
 }
 /* the streak week: done = carnelian with a flame, today = a ring with a slow pulse */
-.ui-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; list-style: none; margin: 0; padding: 0; }
-.ui-days li { display: grid; justify-items: center; gap: 6px; }
-.ui-days li > span:last-child { font-size: var(--fs-xs); font-weight: var(--fw-semi); color: var(--text-dim); }
-.ui-days .today > span:last-child { color: var(--text); }
-.ui-dot { position: relative; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); box-shadow: inset 0 0 0 2px var(--ring); color: var(--accent-warm-ink); }
-.ui-dot .ph { width: 20px; height: 20px; }
-.ui-dot .ph-tint { opacity: 0.35; }
-.ui-days .done .ui-dot { background: var(--accent-warm); box-shadow: none; }
-.ui-days .today .ui-dot { box-shadow: inset 0 0 0 2px var(--accent-warm); }
-.ui-days .today.done .ui-dot { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent-warm); }
-.ui-days .future .ui-dot { background: transparent; box-shadow: inset 0 0 0 2px var(--ring-faint); }
-.ui-days .today .ui-dot::after, .ui-day.is-today::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid var(--accent-warm); opacity: 0; pointer-events: none; }
-@media (prefers-reduced-motion: no-preference) { .ui-days .today .ui-dot::after, .ui-day.is-today::after { animation: mo-day-pulse 2.6s ease-out 2; } }   /* twice, then still */
+.ui-day.is-today::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid var(--accent-warm); opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) { .ui-day.is-today::after { animation: mo-day-pulse 2.6s ease-out 2; } }   /* twice, then still */
 @keyframes mo-day-pulse { 0% { opacity: 0.7; transform: scale(0.86); } 70%, 100% { opacity: 0; transform: scale(1.32); } }
 /* a day circle you can press (this week's words): the 44px button .ui-hit around the circle */
 .ui-day {
@@ -875,7 +859,6 @@ html.ui[data-theme="light"] body::before { filter: invert(1); }                 
 html.ui[data-theme="light"] .auth-btn:not(.is-user) { box-shadow: inset 0 1px 0 var(--btn-primary-hl), 0 2px 0 #0f1320; }   /* gunmetal like every primary button */
 
 html.ui[data-theme="light"] .ui-btn--ink, html.ui[data-theme="light"] .h-rating .proof-rate { color: #fff; }
-html.ui[data-theme="light"] .ui-dot { color: var(--accent-warm-ink); }
 /* the small pointers of the glass pop-ups: frosted white like their card (they were dark diamonds) */
 html.ui[data-theme="light"] .streak-pop::before, html.ui[data-theme="light"] .tour-card.is-below::before, html.ui[data-theme="light"] .tour-card.is-above::before, html.ui[data-theme="light"] .tour-ask-box::before { background: #fbfbfd; border-color: var(--glass-rim); }
 html.ui[data-theme="light"] .tour-ask-yes, html.ui[data-theme="light"] .tour-next { box-shadow: inset 0 0 0 1px rgba(28, 42, 90, 0.14); }

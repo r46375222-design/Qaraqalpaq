@@ -967,7 +967,9 @@
   // renders are idempotent: the same HTML again leaves the DOM (and its entry animations) alone
   function setHTML(el, html) {
     if (!el || (el.__html === html && el.firstChild)) return false;
+    const there = el.__html === undefined && el.firstChild && el.innerHTML === html;   // already in the page's own HTML (Top's empty podium)
     el.__html = html;
+    if (there) return false;
     el.innerHTML = html;
     return true;
   }
@@ -1612,7 +1614,7 @@
   // no scroll handler). They are hidden ONLY from here on — data-reveal on each block and
   // html.reveal-on, set by this function: if app.js fails to load or stops before this point,
   // nothing is ever hidden (Musa's condition). Blocks already on screen are left alone.
-  const REVEAL_SEL = '.fx-rv, .section-head, .translator-more, .game-banner, .progress-widget .pw-stat, .avatar-row, .proof-stat, .showcase-card, .phone-text, .phone-frame, .feature-card, .wordreq, .cta-box';
+  const REVEAL_SEL = '.fx-rv, .section-head';
   function setupReveal() {
     if (!MOTION_OK || !('IntersectionObserver' in window)) return;
     const fold = innerHeight * 0.92;
