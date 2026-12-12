@@ -1,14 +1,14 @@
 """Makes supabase/03b_words.sql from public/data/words.json (run from the repo root):
     python supabase/tools/words_sql.py
 Re-run it whenever words.json changes and give the new 03b_words.sql to the advisor. It
-  1. renames ids listed in WORD_ID_RENAMES (js/app.js) — the word keeps its rating and history;
+  1. renames ids listed in WORD_ID_RENAMES (js/core.js) — the word keeps its rating and history;
   2. upserts every word (new words start at 1000; existing ones keep rating + answer count);
   3. marks words that left words.json inactive (their history stays; they give no rating).
 Reads words.json only (never edits it). The supabase/ folder is not deployed (.vercelignore)."""
 import json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 words = json.load(open(os.path.join(ROOT, 'public', 'data', 'words.json'), encoding='utf-8'))
-app = open(os.path.join(ROOT, 'js', 'app.js'), encoding='utf-8').read()
+app = open(os.path.join(ROOT, 'js', 'core.js'), encoding='utf-8').read()
 block = re.search(r'const WORD_ID_RENAMES = \{(.*?)\};', app, re.S).group(1)
 renames = re.findall(r'"([^"]+)"\s*:\s*"([^"]+)"', block)
 
