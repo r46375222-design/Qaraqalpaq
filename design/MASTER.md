@@ -57,10 +57,18 @@ win. This folder is not deployed (`.vercelignore`). Visual reference: the approv
   Glass Fold on the light background. Every new colour goes into BOTH token sets.
 - Every page and state is checked in both themes (the self-check does both by default).
 
+## 2c. The cozy look (NEXT_MESSAGE_17, 2026-12-12) — the default
+- `<html class="ui cozy">`; `?cozy=0` = the old look (remembered in `qaraqalpaq_cozy`, `?cozy=1` brings it back). Switched in the head THEME script of every page.
+- It is tokens: the `:root.cozy` blocks at the end of tokens.css, plus the short COZY block at the end of ui.css. No second stylesheet.
+- Warm neutrals; light cards solid #fff on #dfe3ea. Running text = `--text-body` (>= 10:1), quiet text = `--text-dim`.
+- ONE level of boxes: a box inside a card has no outline, only one tone step (`--inner`), and never a third box in it.
+- Nothing moves forever except the live streak flame. At most 5 3D objects on Home, one per screen. Hover lift <= 2px.
+- Home = hero, translator, Today, Continue learning, Practice, Pick a topic, About (`#about`), <= 4,000px at 1536. The greeting uses only phrases from phrases.json.
+
 ## 3. Type
 - Montserrat for headings, numbers, buttons, labels and every Karakalpak word; Inter for body text.
   Both have á ǵ ı ń ó ú + capitals + Cyrillic; check any new font's glyphs first (CLAUDE.md list).
-- Sizes from tokens (`--fs-*`). Small labels = `.ui-kicker` (uppercase, tracked). Never
+- Sizes from tokens (`--fs-*`). Small labels = `.ui-kicker` (sentence case, 13px, 600, at most one per card; `?cozy=0`: uppercase, tracked). Never
   `text-transform: uppercase` on a Karakalpak word with ı (Í is its capital).
 - `.kl` changes ONLY the colour of a letter — never style it through a broad `span` selector.
 
@@ -78,7 +86,7 @@ win. This folder is not deployed (`.vercelignore`). Visual reference: the approv
 | `.ui-card` `--glass` + `.fx-card` (+ `.fx-clip` layers) | cards; lit on hover / focus / tap, spotlight + tilt on desktop; `.is-rec` = lit permanently; `[data-jewel]` = lights up in its jewel tone |
 | `.fx-press` | anything pressable: press scale + touch ripple |
 | `.ui-tile` `[data-jewel]` | glossy icon tiles (graphite + silver glyph; jewel for topics) |
-| `.ui-obj` `.is-float` `.is-warm` | 3D objects (chrome filter; `.is-warm` = carnelian) |
+| `.ui-obj` `.is-warm` | 3D objects (chrome filter; `.is-warm` = carnelian) |
 | `.ui-key` + `.chrome-t` | keycaps (the six letters; later Sózle) |
 | `.ui-bar` | progress bars (carnelian; fill on scroll) |
 | `.ui-days` + `.ui-dot` | the streak week |
