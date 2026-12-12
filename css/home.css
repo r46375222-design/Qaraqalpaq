@@ -16,7 +16,9 @@
 .h-tag .ht-tag:first-of-type { color: var(--text); }
 .h-hero .ui-h1 { margin-top: 22px; }
 .h-hero .ui-h1 .ht-l { white-space: normal; }
-.h-hero .hero-accent { position: relative; display: inline-block; background: var(--chrome); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--silver); }
+.h-hero .ui-h1 .ht-l:last-child { display: block; }   /* the highlighted word never shares a line with what follows it */
+/* "Learn Qaraqalpaq" fits one line: a wider text column, the headline 2 % smaller than --fs-h1 */
+@media (min-width: 1280px) { .h-hero { grid-template-columns: 1.49fr 1fr; --fs-h1: clamp(2.4rem, 6vw - 0.96rem, 4.9rem); } }
 .h-sub { margin-top: 20px; max-width: max(540px, calc(var(--fs-h1) * 7.7));   /* grows in step with the headline on wide screens */
    font-size: 1.08rem; line-height: 1.6; color: var(--text-dim); }
 .h-cta { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
@@ -239,6 +241,7 @@
 }
 @media (min-width: 600px) and (max-width: 768px) { .h-keyrow { justify-content: flex-start; gap: 10px; } }
 @media (max-width: 400px) { .h-hero .ui-h1 { font-size: 2.3rem; } .ui-head h2 .ui-obj { display: none; } }   /* the heading keeps one line */
+@media (max-width: 359px) { .h-hero .ui-h1 { font-size: 2rem; } }   /* "Learn Qaraqalpaq" keeps one line */
 /* phones: an invitation already says it all — the small label under it would only crowd the tile */
 
 /* light theme: the light jewel shade is too pale on white — "Up next" takes the deep one */

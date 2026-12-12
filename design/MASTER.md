@@ -20,14 +20,14 @@ win. This folder is not deployed (`.vercelignore`). Visual reference: the approv
 - SCRIPTS since v138: there is no app.js any more. `js/core.js` (every page: language, storage, streak, account, navbar, UI layer, shared helpers) → `js/translator.js` (Home, Dictionary) → `js/pages/<page>.js`. Plain `defer` scripts, one shared global scope, no build step; `init()` runs after all of them. Where this file says app.js "BLOCK", grep the block name in `js/`. Code used by two or more pages goes to core.js. Every local script and style tag carries the same `?v=`: vercel.json caches versioned /js and /css for a year, so a release WITHOUT a bump does not reach returning visitors. A changed picture in public/3d needs a new file name.
 - app.js "UI LAYER" runs only on `html.ui`: navbar indicator + island, card light / spotlight /
   tilt, touch ripples, count-up numbers (`data-to`), filling bars
-  (`.ui-bar`), the hero word's highlighter stroke (`uiMark`). Page code goes in its own app.js block (e.g. "HOME").
+  (`.ui-bar`), the swoosh under the hero word (`uiMark`). Page code goes in its own app.js block (e.g. "HOME").
 - When every page is redesigned: delete the dead parts of styles.css and app.js (WebGL hero,
   phone mock-up, showcase / features / CTA styles and strings, tubelight, pill nav).
 
 ## 2. Palette
 - Near-black, cool surfaces (`--bg`, `--surface`, `--surface-2`, `--surface-sunken`); text white
   (`--text`) only for body text, `--text-dim` / `--text-faint` for the rest.
-- **SILVER** is the brand: primary buttons (silver gradient, dark text ≥ 9:1), the headline word and
+- **SILVER** is the brand: primary buttons (silver gradient, dark text ≥ 9:1) and
   the keycap letters (`--chrome` — metal with a horizon line), the six letters inside words
   (`.kl`, `--silver-text`), lit card edges (`--lit`), the selected day circle.
 - **Two accents, one line each in tokens.css:**
@@ -176,7 +176,7 @@ on screen · ` ` old style. Musa's OK is noted per page. Light-theme sections th
 - [x|x] Phone top bar: logo · streak · avatar / Sign in · "?"
 
 ### Home — index.html (done 2026-12-01, waiting for Musa's OK)
-- [x|x] Hero: headline (chrome word on a blue highlighter stroke that draws in on the studio light's visits, NEXT_MESSAGE_16), buttons, á ǵ ı ń ó ú keycaps (type into the translator), Word of the day + this week's words
+- [x|x] Hero: headline (gradient word `--hl-word` + a hand-drawn swoosh under it that draws in once on the studio light's visits, NEXT_MESSAGE_21; the highlighted word never shares a line with what follows it; if the h1's font, size or line-height changes, re-check that the swoosh clears the letters), buttons, á ǵ ı ń ó ú keycaps (type into the translator), Word of the day + this week's words
 - [x|x] Translator, full width (word found, phrase, no match checked; sentence / several matches use the same restyled panes)
 - [x|x] Your progress: tiles + streak card — with progress / first visit (invitations)
 - [x|x] Continue learning (lesson card) + Phrase of the day (equal heights; phrases send to the translator)

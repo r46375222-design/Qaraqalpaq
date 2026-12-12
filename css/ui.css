@@ -795,21 +795,21 @@ html.ui .wordreq-msg.is-ok { color: var(--accent-light); }
 .sz-word { display: inline-flex; gap: 4px; }
 .sz-word i { display: grid; place-items: center; width: 30px; height: 32px; border-radius: 7px; background: var(--sozle-grey); color: #fff; font-style: normal; font-weight: var(--fw-heavy); font-size: 0.95rem; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45); }
 @media (max-width: 768px) { .sz-word { gap: 2px; } .sz-word i { width: 22px; height: 26px; font-size: max(0.75rem, var(--fs-min)); border-radius: 5px; } }
-/* "Qaraqalpaq" in the hero: a highlighter-pen stroke behind the word (NEXT_MESSAGE_16 §1.5, app.js uiMark;
-   .hl = built). A rounded blue band, tilted -1.5deg, under the lower ~58 % of the letters; it draws in
-   left -> right (scaleX, 650 ms) ~300 ms after the first paint on the studio light's visits (.hl-play), then
-   the letters brighten once (a copy fades in and out, 500 ms). It stays drawn; otherwise simply there.
-   Over the stroke the word uses --chrome-hl (the horizon stop lifted / darkened: ink >= 4.5:1 on the band). */
-.ui-h1 .hero-accent.hl { isolation: isolate; background: none; }
-.hl-mark { position: absolute; z-index: -1; left: -0.07em; right: -0.07em; top: 0.42em; bottom: 0.02em; border-radius: 0.26em 0.38em 0.3em 0.42em; background: var(--hl-mark); transform: rotate(-1.5deg); transform-origin: 0 50%; pointer-events: none; }
-.hl-word { background: var(--chrome-hl); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-.hl-glow { position: absolute; inset: 0; white-space: nowrap; color: var(--hl-flash); -webkit-text-fill-color: var(--hl-flash); opacity: 0; pointer-events: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .hl-play .hl-mark { animation: mo-hl-draw 650ms cubic-bezier(0.22, 1, 0.36, 1) var(--hl-delay, 300ms) both; }
-  .hl-play .hl-glow { animation: mo-hl-glow 500ms ease-in-out calc(var(--hl-delay, 300ms) + 650ms) both; }
+/* "Qaraqalpaq" in the hero (NEXT_MESSAGE_21): gradient ink + a hand-drawn swoosh under it (.hl-swoosh, core.js
+   uiMark). On the studio light's visits (.hl-play) the swoosh draws in once, left -> right, ~300 ms after the
+   first paint: the line of a mask over the filled shape. Otherwise it is simply there. The swoosh lies under all
+   the headline's text (the h1 isolates). translateY (not top, which snaps to whole pixels) = Montserrat's baseline + 0.2em: just under the q / p tails. */
+.h-hero .ui-h1 { isolation: isolate; line-height: 1.06; }
+.h-hero .hero-accent {
+  position: relative; display: inline-block; padding-bottom: 0.05em; margin-bottom: -0.05em;   /* the ink reaches the tails */
+  background: var(--hl-word); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--silver);
 }
-@keyframes mo-hl-draw { from { transform: rotate(-1.5deg) scaleX(0); } to { transform: rotate(-1.5deg) scaleX(1); } }
-@keyframes mo-hl-glow { 0%, 100% { opacity: 0; } 45% { opacity: 1; } }
+.hl-swoosh { position: absolute; z-index: -1; left: 0.03em; top: 0; transform: translateY(1.095em); width: calc(100% - 0.045em); height: 0.14em; overflow: visible; pointer-events: none; filter: var(--hl-glow); }
+.hl-swoosh stop { stop-color: var(--accent); }
+.hl-swoosh stop + stop { stop-color: var(--hl-line-end); }
+.hl-swoosh mask path { fill: none; stroke: #fff; stroke-width: 40; stroke-linecap: round; stroke-dasharray: 1 2; }
+@media (prefers-reduced-motion: no-preference) { .hl-play .hl-swoosh mask path { animation: mo-hl-draw 900ms cubic-bezier(0.22, 1, 0.36, 1) var(--hl-delay, 300ms) backwards; } }
+@keyframes mo-hl-draw { from { stroke-dashoffset: 1.05; } to { stroke-dashoffset: 0; } }
 
 /* ---------- 18. REVEAL ON SCROLL (app.js setupReveal: html.reveal-on + [data-reveal]; without
    app.js nothing is ever hidden). On redesigned pages it uses `translate`, so the cards' own

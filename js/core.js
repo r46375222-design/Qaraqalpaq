@@ -3333,7 +3333,7 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
   //  - cards (.fx-card): the cursor spotlight + border light and a <= 6° tilt (mouse only), a soft
   //    ripple under a finger (.fx-press), magnetic primary buttons (mouse only);
   //  - numbers that count up (data-to) and bars that fill (.ui-bar) when they scroll into view;
-  //  - the hero word's highlighter stroke (uiMark).
+  //  - the swoosh under the hero word (uiMark).
   const UI_PAGE = document.documentElement.classList.contains('ui');
   // test switch for Musa's pick of the button motion (NEXT_MESSAGE_12 §2): ?cta=press|edge|sheen, press by default
   try { const c = new URLSearchParams(location.search).get('cta'); if (/^(edge|sheen)$/.test(c)) document.documentElement.dataset.cta = c; } catch (e) {}
@@ -3473,16 +3473,14 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
     els.forEach(el => uiIO.observe(el));
   }
 
-  // "Qaraqalpaq" in the hero gets a highlighter stroke (NEXT_MESSAGE_16 §1.5, css/ui.css): it draws in
+  // "Qaraqalpaq" in the hero gets a swoosh under it (NEXT_MESSAGE_21 §2, css/ui.css): it draws in
   // ~300 ms after the FIRST PAINT (a timer, never an animationend) on the studio light's visits
   // (html.light-play: first visit of a session, a reload; never with reduced motion); otherwise, and
   // after a language switch rewrote the headline, it is simply there
   function uiMark() {
-    const a = $('.ui-h1 .hero-accent');
-    if (!a || a.classList.contains('hl')) return;
-    const word = escapeHtml(a.textContent);
-    a.innerHTML = `<span class="hl-mark" aria-hidden="true"></span><span class="hl-word">${word}</span><span class="hl-glow" aria-hidden="true">${word}</span>`;
-    a.classList.add('hl');
+    const a = $('.h-hero .hero-accent');
+    if (!a || a.querySelector('.hl-swoosh')) return;
+    a.insertAdjacentHTML('beforeend', `<svg class="hl-swoosh" viewBox="0 0 1000 24.5" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hlInk"><stop offset="0"/><stop offset="1"/></linearGradient><mask id="hlDraw" maskUnits="userSpaceOnUse" x="-20" y="-20" width="1040" height="65"><path pathLength="1" d="M0 9C333 9 667 23 1000 6"/></mask></defs><path fill="url(#hlInk)" mask="url(#hlDraw)" d="M2.3 6.65C333 6.5 667 6.5 997.7 3.5Q1002 5.9 997.7 8.2C667 40.3 333 10.9 2.3 11.2Q-2 8.9 2.3 6.65Z"/></svg>`);
     if (uiMark.played || !document.documentElement.classList.contains('light-play')) return;
     uiMark.played = true;
     const fp = (performance.getEntriesByName('first-paint')[0] || {}).startTime;
@@ -3546,7 +3544,7 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
     if (FINE_POINTER && MOTION_OK) uiPointer();
     if (MOTION_OK) uiRipple();
     uiMark();
-    LANG_REDRAW.push(uiMark);   // the headline is rewritten on a language switch: the stroke comes back drawn
+    LANG_REDRAW.push(uiMark);   // the headline is rewritten on a language switch: the swoosh comes back drawn
   }
   if (UI_PAGE) initUiLayer();
 const HOME_CATS = [['Basic Phrases', 'carnelian'], ['Animal World', 'amber'], ['Food & Drinks', 'coral'], ['Numbers', 'lapis'], ['Nature, Weather & Geography', 'turquoise'], ['Anatomy & Human Body', 'jade']];
