@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" class="hero-b">
+<html lang="en" class="ui cozy i18n-on">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#07090d">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#151518">
 <title>Qaraqalpaq Tili — Learn Karakalpak Online</title>
 <meta name="description" content="Learn the Karakalpak language with an instant translator, interactive dictionary, flashcards, quizzes and Sózle — the daily Karakalpak word game. 1,308 words across 48 categories.">
+<link rel="icon" type="image/svg+xml" href="public/assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="public/assets/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="public/assets/apple-touch-icon.png">
 <!-- link previews (Telegram, WhatsApp, X …): the same title and description as above + one picture for all pages -->
@@ -23,91 +24,71 @@
 <meta name="twitter:title" content="Qaraqalpaq Tili — Learn Karakalpak Online">
 <meta name="twitter:description" content="Learn the Karakalpak language with an instant translator, interactive dictionary, flashcards, quizzes and Sózle — the daily Karakalpak word game. 1,308 words across 48 categories.">
 <meta name="twitter:image" content="https://qaraqalpaq.vercel.app/public/og-image.jpg?v=133">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=137">
-<script>/* the tours of all five pages have been opened → no "?" in the nav (before the first paint; same list as GUIDE_PAGES in app.js) */try{if(['index','dictionary','flashcards','quiz','game'].every(function(p){return localStorage.getItem('qaraqalpaq_guide_'+p)==='seen'}))document.documentElement.className+=' guide-done'}catch(e){}/* the interface language, before the first paint (the EN / RU switch is drawn on the right side at once) */try{if(localStorage.getItem('qaraqalpaq_lang')==='ru')document.documentElement.lang='ru'}catch(e){}</script>
-<!-- the hero fonts, served from the site itself (Google's own subsets, SIL OFL — public/fonts/OFL-*.txt); the two the first screen needs are preloaded -->
-<link rel="preload" href="public/fonts/oswald-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="public/fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<script>/* HOME HERO: variant B is the home page for everybody since v130 (class hero-b on <html> above). ?hero=old shows the old hero for this one page load only — nothing is remembered; the fallback goes away on 24.10.2026. A Russian page also preloads the Cyrillic Oswald. */(function(){var d=document.documentElement;if(/[?&]hero=old(&|$)/.test(location.search))d.classList.remove('hero-b');try{localStorage.removeItem('qaraqalpaq_hero_preview');if(d.lang==='ru'&&d.classList.contains('hero-b')){var l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='anonymous';l.href='public/fonts/oswald-cyrillic-700-normal.woff2';document.head.appendChild(l)}}catch(e){}})();</script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<link rel="preload" href="public/fonts/montserrat-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="public/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(localStorage.getItem('qaraqalpaq_lang')==='ru')document.head.insertAdjacentHTML('beforeend','<link rel="preload" href="public/fonts/montserrat-cyrillic-var.woff2" as="font" type="font/woff2" crossorigin>')}catch(e){}</script>
+<link rel="stylesheet" href="css/styles.css?v=140">
+<!-- the redesign (2026-12-01): tokens → shared components → this page's layout (design/MASTER.md) -->
+<link rel="stylesheet" href="css/tokens.css?v=140">
+<link rel="stylesheet" href="css/ui.css?v=140">
+<link rel="stylesheet" href="css/home.css?v=140">
+<script>/* the tours of all five pages have been opened → no "?" in the nav (before the first paint; same list as GUIDE_PAGES in core.js) */try{if(['index','dictionary','flashcards','quiz','game','leaderboard','duel','profile'].every(function(p){return localStorage.getItem('qaraqalpaq_guide_'+p)==='seen'}))document.documentElement.className+=' guide-done'}catch(e){}/* the interface language, before the first paint (the EN / RU switch is drawn on the right side at once) */try{if(localStorage.getItem('qaraqalpaq_lang')==='ru')document.documentElement.lang='ru'}catch(e){}</script>
+<script>/* THE THEME, before the first paint (no flash): the visitor's remembered choice (sun / moon button), otherwise their system setting. Same script on every redesigned page. */(function(){var d=document.documentElement,t;try{t=localStorage.getItem('qaraqalpaq_theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.setAttribute('data-theme',t);try{if(localStorage.getItem('qaraqalpaq_profile')&&Object.keys(localStorage).some(function(k){return /^sb-.+-auth-token$/.test(k)}))d.classList.add('has-user')}catch(e){}/* signed in: the navbar keeps the avatar's width before js/pages/home.js (NEXT_MESSAGE_15 §2) */var g=(location.search.match(/[?&]bg=([12])/)||[])[1];if(g)d.setAttribute('data-bg',g);/* ?bg=2 = the second background option (NEXT_MESSAGE_13) */var z=(location.search.match(/[?&]cozy=([01])/)||[])[1];try{if(z)localStorage.setItem('qaraqalpaq_cozy',z);else z=localStorage.getItem('qaraqalpaq_cozy')}catch(e){}if(z==='0')d.classList.remove('cozy');/* ?cozy=0 = the look before NEXT_MESSAGE_17, remembered; ?cozy=1 = back */var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#dfe3ea':z==='0'?'#12151c':'#151518'})();</script>
+<script>/* THE STUDIO LIGHT switches on (css/ui.css §2): "lamp" on the first visit of a browser session, "warm" on a reload and always in the light theme; moving between pages in a session it is already on; reduced motion: simply on. Held at "off" until the page has painted and the fonts are in (max 0.6 s), so it is SEEN switching on; a 2.5 s safety net. Only the light animates, never the text. Same script on every redesigned page. */(function(){var d=document.documentElement;try{var n=performance.getEntriesByType('navigation')[0],again=!!n&&n.type==='reload',seen=sessionStorage.getItem('qaraqalpaq_light'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!still&&(again||!seen)){d.className+=' light-play on-'+(again||d.getAttribute('data-theme')==='light'?'warm':'lamp');var go=function(){d.classList.add('light-go')};document.addEventListener('DOMContentLoaded',function(){Promise.race([document.fonts?document.fonts.ready:0,new Promise(function(r){setTimeout(r,600)})]).then(function(){requestAnimationFrame(function(){requestAnimationFrame(go)})})});setTimeout(go,2500)}sessionStorage.setItem('qaraqalpaq_light','1')}catch(e){}})();</script>
 <!-- Vercel Web Analytics: visitors, pages, where people come from. Loads only on the real site, never on localhost or preview links -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};if(location.hostname==='qaraqalpaq.vercel.app')(function(){var s=document.createElement('script');s.defer=true;s.src='/_vercel/insights/script.js';document.head.appendChild(s)})();</script>
 </head>
 <body class="page-home">
+<a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
+<div class="hero-fold" aria-hidden="true"></div>
+<div class="studio-light" aria-hidden="true"></div>
 
-<header class="nav nav-pill">
+<header class="nav ui-nav">
   <div class="nav-inner">
+    <span class="nv-island" aria-hidden="true"></span>
     <a href="index.html" class="brand">
-      <img src="public/assets/logo.png" alt="Qaraqalpaq Tili logo" data-i18n-attr="alt:a11y.logo" class="brand-mark">
+      <img src="public/assets/logo-dark-small.svg" alt="Qaraqalpaq Tili logo" data-i18n-attr="alt:a11y.logo" class="brand-mark logo-d" width="25" height="23"><img src="public/assets/logo-light-small.svg" alt="Qaraqalpaq Tili logo" data-i18n-attr="alt:a11y.logo" class="brand-mark logo-l" width="25" height="23">
       <span class="brand-name">QARAQALPAQ <strong>TILI</strong></span>
     </a>
     <nav class="nav-links" id="navLinks">
-      <a href="index.html" class="nav-link" data-page="index" data-i18n="nav.home">Home</a>
+      <a href="index.html" class="nav-link active" data-page="index" data-i18n="nav.home">Home</a>
       <a href="dictionary.html" class="nav-link" data-page="dictionary" data-i18n="nav.dictionary">Dictionary</a>
       <a href="flashcards.html" class="nav-link" data-page="flashcards" data-i18n="nav.flashcards">Flashcards</a>
       <a href="quiz.html" class="nav-link" data-page="quiz" data-i18n="nav.quiz">Quiz</a>
       <a href="game.html" class="nav-link" data-page="game">Sózle</a>
+      <a href="leaderboard.html" class="nav-link" data-page="leaderboard" data-i18n="nav.top">Top</a>
+      <a href="duel.html" class="nav-link" data-page="duel" data-i18n="nav.duel">Duel</a>
       <button type="button" class="ui-lang" id="uiLang" aria-label="Switch to Russian"><span class="ui-lang-thumb" aria-hidden="true"></span><span class="ui-lang-opt ui-lang-en" lang="en">EN</span><span class="ui-lang-opt ui-lang-ru" lang="ru">RU</span></button>
+      <button type="button" class="ui-theme" id="uiTheme" aria-label="Switch to light theme"><svg class="ico ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7"/></svg><svg class="ico ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/></svg></button>
+      <span class="nv-cur" aria-hidden="true"></span>
     </nav>
     <button type="button" class="streak-badge" id="streakBadge" aria-label="Day streak"></button>
     <button type="button" class="auth-btn" id="authBtn" aria-haspopup="dialog"></button>
     <button class="nav-help" id="navHelp" type="button" aria-label="How to use this site" data-i18n-attr="aria-label:a11y.help" aria-expanded="false">?</button>
-    <button class="nav-toggle" id="navToggle" aria-label="Menu" data-i18n-attr="aria-label:a11y.menu">
-      <span></span><span></span><span></span>
-    </button>
   </div>
 </header>
 
-<section class="hero" id="top">
-  <div class="hero-bg" aria-hidden="true">
-    <div id="heroCanvas" class="hero-canvas"></div>
-    <span class="hero-glow hero-glow-1"></span>
-    <span class="hero-glow hero-glow-2"></span>
-    <span class="hero-vignette"></span>
-  </div>
-  <!-- hero variant B only (?hero=b): ten dictionary words in all three languages, so nothing to translate -->
-  <div class="hero-ticker" aria-hidden="true"><div class="hero-ticker-track"><div class="hero-ticker-set"><span class="tk"><b>Sálem</b> · hello · привет</span><span class="tk"><b>Suw</b> · water · вода</span><span class="tk"><b>Quyash</b> · sun · солнце</span><span class="tk"><b>Kún</b> · day · день</span><span class="tk"><b>Júrek</b> · heart · сердце</span><span class="tk"><b>Dos</b> · friend · друг</span><span class="tk"><b>Kitap</b> · book · книга</span><span class="tk"><b>Til</b> · language · язык</span><span class="tk"><b>Raxmet</b> · thank you · спасибо</span><span class="tk"><b>Muhabbat</b> · love · любовь</span></div><div class="hero-ticker-set"><span class="tk"><b>Sálem</b> · hello · привет</span><span class="tk"><b>Suw</b> · water · вода</span><span class="tk"><b>Quyash</b> · sun · солнце</span><span class="tk"><b>Kún</b> · day · день</span><span class="tk"><b>Júrek</b> · heart · сердце</span><span class="tk"><b>Dos</b> · friend · друг</span><span class="tk"><b>Kitap</b> · book · книга</span><span class="tk"><b>Til</b> · language · язык</span><span class="tk"><b>Raxmet</b> · thank you · спасибо</span><span class="tk"><b>Muhabbat</b> · love · любовь</span></div></div></div>
-  <div class="hero-content">
-    <span class="hero-tag"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18"/><path d="M12 21v-18"/><path d="M7.5 7.5l9 9"/><path d="M7.5 16.5l9 -9"/></svg> <span data-i18n-html="hero.tag"><span class="ht-tag">Qaraqalpaq Tili</span> <span class="ht-tag">— your gateway to Karakalpak</span></span></span>
-    <h1 class="hero-title" data-i18n-html="hero.title"><span class="ht-l">Learn</span> <span class="hero-accent ht-l">Qaraqalpaq</span> <span class="ht-l">the modern way.</span></h1>
-    <p class="hero-sub" data-i18n="hero.sub">An instant translator, dictionary, flashcards and quizzes built for a new generation of learners — fast, bold, and actually fun.</p>
-    <div class="hero-cta">
-      <a class="btn btn-primary" href="#translator-home"><span data-i18n="hero.try">Try the Translator</span> <span class="btn-arrow" aria-hidden="true">→</span></a>
-      <a class="btn btn-outline" href="dictionary.html" data-i18n="cta.exploreDict">Explore the Dictionary</a>
+<main id="main" tabindex="-1">
+  <!-- HERO: headline, buttons, the six Karakalpak letters (they type into the translator) | word of the day -->
+  <section class="ui-wrap h-hero" id="top">
+    <div>
+      <span class="h-tag"><span class="sz-mini" aria-hidden="true"><i class="g"></i><i class="y"></i><i></i></span><span data-i18n-html="hero.tag"><span class="ht-tag">Qaraqalpaq Tili</span> <span class="ht-tag">— your gateway to Karakalpak</span></span></span>
+      <h1 class="ui-h1" data-i18n-html="hero.title"><span class="ht-l">Learn</span> <span class="hero-accent ht-l">Qaraqalpaq</span> <span class="ht-l">the modern way.</span></h1>
+      <p class="h-sub" data-i18n="hero.sub">An instant translator, dictionary, flashcards and quizzes built for a new generation of learners — fast, bold, and actually fun.</p>
+      <div class="h-cta">
+        <a class="ui-btn ui-btn--primary fx-press fx-cta" href="#translator-home" data-cta="translator"><span class="cta-fx" aria-hidden="true"><i class="cta-wash"></i><i class="cta-sweep"></i></span><span class="cta-ring" aria-hidden="true"><i class="cta-comet"></i></span><span class="cta-pair"><svg class="ico cta-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></svg><span class="cta-l" data-i18n="hero.try">Try the Translator</span></span></a>
+        <a class="ui-btn ui-btn--ghost fx-press fx-cta" href="dictionary.html"><span class="cta-fx" aria-hidden="true"><i class="cta-wash"></i><i class="cta-sweep"></i></span><span class="cta-ring" aria-hidden="true"><i class="cta-comet"></i></span><span class="cta-pair"><svg class="ico cta-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg><span class="cta-l" data-i18n="cta.exploreDict">Explore the Dictionary</span></span></a>
+      </div>
+      <div class="h-keys" id="homeKeys"></div>
     </div>
-  </div>
+    <div class="h-wotd" id="homeWotd"><div class="ui-card ui-card--glass h-wotd-wait"></div><span class="ui-obj h-wotd-obj" aria-hidden="true"><img src="public/3d/bookmark.webp" width="200" height="300" alt="" decoding="async" fetchpriority="high"></span></div><!-- an empty card until words.json is here (renderHomeWotd) -->
+  </section>
 
-  <div class="stats-bar" id="statsBar">
-    <div class="stat">
-      <span class="tone-gold stat-icon" aria-hidden="true"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M48,72h64V184H48ZM190.64,38.39a8,8,0,0,0-9.5-6.21l-46.81,10a8.07,8.07,0,0,0-6.15,9.57L139.79,107l62.46-13.42Z" class="ph-tint"/><path d="M231.65,194.55,198.46,36.75a16,16,0,0,0-19-12.39L132.65,34.42a16.08,16.08,0,0,0-12.3,19l33.19,157.8A16,16,0,0,0,169.16,224a16.25,16.25,0,0,0,3.38-.36l46.81-10.06A16.09,16.09,0,0,0,231.65,194.55ZM136,50.15c0-.06,0-.09,0-.09l46.8-10,3.33,15.87L139.33,66Zm6.62,31.47,46.82-10.05,3.34,15.9L146,97.53Zm6.64,31.57,46.82-10.06,13.3,63.24-46.82,10.06ZM216,197.94l-46.8,10-3.33-15.87L212.67,182,216,197.85C216,197.91,216,197.94,216,197.94ZM104,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V48A16,16,0,0,0,104,32ZM56,48h48V64H56Zm0,32h48v96H56Zm48,128H56V192h48v16Z"/></svg></span>
-      <span class="stat-num" data-count="1308">0</span>
-      <span class="stat-label" data-i18n="stat.words">Words</span>
-    </div>
-    <div class="stat">
-      <span class="tone-sky stat-icon" aria-hidden="true"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M112,56v48a8,8,0,0,1-8,8H56a8,8,0,0,1-8-8V56a8,8,0,0,1,8-8h48A8,8,0,0,1,112,56Zm88-8H152a8,8,0,0,0-8,8v48a8,8,0,0,0,8,8h48a8,8,0,0,0,8-8V56A8,8,0,0,0,200,48Zm-96,96H56a8,8,0,0,0-8,8v48a8,8,0,0,0,8,8h48a8,8,0,0,0,8-8V152A8,8,0,0,0,104,144Zm96,0H152a8,8,0,0,0-8,8v48a8,8,0,0,0,8,8h48a8,8,0,0,0,8-8V152A8,8,0,0,0,200,144Z" class="ph-tint"/><path d="M200,136H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48ZM104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Z"/></svg></span>
-      <span class="stat-num" data-count="48">0</span>
-      <span class="stat-label" data-i18n="stat.categories">Categories</span>
-    </div>
-    <div class="stat">
-      <span class="tone-green stat-icon" aria-hidden="true"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224,184H144l40-80ZM96,127.56h0A95.78,95.78,0,0,0,128,56H64A95.78,95.78,0,0,0,96,127.56Z" class="ph-tint"/><path d="M247.15,212.42l-56-112a8,8,0,0,0-14.31,0l-21.71,43.43A88,88,0,0,1,108,126.93,103.65,103.65,0,0,0,135.69,64H160a8,8,0,0,0,0-16H104V32a8,8,0,0,0-16,0V48H32a8,8,0,0,0,0,16h87.63A87.7,87.7,0,0,1,96,116.35a87.74,87.74,0,0,1-19-31,8,8,0,1,0-15.08,5.34A103.63,103.63,0,0,0,84,127a87.55,87.55,0,0,1-52,17,8,8,0,0,0,0,16,103.46,103.46,0,0,0,64-22.08,104.18,104.18,0,0,0,51.44,21.31l-26.6,53.19a8,8,0,0,0,14.31,7.16L148.94,192h70.11l13.79,27.58A8,8,0,0,0,240,224a8,8,0,0,0,7.15-11.58ZM156.94,176,184,121.89,211.05,176Z"/></svg></span>
-      <span class="stat-num" data-count="3">0</span>
-      <span class="stat-label" data-i18n="stat.languages">Languages</span>
-    </div>
-  </div>
-</section>
-
-<main>
-
-  <!-- TRANSLATOR SECTION (flagship feature) -->
-  <section class="translator-section container" id="translator-home">
-    <div class="section-head">
-      <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 10h14l-4 -4"/><path d="M17 14h-14l4 4"/></svg> <span data-i18n="tr.title">Instant Translator</span></h2>
-      <p data-i18n="tr.sub">Type any word in Qaraqalpaq, English or Russian — it detects the language and translates instantly, right in your browser.</p>
-    </div>
-    <div class="translator translator-panes" id="translator">
+  <!-- THE TRANSLATOR: full width, two big panes (js/pages/home.js draws into it) -->
+  <section class="ui-sec ui-wrap" id="translator-home">
+    <div class="ui-head"><div><h2 data-i18n="tr.title">Instant Translator</h2><p data-i18n="tr.sub">Type any word in Qaraqalpaq, English or Russian — it detects the language and translates instantly, right in your browser.</p></div></div>
+    <div class="h-tr">
+      <div class="translator translator-panes" id="translator">
       <div class="tr-langbar">
         <span class="tr-lang" id="trLangSrc" data-i18n="tr.detect">Detect language</span>
         <button type="button" class="tr-swap" id="trSwap" aria-disabled="true" aria-label="Type a word first" title="Type a word first" data-i18n-attr="aria-label:tr.swapEmpty; title:tr.swapEmpty"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 10h14l-4 -4"/><path d="M17 14h-14l4 4"/></svg></button>
@@ -115,7 +96,7 @@
       </div>
       <div class="tr-panes">
         <div class="tr-pane tr-pane-src">
-          <textarea id="translatorInput" rows="3" placeholder="Type in Qaraqalpaq, English or Russian…" data-i18n-attr="placeholder:tr.placeholder" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+          <textarea id="translatorInput" rows="3" placeholder="Type in Qaraqalpaq, English or Russian…" aria-label="Text to translate" data-i18n-attr="placeholder:tr.placeholder; aria-label:a11y.trInput" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
           <button class="translator-clear" id="translatorClear" aria-label="Clear" data-i18n-attr="aria-label:a11y.clear" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg></button>
         </div>
         <div class="tr-pane tr-pane-dst">
@@ -124,237 +105,67 @@
       </div>
       <div class="translator-results" id="translatorResults" hidden></div>
     </div>
-    <p class="translator-more"><a href="dictionary.html" data-i18n="home.exploreAll">Explore all 1,308 words in the dictionary →</a></p>
-  </section>
-
-  <!-- SÓZLE GAME BANNER -->
-  <section class="game-strip container">
-    <a class="game-banner" href="game.html">
-      <span class="game-banner-tiles" aria-hidden="true"><i class="gt g">S</i><i class="gt y">Ó</i><i class="gt d">Z</i><i class="gt g">L</i><i class="gt d">E</i></span>
-      <span class="game-banner-text" data-i18n-html="home.sozle"><strong>New — Sózle:</strong> the Karakalpak word game. Guess today's word in 6 tries →</span>
-    </a>
-  </section>
-
-  <div class="progress-widget container" id="progressWidget"></div>
-
-  <!-- SOCIAL PROOF / COMMUNITY SECTION -->
-  <section class="social-proof container">
-    <div class="avatar-row">
-      <p class="avatar-caption" data-i18n-html="proof.caption">Just launched — be among the <strong>first learners</strong> of Qaraqalpaq online</p>
     </div>
-    <div class="proof-stats">
-      <div class="proof-stat">
-        <span class="stat-num proof-num" data-count="1308">0</span>
-        <span class="proof-label" data-i18n="proof.words">Real words, checked by a native speaker</span>
-      </div>
-      <!-- the site's rating (v133): "★ 4.8" + "12 ratings" from RATING_CSV in app.js; with no rating
-           yet only the star and "Rate the site", which opens the feedback card. Never "0/5". -->
-      <div class="proof-stat proof-rating-stat" id="proofRating">
-        <span class="proof-num proof-rating"><svg class="ico proof-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873l-6.158 -3.245"/></svg><span class="proof-rating-num" id="proofRatingNum"></span></span>
-        <span class="proof-label" id="proofRatingLabel"><button type="button" class="proof-rate" data-i18n="proof.rate">Rate the site</button></span>
-      </div>
-      <div class="proof-stat">
-        <span class="tone-indigo proof-num" aria-hidden="true"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224,128A96,96,0,0,1,79.93,211.11h0L42.54,223.58a8,8,0,0,1-10.12-10.12l12.47-37.39h0A96,96,0,1,1,224,128Z" class="ph-tint"/><path d="M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"/></svg></span>
-        <span class="proof-label"><span data-i18n="proof.tell">Tell us what you think —</span> <a class="proof-link" href="https://t.me/MusXD" target="_blank" rel="noopener">@MusXD</a></span>
+    <div class="h-tr-links"><a class="ui-link h-more" href="dictionary.html" data-i18n="home.exploreAll">Explore all 1,308 words in the dictionary →</a><button type="button" class="ui-link h-req" data-req data-i18n="req.link">Missing a word or spotted a mistake?</button></div>
+  </section>
+
+  <!-- drawn by js/pages/home.js (HOME): today (greeting + streak + plan) · continue learning · practice · pick a topic -->
+  <section class="ui-sec ui-wrap" id="homeToday"></section>
+  <section class="ui-sec ui-wrap" id="homeLearn"></section>
+  <section class="ui-sec ui-wrap" id="homeModes"></section>
+  <section class="ui-sec ui-wrap" id="homeCats"></section>
+
+  <!-- ABOUT: who made this and why. Musa's own words = the strings about.story / about.kk / about.kkTr in
+       js/pages/home.js (EN + RU); the three numbers are counted from the data; the stars = renderRating -->
+  <section class="ui-sec ui-wrap" id="about" aria-labelledby="aboutH">
+    <div class="ui-card h-about fx-rv">
+      <div class="h-about-by"><span class="ui-av h-about-av" data-tone="0" aria-hidden="true">M</span>
+        <p class="h-about-ask"><span data-i18n="footer.questions">Questions?</span> <a href="https://t.me/MusXD" target="_blank" rel="noopener">Telegram @MusXD</a></p></div>
+      <div class="h-about-t">
+        <h2 id="aboutH" data-i18n="about.h">Who made this, and why</h2>
+        <p class="h-about-story" data-i18n="about.story">Hi, I'm Musa. I built Qaraqalpaq Tili because I couldn't find a simple, modern way to learn Karakalpak online, so I made one. It's free, and I keep adding words and new ways to practice. If a word is missing or wrong, write to me on Telegram.</p>
+        <p class="h-about-kk"><b lang="kaa" data-i18n="about.kk">Xosh keldińiz!</b><span data-i18n="about.kkTr">Welcome!</span></p>
+        <p class="h-about-check" data-i18n="about.checked">Every word is checked by a native speaker from Nukus.</p>
+        <p class="h-about-check avatar-caption" hidden></p>
+        <dl class="h-about-n" id="aboutNums"></dl>
+        <span class="h-rating" id="proofRating"><span class="proof-rating"><svg class="ico proof-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873l-6.158 -3.245"/></svg><span class="proof-rating-num" id="proofRatingNum"></span></span><span id="proofRatingLabel"><button type="button" class="proof-rate" data-i18n="proof.rate">Rate the site</button></span></span>
       </div>
     </div>
   </section>
-
-  <!-- SHOWCASE SECTION -->
-  <section class="showcase-section container">
-    <div class="section-head">
-      <h2 data-i18n="show.title">See it in action</h2>
-      <p data-i18n="show.sub">A quick look at the dictionary, flashcards and quiz.</p>
-    </div>
-    <div class="showcase-grid">
-
-      <div class="showcase-card showcase-glow-teal">
-        <div class="showcase-mini-search">
-          <span class="sm-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></svg></span>
-          <span class="sm-word">Sálem</span>
-          <span class="sm-arrow">→</span>
-          <span class="sm-result" data-i18n="mock.hello">Hello</span>
-        </div>
-        <div class="showcase-pill-row">
-          <span class="showcase-pill">Raxmet</span>
-          <span class="showcase-pill">Awa</span>
-          <span class="showcase-pill">Xosh</span>
-        </div>
-        <div class="showcase-foot">
-          <h3 data-i18n="show.dictTitle">Dictionary &amp; Translator</h3>
-          <p data-i18n="show.dictSub">1,308 words — instant translation both ways</p>
-        </div>
-      </div>
-
-      <div class="showcase-card showcase-glow-purple">
-        <div class="showcase-flip-wrap">
-          <div class="showcase-flip">
-            <div class="showcase-flip-face showcase-flip-front">Júrek</div>
-            <div class="showcase-flip-face showcase-flip-back">
-              <span class="sf-en"><span data-i18n="mock.heart">Heart</span> <svg class="ico ico-love" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572"/></svg></span>
-              <span class="sf-ru" data-i18n="mock.heartSub">Сердце</span>
-            </div>
-          </div>
-        </div>
-        <div class="showcase-foot">
-          <h3 data-i18n="show.flashTitle">Flashcards</h3>
-          <p data-i18n="show.flashSub">Flip to memorize faster</p>
-        </div>
-      </div>
-
-      <div class="showcase-card showcase-glow-blue">
-        <div class="showcase-mini-quiz">
-          <p class="sq-question" data-i18n-html="mock.whatIs">What is <strong>Suw</strong>?</p>
-          <div class="sq-options">
-            <span class="sq-opt sq-correct"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5l10 -10"/></svg> <span data-i18n="mock.water">Water</span></span>
-            <span class="sq-opt" data-i18n="mock.fire">Fire</span>
-            <span class="sq-opt" data-i18n="mock.earth">Earth</span>
-            <span class="sq-opt" data-i18n="mock.air">Air</span>
-          </div>
-          <p class="sq-feedback"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5l10 -10"/></svg> <span data-i18n="quiz.correct">Correct!</span></p>
-        </div>
-        <div class="showcase-foot">
-          <h3 data-i18n="show.quizTitle">Quiz</h3>
-          <p data-i18n="show.quizSub">Test yourself instantly</p>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- PHONE MOCKUP SECTION -->
-  <section class="phone-section container">
-    <div class="phone-section-inner">
-      <div class="phone-text phone-text-left">
-        <h3 data-i18n="phone.flashTitle">Master words with smart Flashcards</h3>
-        <p data-i18n="phone.flashText">Flip through real Karakalpak vocabulary and build recall with instant English &amp; Russian translations.</p>
-      </div>
-
-      <div class="phone-frame">
-        <div class="phone-notch"></div>
-        <div class="phone-screen">
-
-          <div class="phone-preview phone-preview-dictionary active">
-            <div class="pp-search"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></svg> <span data-i18n="mock.search">Search a word…</span></div>
-            <div class="pp-chip-row">
-              <span class="pp-chip" data-i18n="mock.all">All</span>
-              <span class="pp-chip" data-i18n="mock.animals">Animals</span>
-              <span class="pp-chip" data-i18n="mock.food">Food</span>
-            </div>
-            <div class="pp-word-card">
-              <span class="pp-kk">Aspan</span>
-              <span class="pp-en" data-i18n="mock.sky">sky</span>
-            </div>
-            <div class="pp-word-card">
-              <span class="pp-kk">Gúl</span>
-              <span class="pp-en" data-i18n="mock.flower">flower</span>
-            </div>
-          </div>
-
-          <div class="phone-preview phone-preview-flashcard">
-            <div class="pp-flashcard">
-              <span class="pp-badge" data-i18n-cat="Animal World">Animal World</span>
-              <span class="pp-word">Jılqı</span>
-              <span class="pp-sub" data-i18n="card.tapReveal">Tap to reveal</span>
-            </div>
-          </div>
-
-          <div class="phone-preview phone-preview-quiz">
-            <div class="pp-quiz-q">
-              <span class="pp-q-label" data-i18n="quiz.whatMean">What does this mean?</span>
-              <span class="pp-q-word">Quyash</span>
-            </div>
-            <div class="pp-quiz-options">
-              <span class="pp-quiz-opt pp-correct"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5l10 -10"/></svg> <span data-i18n="mock.sun">Sun</span></span>
-              <span class="pp-quiz-opt" data-i18n="mock.moon">Moon</span>
-              <span class="pp-quiz-opt" data-i18n="mock.star">Star</span>
-              <span class="pp-quiz-opt" data-i18n="mock.skyCap">Sky</span>
-            </div>
-            <p class="pp-feedback"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5l10 -10"/></svg> <span data-i18n="quiz.correct">Correct!</span></p>
-          </div>
-
-        </div>
-      </div>
-
-      <div class="phone-text phone-text-right">
-        <h3 data-i18n="phone.quizTitle">Test yourself with instant Quiz</h3>
-        <p data-i18n="phone.quizText">Four options, one right answer. Track your streak and score as you grow from beginner to fluent.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- FEATURES SECTION -->
-  <section class="features-section container">
-    <div class="section-head">
-      <h2 data-i18n="feat.title">Everything you need to learn Qaraqalpaq</h2>
-      <p data-i18n="feat.sub">One simple toolkit, built for fast progress.</p>
-    </div>
-    <div class="features-grid">
-      <div class="feature-card">
-        <span class="tone-sky feature-icon"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M208,80v96H48V80Z" class="ph-tint"/><path d="M213.66,181.66l-32,32a8,8,0,0,1-11.32-11.32L188.69,184H48a8,8,0,0,1,0-16H188.69l-18.35-18.34a8,8,0,0,1,11.32-11.32l32,32A8,8,0,0,1,213.66,181.66Zm-139.32-64a8,8,0,0,0,11.32-11.32L67.31,88H208a8,8,0,0,0,0-16H67.31L85.66,53.66A8,8,0,0,0,74.34,42.34l-32,32a8,8,0,0,0,0,11.32Z"/></svg></span>
-        <h3 data-i18n="feat.translator">Instant Translator</h3>
-        <p data-i18n="feat.translatorText">Auto-detects Qaraqalpaq, English or Russian.</p>
-      </div>
-      <div class="feature-card">
-        <span class="tone-violet feature-icon"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M192,112a80,80,0,1,1-80-80A80,80,0,0,1,192,112Z" class="ph-tint"/><path d="M229.66,218.34,179.6,168.28a88.21,88.21,0,1,0-11.32,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg></span>
-        <h3 data-i18n="feat.words">1,308 Words</h3>
-        <p data-i18n="feat.wordsText">Karakalpak, English and Russian in one place.</p>
-      </div>
-      <div class="feature-card">
-        <span class="tone-pink feature-icon"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M192,88V200a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V88a8,8,0,0,1,8-8H184A8,8,0,0,1,192,88Z" class="ph-tint"/><path d="M184,72H40A16,16,0,0,0,24,88V200a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V88A16,16,0,0,0,184,72Zm0,128H40V88H184V200ZM232,56V176a8,8,0,0,1-16,0V56H64a8,8,0,0,1,0-16H216A16,16,0,0,1,232,56Z"/></svg></span>
-        <h3 data-i18n="feat.flash">Smart Flashcards</h3>
-        <p data-i18n="feat.flashText">Flip cards to memorize faster.</p>
-      </div>
-      <div class="feature-card">
-        <span class="tone-orange feature-icon"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M176,128a48,48,0,1,1-48-48A48,48,0,0,1,176,128Z" class="ph-tint"/><path d="M221.87,83.16A104.1,104.1,0,1,1,195.67,49l22.67-22.68a8,8,0,0,1,11.32,11.32l-96,96a8,8,0,0,1-11.32-11.32l27.72-27.72a40,40,0,1,0,17.87,31.09,8,8,0,1,1,16-.9,56,56,0,1,1-22.38-41.65L184.3,60.39a87.88,87.88,0,1,0,23.13,29.67,8,8,0,0,1,14.44-6.9Z"/></svg></span>
-        <h3 data-i18n="feat.quiz">Quick Quiz</h3>
-        <p data-i18n="feat.quizText">Test your knowledge instantly.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- WORD REQUEST / CORRECTION -->
-  <section class="wordreq-section container" id="wordReq">
-    <div class="wordreq">
-      <div class="wordreq-head">
-        <h3 data-i18n="req.title">Missing a word? Spotted a mistake?</h3>
-        <p data-i18n="req.text">Tell us the word — we read every message and keep the dictionary growing.</p>
-      </div>
-      <form class="wordreq-form" id="wordReqForm" novalidate>
-        <input type="text" id="wordReqWord" placeholder="Word or phrase in any language" data-i18n-attr="placeholder:req.word" autocomplete="off">
-        <textarea id="wordReqNote" rows="2" placeholder="Correct spelling, meaning or context (optional)" data-i18n-attr="placeholder:req.note"></textarea>
-        <button type="submit" class="btn btn-primary"><span data-i18n="req.send">Send it in</span> <span class="btn-arrow" aria-hidden="true">→</span></button>
-      </form>
-      <p class="wordreq-msg" id="wordReqMsg" hidden></p>
-    </div>
-  </section>
-
-  <!-- CTA SECTION -->
-  <section class="cta-section container">
-    <div class="cta-box">
-      <h2 data-i18n="cta.title">Ready to start learning?</h2>
-      <a class="btn btn-primary btn-lg" href="dictionary.html"><span data-i18n="cta.exploreDict">Explore the Dictionary</span> <span class="btn-arrow" aria-hidden="true">→</span></a>
-    </div>
-  </section>
-
 </main>
 
 <footer class="footer">
   <div class="footer-inner">
     <div class="footer-brand">
-      <img src="public/assets/logo.png" alt="Qaraqalpaq Tili logo" data-i18n-attr="alt:a11y.logo" class="brand-mark small">
+      <img src="public/assets/logo-dark-small.svg" alt="Qaraqalpaq Tili logo" data-i18n-attr="alt:a11y.logo" class="brand-mark small logo-d" width="25" height="23" loading="lazy"><img src="public/assets/logo-light-small.svg" alt="Qaraqalpaq Tili logo" data-i18n-attr="alt:a11y.logo" class="brand-mark small logo-l" width="25" height="23" loading="lazy">
       <span>QARAQALPAQ TILI</span>
     </div>
     <p data-i18n="footer.tagline">Keeping the Karakalpak language alive, one word at a time.</p>
-    <p class="footer-contact"><span data-i18n="footer.questions">Questions?</span> <a href="https://t.me/MusXD" target="_blank" rel="noopener">@MusXD</a><span class="footer-sep" aria-hidden="true">·</span><button type="button" class="footer-guide" id="footerGuide" title="A quick tour of this page" data-i18n-attr="title:footer.guideTitle" data-i18n="footer.guide">Guide</button><span class="footer-sep" aria-hidden="true">·</span><a href="privacy.html" data-i18n="footer.privacy">Privacy</a></p>
+    <p class="footer-contact"><span data-i18n="footer.questions">Questions?</span> <a href="https://t.me/MusXD" target="_blank" rel="noopener">@MusXD</a><span class="footer-sep" aria-hidden="true">·</span><button type="button" class="footer-guide" id="footerGuide" title="A quick tour of this page" data-i18n-attr="title:footer.guideTitle" data-i18n="footer.guide">Guide</button><span class="footer-sep" aria-hidden="true">·</span><a href="#about" data-i18n="footer.about">About</a><span class="footer-sep" aria-hidden="true">·</span><a href="privacy.html" data-i18n="footer.privacy">Privacy</a></p>
   </div>
 </footer>
 
-<!-- the sentence engine (v135, beta; the advisor's files, used by the translator in app.js) — morph → lexicon → sentence -->
-<script defer src="js/kaa-morph.js?v=137"></script>
-<script defer src="js/kaa-lexicon.js?v=137"></script>
-<script defer src="js/kaa-sentence.js?v=137"></script>
-<script defer src="js/config.js?v=137"></script>
-<script defer src="js/app.js"></script>
+<!-- phones (<= 768px): the tab bar (ui.css + core.js "TAB BAR"). The same markup on every page, only class="on" + aria-current move -->
+<nav class="tb" id="tabBar" aria-label="Main menu" data-i18n-attr="aria-label:a11y.tabs">
+  <a class="on" href="index.html" aria-current="page" data-tab="home"><span class="tb-ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l-2 0l9 -9l9 9l-2 0M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></svg></span><span data-i18n="nav.home">Home</span><b class="tb-n" id="tbStreak" aria-hidden="true"></b></a>
+  <button type="button" id="tbLearn" aria-expanded="false" aria-controls="tbSheet"><span class="tb-ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 9l-10 -4l-10 4l10 4l10 -4v6M6 10.6v5.4a6 3 0 0 0 12 0v-5.4"/></svg></span><span data-i18n="nav.learn">Learn</span></button>
+  <div class="tb-sheet" id="tbSheet">
+    <a href="flashcards.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 9.7a2.7 2.7 0 0 1 2.7 -2.7h8.6a2.7 2.7 0 0 1 2.7 2.7v8.6a2.7 2.7 0 0 1 -2.7 2.7h-8.6a2.7 2.7 0 0 1 -2.7 -2.7zM4 16.7a2 2 0 0 1 -1 -1.7v-10c0 -1.1 .9 -2 2 -2h10c.8 0 1.2 .4 1.5 1"/></svg><span data-i18n="nav.flashcards">Flashcards</span></a>
+    <a href="quiz.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3M9.7 17l4.6 0"/></svg><span data-i18n="nav.quiz">Quiz</span></a>
+    <a href="dictionary.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0M3 6l0 13M12 6l0 13M21 6l0 13"/></svg><span data-i18n="nav.dictionary">Dictionary</span></a>
+    <a href="game.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h7v7h-7zM13 4h7v7h-7zM4 13h7v7h-7zM13 13h7v7h-7z"/></svg><span>Sózle</span></a>
+    <div class="tb-set"><button type="button" class="ui-lang" aria-label="Switch to Russian"><span class="ui-lang-thumb" aria-hidden="true"></span><span class="ui-lang-opt ui-lang-en" lang="en">EN</span><span class="ui-lang-opt ui-lang-ru" lang="ru">RU</span></button><button type="button" class="ui-theme" aria-label="Switch to light theme"><svg class="ico ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7"/></svg><svg class="ico ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/></svg></button></div>
+  </div>
+  <a class="mid" href="duel.html" data-tab="duel"><span class="tb-ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 3v5l-11 9l-4 4l-3 -3l4 -4l9 -11zM5 13l6 6M14.32 17.32l3.68 3.68l3 -3l-3.365 -3.365M10 5.5l-2 -2.5h-5v5l3 2.5"/></svg></span><span data-i18n="nav.duel">Duel</span></a>
+  <a href="leaderboard.html" data-tab="top"><span class="tb-ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 21l8 0M12 17l0 4M7 4l10 0M17 4v8a5 5 0 0 1 -10 0v-8M3 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M17 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/></svg></span><span data-i18n="nav.top">Top</span></a>
+  <a href="profile.html" data-tab="me"><span class="tb-ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/></svg></span><span data-i18n="nav.me">Me</span></a>
+</nav>
+
+<script defer src="js/config.js?v=140"></script>
+<script defer src="js/core.js?v=140"></script>
+<script defer src="js/translator.js?v=140"></script>
+<script defer src="js/pages/home.js?v=140"></script>
+<!-- the hero background "Glass Fold" (GradFlow by Meer Bahadin, MIT) — ?bg=none turns it off -->
+<script defer src="js/bg-fold.js?v=140"></script>
 </body>
 </html>

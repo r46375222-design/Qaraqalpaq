@@ -1,5 +1,11 @@
-(() => {
-  'use strict';
+// Qaraqalpaq Tili — what every page needs: interface strings (EN + RU), progress + streak, icons, data loading,
+// header + tab bar, word requests, rating, usage stats, accounts, guide, UI layer, and the helpers several pages share.
+// HOW THE FILES FIT (NEXT_MESSAGE_19; before it everything was one app.js — old comments still say "app.js"):
+// plain deferred scripts in this order: config.js → core.js → translator.js (Home, Dictionary) → pages/<page>.js.
+// Top-level names are shared between the files, so a name may exist only once in all of them. A page's file only
+// defines things; init() (LOAD DATA) starts the page once every script has run (domReady). The core may use a page's
+// names only from init() or later.
+'use strict';
 
   const PAGE_SIZE = 48;
   let WORDS = [];
@@ -41,9 +47,11 @@
   const LANG_KEY = 'qaraqalpaq_lang';
   const STRINGS_EN = {
     // nav and footer (every page)
-    'nav.home': 'Home', 'nav.dictionary': 'Dictionary', 'nav.flashcards': 'Flashcards', 'nav.quiz': 'Quiz',
-    'a11y.logo': 'Qaraqalpaq Tili logo', 'a11y.help': 'How to use this site', 'a11y.menu': 'Menu',
+    'nav.home': 'Home', 'nav.dictionary': 'Dictionary', 'nav.flashcards': 'Flashcards', 'nav.quiz': 'Quiz', 'nav.top': 'Top', 'nav.duel': 'Duel', 'nav.learn': 'Learn', 'nav.me': 'Me',
+    'a11y.logo': 'Qaraqalpaq Tili logo', 'a11y.help': 'How to use this site', 'a11y.tabs': 'Main menu',
+    'a11y.skip': 'Skip to content', 'a11y.trInput': 'Text to translate', 'a11y.reqWord': 'The missing word', 'a11y.reqNote': 'Details (optional)', 'a11y.fbComment': 'Your comment',
     'a11y.toRu': 'Switch to Russian', 'a11y.toEn': 'Switch to English',
+    'a11y.toLight': 'Switch to the light theme', 'a11y.toDark': 'Switch to the dark theme',   // redesign: the sun / moon button
     'footer.tagline': 'Keeping the Karakalpak language alive, one word at a time.', 'footer.questions': 'Questions?',
     'footer.guide': 'Guide', 'footer.guideTitle': 'A quick tour of this page',
     // home
@@ -95,9 +103,21 @@
     'req.word': 'Word or phrase in any language', 'req.note': 'Correct spelling, meaning or context (optional)', 'req.send': 'Send it in',
     // dictionary
     'dict.title': 'Explore the Dictionary', 'dict.sub': 'Search across Karakalpak, English and Russian — instantly.',
+    'dc.kicker': 'Karakalpak · English · Russian', 'dc.searchLabel': 'Search the dictionary', 'dc.topics': 'Topics', 'dc.pages': 'Pages',
+    'dc.trSub': 'A word or a short phrase — Karakalpak, English or Russian.',
+    'dc.progOf': 'of {total} words learned', 'dc.prog0': 'No words learned yet — tick the check on a card you already know.',
+    'dc.noneH': 'No words here', 'dc.noneQ': 'Nothing for “{q}” yet', 'dc.noneP': 'The dictionary is still growing. Ask for this word — we read every request.',
+    'dc.request': 'Request this word', 'dc.showAll': 'Show all words', 'dc.failH': 'The words didn’t load', 'dc.retry': 'Try again',
+    'dc.flipTo': '{w} — show the meaning', 'dc.flipBack': '{w} — back to the word', 'dc.learn': 'Mark “{w}” as learned', 'dc.unlearn': '“{w}” is learned — press to undo',
+    'dc.page': 'Page {n}', 'dc.prev': 'Previous page', 'dc.next': 'Next page',
+    'fc.kicker': 'Learn new words', 'fc.sub': 'Flip the card, then say if you knew it. The words you know count as learned.',
+    'fc.controls': 'Card controls', 'fc.prev': 'Prev', 'fc.flip': 'Flip', 'fc.next': 'Next', 'fc.know': 'I know it',
+    'fc.keys': '<kbd>Space</kbd> flip · <kbd>←</kbd> <kbd>→</kbd> move · <kbd>K</kbd> I know it',
+    'fc.endH': 'You know {k} of {n}', 'fc.endSome': 'Go through the rest once more, then try the quiz.', 'fc.endAll': 'Every word in this topic is yours.',
+    'fc.practise': 'Practise the {n} you didn’t know', 'fc.quiz': 'Quiz this topic', 'fc.nextTopic': 'Next topic: {t}', 'fc.restart': 'Start again',
     'dict.search': 'Search a word in any language...', 'dict.empty': 'No words found. Try a different search or category.',
     'a11y.scrollLeft': 'scroll left', 'a11y.scrollRight': 'scroll right',
-    'cats.all': 'All Categories', 'cats.allPill': 'All',
+    'cats.all': 'All Categories', 'cats.allPill': 'All', 'fc.allWords': 'All words',
     // word cards and flashcards
     'card.tapReveal': 'Tap to reveal', 'card.tapBack': 'Tap to go back', 'btn.markLearned': 'Mark as Learned', 'btn.learned': 'Learned',
     'flash.title': 'Flashcard Mode', 'flash.sub': 'Tap the card to flip. Swipe through and lock in new words.',
@@ -115,6 +135,99 @@
     'quiz.low': 'Every round makes the words stick — one more?',
     'quiz.best': 'Best round: {n} of {total}', 'quiz.newBest': 'New record!',
     'quiz.again': 'One more round', 'quiz.other': 'Another category',
+    // my profile (D4, 2026-12-11)
+    'pf.title': 'My profile', 'pf.yourProgress': 'Your progress', 'pf.since': 'Learning since {date}', 'pf.guestName': 'Guest', 'pf.guestTag': 'Guest',
+    'pf.ratingH': 'Rating', 'pf.openTop': 'Open Top', 'pf.sample': 'Sample rating — the real board opens soon.', 'pf.best': 'Best: {n}',
+    'pf.prev': 'Previous month', 'pf.next': 'Next month',
+    'pf.ratedL': 'Rated answers · {p}% right', 'pf.ratedL0': 'Rated answers', 'pf.firstRated': 'Play a rated quiz',
+    'pf.sozleL': 'Sózle wins · {p} played · best run {s}', 'pf.firstSozle': 'Play your first Sózle',
+    'pf.duelsL': 'Duels won · {l} lost', 'pf.firstDuel': 'Play your first duel',
+    'pf.firstH': 'Your first steps', 'pf.step1': 'Learn your first words with flashcards', 'pf.step2': 'Play a quiz round', 'pf.step3': 'Try a duel with the bot',
+    'pf.mistakesH': 'My mistakes', 'pf.mistakesP': '{words} to review from the last two weeks', 'pf.review': 'Review them', 'pf.noMistakes': 'No mistakes to review — nice.',
+    'pf.duelsH': 'Duels', 'pf.wld': 'won {w} · lost {l} · draws {d}', 'pf.wl': 'won {w} · lost {l}', 'pf.lg.active': 'Practised', 'pf.lg.perfect': 'Whole plan', 'pf.lg.rest': 'Rest day', 'pf.lg.missed': 'Missed', 'pf.lg.now': 'Today', 'pf.botLevel': 'bot level {n}', 'pf.noDuels': 'No duels yet.',
+    'pf.duelWords': 'Words to review from duels ({n})',
+    'pf.settingsH': 'Settings', 'pf.goal': 'Daily goal', 'pf.ansLang': 'Quiz answers in', 'pf.theme': 'Theme', 'pf.dark': 'Dark', 'pf.light': 'Light', 'pf.uiLang': 'Interface',
+    'pf.accountH': 'Account', 'pf.rename': 'Change name',
+    'pf.guestH': 'Create an account to keep this on every device', 'pf.guestP': 'Your progress lives only in this browser for now. With an account you also get a rating and a place on Top.',
+    'pf.loading': 'Loading your account…', 'pf.errorH': 'Couldn’t load your account.', 'pf.errorP': 'Your progress on this device is below.',
+    'tip.pf.streak': 'Your streak and every day you practised this month.', 'tip.pf.tiles': 'Your numbers — tap one to go and practise.', 'tip.pf.settings': 'Daily goal, answer language, theme and interface language.',
+    // the duel (D3, 2026-12-07)
+    'duel.h': 'Duel', 'duel.sub': 'Same 10 words. First right answer takes the point.',
+    'duel.friend': 'Challenge a friend', 'duel.friendP': 'Send a link — play now or later.',
+    'duel.random': 'Random opponent', 'duel.randomP': 'Whoever is online right now.',
+    'duel.bot': 'Practice with a bot', 'duel.botP': 'No account needed. The bot plays at a learner’s pace.',
+    'duel.nick': 'Your nickname', 'duel.nickHint': '2–20 letters, digits, spaces or _', 'duel.nickBad': 'Use 2–20 letters, digits, spaces or _.',
+    'duel.recent': 'Recent duels', 'duel.rematch': 'Rematch', 'duel.won': 'Won', 'duel.lost': 'Lost', 'duel.draw': 'Draw',
+    'duel.inviteH': 'Your duel link', 'duel.copy': 'Copy', 'duel.copied': 'Copied', 'duel.share': 'Share',
+    'duel.shareText': 'Duel me in Karakalpak words — the same 10 words, the first right answer takes the point.',
+    'duel.waiting': 'Waiting for {name}…', 'duel.waitingFriend': 'Waiting for your friend…', 'duel.cancel': 'Cancel',
+    'duel.botInstead': 'Play a bot while you wait', 'duel.linkKeeps': 'The link works for 14 days — your friend can also play later.',
+    'duel.friendName': 'Your friend', 'duel.join': 'Join the duel', 'duel.joinP': 'Your friend challenged you: the same 10 words, first right answer wins.',
+    'duel.searching': 'Looking for an opponent…', 'duel.noOne': 'No one is free right now.', 'duel.playBot': 'Play a bot', 'duel.keepLooking': 'Keep looking',
+    'duel.ready': 'Get ready', 'duel.of': '{n} / {total}', 'duel.you': 'You', 'duel.botTag': 'bot',
+    'duel.got': '{name} got it', 'duel.missed': '{name} missed', 'duel.out': 'Wrong — you’re out of this word',
+    'duel.timeUp': 'Time’s up', 'duel.nobodyGot': 'Nobody got it', 'duel.plusYou': '+1 You', 'duel.plusThem': '+1 {name}', 'duel.nobody': 'Nobody',
+    'duel.exit': 'Leave the duel', 'duel.winH': 'You win!', 'duel.drawH': 'Draw', 'duel.oppWins': '{name} wins',
+    'duel.soClose': 'So close — just one word in it.', 'duel.levelDrop': 'Rematch: the bot’s level drops to {n}.', 'duel.levelUp': 'The bot moves up to level {n}.',
+    'duel.review': 'Review the words you missed ({n})', 'duel.clean': 'Clean sweep. Nothing to review.',
+    'duel.level': 'Level {n}', 'duel.levelChip': 'bot · level {n}', 'duel.botRecord': 'you won {w} of {g}', 'duel.botFirst': 'your first game', 'duel.play': 'Play',
+    'duel.howH': 'How a duel works', 'duel.how1': 'The same 10 words for both of you', 'duel.how2': 'The first right answer takes the word', 'duel.how3': 'A wrong answer locks you out of that word only',
+    'duel.nickH': 'Pick a nickname', 'duel.nickP': 'Your opponent will see it.', 'duel.continue': 'Continue', 'duel.missedTag': 'missed',
+    'duel.words': 'The 10 words', 'duel.backTop': 'Back to Top',
+    'duel.leftH': '{name} left the duel', 'duel.leftWin': '{name} left — you win.', 'duel.finishBot': 'Finish against the bot', 'duel.backDuel': 'Back to Duel', 'duel.botName': 'Bot',
+    'duel.leaveQ': 'Leave the duel?', 'duel.leaveYes': 'Yes, leave', 'duel.stay': 'Stay',
+    'duel.offlineH': 'Connection lost.', 'duel.offlineP': 'Reconnecting… your answers are kept.',
+    'duel.expiredH': 'This invite has expired', 'duel.expiredP': 'Duel links work for 14 days. Start a new one.',
+    'duel.usedH': 'This duel already has two players', 'duel.usedP': 'Someone else took this link. Start your own duel.',
+    'duel.netErr': 'Couldn’t reach the duel server. Try again soon — or play the bot.', 'duel.busy': 'Lots of duels right now. Try again in a few minutes.',
+    'duel.loading': 'Opening the duel…', 'duel.making': 'Making your link…', 'duel.joined': '{name} is here!', 'duel.start': 'Start the duel',
+    'duel.joinFrom': '{name} challenged you: the same 10 words, first right answer wins.', 'duel.waitHost': 'Waiting for {name} to start…',
+    'duel.playNow': 'Play now — {name} plays later', 'duel.playNowFriend': 'Play now — your friend plays later', 'duel.playWords': 'Play my 10 words',
+    'duel.asyncP': 'Play your 10 words now. {name} gets the same words; the result comes when you both have played.',
+    'duel.doneWait': 'Done: {n} right. Now it’s {name}’s turn — open this link again later for the result.',
+    'duel.tabH': 'You’re already in a duel in another tab', 'duel.tabP': 'Finish it there — or play here instead.',
+    'duel.playHere': 'Play here', 'duel.newDuel': 'New duel',
+    'tip.duel.modes': 'Three ways to play: a friend by link, a random opponent, or a bot.',
+    'tip.duel.bot': 'A bot at your level: it gets harder when you win, easier when you lose.',
+    'tip.duel.recent': 'Your last duels — play a rematch.',
+    // the leaderboard (D2, 2026-12-07)
+    'lb.h': 'Leaderboard', 'lb.tabRating': 'Rating', 'lb.tabWeek': 'This week',
+    'lb.subRating': 'Every quiz answer is a match against the word. Win to climb.',
+    'lb.subWeek': 'Right rated answers since Monday 00:00 (Tashkent). A fresh start every week.',
+    'lb.sample': 'Sample data — made-up players, to show the design.',
+    'lb.players': 'Players', 'lb.top3': 'Top 3', 'lb.place': 'Place {n}', 'lb.you': 'You', 'lb.duel': 'Duel',
+    'lb.pts.one': 'point', 'lb.pts.many': 'points', 'lb.streak': 'Streak: {n}',
+    'lb.myPlace': 'My place', 'lb.of': 'of {n}', 'lb.ratingL': 'Rating', 'lb.weekL': 'This week',
+    'lb.noPlace': 'Not on the board yet — answer a quiz round while signed in.',
+    'lb.signH': 'Sign in to get on the board', 'lb.signP': 'Your quiz answers will count towards your rating.',
+    'lb.emptyH': 'Be one of the first on the board', 'lb.emptyP': 'Sign in and play a rated quiz — your name goes up here.',
+    'lb.emptyPin': 'Play a rated quiz — your name goes up here.', 'lb.firstH': 'You’re one of the first here', 'lb.firstP': 'There’s room on the podium. Bring a friend.', 'lb.challenge': 'Challenge a friend', 'lb.open': 'Free spot',
+    'lb.offline': 'The board is offline right now. Your progress is safe on this device.',
+    'qz.rateOff': 'The rating server isn’t answering — this round counts on this device.',
+    'pf.nameMany': 'That’s 5 name changes today. Try again tomorrow.', 'pf.nameSave': 'Save',
+    'pf.nameRules': '3–20 characters: letters (á ǵ ı ń ó ú and Cyrillic too), digits or _. No spaces.',
+    'pf.nameBad': 'That name doesn’t fit: use 3–20 letters, digits or _, without spaces.',
+    'qz.rateL': 'Rating', 'qz.rateTop': '#{n} on Top', 'qz.rateSign': 'Sign in to get a rating',
+    'lb.playQuiz': 'Play a quiz round',
+    'lb.errorH': 'The board didn’t load', 'lb.errorP': 'Check the connection and try again.', 'lb.retry': 'Try again',
+    'lb.loading': 'Loading the board…', 'lb.chipStreak': 'My streak: {n}', 'lb.chipRating': 'My rating: {n}',
+    'lb.ans.one': 'answer', 'lb.ans.many': 'answers', 'lb.answersN': '{n} {answers}', 'lb.thisWeek': 'this week',
+    'lb.toPass': '{n} {pts} to pass {name} (#{place})', 'lb.onTop': 'You’re on top, {n} {pts} ahead of {name}',
+    'lb.provMore': 'provisional: {n} more {answers}', 'lb.play': 'Play a rated quiz', 'lb.showMore': 'Show more',
+    'lb.howH': 'How the rating works', 'lb.how1': 'Words have a rating too — harder words win you more.',
+    'lb.how2': 'Your first 20 answers count more (a rating with “?”).', 'lb.how3': 'The same word counts once a day.',
+    'lb.resets': 'Resets Monday 00:00 Tashkent — in {t}', 'lb.dh': '{d}d {h}h', 'lb.hm': '{h}h {m}m',
+    'lb.get1': 'A rating that grows with every right answer', 'lb.get2': 'A place in the weekly race', 'lb.get3': 'Duels with friends',
+    'lb.toPlace': '{n} to #{place}', 'lb.onTopShort': 'On top', 'lb.duelWith': 'Duel with {name}',
+    'tip.lb.tabs': 'Rating — everyone by their rating. This week — right answers since Monday.',
+    'tip.lb.podium': 'The top three of the board.',
+    'tip.lb.me': 'Your place — or how to get on the board.',
+    // the redesigned quiz page (D1, 2026-12-07)
+    'qz.kicker': 'Test yourself', 'qz.topic': 'Topic', 'qz.answers': 'Answers in',
+    'qz.review': 'Review my mistakes ({n})', 'qz.bestL': 'Best round', 'qz.exit': 'End the round',
+    'qz.keys': 'Keys 1–4 pick an answer · Enter = next', 'qz.auto': 'Auto-next', 'qz.wrongH': 'Not quite',
+    'qz.words': 'This round’s words', 'qz.rating': 'Rating',
+    'qz.rateGuest': 'Sign in — and your answers will count towards your rating',
     // Sózle
     'game.how': "Guess the Karakalpak word in 6 tries. Green = right spot, yellow = wrong spot. New word every day — and you learn its meaning when you're done.",
     'sozle.hint': 'Hint', 'sozle.random': 'Random word', 'a11y.board': 'Game board', 'a11y.keyboard': 'Keyboard',
@@ -170,17 +283,17 @@
     'streak.signHint': 'Sign in so your streak isn’t lost on another device',
     'footer.privacy': 'Privacy',
     // the privacy page (v137)
-    'priv.title': 'Privacy',
+    'priv.title': 'Privacy', 'priv.kicker': 'Your data', 'priv.toc': 'On this page',
     'priv.lead': 'Qaraqalpaq Tili is a free, non-commercial project. Here is exactly what it keeps — and what it doesn\'t.',
     'priv.storeH': 'What is stored',
-    'priv.store': '<li><strong>Your e-mail and password</strong> — only if you create an account. The password is kept by Supabase, our database host, as a one-way hash: nobody can read it.</li><li><strong>Your name on the leaderboard</strong> — the one you choose. A real name is not needed.</li><li><strong>Your progress</strong> — learned words, quiz results, rating, streak and Sózle stats, so they follow you to other devices. Without an account they stay only in this browser.</li><li><strong>Anonymous visit counters</strong> — a random device number and, for each day, how many pages, quiz answers, Sózle games and learned words. This shows how many people come back. If you are signed in, the day is linked to your account.</li><li><strong>Words the translator could not find</strong> — saved without anything about you, so we know which words to add.</li><li><strong>What you send in the feedback and “missing word” forms</strong> — it goes to Google Forms.</li>',
+    'priv.store': '<li><strong>Your e-mail and password</strong> — only if you create an account. The password is kept by Supabase, our database host, as a one-way hash: nobody can read it.</li><li><strong>Your name on the leaderboard</strong> — the one you choose. A real name is not needed.</li><li><strong>Your progress</strong> — learned words, quiz results (each rated answer too) and the words you got wrong (to review them), your daily goal, rating, streak and Sózle stats, so they follow you to other devices. Without an account they stay only in this browser.</li><li><strong>Duels with friends</strong> — the nickname you type (or your account name), your answers and the score. Both players and anyone with the duel link can see the names and the score. Duels are deleted after 90 days. Duels with the bot stay in this browser.</li><li><strong>Anonymous visit counters</strong> — a random device number and, for each day, how many pages, quiz answers, Sózle games and learned words. This shows how many people come back. If you are signed in, the day is linked to your account.</li><li><strong>Words the translator could not find</strong> — saved without anything about you, so we know which words to add.</li><li><strong>What you send in the feedback and “missing word” forms</strong> — it goes to Google Forms.</li>',
     'priv.notH': 'What is not stored',
     'priv.not': 'Our database keeps no IP addresses, no browser details, no location and no contacts. There are no ads and no advertising cookies, and no data is sold or shared. Our hosts (Vercel and Supabase) see IP addresses in short-lived technical logs, as every website host does. If your browser sends “Do Not Track” or Global Privacy Control, no visit counters are sent at all.',
     'priv.deleteH': 'How to delete your account',
-    'priv.delete': 'Sign in, press your avatar in the top right corner → <strong>Delete account</strong> → <strong>Yes, delete</strong>. The account, your name, your saved progress and your rating are deleted at once and for good. The anonymous day counters stay, but no longer point to you. Progress saved in this browser stays until you clear the site\'s data.',
+    'priv.delete': 'Sign in, press your avatar in the top right corner → <strong>Delete account</strong> → <strong>Yes, delete</strong>. The account, your name, your saved progress and your rating are deleted at once and for good. The anonymous day counters stay, but no longer point to you. Finished duels keep the name you played under until they are deleted after 90 days. Progress saved in this browser stays until you clear the site\'s data.',
     'priv.contactH': 'Questions',
     'priv.contact': 'Write to',
-    'priv.updated': 'Last updated: 30 November 2026',
+    'priv.updated': 'Last updated: 12 December 2026',
     'streak.how': 'Every day: a word, a quiz or Sózle',
     'streak.todayDone': 'Today is done',
     'streak.todayNot': 'Not yet today',
@@ -189,7 +302,6 @@
     'a11y.streak': 'Day streak: {n}. Show this week',
     'tip.index.streak': 'Your day streak. Learn a word, answer a quiz or play Sózle every day to keep it burning.',
     'flash.none': 'No words in this category',
-    'quiz.tooFew': 'Not enough words in this category for a quiz. Try "All Categories".',
     // Sózle
     'sozle.played': '{n} played', 'sozle.won': '{n} won', 'sozle.streak': '{n} streak',
     'sozle.enter': 'ENTER', 'a11y.backspace': 'Backspace', 'sozle.short': 'Not enough letters', 'sozle.practice': 'practice',
@@ -199,6 +311,8 @@
     'sozle.wordWas': 'The word was:', 'sozle.learned': 'You just learned a Karakalpak word',
     'sozle.copy': 'Copy result', 'sozle.copied': 'Copied', 'sozle.tg': 'Share on Telegram',
     'sozle.sharePractice': '(practice)',   // in the copied result instead of "#123"
+    'sz.kicker': 'Word game', 'sz.exit': 'Leave the game', 'sz.played': 'Played', 'sz.won': 'Won', 'sz.streak': 'Streak',
+    'sz.solved': 'Solved in {n} of 6', 'sz.lost': 'Not this time', 'sz.flash': 'Practise in flashcards', 'sz.next': 'Next word in', 'sz.another': 'Play another word', 'sz.todayWon': "Today's word: solved in {n}/6", 'sz.todayLost': "Today's word: not solved", 'sz.nextIn': 'next word in',
     // word request
     'req.empty': 'Please type the word first.', 'req.thanks': "Raxmet! Got it — we'll review this word soon.",
     // feedback card
@@ -206,6 +320,7 @@
     'a11y.close': 'Close', 'a11y.rating': 'Rating', 'fb.star': '{n} {stars}', 'fb.stars.one': 'star', 'fb.stars.many': 'stars',
     'fb.placeholder': 'What should we improve? (optional)', 'fb.send': 'Send',
     'fb.thanks': 'Raxmet! Thank you', 'fb.thanksSub': 'Your feedback helps Qaraqalpaq Tili grow.',
+    'fb.raxmet': 'Raxmet!', 'fb.youRated': 'You rated {n}★', 'fb.change': 'change', 'fb.addComment': 'Add a comment',
     // guide: buttons, the note under "?", the captions (html: <kbd>, the colour swatches)
     'tour.next': 'Next', 'tour.skip': 'Skip', 'tour.done': 'Done',
     'tour.askTitle': 'Need a quick tour?', 'tour.askSub': 'Three quick tips · 15 seconds', 'tour.askYes': 'Show me', 'tour.askNo': 'No thanks',
@@ -213,12 +328,56 @@
     'tip.index.tr': 'Type any word — the language is detected automatically.',
     'tip.index.game': 'A new Karakalpak word to guess every day.',
     'tip.index.req': 'Missing a word or spotted a mistake? Tell us here.',
+    // HOME (redesign 2026-12-01): the new home page; {n} = counted from the data, never typed in
+    'h.mine': '{n} {words} learned · {d} {days} this month', 'h.days.one': 'day', 'h.days.many': 'days', 'td.sub': 'Here’s your plan for today.',
+    'req.link': 'Missing a word or spotted a mistake?', 'footer.about': 'About',
+    // ABOUT (home, #about). about.story = 2–3 sentences by Musa; about.kk = one line in Karakalpak (the same in EN and RU), about.kkTr = its translation
+    'about.h': 'Who made this, and why', 'about.story': 'Hi, I’m Musa. I built Qaraqalpaq Tili because I couldn’t find a simple, modern way to learn Karakalpak online, so I made one. It’s free, and I keep adding words and new ways to practice. If a word is missing or wrong, write to me on Telegram.', 'about.kk': 'Xosh keldińiz!', 'about.kkTr': 'Welcome!',
+    'about.checked': 'Every word is checked by a native speaker from Nukus.',
+    'about.phrases.one': 'phrase', 'about.phrases.many': 'phrases', 'about.topics.one': 'topic', 'about.topics.many': 'topics',
+    'h.letters': 'Karakalpak letters — tap to type', 'h.lettersAria': 'Type {l} into the translator',
+    'h.wotd': 'Word of the day', 'h.learnIt': 'Learn it', 'h.inDict': 'In the dictionary', 'h.weekWords': "This week's words",
+    'h.pos.verb': 'verb', 'h.pos.adjective': 'adjective', 'h.pos.numeral': 'numeral', 'h.pos.phrase': 'phrase',
+    'h.total': 'Words learned', 'h.today': 'Learned today', 'h.best': 'Quiz record',
+    'h.firstWord': 'Learn your first word', 'h.startToday': 'Start with one word today', 'h.firstRecord': 'Set your first record',
+    'h.streakN.one': 'day streak', 'h.streakN.many': 'day streak',
+    'h.streakStart': 'Start your streak today', 'h.streakSub': 'A word, a quiz or a Sózle game a day keeps it alive',
+    'h.days30': 'Days practised in 30 days', 'h.weekLearned': 'Words learned this week',
+    'h.cont': 'Continue learning', 'h.ofWords': '{a} of {b} words learned', 'h.nextWords': 'Next words', 'h.go': 'Continue',
+    'h.phrase': 'Phrase of the day', 'h.tryIt': 'Try it in the translator',
+    'h.practice': 'Practice',
+    'h.m.dictP': '{n} words in three languages',
+    'h.m.flashP': 'Flip, remember, repeat',
+    'h.m.quizP': 'Four options, one right answer',
+    'h.m.sozleP': 'Guess the word of the day',
+    'h.steps': 'First steps',
+    'h.s1': 'Learn your first 10 words', 'h.s2': 'Keep a 3-day streak', 'h.s3': 'Finish a quiz round', 'h.s4': 'Play a game of Sózle',
+   
+    'h.words.one': 'word', 'h.words.many': 'words', 'h.wordsN': '{n} {words}',
+    'h.topics': 'Pick a topic', 'h.allTopics': 'All {n} topics', 'h.upNext': 'Up next', 'h.learnedLw': 'learned',
+    // the "Today" card: today's plan + the streak (Part 3, 2026-12-07)
+    'td.plan': 'Today’s plan',
+    'td.goal': 'Goal: {n} {words} a day', 'td.change': 'Change', 'td.goalAria': 'Change the daily goal',
+    'td.pickH': 'Pick your daily goal', 'td.pickP': 'How many new words a day? You can change it any time.',
+    'td.g.casual': 'Casual', 'td.g.regular': 'Regular', 'td.g.serious': 'Serious', 'td.gN': '{n} {words} a day',
+    'td.t1.one': 'Learn {n} new word', 'td.t1.many': 'Learn {n} new words', 'td.topic': 'Topic: {cat}',
+    'td.t2r': 'Review your mistakes', 'td.t2rP.one': '{n} word to put right', 'td.t2rP.many': '{n} words to put right',
+    'td.t2q': 'Finish a quiz round', 'td.t3': 'Play today’s Sózle', 'td.t3P': 'One word a day, six tries',
+    'td.done': 'Done', 'td.ringOf': '{a} of {b}', 'td.ringL': 'tasks done',
+    'td.perfect': 'Perfect day!', 'td.perfectP': 'The whole plan is done. Come back tomorrow for a new one.',
+    'td.keep': 'Any one task keeps your streak alive. The whole plan makes a perfect day.',
+    'td.rest': 'One free rest day a week: miss a day and your streak survives.',
+    'td.restUsed': 'This week’s rest day is used. Don’t miss another day.',
+    'tw.perfect': 'perfect day', 'tw.active': 'streak kept', 'tw.rest': 'rest day', 'tw.missed': 'missed', 'tw.today': 'today', 'tw.future': 'not yet', 'tw.before': 'before your first day',
+    'tip.index.today': 'Your plan for today. Any one task keeps the streak; all three make a perfect day.',
+    'tip.index.keys': 'The six Karakalpak letters English has no key for — tap one to type it into the translator.',
     'tip.dict.search': 'Search in any of the 3 languages — plain letters work too: salem finds Sálem.',
     'tip.dict.card': 'Click a card to see the translation.', 'tip.dict.cardTouch': 'Tap a card to see the translation.',
     'tip.learn': 'Mark the words you know — your progress is saved on this device.',
     'tip.flash.card': 'Click the card or press <kbd>Space</kbd> to flip it.', 'tip.flash.cardTouch': 'Tap the card to flip it.',
     'tip.flash.next': 'Next word: this arrow, or <kbd>←</kbd> <kbd>→</kbd> on your keyboard.',
-    'tip.flash.swipe': 'Swipe the card left or right — or tap the arrows — for another word.',
+    'tip.flash.swipe': 'Swipe right if you know the word, left to see it again.',
+    'tip.flash.know': 'Knew it? Press <kbd>K</kbd> or this button — the word counts as learned and the next one comes.',
     'tip.quiz.lang': 'Choose the language of the answers: English or Русский.',
     'tip.quiz.cat': 'Pick one topic — or keep all categories.',
     'tip.quiz.start': 'A round is 10 questions with 4 options each — one of them is right.',
@@ -231,18 +390,20 @@
     'tip.game.hint': 'Stuck? The hint shows what the word means.',
     'tip.game.free': 'Done for today? Play a random word — it does not change your stats.',
     // 404.html (v132)
-    'nf.title': 'Page not found', 'nf.text': 'The link may be old or mistyped — but all the words are still here.', 'nf.home': 'Back to the home page',
+    'nf.title': 'This page wandered off', 'nf.kicker': 'Error 404', 'nf.search': 'Search', 'nf.links': 'Pages', 'nf.text': 'The link may be old or mistyped — but all the words are still here.', 'nf.home': 'Back to the home page',
   };
   // Russian, built in portion by portion after Musa's "ок" (tone «ты», gender-neutral wording).
   const STRINGS_RU = {
     'nav.home': 'Главная',
     'nav.dictionary': 'Словарь',
     'nav.flashcards': 'Карточки',
-    'nav.quiz': 'Квиз',
+    'nav.quiz': 'Квиз', 'nav.top': 'Топ', 'nav.duel': 'Дуэль', 'nav.learn': 'Учёба', 'nav.me': 'Я',
     'a11y.logo': 'Логотип Qaraqalpaq Tili',
     'a11y.help': 'Как пользоваться сайтом',
-    'a11y.menu': 'Меню',
+    'a11y.tabs': 'Главное меню',
+    'a11y.skip': 'К содержимому', 'a11y.trInput': 'Текст для перевода', 'a11y.reqWord': 'Слово, которого нет', 'a11y.reqNote': 'Подробности (необязательно)', 'a11y.fbComment': 'Твой комментарий',
     'a11y.toRu': 'Переключить на русский',
+    'a11y.toLight': 'Включить светлую тему', 'a11y.toDark': 'Включить тёмную тему',
     'a11y.toEn': 'Переключить на английский',
     'footer.tagline': 'Помогаем каракалпакскому языку жить — слово за словом.',
     'footer.questions': 'Есть вопросы?',
@@ -324,6 +485,18 @@
     'mock.heartSub': 'Heart',    // … and the English meaning under it
     // PORTION 2 (dictionary, flashcards, quiz, Sózle), approved by Musa 2026-10-10 with two edits (№20, №27)
     'dict.title': 'Загляни в словарь',
+    'dc.kicker': 'Каракалпакский · английский · русский', 'dc.searchLabel': 'Поиск по словарю', 'dc.topics': 'Темы', 'dc.pages': 'Страницы',
+    'dc.trSub': 'Слово или короткая фраза — по-каракалпакски, по-английски или по-русски.',
+    'dc.progOf': 'из {total} слов выучено', 'dc.prog0': 'Пока ни одного выученного слова — отметь галочкой карточку, которую уже знаешь.',
+    'dc.noneH': 'Здесь пусто', 'dc.noneQ': 'По запросу «{q}» пока ничего', 'dc.noneP': 'Словарь ещё растёт. Попроси добавить это слово — мы читаем каждую заявку.',
+    'dc.request': 'Попросить это слово', 'dc.showAll': 'Показать все слова', 'dc.failH': 'Слова не загрузились', 'dc.retry': 'Попробовать снова',
+    'dc.flipTo': '{w} — показать перевод', 'dc.flipBack': '{w} — вернуться к слову', 'dc.learn': 'Отметить «{w}» как выученное', 'dc.unlearn': '«{w}» выучено — нажми, чтобы отменить',
+    'dc.page': 'Страница {n}', 'dc.prev': 'Предыдущая страница', 'dc.next': 'Следующая страница',
+    'fc.kicker': 'Учи новые слова', 'fc.sub': 'Переверни карточку и скажи, знаешь ли слово. Знакомые слова идут в выученные.',
+    'fc.controls': 'Управление карточкой', 'fc.prev': 'Назад', 'fc.flip': 'Перевернуть', 'fc.next': 'Дальше', 'fc.know': 'Знаю',
+    'fc.keys': '<kbd>Пробел</kbd> перевернуть · <kbd>←</kbd> <kbd>→</kbd> листать · <kbd>K</kbd> знаю',
+    'fc.endH': 'Ты знаешь {k} из {n}', 'fc.endSome': 'Пройди оставшиеся ещё раз, а потом попробуй квиз.', 'fc.endAll': 'Все слова этой темы — твои.',
+    'fc.practise': 'Повторить незнакомые: {n}', 'fc.quiz': 'Квиз по этой теме', 'fc.nextTopic': 'Следующая тема: {t}', 'fc.restart': 'Начать заново',
     'dict.sub': 'Ищи по-каракалпакски, по-английски и по-русски — мгновенно.',
     'dict.empty': 'Ничего не нашлось. Попробуй другое слово или категорию.',
     'dict.search': 'Найди слово на любом языке…',
@@ -348,12 +521,12 @@
     'a11y.quizLang': 'Язык ответов',
     'game.how': 'Угадай каракалпакское слово за 6 попыток. Зелёный — буква на своём месте, жёлтый — буква есть, но не там. Каждый день новое слово, а в конце узнаешь, что оно значит.',
     'sozle.hint': 'Подсказка',
-    'sozle.random': 'Случайное слово',
+    'sozle.random': 'Ещё слово',
     'game.letters': 'Буквы á, ǵ, ı, ń, ó, ú есть на клавиатуре выше — в них вся каракалпакская фишка',
     'game.kbd': "Можно печатать и на своей клавиатуре, в любой раскладке. Для á ǵ ı ń ó ú набери букву, а потом <kbd>'</kbd> (в русской раскладке — клавиша Э): <kbd>a</kbd><kbd>'</kbd> даёт á.",
     'a11y.board': 'Игровое поле',
     'a11y.keyboard': 'Клавиатура',
-    'cats.all': 'Все категории',
+    'cats.all': 'Все категории', 'fc.allWords': 'Все слова',
     'cats.allPill': 'Все',
     'card.tapBack': 'Нажми, чтобы вернуться',
     'btn.learned': 'Выучено',
@@ -369,6 +542,99 @@
     'quiz.newBest': 'Новый рекорд!',
     'quiz.again': 'Ещё раунд',
     'quiz.other': 'Другая категория',
+    // мой профиль (D4, 2026-12-11)
+    'pf.title': 'Мой профиль', 'pf.yourProgress': 'Твой прогресс', 'pf.since': 'Учишь с {date}', 'pf.guestName': 'Гость', 'pf.guestTag': 'Гость',
+    'pf.ratingH': 'Рейтинг', 'pf.openTop': 'Открыть Топ', 'pf.sample': 'Пример рейтинга — настоящая таблица скоро.', 'pf.best': 'Рекорд: {n}',
+    'pf.prev': 'Предыдущий месяц', 'pf.next': 'Следующий месяц',
+    'pf.ratedL': 'Рейтинговых ответов · {p}% верно', 'pf.ratedL0': 'Рейтинговых ответов', 'pf.firstRated': 'Сыграй рейтинговый квиз',
+    'pf.sozleL': 'Побед в Sózle · сыграно {p} · лучшая серия {s}', 'pf.firstSozle': 'Сыграй первый Sózle',
+    'pf.duelsL': 'Побед в дуэлях · поражений {l}', 'pf.firstDuel': 'Сыграй первую дуэль',
+    'pf.firstH': 'Первые шаги', 'pf.step1': 'Выучи первые слова на карточках', 'pf.step2': 'Сыграй раунд квиза', 'pf.step3': 'Попробуй дуэль с ботом',
+    'pf.mistakesH': 'Мои ошибки', 'pf.mistakesP': '{words} на повторение за две недели', 'pf.review': 'Повторить', 'pf.noMistakes': 'Ошибок для повторения нет — отлично.',
+    'pf.duelsH': 'Дуэли', 'pf.wld': 'побед {w} · поражений {l} · ничьих {d}', 'pf.wl': 'побед {w} · поражений {l}', 'pf.lg.active': 'Практика', 'pf.lg.perfect': 'Весь план', 'pf.lg.rest': 'Выходной', 'pf.lg.missed': 'Пропуск', 'pf.lg.now': 'Сегодня', 'pf.botLevel': 'уровень бота {n}', 'pf.noDuels': 'Дуэлей пока не было.',
+    'pf.duelWords': 'Слова из дуэлей на повторение ({n})',
+    'pf.settingsH': 'Настройки', 'pf.goal': 'Цель на день', 'pf.ansLang': 'Ответы в квизе на', 'pf.theme': 'Тема', 'pf.dark': 'Тёмная', 'pf.light': 'Светлая', 'pf.uiLang': 'Интерфейс',
+    'pf.accountH': 'Аккаунт', 'pf.rename': 'Сменить имя',
+    'pf.guestH': 'Создай аккаунт — и всё это будет с тобой на любом устройстве', 'pf.guestP': 'Пока прогресс хранится только в этом браузере. С аккаунтом у тебя будет ещё рейтинг и место в Топе.',
+    'pf.loading': 'Загружаем аккаунт…', 'pf.errorH': 'Не удалось загрузить аккаунт.', 'pf.errorP': 'Ниже — прогресс на этом устройстве.',
+    'tip.pf.streak': 'Твоя серия и все дни занятий в этом месяце.', 'tip.pf.tiles': 'Твои цифры — нажми, чтобы пойти позаниматься.', 'tip.pf.settings': 'Цель на день, язык ответов, тема и язык интерфейса.',
+    // дуэль (D3, 2026-12-07)
+    'duel.h': 'Дуэль', 'duel.sub': 'Одни и те же 10 слов. Кто первым ответит верно — тот берёт очко.',
+    'duel.friend': 'Вызвать друга', 'duel.friendP': 'Отправь ссылку — играйте сейчас или позже.',
+    'duel.random': 'Случайный соперник', 'duel.randomP': 'Тот, кто сейчас в сети.',
+    'duel.bot': 'Тренировка с ботом', 'duel.botP': 'Без аккаунта. Бот играет в темпе обычного ученика.',
+    'duel.nick': 'Твой ник', 'duel.nickHint': '2–20 букв, цифр, пробелов или _', 'duel.nickBad': 'Нужно 2–20 букв, цифр, пробелов или _.',
+    'duel.recent': 'Недавние дуэли', 'duel.rematch': 'Реванш', 'duel.won': 'Победа', 'duel.lost': 'Поражение', 'duel.draw': 'Ничья',
+    'duel.inviteH': 'Ссылка на дуэль', 'duel.copy': 'Копировать', 'duel.copied': 'Скопировано', 'duel.share': 'Поделиться',
+    'duel.shareText': 'Сразимся в каракалпакских словах — 10 одинаковых слов, кто первым ответит верно, берёт очко.',
+    'duel.waiting': 'Ждём: {name}…', 'duel.waitingFriend': 'Ждём твоего друга…', 'duel.cancel': 'Отмена',
+    'duel.botInstead': 'Сыграть с ботом, пока ждёшь', 'duel.linkKeeps': 'Ссылка работает 14 дней — друг может сыграть и позже.',
+    'duel.friendName': 'Твой друг', 'duel.join': 'Принять вызов', 'duel.joinP': 'Тебя вызвали на дуэль: 10 одинаковых слов, кто первым ответит верно — побеждает.',
+    'duel.searching': 'Ищем соперника…', 'duel.noOne': 'Сейчас никого нет.', 'duel.playBot': 'Играть с ботом', 'duel.keepLooking': 'Искать дальше',
+    'duel.ready': 'Приготовься', 'duel.of': '{n} / {total}', 'duel.you': 'Ты', 'duel.botTag': 'бот',
+    'duel.got': '{name} — верно!', 'duel.missed': '{name} — мимо', 'duel.out': 'Мимо — это слово уже не твоё',
+    'duel.timeUp': 'Время вышло', 'duel.nobodyGot': 'Никто не угадал', 'duel.plusYou': '+1 тебе', 'duel.plusThem': '+1 — {name}', 'duel.nobody': 'Никто',
+    'duel.exit': 'Выйти из дуэли', 'duel.winH': 'Победа!', 'duel.drawH': 'Ничья', 'duel.oppWins': 'Победа: {name}',
+    'duel.soClose': 'Совсем чуть-чуть — всего одно слово.', 'duel.levelDrop': 'Реванш: бот опустится до уровня {n}.', 'duel.levelUp': 'Бот поднимается до уровня {n}.',
+    'duel.review': 'Повторить пропущенные слова ({n})', 'duel.clean': 'Чисто! Повторять нечего.',
+    'duel.level': 'Уровень {n}', 'duel.levelChip': 'бот · уровень {n}', 'duel.botRecord': 'побед: {w} из {g}', 'duel.botFirst': 'первая игра', 'duel.play': 'Играть',
+    'duel.howH': 'Как проходит дуэль', 'duel.how1': 'Вам обоим — одни и те же 10 слов', 'duel.how2': 'Кто первым ответит верно — берёт слово', 'duel.how3': 'Ошибка закрывает только это слово',
+    'duel.nickH': 'Выбери ник', 'duel.nickP': 'Его увидит соперник.', 'duel.continue': 'Дальше', 'duel.missedTag': 'мимо',
+    'duel.words': '10 слов', 'duel.backTop': 'К таблице лидеров',
+    'duel.leftH': '{name} покидает дуэль', 'duel.leftWin': '{name} не доигрывает — победа твоя.', 'duel.finishBot': 'Доиграть с ботом', 'duel.backDuel': 'К дуэлям', 'duel.botName': 'Бот',
+    'duel.leaveQ': 'Выйти из дуэли?', 'duel.leaveYes': 'Да, выйти', 'duel.stay': 'Остаться',
+    'duel.offlineH': 'Нет связи.', 'duel.offlineP': 'Переподключаемся… ответы сохранятся.',
+    'duel.expiredH': 'Срок приглашения истёк', 'duel.expiredP': 'Ссылки на дуэль работают 14 дней. Начни новую.',
+    'duel.usedH': 'В этой дуэли уже двое', 'duel.usedP': 'Эту ссылку уже занял кто-то другой. Начни свою дуэль.',
+    'duel.netErr': 'Сервер дуэлей не отвечает. Попробуй чуть позже — или сыграй с ботом.', 'duel.busy': 'Сейчас очень много дуэлей. Попробуй через пару минут.',
+    'duel.loading': 'Открываем дуэль…', 'duel.making': 'Создаём ссылку…', 'duel.joined': '{name} на месте!', 'duel.start': 'Начать дуэль',
+    'duel.joinFrom': '{name} вызывает тебя на дуэль: 10 одинаковых слов, кто первым ответит верно — побеждает.', 'duel.waitHost': 'Ждём, пока {name} начнёт…',
+    'duel.playNow': 'Сыграть сейчас — {name} сыграет позже', 'duel.playNowFriend': 'Сыграть сейчас — друг сыграет позже', 'duel.playWords': 'Сыграть мои 10 слов',
+    'duel.asyncP': 'Сыграй свои 10 слов сейчас. У {name} будут те же слова; результат появится, когда сыграете оба.',
+    'duel.doneWait': 'Готово: верно {n}. Теперь ход за {name} — открой эту ссылку позже, чтобы увидеть результат.',
+    'duel.tabH': 'Ты уже в дуэли в другой вкладке', 'duel.tabP': 'Доиграй там — или продолжи здесь.',
+    'duel.playHere': 'Играть здесь', 'duel.newDuel': 'Новая дуэль',
+    'tip.duel.modes': 'Три способа: друг по ссылке, случайный соперник или бот.',
+    'tip.duel.bot': 'Бот твоего уровня: выигрываешь — он усиливается, проигрываешь — слабеет.',
+    'tip.duel.recent': 'Твои последние дуэли — сыграй реванш.',
+    // таблица лидеров (D2, 2026-12-07)
+    'lb.h': 'Таблица лидеров', 'lb.tabRating': 'Рейтинг', 'lb.tabWeek': 'Эта неделя',
+    'lb.subRating': 'Каждый ответ в квизе — матч со словом. Побеждай и поднимайся.',
+    'lb.subWeek': 'Верные рейтинговые ответы с понедельника, 00:00 (Ташкент). Каждую неделю — с нуля.',
+    'lb.sample': 'Пример данных — выдуманные игроки, чтобы показать дизайн.',
+    'lb.players': 'Игроки', 'lb.top3': 'Тройка лидеров', 'lb.place': 'Место {n}', 'lb.you': 'Ты', 'lb.duel': 'Дуэль',
+    'lb.pts.one': 'очко', 'lb.pts.few': 'очка', 'lb.pts.many': 'очков', 'lb.streak': 'Серия: {n}',
+    'lb.myPlace': 'Моё место', 'lb.of': 'из {n}', 'lb.ratingL': 'Рейтинг', 'lb.weekL': 'Эта неделя',
+    'lb.noPlace': 'Тебя пока нет в таблице — сыграй раунд квиза, войдя в аккаунт.',
+    'lb.signH': 'Войди, чтобы попасть в таблицу', 'lb.signP': 'Ответы в квизе будут влиять на твой рейтинг.',
+    'lb.emptyH': 'Стань одним из первых в таблице', 'lb.emptyP': 'Войди и сыграй квиз на рейтинг — твоё имя появится здесь.',
+    'lb.emptyPin': 'Сыграй квиз на рейтинг — твоё имя появится здесь.', 'lb.firstH': 'Ты среди первых в таблице', 'lb.firstP': 'На пьедестале ещё есть место. Зови друга.', 'lb.challenge': 'Вызвать друга', 'lb.open': 'Свободно',
+    'lb.offline': 'Таблица сейчас недоступна. Твой прогресс сохранён на этом устройстве.',
+    'qz.rateOff': 'Сервер рейтинга не отвечает — этот раунд засчитан на этом устройстве.',
+    'pf.nameMany': 'Сегодня имя менялось уже 5 раз. Попробуй завтра.', 'pf.nameSave': 'Сохранить',
+    'pf.nameRules': '3–20 символов: буквы (á ǵ ı ń ó ú и кириллица тоже), цифры или _. Без пробелов.',
+    'pf.nameBad': 'Такое имя не подходит: нужно 3–20 букв, цифр или _, без пробелов.',
+    'qz.rateL': 'Рейтинг', 'qz.rateTop': '#{n} в топе', 'qz.rateSign': 'Войди, чтобы получить рейтинг',
+    'lb.playQuiz': 'Сыграть раунд квиза',
+    'lb.errorH': 'Таблица не загрузилась', 'lb.errorP': 'Проверь интернет и попробуй ещё раз.', 'lb.retry': 'Ещё раз',
+    'lb.loading': 'Загружаем таблицу…', 'lb.chipStreak': 'Моя серия: {n}', 'lb.chipRating': 'Мой рейтинг: {n}',
+    'lb.ans.one': 'ответ', 'lb.ans.few': 'ответа', 'lb.ans.many': 'ответов', 'lb.answersN': '{n} {answers}', 'lb.thisWeek': 'за неделю',
+    'lb.toPass': '{n} {pts} — и ты обгонишь {name} (№{place})', 'lb.onTop': 'Ты на вершине: на {n} {pts} впереди {name}',
+    'lb.provMore': 'временный: ещё {n} {answers}', 'lb.play': 'Сыграть рейтинговый квиз', 'lb.showMore': 'Показать ещё',
+    'lb.howH': 'Как работает рейтинг', 'lb.how1': 'У слов тоже есть рейтинг — сложные слова дают больше.',
+    'lb.how2': 'Первые 20 ответов весят больше (рейтинг с «?»).', 'lb.how3': 'Одно и то же слово засчитывается раз в день.',
+    'lb.resets': 'Обнулится в понедельник в 00:00 по Ташкенту — через {t}', 'lb.dh': '{d} д {h} ч', 'lb.hm': '{h} ч {m} мин',
+    'lb.get1': 'Рейтинг, который растёт с каждым верным ответом', 'lb.get2': 'Место в недельной гонке', 'lb.get3': 'Дуэли с друзьями',
+    'lb.toPlace': '{n} до №{place}', 'lb.onTopShort': 'На вершине', 'lb.duelWith': 'Дуэль с {name}',
+    'tip.lb.tabs': 'Рейтинг — все по рейтингу. Эта неделя — верные ответы с понедельника.',
+    'tip.lb.podium': 'Тройка лидеров таблицы.',
+    'tip.lb.me': 'Твоё место — или как попасть в таблицу.',
+    // новая страница квиза (D1, 2026-12-07)
+    'qz.kicker': 'Проверь себя', 'qz.topic': 'Тема', 'qz.answers': 'Ответы на языке',
+    'qz.review': 'Повторить мои ошибки ({n})', 'qz.bestL': 'Лучший раунд', 'qz.exit': 'Закончить раунд',
+    'qz.keys': 'Клавиши 1–4 — ответ · Enter — дальше', 'qz.auto': 'Автопереход', 'qz.wrongH': 'Не совсем',
+    'qz.words': 'Слова этого раунда', 'qz.rating': 'Рейтинг',
+    'qz.rateGuest': 'Войди — и ответы будут влиять на твой рейтинг',
     // PORTION 3 (strings app.js builds), approved by Musa 2026-10-10 with edits (№6, №29, №47, №49, №51, №58, №66)
     'tr.lang.kk': 'Каракалпакский',
     'tr.lang.en': 'Английский',
@@ -434,17 +700,17 @@
     'profile.deleteYes': 'Да, удалить', 'profile.cancel': 'Отмена',
     'streak.signHint': 'Войди, чтобы стрик не потерялся на другом устройстве',
     'footer.privacy': 'Приватность',
-    'priv.title': 'Приватность',
+    'priv.title': 'Приватность', 'priv.kicker': 'Твои данные', 'priv.toc': 'На этой странице',
     'priv.lead': 'Qaraqalpaq Tili — бесплатный некоммерческий проект. Вот что именно он хранит, а что нет.',
     'priv.storeH': 'Что хранится',
-    'priv.store': '<li><strong>Твой e-mail и пароль</strong> — только если ты создаёшь аккаунт. Пароль хранит Supabase (наша база данных) в виде необратимого хэша: прочитать его не может никто.</li><li><strong>Имя в таблице лидеров</strong> — то, которое ты выберешь. Настоящее имя не нужно.</li><li><strong>Твой прогресс</strong> — выученные слова, результаты квиза, рейтинг, стрик и статистика Sózle, чтобы они были с тобой на любом устройстве. Без аккаунта всё это остаётся только в этом браузере.</li><li><strong>Анонимные счётчики посещений</strong> — случайный номер устройства и за каждый день: сколько страниц, ответов в квизе, игр Sózle и выученных слов. Так видно, сколько людей возвращается. Если ты в аккаунте, день привязывается к нему.</li><li><strong>Слова, которые не нашёл переводчик</strong> — сохраняются без каких-либо данных о тебе, чтобы мы знали, что добавить.</li><li><strong>То, что ты отправляешь в формах отзыва и «нет слова»</strong> — уходит в Google Forms.</li>',
+    'priv.store': '<li><strong>Твой e-mail и пароль</strong> — только если ты создаёшь аккаунт. Пароль хранит Supabase (наша база данных) в виде необратимого хэша: прочитать его не может никто.</li><li><strong>Имя в таблице лидеров</strong> — то, которое ты выберешь. Настоящее имя не нужно.</li><li><strong>Твой прогресс</strong> — выученные слова, результаты квиза (и каждый ответ на рейтинг) и слова с ошибками (чтобы их повторить), цель на день, рейтинг, стрик и статистика Sózle, чтобы они были с тобой на любом устройстве. Без аккаунта всё это остаётся только в этом браузере.</li><li><strong>Дуэли с друзьями</strong> — ник, который ты вводишь (или имя аккаунта), твои ответы и счёт. Имена и счёт видят оба игрока и все, у кого есть ссылка на дуэль. Дуэли удаляются через 90 дней. Дуэли с ботом остаются в этом браузере.</li><li><strong>Анонимные счётчики посещений</strong> — случайный номер устройства и за каждый день: сколько страниц, ответов в квизе, игр Sózle и выученных слов. Так видно, сколько людей возвращается. Если ты в аккаунте, день привязывается к нему.</li><li><strong>Слова, которые не нашёл переводчик</strong> — сохраняются без каких-либо данных о тебе, чтобы мы знали, что добавить.</li><li><strong>То, что ты отправляешь в формах отзыва и «нет слова»</strong> — уходит в Google Forms.</li>',
     'priv.notH': 'Что не хранится',
     'priv.not': 'Наша база не хранит IP-адреса, данные о браузере, местоположение и контакты. Здесь нет рекламы и рекламных cookie, данные никому не продаются и не передаются. Хостинги (Vercel и Supabase) видят IP-адреса в коротких технических журналах — как у любого сайта. Если браузер отправляет «Do Not Track» или Global Privacy Control, счётчики посещений не отправляются вовсе.',
     'priv.deleteH': 'Как удалить аккаунт',
-    'priv.delete': 'Войди, нажми на аватар справа вверху → <strong>Удалить аккаунт</strong> → <strong>Да, удалить</strong>. Аккаунт, имя, сохранённый прогресс и рейтинг удаляются сразу и навсегда. Анонимные дневные счётчики остаются, но больше не указывают на тебя. Прогресс в этом браузере остаётся, пока ты не очистишь данные сайта.',
+    'priv.delete': 'Войди, нажми на аватар справа вверху → <strong>Удалить аккаунт</strong> → <strong>Да, удалить</strong>. Аккаунт, имя, сохранённый прогресс и рейтинг удаляются сразу и навсегда. Анонимные дневные счётчики остаются, но больше не указывают на тебя. Сыгранные дуэли хранят имя, под которым ты играешь, пока не удалятся через 90 дней. Прогресс в этом браузере остаётся, пока ты не очистишь данные сайта.',
     'priv.contactH': 'Вопросы',
     'priv.contact': 'Пиши',
-    'priv.updated': 'Обновлено: 30 ноября 2026',
+    'priv.updated': 'Обновлено: 12 декабря 2026',
     'streak.how': 'Каждый день: слово, квиз или Sózle',
     'streak.todayDone': 'Сегодня уже засчитано',
     'streak.todayNot': 'Сегодня ещё нет',
@@ -453,7 +719,6 @@
     'a11y.streak': 'Дней подряд: {n}. Показать неделю',
     'tip.index.streak': 'Твой стрик. Учи слово, отвечай в квизе или играй в Sózle каждый день — и огонёк не погаснет.',
     'flash.none': 'В этой категории пока нет слов',
-    'quiz.tooFew': 'В этой категории слишком мало слов для квиза. Выбери «Все категории».',
     'sozle.played': 'Игр: {n}',
     'sozle.won': 'Побед: {n}',
     'sozle.streak': 'Серия: {n}',
@@ -474,6 +739,8 @@
     'sozle.copied': 'Скопировано',
     'sozle.tg': 'Поделиться в Telegram',
     'sozle.sharePractice': '(тренировка)',
+    'sz.kicker': 'Игра в слова', 'sz.exit': 'Выйти из игры', 'sz.played': 'Сыграно', 'sz.won': 'Побед', 'sz.streak': 'Серия',
+    'sz.solved': 'Угадано за {n} из 6', 'sz.lost': 'В этот раз не вышло', 'sz.flash': 'Учить в карточках', 'sz.next': 'Новое слово через', 'sz.another': 'Сыграть ещё слово', 'sz.todayWon': 'Слово дня: угадано за {n}/6', 'sz.todayLost': 'Слово дня: не угадано', 'sz.nextIn': 'новое через',
     'req.empty': 'Сначала напиши слово.',
     'req.thanks': 'Raxmet! Получили — скоро посмотрим это слово.',
     'fb.title': 'Нравится Qaraqalpaq Tili?',
@@ -488,6 +755,7 @@
     'fb.send': 'Отправить',
     'fb.thanks': 'Raxmet! Спасибо',
     'fb.thanksSub': 'Твой отзыв помогает Qaraqalpaq Tili расти.',
+    'fb.raxmet': 'Raxmet!', 'fb.youRated': 'Твоя оценка: {n}★', 'fb.change': 'изменить', 'fb.addComment': 'Добавить комментарий',
     'tour.next': 'Дальше',
     'tour.skip': 'Пропустить',
     'tour.done': 'Готово',
@@ -500,6 +768,47 @@
     'tip.index.tr': 'Напиши любое слово — язык определится сам.',
     'tip.index.game': 'Каждый день новое слово — угадай его.',   // №51
     'tip.index.req': 'Нет нужного слова или нашлась ошибка? Напиши здесь.',
+    // HOME (redesign 2026-12-01)
+    'h.mine': '{n} {words} выучено · {d} {days} практики в этом месяце', 'h.days.one': 'день', 'h.days.few': 'дня', 'h.days.many': 'дней', 'td.sub': 'Вот план на сегодня.',
+    'req.link': 'Нет нужного слова или нашлась ошибка?', 'footer.about': 'О сайте',
+    'about.h': 'Кто это сделал и зачем', 'about.story': 'Привет, я Муса. Я сделал Qaraqalpaq Tili, потому что не нашёл простого и современного способа учить каракалпакский онлайн, и решил сделать его сам. Сайт бесплатный, и я продолжаю добавлять слова и новые режимы. Если какого-то слова нет или в нём ошибка, напиши мне в Telegram.', 'about.kk': 'Xosh keldińiz!', 'about.kkTr': 'Добро пожаловать!',
+    'about.checked': 'Каждое слово проверил носитель языка из Нукуса.',
+    'about.phrases.one': 'фраза', 'about.phrases.few': 'фразы', 'about.phrases.many': 'фраз', 'about.topics.one': 'тема', 'about.topics.few': 'темы', 'about.topics.many': 'тем',
+    'h.letters': 'Каракалпакские буквы — нажми, чтобы напечатать', 'h.lettersAria': 'Напечатать {l} в переводчике',
+    'h.wotd': 'Слово дня', 'h.learnIt': 'Учить', 'h.inDict': 'В словаре', 'h.weekWords': 'Слова этой недели',
+    'h.pos.verb': 'глагол', 'h.pos.adjective': 'прилагательное', 'h.pos.numeral': 'числительное', 'h.pos.phrase': 'фраза',
+    'h.total': 'Выучено слов', 'h.today': 'Выучено сегодня', 'h.best': 'Рекорд квиза',
+    'h.firstWord': 'Выучи первое слово', 'h.startToday': 'Начни сегодня с одного слова', 'h.firstRecord': 'Поставь первый рекорд',
+    'h.streakN.one': 'день подряд', 'h.streakN.few': 'дня подряд', 'h.streakN.many': 'дней подряд',
+    'h.streakStart': 'Начни серию сегодня', 'h.streakSub': 'Слово, квиз или Sózle в день — и серия живёт',
+    'h.days30': 'Дней практики за 30 дней', 'h.weekLearned': 'Выучено за неделю',
+    'h.cont': 'Продолжай учить', 'h.ofWords': 'Выучено {a} из {b}', 'h.nextWords': 'Следующие слова', 'h.go': 'Продолжить',
+    'h.phrase': 'Фраза дня', 'h.tryIt': 'Попробуй в переводчике',
+    'h.practice': 'Практика',
+    'h.m.dictP': '{n} {words} на трёх языках',
+    'h.m.flashP': 'Переверни, запомни, повтори',
+    'h.m.quizP': 'Четыре варианта, один верный',
+    'h.m.sozleP': 'Угадай слово дня',
+    'h.steps': 'Первые шаги',
+    'h.s1': 'Выучи первые 10 слов', 'h.s2': 'Держи серию 3 дня', 'h.s3': 'Пройди раунд квиза', 'h.s4': 'Сыграй в Sózle',
+   
+    'h.words.one': 'слово', 'h.words.few': 'слова', 'h.words.many': 'слов', 'h.wordsN': '{n} {words}',
+    'h.topics': 'Выбери тему', 'h.allTopics': 'Все темы ({n})', 'h.upNext': 'Дальше', 'h.learnedLw': 'выучено',
+    'td.plan': 'План на сегодня',
+    'td.goal': 'Цель: {n} {words} в день', 'td.change': 'Изменить', 'td.goalAria': 'Изменить цель на день',
+    'td.pickH': 'Выбери цель на день', 'td.pickP': 'Сколько новых слов в день? Поменять можно в любой момент.',
+    'td.g.casual': 'Легко', 'td.g.regular': 'Обычно', 'td.g.serious': 'Серьёзно', 'td.gN': '{n} {words} в день',
+    'td.t1.one': 'Выучи {n} новое слово', 'td.t1.few': 'Выучи {n} новых слова', 'td.t1.many': 'Выучи {n} новых слов', 'td.topic': 'Тема: {cat}',
+    'td.t2r': 'Повтори свои ошибки', 'td.t2rP.one': '{n} слово, которое стоит исправить', 'td.t2rP.few': '{n} слова, которые стоит исправить', 'td.t2rP.many': '{n} слов, которые стоит исправить',
+    'td.t2q': 'Пройди раунд квиза', 'td.t3': 'Сыграй в Sózle дня', 'td.t3P': 'Одно слово в день, шесть попыток',
+    'td.done': 'Готово', 'td.ringOf': '{a} из {b}', 'td.ringL': 'задач готово',
+    'td.perfect': 'Идеальный день!', 'td.perfectP': 'Весь план выполнен. Завтра будет новый.',
+    'td.keep': 'Любая задача сохраняет серию. Весь план — идеальный день.',
+    'td.rest': 'Один выходной в неделю: пропустишь день — серия не сгорит.',
+    'td.restUsed': 'Выходной на этой неделе уже был. Не пропускай больше.',
+    'tw.perfect': 'идеальный день', 'tw.active': 'серия сохранена', 'tw.rest': 'выходной', 'tw.missed': 'пропуск', 'tw.today': 'сегодня', 'tw.future': 'ещё впереди', 'tw.before': 'до твоего первого дня',
+    'tip.index.today': 'Твой план на сегодня. Любая задача сохраняет серию, все три — идеальный день.',
+    'tip.index.keys': 'Шесть каракалпакских букв, которых нет на английской клавиатуре: нажми — и буква появится в переводчике.',
     'tip.dict.search': 'Ищи на любом из 3 языков — можно и простыми буквами: salem найдёт Sálem.',
     'tip.dict.card': 'Кликни по карточке — увидишь перевод.',
     'tip.dict.cardTouch': 'Нажми на карточку — увидишь перевод.',
@@ -507,7 +816,8 @@
     'tip.flash.card': 'Кликни по карточке или нажми <kbd>Пробел</kbd>, чтобы её перевернуть.',
     'tip.flash.cardTouch': 'Нажми на карточку, чтобы её перевернуть.',
     'tip.flash.next': 'Следующее слово — эта стрелка или <kbd>←</kbd> <kbd>→</kbd> на клавиатуре.',
-    'tip.flash.swipe': 'Смахни карточку вбок или нажми на стрелку — будет другое слово.',   // №58
+    'tip.flash.swipe': 'Смахни вправо, если знаешь слово, влево — чтобы повторить его ещё раз.',   // №58
+    'tip.flash.know': 'Знаешь слово? Нажми <kbd>K</kbd> или эту кнопку — слово попадёт в выученные, и придёт следующее.',
     'tip.quiz.lang': 'Выбери язык ответов: английский или русский.',
     'tip.quiz.cat': 'Выбери одну тему — или оставь все категории.',
     'tip.quiz.start': 'Раунд — 10 вопросов, в каждом 4 варианта, верный — один.',   // v133
@@ -520,7 +830,7 @@
     'tip.game.hint': 'Не получается? Подсказка покажет, что значит слово.',
     'tip.game.free': 'На сегодня всё? Сыграй со случайным словом — на статистику это не влияет.',
     // 404.html (v132)
-    'nf.title': 'Такой страницы нет',
+    'nf.title': 'Эта страница куда-то ушла', 'nf.kicker': 'Ошибка 404', 'nf.search': 'Найти', 'nf.links': 'Страницы',
     'nf.text': 'Ссылка устарела или в ней опечатка — но все слова на месте.',
     'nf.home': 'На главную',
   };
@@ -645,11 +955,22 @@
       });
     });
     document.documentElement.lang = LANG;   // also moves the light of the EN / RU switch (CSS)
-    const sw = $('#uiLang');
-    if (sw) sw.setAttribute('aria-label', t(LANG === 'en' ? 'a11y.toRu' : 'a11y.toEn'));
+    $$('.ui-lang').forEach(sw => sw.setAttribute('aria-label', t(LANG === 'en' ? 'a11y.toRu' : 'a11y.toEn')));   // two: the header's, the phone sheet's
   }
   // the parts of a page that app.js draws itself register here and are redrawn on a switch
   const LANG_REDRAW = [];
+  // the parts that show progress (streak, learned words, Sózle stats): redrawn when a cloud sync really
+  // changed it (applyBundle) — never the whole LANG_REDRAW list (NEXT_MESSAGE_15 §3)
+  const PROGRESS_REDRAW = [];
+  // renders are idempotent: the same HTML again leaves the DOM (and its entry animations) alone
+  function setHTML(el, html) {
+    if (!el || (el.__html === html && el.firstChild)) return false;
+    const there = el.__html === undefined && el.firstChild && el.innerHTML === html;   // already in the page's own HTML (Top's empty podium)
+    el.__html = html;
+    if (there) return false;
+    el.innerHTML = html;
+    return true;
+  }
   function setLang(lang) {
     if (!I18N_ON || !STRINGS[lang] || lang === LANG) return;
     LANG = lang;
@@ -660,10 +981,10 @@
   // the EN / RU switch: a click anywhere on it (Enter / Space too — it is a button) flips the
   // language; ← and → pick a side
   document.addEventListener('click', e => {
-    if (e.target.closest && e.target.closest('#uiLang')) setLang(LANG === 'en' ? 'ru' : 'en');
+    if (e.target.closest && e.target.closest('.ui-lang')) setLang(LANG === 'en' ? 'ru' : 'en');
   });
   document.addEventListener('keydown', e => {
-    if (!e.target.closest || !e.target.closest('#uiLang')) return;
+    if (!e.target.closest || !e.target.closest('.ui-lang')) return;
     if (e.key === 'ArrowLeft') { e.preventDefault(); setLang('en'); }
     if (e.key === 'ArrowRight') { e.preventDefault(); setLang('ru'); }
   });
@@ -686,7 +1007,7 @@
   }
   // one-shot classes leave again when their animation ends (keyed by keyframes name, so a
   // button's sheen ending never cuts a pop short) — keep in step with the mo- names in the CSS
-  const ONE_SHOT = { 'mo-bump': 'bump', 'mo-pop': 'pop', 'mo-badge': 'pop', 'mo-q-in': 'q-in', 'mo-opt-in': 'opt-in', 'mo-card-in': 'card-in', 'mo-in-next': 'in-next', 'mo-in-prev': 'in-prev', 'mo-shuffle': 'shuffled', 'mo-typed': 'just-typed', 'mo-shake': 'shake', 'mo-msg-in': 'msg-in', 'mo-panel-in': 'panel-in', 'mo-tr-new': 'tr-new', 'mo-spring': 'spring' };
+  const ONE_SHOT = { 'mo-bump': 'bump', 'mo-pop': 'pop', 'mo-badge': 'pop', 'mo-q-in': 'q-in', 'mo-opt-in': 'opt-in', 'mo-card-in': 'card-in', 'mo-in-next': 'in-next', 'mo-in-prev': 'in-prev', 'mo-shuffle': 'shuffled', 'mo-typed': 'just-typed', 'mo-shake': 'shake', 'mo-msg-in': 'msg-in', 'mo-panel-in': 'panel-in', 'mo-tr-new': 'tr-new', 'mo-spring': 'spring', 'mo-delta': 'is-flash' };
   document.addEventListener('animationend', e => {
     const cls = ONE_SHOT[e.animationName];
     if (cls && !e.pseudoElement && e.target.classList) e.target.classList.remove(cls);
@@ -705,7 +1026,11 @@
   function defaultProgress() {
     // quizBestRound {score, size} (v133) replaced quizBestScore (the best score of the old endless quiz, no longer read)
     // practiceDays (v136): the LOCAL dates with practice, oldest first, the last PRACTICE_DAYS_MAX
-    return { learned: {}, quizCorrect: {}, quizBestRound: null, streak: 0, lastPracticeDate: null, practiceDays: [] };
+    // TODAY'S PLAN (Part 3, 2026-12-07): goal = words a day (5 / 10 / 20; null = not picked yet,
+    // the plan uses 10), mistakes = {wordId: time of the last wrong quiz answer} (a right answer
+    // removes it), restDays / perfectDays = local dates (the last PRACTICE_DAYS_MAX), dayLog =
+    // {d: local date, rounds: quiz rounds finished that day}
+    return { learned: {}, quizCorrect: {}, quizBestRound: null, streak: 0, lastPracticeDate: null, practiceDays: [], goal: null, mistakes: {}, restDays: [], perfectDays: [], dayLog: null };
   }
 
   function loadProgress() {
@@ -841,13 +1166,44 @@
     return localDateStr(y);
   }
 
-  // The streak shown on screen: alive only if the last practice was today or
-  // yesterday. The stored number itself is reset by recordPractice() on the next practice.
-  function currentStreak() {
-    const last = PROGRESS.lastPracticeDate;
-    if (!last || last < yesterdayStr()) return 0;
-    return PROGRESS.streak || 0;
+  // REST DAYS (Part 3, 2026-12-07): one free rest day per week (Mon–Sun). A day missed between
+  // the last practice and today is covered by its week's rest day, if that week has not used it
+  // yet; the streak then survives (it does not grow on a rest day). restCover() returns the
+  // missed days it covers, or null if some missed day cannot be covered (the streak is over).
+  // The rest days are written down (restDays) on the next practice; until then they are shown
+  // as "pending" from this same function.
+  const parseDay = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
+  function mondayOf(s) {
+    const d = parseDay(s);
+    d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+    return localDateStr(d);
   }
+  function restCover(p, today) {
+    const d = parseDay(p.lastPracticeDate);
+    if (!d) return null;
+    const rest = new Set(p.restDays || []);
+    const usedWeeks = new Set([...rest].map(mondayOf));
+    const out = [];
+    for (d.setDate(d.getDate() + 1); localDateStr(d) < today; d.setDate(d.getDate() + 1)) {
+      const s = localDateStr(d);
+      if (rest.has(s)) continue;   // already written down (another device, a sync)
+      const wk = mondayOf(s);
+      if (usedWeeks.has(wk) || out.length >= 2) return null;   // two missed days in a row can only both be covered across a week boundary
+      usedWeeks.add(wk);
+      out.push(s);
+    }
+    return out;
+  }
+  // the streak of a progress copy as it stands today: alive if the last practice was today or
+  // yesterday, or the days in between are rest days
+  function liveStreak(p) {
+    const last = p && p.lastPracticeDate;
+    if (!last) return 0;
+    if (last >= yesterdayStr()) return p.streak || 0;
+    return restCover(p, todayStr()) ? (p.streak || 0) : 0;
+  }
+  // The streak shown on screen. The stored number itself is reset by recordPractice() on the next practice.
+  function currentStreak() { return liveStreak(PROGRESS); }
 
   function wordId(w) { return `${w.category}::${w.kk}`; }
 
@@ -858,7 +1214,9 @@
     let lit = false;
     if (PROGRESS.lastPracticeDate !== today) {
       lit = true;   // the first practice of the day: the streak grows (or starts again at 1)
-      PROGRESS.streak = PROGRESS.lastPracticeDate === yesterdayStr() ? (PROGRESS.streak || 0) + 1 : 1;
+      const cover = PROGRESS.lastPracticeDate && PROGRESS.lastPracticeDate !== yesterdayStr() ? restCover(PROGRESS, today) : null;
+      if (cover && cover.length) PROGRESS.restDays = trimDays([...(PROGRESS.restDays || []), ...cover]);
+      PROGRESS.streak = PROGRESS.lastPracticeDate === yesterdayStr() || cover ? (PROGRESS.streak || 0) + 1 : 1;
       PROGRESS.lastPracticeDate = today;
     }
     const days = Array.isArray(PROGRESS.practiceDays) ? PROGRESS.practiceDays : (PROGRESS.practiceDays = []);
@@ -867,8 +1225,88 @@
       days.sort();
       if (days.length > PRACTICE_DAYS_MAX) days.splice(0, days.length - PRACTICE_DAYS_MAX);
     }
+    planCheck();
     saveProgress();
     if (lit) streakLit();
+  }
+  const trimDays = arr => Array.from(new Set(arr)).sort().slice(-PRACTICE_DAYS_MAX);
+
+  // ---- TODAY'S PLAN (Part 3) ----
+  // Up to three tasks a day, from the learner's own data: (1) learn GOAL new words (the topic
+  // they are on), (2) finish a quiz round (on their recent mistakes, or on that topic), (3) play
+  // today's Sózle. The streak rule does not change (any practice keeps it); the whole plan done =
+  // a "perfect day" (perfectDays, blue in the week row).
+  const PLAN_GOALS = { casual: 5, regular: 10, serious: 20 };
+  const MISTAKE_DAYS = 14, MISTAKES_MAX = 60;
+  const planGoal = () => (Object.values(PLAN_GOALS).includes(PROGRESS.goal) ? PROGRESS.goal : PLAN_GOALS.regular);
+  function recentMistakes() {
+    const since = Date.now() - MISTAKE_DAYS * 86400000;
+    return Object.entries(PROGRESS.mistakes || {}).filter(([id, at]) => at >= since && countsAsWord(id)).sort((a, b) => b[1] - a[1]).map(([id]) => id);
+  }
+  function roundsToday() { const l = PROGRESS.dayLog; return l && l.d === todayStr() ? l.rounds || 0 : 0; }
+  function sozleDoneToday() {
+    try { return loadSozleStats().lastPlayedNum === sozleDayNum(); } catch (e) { return false; }
+  }
+  function planStatus() {
+    const goal = planGoal();
+    const learned = wordsLearnedToday(), rounds = roundsToday(), soz = sozleDoneToday();
+    const tasks = [
+      { id: 'learn', have: Math.min(learned, goal), need: goal },
+      { id: 'quiz', have: Math.min(rounds, 1), need: 1 },
+      { id: 'sozle', have: soz ? 1 : 0, need: 1 },
+    ];
+    tasks.forEach(x => { x.done = x.have >= x.need; });
+    const done = tasks.filter(x => x.done).length;
+    return { goal, tasks, done, frac: tasks.reduce((s, x) => s + x.have / x.need, 0) / tasks.length, perfect: done === tasks.length };
+  }
+  // writes today down as perfect once the plan is done (the caller saves)
+  function planCheck() {
+    const today = todayStr();
+    if ((PROGRESS.perfectDays || []).includes(today) || !planStatus().perfect) return false;
+    PROGRESS.perfectDays = trimDays([...(PROGRESS.perfectDays || []), today]);
+    return true;
+  }
+  function planRoundDone() {
+    const today = todayStr();
+    PROGRESS.dayLog = { d: today, rounds: roundsToday() + 1 };
+    planCheck();
+    saveProgress();
+  }
+
+  // ---- the week row (Mon–Sun): the home "Today" card and the streak pop-up draw the same ----
+  // perfect ✓ · active • (streak kept, plan not finished) · rest zz · missed = an empty outline · today =
+  // a ring that fills with the plan · future / before the first practice = an empty circle
+  function weekStates() {
+    const now = new Date(), today = todayStr();
+    const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
+    const practiced = new Set(PROGRESS.practiceDays || []), perfect = new Set(PROGRESS.perfectDays || []);
+    const rest = new Set([...(PROGRESS.restDays || []), ...(liveStreak(PROGRESS) && PROGRESS.lastPracticeDate < yesterdayStr() ? restCover(PROGRESS, today) || [] : [])]);
+    const first = (PROGRESS.practiceDays || []).reduce((m, s) => (s < m ? s : m), today);   // the first practice day we know of
+    const out = [];
+    for (let i = 0; i < 7; i++) {
+      const s = localDateStr(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i));
+      const st = s > today ? 'future' : perfect.has(s) ? 'perfect' : s === today ? 'today' : practiced.has(s) ? 'active' : rest.has(s) ? 'rest' : s > first ? 'missed' : 'before';
+      out.push({ s, st, today: s === today });
+    }
+    return out;
+  }
+  // the little ring of today (r = 15 in a 36 × 36 box)
+  const ringSvg = (frac, r = 15, box = 36, cls = 'tw-ring') => {
+    const c = 2 * Math.PI * r;
+    return `<svg class="${cls}" viewBox="0 0 ${box} ${box}" aria-hidden="true" focusable="false"><circle class="tw-ring-bg" cx="${box / 2}" cy="${box / 2}" r="${r}"/><circle class="tw-ring-fg" cx="${box / 2}" cy="${box / 2}" r="${r}" stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${(c * (1 - Math.max(0, Math.min(1, frac)))).toFixed(2)}" transform="rotate(-90 ${box / 2} ${box / 2})"/></svg>`;
+  };
+  // the mark inside a day circle — ONE component for the week row (home Today card, streak pop-up) and the
+  // profile calendar. Calm states (NEXT_MESSAGE_11 / 13): perfect ✓ · active • · rest zz · a missed day is an
+  // empty outlined circle, never a "!"
+  function dayMark(st, cls) {
+    return st === 'perfect' ? icon('check', cls) : st === 'active' ? `<i class="${cls}"></i>` : st === 'rest' ? `<i class="${cls}">zz</i>` : '';
+  }
+  function weekRowHtml(extraCls) {
+    const names = t('streak.wd').split(','), frac = planStatus().frac;
+    return `<ol class="tw-week${extraCls ? ' ' + extraCls : ''}" aria-label="${escapeAttr(t('streak.week'))}">${weekStates().map((d, i) => {
+      const glyph = d.st === 'today' ? ringSvg(frac) : dayMark(d.st, 'tw-m');
+      return `<li class="tw-day is-${d.st}${d.today ? ' is-now' : ''}" aria-label="${escapeAttr((names[i] || '') + ': ' + t('tw.' + d.st))}"><span class="tw-dot" aria-hidden="true">${glyph}</span><span class="tw-wd" aria-hidden="true">${escapeHtml(names[i] || '')}</span></li>`;
+    }).join('')}</ol>`;
   }
 
   function setLearned(id, learned) {
@@ -892,6 +1330,12 @@
         PROGRESS.learned[id] = { at: Date.now() };
         usageAdd('learned');
       }
+      if (PROGRESS.mistakes) delete PROGRESS.mistakes[id];   // put right: no longer to review
+    } else {
+      const m = PROGRESS.mistakes || (PROGRESS.mistakes = {});
+      m[id] = Date.now();
+      const ids = Object.keys(m);
+      if (ids.length > MISTAKES_MAX) ids.sort((a, b) => m[a] - m[b]).slice(0, ids.length - MISTAKES_MAX).forEach(k => delete m[k]);
     }
     usageAdd('quiz');
     recordPractice();
@@ -905,29 +1349,19 @@
 
   function totalWordsLearned() { return Object.keys(PROGRESS.learned).filter(countsAsWord).length; }
 
-  function renderProgressWidget() {
-    const el = $('#progressWidget');
-    if (!el) return;
-    const nums = [wordsLearnedToday(), totalWordsLearned(), currentStreak(), (PROGRESS.quizBestRound && PROGRESS.quizBestRound.score) || 0];   // v133: the best ROUND
-    // a number that went up since the last drawing gets a short bump (never on page load)
-    const prev = renderProgressWidget.last;
-    renderProgressWidget.last = nums;
-    const num = i => `<span class="pw-num${MOTION_OK && prev && nums[i] > prev[i] ? ' bump' : ''}">${fmtNum(nums[i])}</span>`;
-    el.innerHTML = `
-      <div class="progress-widget-grid">
-        <div class="pw-stat"><span class="pw-icon pw-icon-check" aria-hidden="true">${TILE_ICONS.check}</span>${num(0)}<span class="pw-label">${t('pw.today')}</span></div>
-        <div class="pw-stat"><span class="pw-icon pw-icon-brain" aria-hidden="true">${TILE_ICONS.brain}</span>${num(1)}<span class="pw-label">${t('pw.total')}</span></div>
-        <div class="pw-stat"><span class="pw-icon pw-icon-flame" aria-hidden="true">${TILE_ICONS.flame}</span>${num(2)}<span class="pw-label">${t('pw.streak')}</span></div>
-        <div class="pw-stat"><span class="pw-icon pw-icon-trophy" aria-hidden="true">${TILE_ICONS.trophy}</span>${num(3)}<span class="pw-label">${t('pw.quizBest')}</span></div>
-      </div>`;
-  }
-
   function renderProgressBar() {
     const el = $('#progressBarWrap');
     if (!el) return;
     const total = WORDS.length;
     const learned = totalWordsLearned();
     const frac = total ? Math.min(1, learned / total) : 0;
+    // redesigned pages (dictionary): a compact strip — the number, a blue bar, a first-time invitation
+    if (el.classList.contains('dc-prog')) {
+      el.innerHTML = learned
+        ? `<p class="dc-prog-t"><b>${fmtNum(learned)}</b> ${escapeHtml(t('dc.progOf', { total: fmtNum(total) }))}</p><div class="ui-bar is-blue"><i style="--f:${frac}"></i></div>`
+        : `<p class="dc-prog-t">${escapeHtml(t('dc.prog0'))}</p>`;
+      return;
+    }
     // built once; after that only the label and the fill change. The fill is scaled
     // (transform), so a newly learned word slides it forward instead of redrawing the bar
     if (!el.querySelector('.progress-bar-fill')) {
@@ -967,10 +1401,23 @@
     'arrows-shuffle': '<path d="M18 4l3 3l-3 3"/><path d="M18 20l3 -3l-3 -3"/><path d="M3 7h3a5 5 0 0 1 5 5a5 5 0 0 0 5 5h5"/><path d="M21 7h-5a4.978 4.978 0 0 0 -3 1m-4 8a4.984 4.984 0 0 1 -3 1h-3"/>',
     'backspace': '<path d="M20 6a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-11l-5 -5a1.5 1.5 0 0 1 0 -2l5 -5l11 0"/><path d="M12 10l4 4m0 -4l-4 4"/>',
     'x': '<path d="M18 6l-12 12"/><path d="M6 6l12 12"/>',
+    'chevron-left': '<path d="M15 6l-6 6l6 6"/>',
+    'chevron-right': '<path d="M9 6l6 6l-6 6"/>',
     'check': '<path d="M5 12l5 5l10 -10"/>',
     'star': '<path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873l-6.158 -3.245"/>',
     'rotate-clockwise': '<path d="M4.05 11a8 8 0 1 1 .5 4m-.5 5v-5h5"/>',
     'rotate': '<path d="M19.95 11a8 8 0 1 0 -.5 4m.5 5v-5h-5"/>',
+    'arrow-right': '<path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/>',   // redesign: the round arrow buttons
+    'rosette': '<path d="M10.5 3h3v3h3v3h3v6h-3v3h-3v3h-3v-3h-3v-3h-3v-6h3v-3h3z"/><path d="M12 9.5l2.5 2.5l-2.5 2.5l-2.5 -2.5z"/>',   // the rating mark: our stepped rosette (the logo's small motif)
+    'users-s': '<path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"/>',   // duels (two people)
+    'link': '<path d="M9 15l6 -6"/><path d="M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464"/><path d="M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463"/>',   // the duel invite link
+    'robot': '<path d="M6 6a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2z"/><path d="M12 2v2"/><path d="M9 12v9"/><path d="M15 12v9"/><path d="M5 16l4 -2"/><path d="M15 14l4 2"/><path d="M9 18h6"/><path d="M10 8v.01"/><path d="M14 8v.01"/>',   // practice with a bot
+    'clock': '<path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 7v5l3 3"/>',
+    'bolt': '<path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11"/>',   // the duel: first right answer
+    'lock': '<path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z"/><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/>',   // the duel: a wrong answer locks
+    'copy-s': '<path d="M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z"/><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1"/>',   // the duel: the same 10 words
+    'trophy-s': '<path d="M8 21l8 0"/><path d="M12 17l0 4"/><path d="M7 4l10 0"/><path d="M17 4v8a5 5 0 0 1 -10 0v-8"/><path d="M5 9m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M19 9m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/>',   // the leaderboard's rating chip
+    'book-open': '<path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/>',   // the ghost CTA's icon (.fx-cta)
   };
   const ICON_ATTRS = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"';
   function icon(name, cls) {
@@ -1006,6 +1453,8 @@
     't-shirt': '<path d="M247.11,78.77l-19.27,36.81a8.44,8.44,0,0,1-7.5,4.42H192V40l51.78,28.25A7.81,7.81,0,0,1,247.11,78.77Zm-238.22,0,19.27,36.81a8.44,8.44,0,0,0,7.5,4.42H64V40L12.22,68.25A7.81,7.81,0,0,0,8.89,78.77Z" class="ph-tint"/><path d="M247.59,61.22,195.83,33A8,8,0,0,0,192,32H160a8,8,0,0,0-8,8,24,24,0,0,1-48,0,8,8,0,0,0-8-8H64a8,8,0,0,0-3.84,1L8.41,61.22A15.76,15.76,0,0,0,1.82,82.48l19.27,36.81A16.37,16.37,0,0,0,35.67,128H56v80a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V128h20.34a16.37,16.37,0,0,0,14.58-8.71l19.27-36.81A15.76,15.76,0,0,0,247.59,61.22ZM35.67,112a.62.62,0,0,1-.41-.13L16.09,75.26,56,53.48V112ZM184,208H72V48h16.8a40,40,0,0,0,78.38,0H184Zm36.75-96.14a.55.55,0,0,1-.41.14H200V53.48l39.92,21.78Z"/>',
     'text-aa': '<path d="M232,164c0,15.46-14.33,28-32,28s-32-12.54-32-28,14.33-28,32-28S232,148.54,232,164ZM34.82,152h90.36L80,56Z" class="ph-tint"/><path d="M87.24,52.59a8,8,0,0,0-14.48,0l-64,136a8,8,0,1,0,14.48,6.81L39.9,160h80.2l16.66,35.4a8,8,0,1,0,14.48-6.81ZM47.43,144,80,74.79,112.57,144ZM200,96c-12.76,0-22.73,3.47-29.63,10.32a8,8,0,0,0,11.26,11.36c3.8-3.77,10-5.68,18.37-5.68,13.23,0,24,9,24,20v3.22A42.76,42.76,0,0,0,200,128c-22.06,0-40,16.15-40,36s17.94,36,40,36a42.73,42.73,0,0,0,24-7.25,8,8,0,0,0,16-.75V132C240,112.15,222.06,96,200,96Zm0,88c-13.23,0-24-9-24-20s10.77-20,24-20,24,9,24,20S213.23,184,200,184Z"/>',
     'users': '<path d="M136,108A52,52,0,1,1,84,56,52,52,0,0,1,136,108Z" class="ph-tint"/><path d="M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Zm210.14,98.7a8,8,0,0,1-11.07-2.33A79.83,79.83,0,0,0,172,168a8,8,0,0,1,0-16,44,44,0,1,0-16.34-84.87,8,8,0,1,1-5.94-14.85,60,60,0,0,1,55.53,105.64,95.83,95.83,0,0,1,47.22,37.71A8,8,0,0,1,250.14,206.7Z"/>',
+    'flame': '<path class="ph-tint" d="M208,144a80,80,0,0,1-160,0c0-30.57,14.42-58.26,31-80l33,32,26.27-72C159.86,41.92,208,88.15,208,144Z"/><path d="M216,144a88,88,0,0,1-176,0c0-27.92,11-56.47,32.66-84.85a8,8,0,0,1,11.93-.89l24.12,23.41,22-60.41a8,8,0,0,1,12.63-3.41C165.21,36,216,84.55,216,144Zm-16,0c0-46.09-35.79-85.92-58.21-106.33L119.52,98.74a8,8,0,0,1-13.09,3L80.06,76.16C64.09,99.21,56,122,56,144a72,72,0,0,0,144,0Z"/>',   // the same flame as the streak badge (SB_FLAME)
+    'trophy': '<path d="M200,48v63.1c0,39.7-31.75,72.6-71.45,72.9A72,72,0,0,1,56,112V48Z" class="ph-tint"/><path d="M232,64H208V48a8,8,0,0,0-8-8H56a8,8,0,0,0-8,8V64H24A16,16,0,0,0,8,80V96a40,40,0,0,0,40,40h3.65A80.13,80.13,0,0,0,120,191.61V216H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V191.58c31.94-3.23,58.44-25.64,68.08-55.58H208a40,40,0,0,0,40-40V80A16,16,0,0,0,232,64ZM48,120A24,24,0,0,1,24,96V80H48v32q0,4,.39,8Zm144-8.9c0,35.52-29,64.64-64,64.9a64,64,0,0,1-64-64V56H192ZM232,96a24,24,0,0,1-24,24h-.5a81.81,81.81,0,0,0,.5-8.9V80h24Z"/>',   // TILE_ICONS.trophy without its hover layers
     'wrench': '<path d="M224,96a64,64,0,0,1-94.94,56L73,217A24,24,0,0,1,39,183L104,126.94a64,64,0,0,1,80-90.29L144,80l5.66,26.34L176,112l43.35-40A63.8,63.8,0,0,1,224,96Z" class="ph-tint"/><path d="M226.76,69a8,8,0,0,0-12.84-2.88l-40.3,37.19-17.23-3.7-3.7-17.23,37.19-40.3A8,8,0,0,0,187,29.24,72,72,0,0,0,88,96,72.34,72.34,0,0,0,94,124.94L33.79,177c-.15.12-.29.26-.43.39a32,32,0,0,0,45.26,45.26c.13-.13.27-.28.39-.42L131.06,162A72,72,0,0,0,232,96,71.56,71.56,0,0,0,226.76,69ZM160,152a56.14,56.14,0,0,1-27.07-7,8,8,0,0,0-9.92,1.77L67.11,211.51a16,16,0,0,1-22.62-22.62L109.18,133a8,8,0,0,0,1.77-9.93,56,56,0,0,1,58.36-82.31l-31.2,33.81a8,8,0,0,0-1.94,7.1L141.83,108a8,8,0,0,0,6.14,6.14l26.35,5.66a8,8,0,0,0,7.1-1.94l33.81-31.2A56.06,56.06,0,0,1,160,152Z"/>',
   };
   function bigIcon(name, cls) {
@@ -1080,61 +1529,72 @@
   // for it: the page and the translator start as soon as words.json is here, and when the
   // phrases arrive an open query is translated again (onPhrases). If the file is missing or
   // broken there are simply no phrases — the dictionary works as before.
-  fetch('/public/data/phrases.json')
+  // NEXT_MESSAGE_13 §3: the data loads only where it is used — phrases only with a translator; the words
+  // nowhere on Top / privacy / 404 (init() runs at once there); words.json is kept in localStorage under the
+  // page's ?v= so a repeat visit starts without the network (the fresh copy is saved for the next visit)
+  const HAS_TR = !!document.getElementById('translatorInput');
+  const NO_WORDS = /\bpage-(leaderboard|privacy|404)\b/.test(document.body.className);
+  const DATA_V = ((document.querySelector('link[href*="ui.css"]') || {}).href || '').split('v=')[1] || '0';
+  const WORDS_KEY = 'qaraqalpaq_words';
+  function wordsFromCache() {
+    try { const c = JSON.parse(localStorage.getItem(WORDS_KEY) || 'null'); return c && c.v === DATA_V && Array.isArray(c.words) ? c.words : null; } catch (e) { return null; }
+  }
+  function wordsToCache(text) {
+    try { const old = localStorage.getItem(WORDS_KEY); const next = `{"v":${JSON.stringify(DATA_V)},"words":${text}}`; if (old !== next) localStorage.setItem(WORDS_KEY, next); } catch (e) {}   // full storage: just no cache
+  }
+  function wordsFetch() {
+    return fetch('/public/data/words.json').then(r => { if (!r.ok) throw new Error('words.json ' + r.status); return r.text(); })
+      .then(text => { const data = JSON.parse(text); wordsToCache(text); return data; });
+  }
+  const idle = f => (window.requestIdleCallback || (g => setTimeout(g, 1)))(f, { timeout: 1000 });
+  // the page's own files come after this one: nothing below starts before every deferred script has run
+  const domReady = new Promise(done => document.addEventListener('DOMContentLoaded', done, { once: true }));
+  const phrasesReady = !HAS_TR ? Promise.resolve() : domReady.then(() => fetch('/public/data/phrases.json', { priority: 'low' }))
     .then(r => (r.ok ? r.json() : []))
     .then(list => { PHRASES = Array.isArray(list) ? list.filter(p => p && p.kk && p.ru && p.en) : []; })
     .catch(() => { PHRASES = []; })
     .then(() => { PHRASE_INDEX = null; if (onPhrases) onPhrases(); });
-  fetch('/public/data/words.json')   // from the root: 404.html can be shown at any depth (v132)
-    .then(r => r.json())
+  const cachedWords = NO_WORDS ? null : wordsFromCache();
+  if (cachedWords) setTimeout(() => wordsFetch().catch(() => {}), 4000);   // refresh the cache quietly for the next visit
+  (NO_WORDS ? Promise.resolve([]) : cachedWords ? Promise.resolve(cachedWords) : wordsFetch())   // from the root: 404.html can be shown at any depth (v132)
+    .then(data => domReady.then(() => data))
     .then(data => {
       WORDS = data;
       CATEGORIES = Array.from(new Set(WORDS.map(w => w.category))).sort();
-      WORD_IDS = new Set(WORDS.map(wordId));   // learned words that were deleted do not count (v132)
+      if (!NO_WORDS) WORD_IDS = new Set(WORDS.map(wordId));   // learned words that were deleted do not count (v132)
       init();
-      // the sentence engine (v135) builds its index once, when the browser is idle; a query
-      // typed before that starts it on the spot (see sentenceEngine)
-      if (window.KaaSentence) (window.requestIdleCallback || (f => setTimeout(f, 1)))(initSentenceEngine);
+      // the sentence engine (v135, 108 KB) comes when the page has loaded and the browser is idle, or as soon as
+      // the translator gets the focus (initTranslator). Dictionary: only on that focus or a first sentence, its own search does not use it
+      if (HAS_TR && !/\bpage-dictionary\b/.test(document.body.className)) { if (document.readyState === 'complete') idle(loadSentenceEngine); else addEventListener('load', () => idle(loadSentenceEngine), { once: true }); }
     })
     .catch(err => {
       console.error('Failed to load dictionary data', err);
-      const grid = $('#wordGrid');
-      if (grid) grid.innerHTML = `<p style="text-align:center;color:#8A93A0;">${escapeHtml(t('data.failed'))}</p>`;
+      const grid = $('#wordGrid'), st = $('#emptyState');
+      if (grid && st && st.classList.contains('dc-state')) {   // the redesigned dictionary: a card with "Try again"
+        grid.removeAttribute('aria-busy'); grid.innerHTML = '';
+        st.hidden = false;
+        st.innerHTML = `<h2 class="dc-state-h">${escapeHtml(t('dc.failH'))}</h2><p class="dc-state-p">${escapeHtml(t('data.failed'))}</p><div class="dc-state-act"><button type="button" class="ui-btn ui-btn--primary fx-press" id="dcRetry">${icon('rotate-clockwise')} ${escapeHtml(t('dc.retry'))}</button></div>`;
+        $('#dcRetry').addEventListener('click', () => location.reload());
+      } else if ($('#fcEnd')) {   // the redesigned flashcards: the same card in place of the play area
+        const end = $('#fcEnd');
+        $('#fcPlay').hidden = true; end.hidden = false;
+        end.innerHTML = `<h2 class="fc-end-h">${escapeHtml(t('dc.failH'))}</h2><p class="fc-end-p">${escapeHtml(t('data.failed'))}</p><div class="fc-end-act"><button type="button" class="ui-btn ui-btn--primary fx-press" id="dcRetry">${icon('rotate-clockwise')} ${escapeHtml(t('dc.retry'))}</button></div>`;
+        $('#dcRetry').addEventListener('click', () => location.reload());
+      } else if (grid) grid.innerHTML = `<p style="text-align:center;color:#8A93A0;">${escapeHtml(t('data.failed'))}</p>`;
     });
 
   function init() {
     setupNavActive();
-    setupTubelight();
-    setupNavToggle();
-    setupNavScroll();
-    if ($('#heroCanvas')) {
-      try { initDottedSurface(); }
-      catch (e) {
-        // Whatever happens to the background, it must never break the rest of the app
-        console.warn('Hero background failed, using static fallback', e);
-        $('#heroCanvas').classList.add('webgl-fallback');
-      }
-      // Back/forward cache: the Back button restores the page WITHOUT reloading,
-      // but pagehide already destroyed the WebGL canvas — rebuild it from scratch.
-      window.addEventListener('pageshow', (e) => {
-        const c = $('#heroCanvas');
-        if (!e.persisted || !c || c.querySelector('canvas')) return;
-        try { initDottedSurface(); }
-        catch (err) { c.classList.add('webgl-fallback'); }
-      });
-    }
-    if ($('.stat-num')) setupStatsAnimation();
-    if ($('.phone-screen')) initPhoneMockup();
+    setupTabBar();
     if ($('#translatorInput')) initTranslator(); // dictionary page AND home page
+    if ($('#homeWotd')) initHome();              // the redesigned home page (2026-12-01)
     if ($('#wordGrid')) initDictionaryPage();
     if ($('#flashcard')) initFlashcardsPage();
     if ($('#quizIntro')) initQuizPage();
+    if ($('#lbPage')) initLeaderboardPage();
+    if ($('#duelPage')) initDuelPage();
+    if ($('#pfPage')) initProfilePage();
     if ($('#sozleBoard')) initSozle();
-    if ($('#progressWidget')) renderProgressWidget();
-    // numbers and labels drawn here follow a language switch (1,305 ↔ 1 305); the dictionary
-    // page redraws its widget with the grid, the flashcards page its bar
-    if ($('#progressWidget') && !$('#wordGrid')) LANG_REDRAW.push(renderProgressWidget);
-    if ($('.stat-num')) LANG_REDRAW.push(() => $$('.stat-num').forEach(el => { if (el.dataset.done) el.textContent = fmtNum(+el.dataset.count) + (el.dataset.suffix || ''); }));
     initWordRequest();
     initFeedbackWidget();
     initRating();
@@ -1144,7 +1604,6 @@
     const q = new URLSearchParams(location.search).get('q');
     if (q && $('#wordGrid')) findInDictionary(q);
     setupReveal();
-    setupBannerTiles();
     appReady = true;
   }
 
@@ -1153,7 +1612,7 @@
   // no scroll handler). They are hidden ONLY from here on — data-reveal on each block and
   // html.reveal-on, set by this function: if app.js fails to load or stops before this point,
   // nothing is ever hidden (Musa's condition). Blocks already on screen are left alone.
-  const REVEAL_SEL = '.section-head, .translator-more, .game-banner, .progress-widget .pw-stat, .avatar-row, .proof-stat, .showcase-card, .phone-text, .phone-frame, .feature-card, .wordreq, .cta-box';
+  const REVEAL_SEL = '.fx-rv, .section-head';
   function setupReveal() {
     if (!MOTION_OK || !('IntersectionObserver' in window)) return;
     const fold = innerHeight * 0.92;
@@ -1175,70 +1634,6 @@
 
   // The five letter tiles of the home Sózle banner turn over once, the first time the
   // banner is fully on screen — the game's own reveal, in small
-  function setupBannerTiles() {
-    const tiles = $('.game-banner-tiles');
-    if (!tiles || !MOTION_OK || !('IntersectionObserver' in window)) return;
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      io.disconnect();
-      tiles.classList.add('is-flipping');
-    }, { rootMargin: '0px 0px -10% 0px', threshold: 1 });
-    io.observe(tiles);
-  }
-
-  // ===== TUBELIGHT NAV INDICATOR =====
-  function setupTubelight() {
-    const navLinks = $('.nav-links');
-    if (!navLinks) return;
-
-    const indicator = document.createElement('div');
-    indicator.className = 'tubelight-indicator';
-    indicator.setAttribute('aria-hidden', 'true');
-    indicator.innerHTML =
-      '<div class="tubelight-bar">' +
-        '<div class="tubelight-glow-1"></div>' +
-        '<div class="tubelight-glow-2"></div>' +
-        '<div class="tubelight-glow-3"></div>' +
-      '</div>';
-    navLinks.insertBefore(indicator, navLinks.firstChild);
-
-    function positionOver(linkEl) {
-      indicator.style.left = linkEl.offsetLeft + 'px';
-      indicator.style.width = linkEl.offsetWidth + 'px';
-      indicator.style.opacity = '1';
-    }
-
-    function returnToActive() {
-      const active = $('.nav-link.active', navLinks);
-      if (active) positionOver(active);
-      else indicator.style.opacity = '0';
-    }
-
-    returnToActive();
-
-    $$('.nav-link', navLinks).forEach(link => {
-      link.addEventListener('mouseenter', () => positionOver(link));
-      link.addEventListener('click', () => {
-        $$('.nav-link', navLinks).forEach(l => l.classList.remove('active'));
-        link.classList.add('active');
-        positionOver(link);
-      });
-    });
-
-    navLinks.addEventListener('mouseleave', returnToActive);
-
-    window.addEventListener('resize', returnToActive, { passive: true });
-    LANG_REDRAW.push(returnToActive);   // the links change width with the language
-    // v132: the first placing above measures the links in the FALLBACK font when Montserrat
-    // is still on its way (up to ~30px off on a first visit). Place the light again once the
-    // fonts are in — and whenever another font arrives later (the Cyrillic subset after a
-    // switch to RU) — unless the mouse is on the links right now.
-    if (document.fonts) {
-      const again = () => { if (!navLinks.matches(':hover')) returnToActive(); };
-      if (document.fonts.ready) document.fonts.ready.then(again);
-      if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', again);
-    }
-  }
 
   // ===== NAV =====
   function setupNavActive() {
@@ -1246,220 +1641,40 @@
     const page = file.replace('.html', '') || 'index';
     $$('.nav-link').forEach(a => a.classList.toggle('active', a.dataset.page === page));
   }
-  // Pill-shrink scroll effect for the floating nav (index.html, dictionary.html only —
-  // gated on the .nav-pill class so other pages' sticky nav is untouched).
-  function setupNavScroll() {
-    const nav = $('.nav.nav-pill');
-    if (!nav) return;
-    const updateScrolled = () => nav.classList.toggle('is-scrolled', window.scrollY > 50);
-    updateScrolled();
-    window.addEventListener('scroll', updateScrolled, { passive: true });
+
+  // ===== TAB BAR (phones, NEXT_MESSAGE_18 §1) =====
+  // The bar is static markup in every page (no flash on a page change) and CSS alone hides it during a quiz
+  // round, a Sózle game and a duel. Here: the "Learn" sheet, and stepping aside for the on-screen keyboard.
+  // The streak number = renderStreakBadge, "Me" for a guest = initAccounts.
+  function setupTabBar() {
+    const bar = $('#tabBar'), btn = $('#tbLearn');
+    if (!bar) return;
+    const root = document.documentElement;
+    const isOpen = () => root.classList.contains('tb-open');
+    const set = open => { root.classList.toggle('tb-open', open); btn.setAttribute('aria-expanded', String(open)); };
+    const veil = document.createElement('div');
+    veil.className = 'tb-veil';
+    bar.before(veil);
+    btn.addEventListener('click', () => set(!isOpen()));
+    document.addEventListener('click', e => { if (isOpen() && !bar.contains(e.target)) set(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) { set(false); btn.focus(); } });
+    window.addEventListener('pageshow', e => { if (e.persisted) set(false); });   // Back to a page left through the sheet
+    // the keyboard is open = a field has focus and the visible height fell by a quarter (the height alone also
+    // changes with the browser's own bars, the focus alone stays after Android's Back closes the keyboard)
+    const vv = window.visualViewport;
+    if (!vv) return;
+    let w = 0, h = 0;
+    const kb = () => {
+      const now = vv.height * vv.scale, a = document.activeElement;
+      if (innerWidth !== w) { w = innerWidth; h = 0; }   // the phone was turned
+      h = Math.max(h, now);
+      root.classList.toggle('kb-open', now < h * 0.75 && !!a && a.matches('input, textarea'));
+    };
+    kb();
+    vv.addEventListener('resize', kb);
+    document.addEventListener('focusin', kb);
+    document.addEventListener('focusout', () => setTimeout(kb, 0));
   }
-  function setupNavToggle() {
-    const toggle = $('#navToggle');
-    if (!toggle) return;
-    toggle.addEventListener('click', () => $('.nav').classList.toggle('menu-open'));
-  }
-
-  // ===== STATS COUNT-UP (animates each number once it scrolls into view) =====
-  function setupStatsAnimation() {
-    const nums = $$('.stat-num');
-    if (!('IntersectionObserver' in window)) {
-      nums.forEach(animateStatNum);
-      return;
-    }
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        animateStatNum(entry.target);
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0.4 });
-    nums.forEach(el => observer.observe(el));
-  }
-
-  function animateStatNum(el) {
-    const target = parseInt(el.dataset.count, 10);
-    const suffix = el.dataset.suffix || '';
-    const duration = 1100;
-    const start = performance.now();
-    function tick(now) {
-      const p = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = fmtNum(Math.round(eased * target)) + suffix;
-      if (p < 1) requestAnimationFrame(tick); else el.dataset.done = '1';
-    }
-    requestAnimationFrame(tick);
-  }
-
-  // ===== WEBGL DOTTED SURFACE =====
-  function initDottedSurface(attempt) {
-    attempt = attempt || 0;
-    const container = $('#heroCanvas');
-    const hero = container.closest('.hero') || container;
-    const showFallback = () => container.classList.add('webgl-fallback');
-
-    if (!window.THREE) { showFallback(); return; }
-    const T = window.THREE;
-
-    const mobile = hero.offsetWidth < 768;
-    const AMOUNTX = mobile ? 24 : 40;
-    const AMOUNTY = mobile ? 36 : 60;
-    const SEPARATION = 150;
-
-    const scene = new T.Scene();
-    scene.fog = new T.Fog(0x0a0a14, 2000, 10000);
-
-    const camera = new T.PerspectiveCamera(60, hero.offsetWidth / hero.offsetHeight, 1, 10000);
-    camera.position.set(0, 355, 1220);
-
-    let renderer;
-    try {
-      renderer = new T.WebGLRenderer({ alpha: true, antialias: false, powerPreference: 'low-power' });
-    } catch (err) {
-      // GPU refused to create a context (driver reset / context pool exhausted).
-      // Show static CSS dots so the hero is never empty; retry once a bit later.
-      console.warn('WebGL unavailable, using static dots fallback', err);
-      showFallback();
-      if (attempt < 1) setTimeout(() => initDottedSurface(attempt + 1), 4000);
-      return;
-    }
-    container.classList.remove('webgl-fallback');
-    renderer.setPixelRatio(mobile ? 1 : Math.min(window.devicePixelRatio, 1.5));
-    renderer.setSize(hero.offsetWidth, hero.offsetHeight);
-    renderer.setClearColor(0x000000, 0);
-    container.appendChild(renderer.domElement);
-
-    const posArr = new Float32Array(AMOUNTX * AMOUNTY * 3);
-    let idx = 0;
-    for (let ix = 0; ix < AMOUNTX; ix++) {
-      for (let iy = 0; iy < AMOUNTY; iy++) {
-        posArr[idx++] = ix * SEPARATION - (AMOUNTX * SEPARATION) / 2;
-        posArr[idx++] = 0;
-        posArr[idx++] = iy * SEPARATION - (AMOUNTY * SEPARATION) / 2;
-      }
-    }
-    const geometry = new T.BufferGeometry();
-    geometry.setAttribute('position', new T.BufferAttribute(posArr, 3));
-
-    const material = new T.PointsMaterial({
-      size: 8, transparent: true, opacity: 0.8,
-      color: new T.Color(0x818cf8), sizeAttenuation: true,
-    });
-    scene.add(new T.Points(geometry, material));
-
-    let count = 0;
-    let rafId = null;
-    let heroVisible = true;
-    let tabVisible = true;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    function renderFrame() {
-      const pos = geometry.attributes.position;
-      let i = 0;
-      for (let ix = 0; ix < AMOUNTX; ix++) {
-        for (let iy = 0; iy < AMOUNTY; iy++) {
-          pos.array[i * 3 + 1] = Math.sin((ix + count) * 0.3) * 50 + Math.sin((iy + count) * 0.5) * 50;
-          i++;
-        }
-      }
-      pos.needsUpdate = true;
-      renderer.render(scene, camera);
-      count += 0.1;
-    }
-
-    function loop() {
-      if (!heroVisible || !tabVisible) { rafId = null; return; }
-      rafId = requestAnimationFrame(loop);
-      renderFrame();
-    }
-
-    function tryStart() {
-      if (rafId || reduced) return;
-      loop();
-    }
-
-    function tryStop() {
-      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-    }
-
-    if (reduced) {
-      renderFrame();
-    } else {
-      loop();
-    }
-
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([entry]) => {
-        heroVisible = entry.isIntersecting;
-        heroVisible ? tryStart() : tryStop();
-      }, { threshold: 0 }).observe(hero);
-    }
-
-    document.addEventListener('visibilitychange', () => {
-      tabVisible = document.visibilityState === 'visible';
-      tabVisible ? tryStart() : tryStop();
-    });
-
-    let resizeTimer;
-    window.addEventListener('resize', () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => {
-        const w = hero.offsetWidth;
-        const h = hero.offsetHeight;
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
-        renderer.setSize(w, h);
-      }, 150);
-    }, { passive: true });
-
-    // GPU context can be lost at any moment (sleep, driver reset, too many
-    // contexts). Never leave the hero empty: swap to static CSS dots and
-    // recover automatically when the context comes back.
-    renderer.domElement.addEventListener('webglcontextlost', (e) => {
-      e.preventDefault();
-      tryStop();
-      showFallback();
-    });
-    renderer.domElement.addEventListener('webglcontextrestored', () => {
-      container.classList.remove('webgl-fallback');
-      if (reduced) { renderFrame(); } else { tryStart(); }
-    });
-
-    // Free the context on unload so repeated reloads don't exhaust the
-    // browser's WebGL context pool (the cause of "Error creating WebGL context").
-    window.addEventListener('pagehide', () => {
-      tryStop();
-      geometry.dispose();
-      material.dispose();
-      renderer.forceContextLoss();
-      renderer.dispose();
-      // Remove the dead canvas and show static dots, so if the page comes back
-      // from bfcache nothing white/stale can ever be visible.
-      if (renderer.domElement.parentNode) renderer.domElement.parentNode.removeChild(renderer.domElement);
-      showFallback();
-    }, { once: true });
-  }
-
-  // ===== PHONE MOCKUP CYCLE =====
-  function initPhoneMockup() {
-    const previews = $$('.phone-preview');
-    if (previews.length < 2) return;
-    let idx = 0;
-    setInterval(() => {
-      previews[idx].classList.remove('active');
-      idx = (idx + 1) % previews.length;
-      previews[idx].classList.add('active');
-    }, 2500);
-  }
-
-  // ===== TRANSLATOR (dictionary-based, no external APIs) =====
-  let TRANS_INDEX = null;   // exact-match maps: kk/en/ru → Map(foldedKey → [words])
-  let SEARCH_KEYS = null;   // per-word folded keys for suggestion scans
-  // WORD FORMS (Musa, 2026-10-10) — NO GRAMMAR, only the way from a form back to a word the
-  // dictionary has. en: base verb ("go") → the "To go" entries; ru: infinitive ("любить") →
-  // the entries of that verb. Filled by buildTranslatorIndex(); see lookupForm().
-  let FORM_INDEX = null;    // { en: Map(base → {lemma, words}), ru: Map(infinitive → {lemma, words}) }
 
   // Fold text into a diacritics-insensitive, punctuation-free key so that
   // "salemetsiz" finds "Sálemetsiz be!" and "привет" finds "Привет!".
@@ -1484,815 +1699,29 @@
     });
     return [...out];
   }
-
-  function buildTranslatorIndex() {
-    TRANS_INDEX = { kk: new Map(), en: new Map(), ru: new Map() };
-    SEARCH_KEYS = [];
-    const add = (map, key, w) => {
-      const arr = map.get(key);
-      if (arr) { if (!arr.includes(w)) arr.push(w); }
-      else map.set(key, [w]);
-    };
-    FORM_INDEX = { en: new Map(), ru: new Map() };
-    const addForm = (map, key, lemma, w) => {
-      const e = map.get(key);
-      if (!e) map.set(key, { lemma, words: [w] });
-      else if (!e.words.includes(w)) e.words.push(w);
-    };
-    // "Excuse me / Sorry (polite)" → ["Excuse me", "Sorry"], as written
-    const shownVariants = s => String(s || '').replace(/\([^)]*\)/g, ' ').split(/[\/,;]/).map(x => x.trim()).filter(Boolean);
-    WORDS.forEach(w => {
-      textVariants(w.kk).forEach(k => add(TRANS_INDEX.kk, k, w));
-      textVariants(w.en).forEach(k => add(TRANS_INDEX.en, k, w));
-      textVariants(w.ru).forEach(k => add(TRANS_INDEX.ru, k, w));
-      SEARCH_KEYS.push({ w, kk: foldKey(w.kk), en: foldKey(w.en), ru: foldKey(w.ru) });
-      // a verb = an entry whose English is "To …" (147 of them); only verbs get forms,
-      // nouns never (too many false hits)
-      const enVerbs = shownVariants(w.en).filter(v => /^to\s/i.test(v));
-      if (!enVerbs.length) return;
-      enVerbs.forEach(v => addForm(FORM_INDEX.en, foldKey(v).slice(3), v.charAt(0).toLowerCase() + v.slice(1), w));
-      shownVariants(w.ru).forEach(v => {
-        const k = foldKey(v);
-        if (/(ть|ти|чь)(ся|сь)?$/.test(k) && !/\s/.test(k)) addForm(FORM_INDEX.ru, k, v.toLowerCase(), w);
-      });
-    });
+  // a loanword answers itself ("Supermarket" = "Supermarket", "Tekst" ~ "Text", "Gazeta" = "Газета"): never asked as a
+  // question, still fine as a wrong option. The same rule for duels: qq_giveaway() in 04c_duel_loanwords.sql
+  const RU_LATIN = { а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'yo', ж: 'j', з: 'z', и: 'i', й: 'y', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'x', ц: 'c', ч: 'ch', ш: 'sh', щ: 'sh', ъ: '', ы: 'i', ь: '', э: 'e', ю: 'yu', я: 'ya' };
+  const ruLatin = s => String(s || '').toLowerCase().replace(/[а-яё]/g, c => RU_LATIN[c]);
+  function near1(a, b) {   // equal, or one letter added, dropped or changed
+    if (Math.abs(a.length - b.length) > 1) return false;
+    let i = 0;
+    while (i < a.length && a[i] === b[i]) i++;
+    return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i);
   }
-
-  // Pronouns. Russian case forms lead back to the pronoun the dictionary has
-  // (тебя → ты → Sen); English object forms the same way (me → I → Men). Ambiguous forms
-  // ("ним": him or them) are left out on purpose.
-  const RU_PRON_FORMS = {
-    'я': 'меня мне мной мною', 'ты': 'тебя тебе тобой тобою', 'он': 'его ему него нему нём',
-    'она': 'её ей неё ней ею нею', 'мы': 'нас нам нами', 'вы': 'вас вам вами', 'они': 'их им них ими ними',
-  };
-  const EN_PRON_FORMS = { i: 'me', he: 'him', she: 'her', we: 'us', they: 'them' };
-  const PRON_BASE = { ru: new Map(), en: new Map() };   // folded form → pronoun as written
-  Object.entries(RU_PRON_FORMS).forEach(([base, forms]) => forms.split(' ').forEach(f => PRON_BASE.ru.set(foldKey(f), base)));
-  Object.entries(EN_PRON_FORMS).forEach(([base, form]) => PRON_BASE.en.set(form, base === 'i' ? 'I' : base));
-  const PRONOUNS = {   // after one of these the next word is looked up as a verb first
-    ru: new Set(['я', 'ты', 'он', 'она', 'оно', 'мы', 'вы', 'они', ...PRON_BASE.ru.keys()].map(foldKey)),
-    en: new Set(['i', 'you', 'he', 'she', 'it', 'we', 'they', ...PRON_BASE.en.keys()]),
-  };
-  // English words that carry no meaning of their own here: never shown as "not found"
-  const EN_SKIP = new Set(['to', 'a', 'an', 'the']);
-
-  // goes / loved / going → go / love — only when the base verb is in the dictionary
-  function enVerbLookup(k) {
-    const map = FORM_INDEX.en;
-    if (map.has(k)) return map.get(k);
-    const c = [];
-    if (k.endsWith('ies')) c.push(k.slice(0, -3) + 'y');                  // tries → try
-    if (k.endsWith('es')) c.push(k.slice(0, -2));                         // goes → go
-    if (k.endsWith('s') && !k.endsWith('ss')) c.push(k.slice(0, -1));     // loves → love
-    if (k.endsWith('ied')) c.push(k.slice(0, -3) + 'y');                  // tried → try
-    if (k.endsWith('ed')) { const st = k.slice(0, -2); c.push(st + 'e', st); if (/([^aeiou])\1$/.test(st)) c.push(st.slice(0, -1)); }
-    if (k.endsWith('ing')) { const st = k.slice(0, -3); c.push(st, st + 'e'); if (/([^aeiou])\1$/.test(st)) c.push(st.slice(0, -1)); if (st.endsWith('y')) c.push(st.slice(0, -1) + 'ie'); }
-    for (const b of c) if (b.length >= 2 && map.has(b)) return map.get(b);
-    return null;
+  // Per answer language (advisor, 12 Dec): "Avtobus" gives itself away only when the answers are in Russian
+  // ("Автобус"), not in English ("Bus"); 165 of the 214 were Russian-only giveaways. No lang = either.
+  function isGiveaway(w, lang) {
+    const k = foldKey(w.kk);
+    const kx = k.replace(/ks/g, 'x');   // "Tekst" ~ "Text", "Taksi" = "Taxi"
+    // one inside the other, the shorter at least 4 letters: "Fortepiano" / "Piano", "Tramvay" / "Tram" (English only)
+    const inside = (a, b) => Math.min(a.length, b.length) >= 4 && (a.includes(b) || b.includes(a));
+    const en = () => textVariants(w.en).some(v => [k, kx].some(x => near1(x, v) || inside(x, v)));
+    const ru = () => textVariants(w.ru).includes(k) || textVariants(ruLatin(w.ru)).includes(k);
+    return lang === 'en' ? en() : lang === 'ru' ? ru() : en() || ru();
   }
-
-  // люблю / любишь / любит / любим / любят / любил / любила → любить; идём → идти.
-  // Candidate infinitives are built from the ending and kept only if the dictionary has
-  // that verb. Text is folded (ё → е, й → и), like everything in the index.
-  function ruVerbLookup(k) {
-    const map = FORM_INDEX.ru;
-    if (map.has(k)) return map.get(k);
-    let s = k, refl = '';
-    if (/(ся|сь)$/.test(s) && s.length > 4) { refl = 'ся'; s = s.slice(0, -2); }
-    const c = [];
-    const past = s.match(/^(.{2,}?)(л|ла|ло|ли)$/);                      // любил, любила
-    if (past) c.push(past[1] + 'ть');
-    for (const end of ['ите', 'ете', 'ишь', 'ешь', 'ют', 'ут', 'ят', 'ат', 'ит', 'ет', 'им', 'ем', 'ю', 'у']) {
-      if (!s.endsWith(end) || s.length - end.length < 2) continue;
-      const st = s.slice(0, -end.length);
-      if (/[аеиоуыэюя]$/.test(st)) c.push(st + 'ть', st + 'ять', st + 'вать');   // знаю, стою, даю
-      else c.push(st + 'ить', st + 'еть', st + 'ать', st + 'ти', st + 'ять');    // любит, видит, слышит, идёт
-      if (/[бвмпф]л$/.test(st)) c.push(st.slice(0, -1) + 'ить');                // люблю → любить
-      if (/у$/.test(st)) c.push(st.slice(0, -1) + 'овать', st.slice(0, -1) + 'евать'); // рисую → рисовать
-      if (end === 'у' || end === 'ю') {                                          // вижу → видеть, прошу → просить
-        const alt = { 'ж': ['д', 'з'], 'ч': ['т'], 'ш': ['с'], 'щ': ['ст', 'ск'] }[st.slice(-1)];
-        if (alt) alt.forEach(a => c.push(st.slice(0, -1) + a + 'еть', st.slice(0, -1) + a + 'ить', st.slice(0, -1) + a + 'ать'));
-      }
-    }
-    for (const cand of c) if (map.has(cand + refl)) return map.get(cand + refl);
-    return null;
-  }
-
-  // one word that is not in the dictionary as typed, but whose dictionary word we can name.
-  // → { src, matches, lemma } or null. lang: detectLang() of the whole input (null = plain Latin).
-  function lookupForm(k, lang) {
-    if (lang === 'ru') {
-      const v = ruVerbLookup(k);
-      if (v) return { src: 'ru', matches: v.words, lemma: v.lemma };
-      const base = PRON_BASE.ru.get(k);
-      const hit = base && TRANS_INDEX.ru.get(foldKey(base));
-      if (hit) return { src: 'ru', matches: hit, lemma: base };
-      return null;
-    }
-    if (lang === 'kk') return null;
-    const v = enVerbLookup(k);
-    if (v) return { src: 'en', matches: v.words, lemma: v.lemma };
-    const base = PRON_BASE.en.get(k);
-    const hit = base && TRANS_INDEX.en.get(foldKey(base));
-    if (hit) return { src: 'en', matches: hit, lemma: base };
-    return null;
-  }
-
-  // the words of a sentence, one by one. Plain Latin is read as English when more of its
-  // words are English than Qaraqalpaq ("I love it": "it" is the pronoun, not It = dog).
-  // Right after a pronoun a word is looked up as a VERB first ("I love you": Súyiw, not Muhabbat).
-  // plain Latin is English when more of its words are English than Qaraqalpaq
-  function latinIsEnglish(keys) {
-    const en = keys.filter(k => EN_SKIP.has(k) || PRONOUNS.en.has(k) || TRANS_INDEX.en.has(k) || enVerbLookup(k)).length;
-    const kk = keys.filter(k => TRANS_INDEX.kk.has(k)).length;
-    return en > kk;
-  }
-  function phraseParts(rawTokens, lang) {
-    const keys = rawTokens.map(foldKey);
-    let order = lang;
-    if (!lang) order = latinIsEnglish(keys) ? 'en' : null;
-    const pron = lang === 'ru' ? PRONOUNS.ru : PRONOUNS.en;
-    let prevPron = false;
-    return rawTokens.map((raw, i) => {
-      const k = keys[i];
-      if (order === 'en' && EN_SKIP.has(k)) return { raw, skip: true };
-      const verbFirst = prevPron && lang !== 'kk';
-      prevPron = lang !== 'kk' && pron.has(k);
-      let part = null;
-      if (verbFirst) {
-        const v = lang === 'ru' ? ruVerbLookup(k) : enVerbLookup(k);
-        if (v) part = { src: lang === 'ru' ? 'ru' : 'en', matches: v.words, lemma: v.lemma };
-      }
-      if (!part && order === 'en') {
-        const en = TRANS_INDEX.en.get(k);
-        part = en ? { src: 'en', matches: en } : lookupForm(k, null);
-        if (!part && TRANS_INDEX.kk.get(k)) part = { src: 'kk', matches: TRANS_INDEX.kk.get(k) };
-      }
-      if (!part) {
-        const ex = lookupExact(k, lang);
-        part = ex.matches.length ? ex : (lookupForm(k, lang) || ex);
-      }
-      return Object.assign({ raw }, part);
-    });
-  }
-
-  function detectLang(raw) {
-    if (/[Ѐ-ӿ]/.test(raw)) return 'ru';
-    if (/[áǵńóúıÁǴŃÓÚ]/.test(raw)) return 'kk'; // á ǵ ń ó ú ı
-    return null; // plain Latin — could be Qaraqalpaq or English
-  }
-
-  function lookupExact(key, lang) {
-    if (lang === 'ru') return { src: 'ru', matches: TRANS_INDEX.ru.get(key) || [] };
-    if (lang === 'kk') return { src: 'kk', matches: TRANS_INDEX.kk.get(key) || [] };
-    const kk = TRANS_INDEX.kk.get(key) || [];
-    if (kk.length) return { src: 'kk', matches: kk };
-    return { src: 'en', matches: TRANS_INDEX.en.get(key) || [] };
-  }
-
-  function suggestWords(key, lang, limit = 6) {
-    const fields = lang === 'ru' ? ['ru'] : lang === 'kk' ? ['kk'] : ['kk', 'en'];
-    const starts = [], contains = [];
-    for (const item of SEARCH_KEYS) {
-      let placed = false;
-      for (const f of fields) {
-        if (item[f].startsWith(key)) { starts.push(item.w); placed = true; break; }
-      }
-      if (!placed) {
-        for (const f of fields) {
-          if (item[f].includes(key)) { contains.push(item.w); break; }
-        }
-      }
-      if (starts.length >= limit) break;
-    }
-    return starts.concat(contains).slice(0, limit);
-  }
-
-  // ===== PHRASEBOOK (v134) =====
-  // public/data/phrases.json = 95 whole phrases Musa checked: { cat, kk, ru, en, ruKeys, enKeys }.
-  // The texts are shown exactly as written there. Keys of a phrase: its kk / ru / en without
-  // the part in brackets, each " / " variant on its own (like textVariants, but commas do NOT
-  // split — "Повторите, пожалуйста." must not answer «пожалуйста»), plus ruKeys / enKeys, plus
-  // the whole text WITH its brackets (that is what ⇄ puts into the field: «Как дела? (вежливо)»
-  // must come back to Awhalıńız qalay?, not to the first «как дела»).
-  let PHRASE_INDEX = null;   // { kk, ru, en: Map(folded key → [phrase, …] in file order) }
-  let onPhrases = null;      // set by initTranslator: translate an open query again when the phrases arrive
-  const PHRASE_MAX = 3;      // at most three answers: phrases, or a dictionary word + phrases
-  // like foldKey, but an apostrophe is DROPPED, not turned into a space: what's → whats,
-  // don't → dont (the keys in phrases.json are written that way). Used for phrases only.
-  const phraseFold = s => foldKey(String(s || '').replace(/['’‘ʼ`´]/g, ''));
-
-  function buildPhraseIndex() {
-    PHRASE_INDEX = { kk: new Map(), ru: new Map(), en: new Map() };
-    const add = (lang, text, p) => {
-      const k = phraseFold(text);
-      if (!k) return;
-      const arr = PHRASE_INDEX[lang].get(k);
-      if (!arr) PHRASE_INDEX[lang].set(k, [p]);
-      else if (!arr.includes(p)) arr.push(p);
-    };
-    PHRASES.forEach(p => ['kk', 'ru', 'en'].forEach(lang => {
-      const text = String(p[lang] || '');
-      const noParen = text.replace(/\([^)]*\)/g, ' ');
-      add(lang, noParen, p);                                  // «Как дела? (другу)» → как дела
-      noParen.split('/').forEach(v => add(lang, v, p));       // «Счастливого пути! / В добрый путь!» → счастливого пути · в добрый путь
-      add(lang, text, p);                                     // → как дела другу (for ⇄)
-      (Array.isArray(p[lang + 'Keys']) ? p[lang + 'Keys'] : []).forEach(v => add(lang, v, p));
-    }));
-  }
-
-  // → { src, phrases } or null. Cyrillic → the Russian keys; á ǵ ı ń ó ú → Karakalpak; plain
-  // Latin → Karakalpak first, then English (like lookupExact)
-  function lookupPhrases(pkey, lang) {
-    if (!PHRASES.length || !pkey) return null;
-    if (!PHRASE_INDEX) buildPhraseIndex();
-    for (const l of lang === 'ru' ? ['ru'] : lang === 'kk' ? ['kk'] : ['kk', 'en']) {
-      const hit = PHRASE_INDEX[l].get(pkey);
-      if (hit) return { src: l, phrases: hit };
-    }
-    return null;
-  }
-
-  // items already shown, by their Karakalpak text: the same kk is shown once
-  // (the dictionary's «Raxmet» and the phrasebook's «Raxmet!» are one answer)
-  const sameKk = (list, kk) => list.some(x => foldKey(x.kk) === foldKey(kk));
-
-  // TEMPLATES, checked before the phrases. Name: «меня зовут X» / «моё имя X» / «my name is X» /
-  // «meniń atım X», X = 1–3 words as typed, each with a capital → «Meniń atım X.» · «Меня зовут
-  // X.» · «My name is X.» Age, digits 1–120 only: «мне N лет / год / года», «I am N», «I'm N
-  // (years old)», «men N jastaman» → «Men N jastaman.» · «Мне N лет.» (plural) · «I'm N years old.»
-  const TPL_KK = { name: 'Meniń atım {x}.', age: 'Men {n} jastaman.' };
-  const TPL_NAME = [['ru', 'меня зовут'], ['ru', 'мое имя'], ['en', 'my name is'], ['kk', 'menin atim']];   // folded
-  // the capital of ı is Í (KARAKALPAK_GRAMMAR.md §1) — toUpperCase() would give I
-  const capWord = w => (w.charAt(0) === 'ı' ? 'Í' : w.charAt(0).toUpperCase()) + w.slice(1);
-  function matchTemplate(raw) {
-    const words = String(raw).trim().replace(/[\s.!?…]+$/u, '').split(/\s+/).filter(Boolean);
-    const folded = words.map(phraseFold);
-    for (const [src, start] of TPL_NAME) {
-      const n = start.split(' ').length;
-      if (words.length <= n || folded.slice(0, n).join(' ') !== start) continue;
-      const name = words.slice(n).join(' ').replace(/^["'«»“”„(]+|["'«»“”„),;:]+$/gu, '').split(' ');
-      if (name.length > 3 || !name.every(w => /^\p{L}[\p{L}\p{M}'’ʼ-]*$/u.test(w))) return null;
-      const x = name.map(capWord).join(' ');
-      return { src, tpl: 'name', kk: TPL_KK.name.replace('{x}', x), ru: tIn('ru', 'tpl.name', { x }), en: tIn('en', 'tpl.name', { x }) };
-    }
-    const m = folded.join(' ').match(/^(?:мне (\d+) (?:лет|год|года)|(?:i am|im) (\d+)(?: years? old)?|men (\d+) jastaman)$/);
-    if (!m) return null;
-    const digits = m[1] || m[2] || m[3];
-    const n = Number(digits);
-    if (!/^[1-9]\d{0,2}$/.test(digits) || n > 120) return null;
-    return {
-      src: m[1] ? 'ru' : m[2] ? 'en' : 'kk', tpl: 'age',
-      kk: TPL_KK.age.replace('{n}', n),
-      ru: tIn('ru', 'tpl.age', { n, years: plural(n, 'tpl.years', 'ru') }),
-      en: tIn('en', 'tpl.age', { n, years: plural(n, 'tpl.years', 'en') }),
-    };
-  }
-
-  // WRAPPERS: «как по-каракалпакски X», «переведи X», «what does X mean» … → X, translated the
-  // usual way. Checked AFTER the whole-phrase lookup («Я немного говорю по-каракалпакски» is a
-  // phrase, not "X по-каракалпакски"). Nothing left → the whole input goes the usual way.
-  const KAR = 'по[\\s-]+каракалпакски';
-  const WRAPPERS = [
-    new RegExp(`^как\\s+(?:будет\\s+|сказать\\s+)?${KAR}[\\s:,—–-]+(.+)$`, 'iu'),
-    new RegExp(`^как\\s+(?:будет|сказать)\\s+(.+?)\\s+${KAR}$`, 'iu'),
-    new RegExp(`^(.+?)\\s+${KAR}$`, 'iu'),
-    /^переведи(?:те)?[\s:,—–-]+(.+)$/iu,
-    /^перевод[\s:,—–-]+(.+)$/iu,
-    /^что\s+значит[\s:,—–-]+(.+)$/iu,
-    /^how\s+(?:do\s+you|to)\s+say\s+(.+?)\s+in\s+(?:karakalpak|qaraqalpaq)$/iu,
-    /^(.+?)\s+in\s+(?:karakalpak|qaraqalpaq)$/iu,
-    /^translate[\s:,—–-]+(.+)$/iu,
-    /^what\s+does\s+(.+?)\s+mean$/iu,
-  ];
-  // what "X по-каракалпакски" / "X in Karakalpak" leaves when there was no X
-  const WRAP_EMPTY = new Set(['как', 'как будет', 'как сказать', 'how do you say', 'how to say']);
-  function unwrap(raw) {
-    const s = String(raw).trim().replace(/\s+/g, ' ').replace(/[\s?!.…]+$/u, '');
-    for (const re of WRAPPERS) {
-      const m = s.match(re);
-      if (!m) continue;
-      const rest = m[1].replace(/^[\s"'«»“”„:—–-]+|[\s"'«»“”„]+$/gu, '');
-      return rest && !WRAP_EMPTY.has(phraseFold(rest)) ? rest : null;
-    }
-    return null;
-  }
-
-  // up to PHRASE_MAX in all: the dictionary's words first, then phrases with another kk
-  function morePhrases(words, phrases) {
-    const out = [];
-    for (const p of phrases) {
-      if (words.length + out.length >= PHRASE_MAX) break;
-      if (!sameKk(words, p.kk) && !sameKk(out, p.kk)) out.push(p);
-    }
-    return out;
-  }
-
-  // ===== SENTENCE ENGINE (v135, beta) =====
-  // js/kaa-morph.js + kaa-lexicon.js + kaa-sentence.js = the advisor's builder of simple Russian /
-  // English sentences in Karakalpak (KARAKALPAK_GRAMMAR.md §20–§27), loaded before app.js on the
-  // two pages with a translator. KaaSentence.translate(raw, 'ru' | 'en') → { kk } or null; null is
-  // its honest "I can't", and then the translator shows the words one by one as before. A missing
-  // or broken engine changes nothing else on the site.
-  let SENT_STATE = 0;   // 0 not started · 1 ready · -1 failed or not on this page
-  function initSentenceEngine() {
-    if (SENT_STATE) return SENT_STATE === 1;
-    try {
-      if (!window.KaaSentence || !WORDS.length) throw new Error('no engine');
-      window.KaaSentence.init(WORDS);
-      SENT_STATE = 1;
-    } catch (e) {
-      SENT_STATE = -1;
-      if (window.KaaSentence) console.warn('Sentence engine failed to start', e);
-    }
-    return SENT_STATE === 1;
-  }
-  function sentenceEngine(raw, lang) {
-    if (!initSentenceEngine()) return null;
-    try {
-      const r = window.KaaSentence.translate(raw, lang);
-      return r && r.kk ? r : null;
-    } catch (e) { return null; }
-  }
-
-  // ORDER (v134): template → a whole phrase (2+ words) → a wrapper → the dictionary as before
-  // (a 1-word query: the dictionary first, a phrase with the same words under it) → a
-  // 1-word phrase the dictionary does not know → [v135: a Russian / English sentence the
-  // engine builds] → word by word → "did you mean".
-  // A phrase result: { type: 'phrasebook', src, items: [phrase…], words: [dictionary entries] }
-  function translateQuery(raw, depth = 0) {
-    const lang = detectLang(raw);
-    const key = foldKey(raw);
-    if (!key) return null;
-    const tpl = matchTemplate(raw);
-    if (tpl) return { type: 'phrasebook', src: tpl.src, items: [tpl], words: [] };
-    const pkey = phraseFold(raw);
-    const oneWord = !pkey.includes(' ');
-    if (!oneWord) {
-      const ph = lookupPhrases(pkey, lang);
-      if (ph) {
-        // the dictionary's own entry for the same words stays under the phrases, so nothing
-        // that was found before v134 disappears ("excuse me" → Keshirińiz!, then Keshiriń)
-        const items = ph.phrases.slice(0, PHRASE_MAX);
-        const words = [];
-        for (const w of lookupExact(key, lang).matches) {
-          if (items.length + words.length >= PHRASE_MAX) break;
-          if (!sameKk(items, w.kk) && !sameKk(words, w.kk)) words.push(w);
-        }
-        return { type: 'phrasebook', src: ph.src, items, words };
-      }
-      if (depth < 2) {
-        const rest = unwrap(raw);
-        const res = rest && translateQuery(rest, depth + 1);
-        if (res) return res;
-      }
-    }
-    const ph1 = oneWord ? lookupPhrases(pkey, lang) : null;
-    const exact = lookupExact(key, lang);
-    if (exact.matches.length) {
-      const matches = exact.matches.slice(0, 4);
-      return { type: 'exact', src: exact.src, matches, phrases: ph1 ? morePhrases(matches, ph1.phrases) : [] };
-    }
-    // not in the dictionary as typed — maybe a form of a word that is ("go", "люблю", "тебя")
-    const form = lookupForm(key, lang);
-    if (form) {
-      const matches = form.matches.slice(0, 4);
-      return { type: 'exact', src: form.src, matches, lemma: form.lemma, phrases: ph1 ? morePhrases(matches, ph1.phrases) : [] };
-    }
-    if (ph1) return { type: 'phrasebook', src: ph1.src, items: ph1.phrases.slice(0, PHRASE_MAX), words: [] };
-    const rawTokens = raw.split(/\s+/).filter(t => foldKey(t));
-    if (rawTokens.length > 1) {
-      const parts = phraseParts(rawTokens, lang);
-      // v135: a Russian / English sentence the engine can build (never a Karakalpak one) — the
-      // sentence big with «бета», the words one by one under it
-      const sLang = lang === 'ru' ? 'ru' : !lang && latinIsEnglish(rawTokens.map(foldKey)) ? 'en' : null;
-      const sent = sLang && sentenceEngine(raw, sLang);
-      if (sent) return { type: 'sentence', src: sLang, kk: sent.kk, parts };
-      if (parts.some(p => p.matches && p.matches.length)) return { type: 'phrase', parts };
-    }
-    return { type: 'suggest', lang, suggestions: suggestWords(key, lang) };
-  }
-
-
-  // "Hello! (polite)" → "Hello!", "Excuse me / Sorry" → "Excuse me" — clean text for the output pane
-  function primaryText(s) {
-    const t = String(s || '').replace(/\([^)]*\)/g, '').split(/[\/;]/)[0].trim();
-    return t || String(s || '');
-  }
-
-  // ⇄ (v133): for a WORD the translation goes into the field and is translated back (Sálem →
-  // «Привет» → ⇄ → «Привет» → Sálem); the languages in the bar follow by themselves. A sentence
-  // (not translated as a whole), a word that was not found and an empty field leave it off —
-  // aria-disabled, not disabled, so its title still shows on hover and a tap can explain why.
-  function trSetSwap(mode, text) {
-    const b = $('#trSwap');
-    if (!b) return;
-    b.dataset.mode = mode;
-    b.dataset.q = text || '';
-    const key = { word: 'tr.swap', sentence: 'tr.swapSentence', none: 'tr.swapNone' }[mode] || 'tr.swapEmpty';
-    b.setAttribute('aria-disabled', mode === 'word' ? 'false' : 'true');
-    b.setAttribute('aria-label', t(key));
-    b.title = t(key);
-  }
-
-  function trSetLangs(src) {
-    const srcEl = $('#trLangSrc');
-    const dstEl = $('#trLangDst');
-    if (!srcEl || !dstEl) return;
-    // the language typed in → what it is translated into (a Karakalpak word into both others).
-    // "Русский · Английский": the part after the dot is its own span — a narrow phone in Russian
-    // shows only the first language (the one of the big line), see .tr-lang-also
-    srcEl.textContent = src ? t('tr.lang.' + src) : t('tr.detect');
-    const [dst, also] = (src ? t(src === 'kk' ? 'tr.to.kk' : 'tr.lang.kk') : t('tr.translation')).split(' · ');
-    dstEl.innerHTML = escapeHtml(dst) + (also ? `<span class="tr-lang-also"> · ${escapeHtml(also)}</span>` : '');
-  }
-
-  function trMatchHtml(w) {
-    const [[m1, l1], [m2, l2]] = meanings(w);   // the main meaning first (Russian in RU)
-    return `
-      <div class="tr-match" style="--accent:${categoryColor(w.category)}">
-        <span class="tr-match-icon">${bigIcon(categoryIcon(w.category))}</span>
-        <div class="tr-match-text">
-          <span class="tr-match-kk">${escapeHtml(w.kk)}</span>
-          <span class="tr-match-main" lang="${l1}">${escapeHtml(m1)}</span>
-          <span class="tr-match-second" lang="${l2}">${escapeHtml(m2)}</span>
-        </div>
-        <div class="tr-match-side">
-          <span class="tr-cat">${escapeHtml(catLabel(w.category))}</span>
-          <button class="tr-find" data-kk="${escapeAttr(w.kk)}">${escapeHtml(t('tr.find'))}</button>
-        </div>
-      </div>`;
-  }
-
-  // a phrase under "More matches" (v134): like a word, with «Из разговорника» instead of a
-  // category and no "Find in dictionary" (phrases are not dictionary entries)
-  function trPhraseMatchHtml(p) {
-    const [[m1, l1], [m2, l2]] = meanings(p);
-    return `
-      <div class="tr-match tr-match-phrase" style="--accent:${categoryColor('Basic Phrases')}">
-        <span class="tr-match-icon">${bigIcon('chat-circle-dots')}</span>
-        <div class="tr-match-text">
-          <span class="tr-match-kk">${escapeHtml(p.kk)}</span>
-          <span class="tr-match-main" lang="${l1}">${escapeHtml(m1)}</span>
-          <span class="tr-match-second" lang="${l2}">${escapeHtml(m2)}</span>
-        </div>
-        <div class="tr-match-side">
-          <span class="tr-cat">${escapeHtml(t('tr.phrasebook'))}</span>
-        </div>
-      </div>`;
-  }
-
-  // the dictionary word a form was found by: "люблю → Súyiw (любить)"
-  const lemmaHtml = lemma => lemma ? ` <span class="tr-lemma">(${escapeHtml(lemma)})</span>` : '';
-
-  function trPhraseRowHtml(part) {
-    const m = part.matches[0];
-    const target = !m
-      ? `<span class="tr-note">${escapeHtml(t('tr.notFound'))}</span>`
-      : part.src === 'kk'
-        ? meanings(m).map(([text, lang], i) => `<span class="${i ? 'tr-phrase-second' : 'tr-phrase-main'}" lang="${lang}">${escapeHtml(text)}</span>`).join('')
-        : `<span class="tr-phrase-kk">${escapeHtml(m.kk)}${lemmaHtml(part.lemma)}</span>`;
-    return `
-      <div class="tr-phrase-row${m ? '' : ' is-missing'}">
-        <span class="tr-phrase-token">${escapeHtml(part.raw)}</span>
-        <span class="tr-phrase-arrow">→</span>
-        <div class="tr-phrase-target">${target}</div>
-      </div>`;
-  }
-
-  const trOutputHint = () => `<span class="tr-output-hint" data-i18n="tr.hint">${t('tr.hint')}</span>`;
-
-  function renderTranslation(raw) {
-    const results = $('#translatorResults');
-    const out = $('#translatorOutput');
-    const res = translateQuery(raw);
-    if (!res || (res.type !== 'exact' && res.type !== 'phrasebook' && res.type !== 'sentence')) renderTranslation.last = null;
-    if (!res) {
-      results.hidden = true; results.innerHTML = '';
-      out.innerHTML = trOutputHint();
-      trSetLangs(null);
-      trSetSwap('empty');
-      return;
-    }
-
-    let html = '';
-
-    if (res.type === 'exact') {
-      const m = res.matches[0];
-      trSetLangs(res.src);
-      // a Karakalpak word → its main meaning big (English; Russian in the RU interface), the
-      // other one under it. An English or Russian word → the Karakalpak word big, under it the
-      // meaning in the third language.
-      const [main, second] = meanings(m);
-      const big = res.src === 'kk' ? primaryText(main[0]) : m.kk;
-      const sub = res.src === 'kk' ? second[0] : (res.src === 'ru' ? primaryText(m.en) : m.ru);
-      // a NEW translation rises in; typing on while the answer stays the same moves nothing
-      trSetSwap('word', big);
-      const isNew = MOTION_OK && big !== renderTranslation.last;
-      renderTranslation.last = big;
-      out.innerHTML = `
-        <div class="tr-output-main${isNew ? ' tr-new' : ''}">
-          <span class="tr-output-big">${escapeHtml(big)}${lemmaHtml(res.lemma)}</span>
-          <span class="tr-output-sub">${escapeHtml(sub)}</span>
-          <div class="tr-output-meta">
-            <span class="tr-cat">${escapeHtml(catLabel(m.category))}</span>
-            <button class="tr-find" data-kk="${escapeAttr(m.kk)}">${escapeHtml(t('tr.find'))}</button>
-          </div>
-        </div>`;
-      // under the words: a phrase with the same words («пожалуйста» → Marhamat, then Iltimas.)
-      const rest = res.matches.slice(1).map(trMatchHtml).concat((res.phrases || []).map(trPhraseMatchHtml));
-      html = rest.length ? `<p class="tr-note">${escapeHtml(t('tr.more'))}</p>` + rest.join('') : '';
-    } else if (res.type === 'phrasebook') {
-      // a whole phrase (or a template): Russian / English typed → the Karakalpak phrase big;
-      // Karakalpak typed → its Russian (RU interface) or English big. Small: the other texts
-      // (main language first) and «Из разговорника». ⇄ works as for a word.
-      const p = res.items[0];
-      trSetLangs(res.src);
-      const [main, second] = meanings(p);
-      const big = res.src === 'kk' ? main[0] : p.kk;
-      const subs = res.src === 'kk' ? [second] : [main, second];
-      trSetSwap('word', big);
-      const isNew = MOTION_OK && big !== renderTranslation.last;
-      renderTranslation.last = big;
-      out.innerHTML = `
-        <div class="tr-output-main tr-output-phrase${isNew ? ' tr-new' : ''}">
-          <span class="tr-output-big">${escapeHtml(big)}</span>
-          <span class="tr-output-sub">${subs.map(([text, l]) => `<span lang="${l}">${escapeHtml(text)}</span>`).join('<span class="tr-sub-dot" aria-hidden="true"> · </span>')}</span>
-          <div class="tr-output-meta">
-            <span class="tr-cat">${escapeHtml(t('tr.phrasebook'))}</span>
-          </div>
-        </div>`;
-      const rest = res.items.slice(1).map(trPhraseMatchHtml).concat(res.words.map(trMatchHtml));
-      html = rest.length ? `<p class="tr-note">${escapeHtml(t('tr.more'))}</p>` + rest.join('') : '';
-    } else if (res.type === 'sentence') {
-      // v135 beta: the sentence built by the engine, a small «бета» next to it and one line of
-      // warning; under it the same word-by-word rows as for a sentence the engine cannot build.
-      // ⇄ stays off, as for every sentence.
-      trSetLangs(res.src);
-      trSetSwap('sentence');
-      const isNew = MOTION_OK && res.kk !== renderTranslation.last;
-      renderTranslation.last = res.kk;
-      out.innerHTML = `
-        <div class="tr-output-main${isNew ? ' tr-new' : ''}">
-          <div class="tr-sent-line">
-            <span class="tr-output-big tr-output-sent">${escapeHtml(res.kk)}</span>
-            <span class="tr-beta">${escapeHtml(t('tr.beta'))}</span>
-          </div>
-          <span class="tr-sent-note">${escapeHtml(t('tr.betaNote'))}</span>
-        </div>`;
-      html = `<p class="tr-note">${escapeHtml(t('tr.byWord'))}</p>
-        <div class="tr-phrase">${res.parts.filter(p => !p.skip).map(trPhraseRowHtml).join('')}</div>`;
-    } else if (res.type === 'phrase') {
-      // Musa, 2026-10-10: a row of looked-up words in big type ("Men want to go home") read
-      // like a translation and was not one. Now the big line says so plainly, the words come
-      // below one by one, and the report button hands the WHOLE sentence to the form.
-      const firstFound = res.parts.find(p => p.matches && p.matches.length);
-      trSetLangs(firstFound ? firstFound.src : null);
-      trSetSwap('sentence');
-      out.innerHTML = `
-        <div class="tr-output-main">
-          <span class="tr-output-big tr-output-note">${escapeHtml(t('tr.sentence'))}</span>
-          <span class="tr-output-sub">${escapeHtml(t('tr.sentenceSub'))}</span>
-        </div>`;
-      html = `<div class="tr-phrase">${res.parts.filter(p => !p.skip).map(trPhraseRowHtml).join('')}</div>
-        <button class="tr-report" data-q="${escapeAttr(raw)}">${escapeHtml(t('tr.report'))}</button>`;
-    } else {
-      trSetLangs(res.lang);
-      trSetSwap('none');
-      out.innerHTML = `<span class="tr-output-hint">${escapeHtml(t('tr.noMatch', { n: fmtNum(WORDS.length) }))}</span>
-        <button class="tr-report" data-q="${escapeAttr(raw)}">${escapeHtml(t('tr.report'))}</button>`;
-      if (res.suggestions.length) {
-        const chips = res.suggestions.map(w => {
-          // a Russian query, or a Karakalpak / English one in the RU interface → the Russian meaning
-          const label = res.lang === 'ru' || (LANG === 'ru' && res.lang !== 'en') ? `${w.kk} · ${w.ru}` : `${w.kk} · ${w.en}`;
-          return `<button class="pill tr-sugg" data-q="${escapeAttr(w.kk)}">${escapeHtml(label)}</button>`;
-        }).join('');
-        html = `<p class="tr-note">${escapeHtml(t('tr.didYouMean'))}</p><div class="tr-suggest">${chips}</div>`;
-      }
-    }
-
-    results.hidden = !html;
-    results.innerHTML = html;
-  }
-
-  // ===== MISSED-QUERY LOG (built v130, ON since v131) =====
-  // What the translator could not find AS A WHOLE (a sentence, or a word without an exact
-  // match) is sent anonymously to a form, so we know which words to add. A word found through
-  // one of its forms ("goes" → Barıw) counts as found and is not sent.
-  // The form (the advisor's, 2026-10-10): its answers go to a Google Sheet, e-mail
-  // notifications are OFF on purpose. MISS_LOG = null switches the whole log off again.
-  // Only on the live site (never from localhost or a preview address); a query only when it
-  // is finished (2.5 s after the last key, or when the field is left); the same query once per
-  // visit and at most 20 per visit (sessionStorage); never under 2 letters, only digits, or
-  // anything that looks like an e-mail or a phone number (an @, or 5+ digits in a row).
-  const MISS_LOG = {
-    action: 'https://docs.google.com/forms/d/e/1FAIpQLSeFMNd7KdXRvZ1EalWhCRxBoyc63-urAaoovGYNI3OYRvTa4A/formResponse',
-    query: 'entry.1022915083',   // the text typed
-    lang: 'entry.845932220',     // kk / en / ru
-    page: 'entry.1134312259',    // index / dictionary
-  };
-  const MISS = { idleMs: 2500, perVisit: 20, maxLen: 200, store: 'qaraqalpaq_miss_sent', host: 'qaraqalpaq.vercel.app' };
-  function missLogOn() { return !!(MISS_LOG && MISS_LOG.action && location.hostname === MISS.host); }
-  function missWorthSending(q) {
-    if ((q.match(/\p{L}/gu) || []).length < 2) return false;      // "x", "12", "?!"
-    if (/^[\d\s.,:;+\-()/]*$/.test(q)) return false;               // only digits
-    if (q.includes('@') || /\d{5,}/.test(q)) return false;          // an e-mail or a phone number
-    return true;
-  }
-  // kk / en / ru: Cyrillic → ru, á ǵ ı ń ó ú → kk; plain Latin → whichever has more of its words
-  function missLang(raw) {
-    const lang = detectLang(raw);
-    if (lang) return lang;
-    const keys = raw.split(/\s+/).map(foldKey).filter(Boolean);
-    const kk = keys.filter(k => TRANS_INDEX.kk.has(k)).length;
-    const en = keys.filter(k => EN_SKIP.has(k) || PRONOUNS.en.has(k) || TRANS_INDEX.en.has(k) || enVerbLookup(k)).length;
-    return kk > en ? 'kk' : 'en';
-  }
-  function missFlush(raw) {
-    if (!missLogOn()) return;
-    const q = String(raw || '').trim().replace(/\s+/g, ' ');
-    if (!q || !missWorthSending(q)) return;
-    if (!TRANS_INDEX) buildTranslatorIndex();
-    const res = translateQuery(q);
-    if (!res || res.type === 'exact' || res.type === 'phrasebook' || res.type === 'sentence') return;   // found (also by its form, as a phrase — v134, or built by the engine — v135)
-    let sent;
-    try { sent = JSON.parse(sessionStorage.getItem(MISS.store) || '[]'); } catch (e) { return; }   // no storage → no log (it could not be kept to 20)
-    const key = q.toLowerCase();
-    if (sent.includes(key) || sent.length >= MISS.perVisit) return;
-    sent.push(key);
-    try { sessionStorage.setItem(MISS.store, JSON.stringify(sent)); } catch (e) { return; }
-    const body = new URLSearchParams();
-    body.append(MISS_LOG.query, q.slice(0, MISS.maxLen));
-    body.append(MISS_LOG.lang, missLang(q));
-    body.append(MISS_LOG.page, /dictionary/.test(location.pathname) ? 'dictionary' : 'index');
-    fetch(MISS_LOG.action, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
-  }
-
-  function initTranslator() {
-    const input = $('#translatorInput');
-    if (!input) return;
-    const results = $('#translatorResults');
-    const out = $('#translatorOutput');
-    const clearBtn = $('#translatorClear');
-    let timer;
-
-    const run = () => {
-      const raw = input.value.trim();
-      clearBtn.hidden = raw === '';
-      if (!raw) {
-        results.hidden = true; results.innerHTML = '';
-        out.innerHTML = trOutputHint();
-        trSetLangs(null);
-        trSetSwap('empty');
-        return;
-      }
-      if (!TRANS_INDEX) buildTranslatorIndex();
-      renderTranslation(raw);
-    };
-
-    input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 160); });
-    // the missed-query log: a query counts as finished 2.5 s after the last key, or when the field is left
-    if (missLogOn()) {
-      let missTimer;
-      input.addEventListener('input', () => { clearTimeout(missTimer); missTimer = setTimeout(() => missFlush(input.value), MISS.idleMs); });
-      input.addEventListener('blur', () => { clearTimeout(missTimer); missFlush(input.value); });
-      results.insertAdjacentHTML('afterend', `<p class="tr-miss-note" data-i18n="tr.missNote">${escapeHtml(t('tr.missNote'))}</p>`);
-    }
-    input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(timer); run(); } });
-    clearBtn.addEventListener('click', () => { input.value = ''; run(); input.focus(); });
-    LANG_REDRAW.push(run);
-    // the phrasebook came after the words (v134): a query already typed is answered again
-    onPhrases = () => { if (input.value.trim()) run(); };
-
-    // ⇄: a word swaps; otherwise a small note under the button says why not (a tap on a phone
-    // has no hover title). The icon turns 180° per swap (transform only).
-    let turns = 0, tipTimer = 0;
-    const swapTip = document.createElement('span');
-    swapTip.className = 'tr-swap-tip';
-    swapTip.setAttribute('role', 'status');
-    const bar = $('#translator .tr-langbar');
-    if (bar && $('#trSwap')) bar.appendChild(swapTip);
-    const swapWord = btn => {
-      if (btn.dataset.mode !== 'word') {
-        swapTip.textContent = btn.title;
-        swapTip.classList.add('is-on');
-        clearTimeout(tipTimer);
-        tipTimer = setTimeout(() => swapTip.classList.remove('is-on'), 2600);
-        return;
-      }
-      swapTip.classList.remove('is-on');
-      btn.style.setProperty('--turn', ++turns);
-      input.value = btn.dataset.q;
-      clearTimeout(timer);
-      run();
-    };
-
-    // One listener on the whole card: "Find in dictionary" now also lives in the output pane
-    $('#translator').addEventListener('click', e => {
-      const swapBtn = e.target.closest('.tr-swap');
-      if (swapBtn) { swapWord(swapBtn); return; }
-      const sugg = e.target.closest('.tr-sugg');
-      if (sugg) { input.value = sugg.dataset.q; run(); return; }
-      const find = e.target.closest('.tr-find');
-      if (find) {
-        // Home page has no word grid — hand the query over to the dictionary page
-        if (!$('#searchInput')) location.href = 'dictionary.html?q=' + encodeURIComponent(find.dataset.kk);
-        else findInDictionary(find.dataset.kk);
-      }
-    });
-
-    // dictionary.html?q=word (from the home-page translator and from the Sózle result):
-    // the home page has no grid, there the word goes into the translator.
-    // On the dictionary page the grid takes it — see initDictionaryPage.
-    const q = new URLSearchParams(location.search).get('q');
-    if (q && !$('#searchInput')) {
-      input.value = q;
-      run();
-      $('#translator').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-  }
-
-  // "Find in dictionary": the word goes into the grid's own search, the grid is filtered
-  // (exact match first — see searchRank) and scrolled into view. Used by the button on
-  // the dictionary page and by an arrival through dictionary.html?q=word, so both give
-  // the same result. The grid must exist already (initDictionaryPage has run).
-  function findInDictionary(word) {
-    const search = $('#searchInput');
-    if (!search) return;
-    search.value = word;
-    state.search = word;
-    // The word may sit in a different category than the one being filtered —
-    // without this reset the grid answered "0 results" for a word that exists
-    setActiveCategory('All');
-    const pillsRow = $('#categoryPills');
-    if (pillsRow) pillsRow.scrollLeft = 0;
-    renderDictionary();
-    $('.search-wrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-
-  // ===== SÓZLE — the Karakalpak word game (Wordle-style, data from words.json) =====
-  const SOZLE_KEY = 'qaraqalpaq_sozle';
+const SOZLE_KEY = 'qaraqalpaq_sozle';
   const SOZLE_EPOCH = Date.UTC(2026, 6, 22); // puzzle #1 = 22 July 2026
-  const SOZLE_ALLOWED = new Set('aábdefgǵhıijklmnńoópqrstuúvwxyz');
-  const SOZLE_ROWS = [
-    ['q', 'w', 'e', 'r', 't', 'y', 'u', 'ı', 'i', 'o', 'p'],
-    ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', 'ń', 'ǵ'],
-    ['enter', 'z', 'x', 'v', 'b', 'n', 'm', 'á', 'ó', 'ú', 'back'],
-  ];
-
-  let SOZLE_LIST = null; // [{key, w}] in the frozen order of SOZLE_ANSWERS
-  let sozle = null;      // current game
-
-  // THE ANSWER LIST IS FROZEN (v129, Musa: the first people already play, the word of the day
-  // must never jump). Until v128 the list was rebuilt on every load from the five-letter words
-  // of words.json and shuffled with a fixed seed, so ANY added or removed five-letter word
-  // reshuffled every future day. These are those 357 words, in exactly the order v128 used
-  // (puzzle #1 = the first word, 22.07.2026; it came from a mulberry32 shuffle, seed 20260722,
-  // which is no longer needed). A word added to words.json later can be TYPED
-  // as a guess (guesses are not checked against a list) but is never an answer. To add
-  // answers one day, append them at the END: days before #358 stay the same.
-  // DICTIONARY CLEANUP v132 (Musa): a word whose SPELLING was corrected is corrected here too
-  // and keeps its day (tarak → taraq #221, paltó → palto #120). Alqan became Alaqan — six
-  // letters, it cannot be an answer — so 'alqan' stays as it was and, like the 17 deleted
-  // words, finds no entry: its day takes the next word (see sozleAnswerFor).
-  // v133: Álsiz became Hálsiz (six letters) — 'álsiz' stays the same way.
-  // v135: dúken → dúkan (#98) and parde → perde (#279) keep their days; Seniw became Iseniw (six letters) — 'seniw' stays the same way.
-  const SOZLE_ANSWERS = (
-    'qulaq ásten tekst qızıq aǵash qızıl alsaq urlaw qaqpa qońır kútiw súlgi jótel qurıw dáliz qoyan ' +
-    'tegis erkin vanna dárya tuxım uqsas bilek kórpe júzıq qırıq durıs sawaq bazar tamır sábiz toǵız ' +
-    'biliw súret jılqı pısıq ásker tatlı akula tsirk jabıq túlki sasıq sabaq búrge bóliw shkaf keyin ' +
-    'divan tuqım buwın qońsı jeyiw model pútin gitar nusqa qatal qarǵa tútin gáyka hárip muzey ketiw ' +
-    'temir shosh taksı qayıs qısqa kúliw badam jaqsı tufli jipek ókshe gúreń jeńiw burın qaǵaz arqan ' +
-    'tozań qatıq bawır tuwrı tsifr murın moyın shege juwan erteń samal filtr ǵarrı shiye poezd jiraf ' +
-    'qayıq dúkan hayal eshek ústel minez jiyen mekan júriw mıyıq kesiw satıw pirog segiz qalta árman ' +
-    'limon tósek buzıw turıw qalas jáhán aqsha palto jıllı ashıw seziw qonaq túnde júziw keliw jalın ' +
-    'boyaw seniw kamod xalat aspaz kóshe kitap qazan jılan semiz kedey kirpi qarjı beriw ertek jılǵa ' +
-    'mápli gubka sıyır gúman balta bulaq palaw keste palız tenge qosıq gúmis tolıq oylaw tereń álsiz ' +
-    'geziw teńiz aldaw bolǵa saray yarım úńgir kóriw truba jılwı jemis jaman awqat banan dáwir piyaz ' +
-    'alpıs karta apayı eshki mánti payda múshe aqlıq tólew sanaw ekran balıq kómir izlew rayon keshe ' +
-    'ishek qutan qayǵı rámká jaziw sulıw zárúr tuman lampa taban báhár toqay jaqın músin toǵay saqal ' +
-    'tigiw qıyın tosap sızıw úlken tumba hápte kedei uqlıw súyek boran tutıw taraq túrme qawın altın ' +
-    'ashıq yubka saxna orbit máyek bilim parta rásim kúyew beket pikir waqıt jasıl dawıl polka kelin ' +
-    'oshaq áwmet zebra biyik arzan jelim polat ushıw bilet júrek jeńil qalam sorpa súdyá kamin boǵaz ' +
-    'tırna nawda gilem túyme sebet súyiw orman ziyan gońsı sirop pıste kishi soraw sopin tiyiw juwap ' +
-    'gúzar sabın júzim tabıs aspan krant perde uslaw alqan tabaq lazer jabıw sayız qálem papka sińli ' +
-    'qıyar jasaw mákke shash qobız ishiw qońız jazıw teńge baxıt bursh dutar álpis suwıq sınıf ayran ' +
-    'áwlad sapar ańsat nomer asman mayka jaǵis jaqtı radio beton juwıw islew barıw tiyın qımız jigit ' +
-    'qubbi qattı qızba doska minut dámli tawıq dawıs terek házir basqa paxta emlew oynaw bólme kúrek ' +
-    'somka kópir náwpe jılaw qulaw albom xalıq qasıq teatr jeyde zavod tabıw artıw somsa qagaz tatıw ' +
-    'salát qalıń búgin sırǵa qarın'
-  ).split(' ');
-  function buildSozleList() {
-    const byKey = new Map();   // the first entry of each spelling, as v128 picked it
-    WORDS.forEach(w => { const key = String(w.kk || '').trim().toLowerCase(); if (!byKey.has(key)) byKey.set(key, w); });
-    // a word deleted from words.json keeps its place (w = null); that day takes the next word
-    SOZLE_LIST = SOZLE_ANSWERS.map(key => ({ key, w: byKey.get(key) || null }));
-  }
-  function sozleAnswerFor(num) {
-    const n = SOZLE_LIST.length;
-    for (let k = 0; k < n; k++) { const e = SOZLE_LIST[(((num - 1 + k) % n) + n) % n]; if (e.w) return e; }
-    return SOZLE_LIST[0];
-  }
 
   function sozleDayNum() {
     const now = new Date();
@@ -2309,975 +1738,112 @@
     catch (e) { return sozleDefaultStats(); }
   }
   function saveSozleStatsRaw(s) { try { localStorage.setItem(SOZLE_KEY, JSON.stringify(s)); } catch (e) {} }
-  function saveSozleStats(s) { saveSozleStatsRaw(s); try { cloudTouch(); } catch (e) {} }   // + the account's cloud copy (v137)
 
-  // Classic Wordle evaluation: two passes so repeated letters colour correctly
-  function sozleEval(guess, answer) {
-    const res = new Array(5).fill('absent');
-    const left = {};
-    for (let i = 0; i < 5; i++) {
-      if (guess[i] === answer[i]) res[i] = 'correct';
-      else left[answer[i]] = (left[answer[i]] || 0) + 1;
-    }
-    for (let i = 0; i < 5; i++) {
-      if (res[i] !== 'correct' && left[guess[i]]) { res[i] = 'present'; left[guess[i]]--; }
-    }
-    return res;
+  // topic colours: the six home topics keep their jewel; every other topic takes the next jewel in
+  // the (English, stable) category order, so neighbours differ
+  const JEWELS = ['carnelian', 'amber', 'coral', 'lapis', 'turquoise', 'jade'];
+  function catJewel(cat) {
+    const h = HOME_CATS.find(c => c[0] === cat);
+    return h ? h[1] : JEWELS[Math.max(0, CATEGORIES.indexOf(cat)) % JEWELS.length];
   }
 
-  // what the next drawing of the board should animate: 'type' (the letter just typed lands)
-  // or { row, win } (that guess turns over; on a win the tiles hop after it). One drawing only.
-  let sozleAnim = null;
-  function sozleRenderBoard() {
-    const board = $('#sozleBoard');
-    const anim = MOTION_OK ? sozleAnim : null;
-    sozleAnim = null;
-    let html = '';
-    for (let r = 0; r < 6; r++) {
-      html += '<div class="sozle-row">';
-      for (let c = 0; c < 5; c++) {
-        let ch = '', cls = '';
-        let style = '';
-        if (r < sozle.guesses.length) {
-          ch = sozle.guesses[r][c];
-          cls = ' is-' + sozle.evals[r][c];
-          if (anim && anim.row === r) { cls += anim.win ? ' flip-in win-hop' : ' flip-in'; style = ` style="--i:${c}"`; }
-        } else if (r === sozle.guesses.length && !sozle.done) {
-          ch = sozle.cur[c] || '';
-          if (ch) cls = ' is-filled';
-          if (ch && anim === 'type' && c === sozle.cur.length - 1) cls += ' just-typed';
-        }
-        html += `<div class="sozle-tile${cls}"${style}>${escapeHtml(ch)}</div>`;
-      }
-      html += '</div>';
-    }
-    board.innerHTML = html;
+  // the meaning side follows the quiz's "Answers in" choice (else the interface language)
+  function dcMeanings(w) {
+    const lang = quizLangPicked() || LANG;
+    return lang === 'ru' ? [[w.ru, 'ru'], [w.en, 'en']] : [[w.en, 'en'], [w.ru, 'ru']];
   }
-
-  function sozleRenderKeys() {
-    const status = {}; // letter → best status
-    const rank = { absent: 1, present: 2, correct: 3 };
-    sozle.guesses.forEach((g, gi) => {
-      for (let i = 0; i < 5; i++) {
-        const s = sozle.evals[gi][i];
-        if (!status[g[i]] || rank[s] > rank[status[g[i]]]) status[g[i]] = s;
-      }
-    });
-    $('#sozleKeys').innerHTML = SOZLE_ROWS.map(row =>
-      '<div class="sozle-key-row">' + row.map(k => {
-        if (k === 'enter') return `<button class="sozle-key sozle-key-wide" data-key="enter">${escapeHtml(t('sozle.enter'))}</button>`;
-        if (k === 'back') return `<button class="sozle-key sozle-key-wide" data-key="back" aria-label="${escapeAttr(t('a11y.backspace'))}">${icon('backspace')}</button>`;
-        const s = status[k] ? ' is-' + status[k] : '';
-        return `<button class="sozle-key${s}" data-key="${k}">${k}</button>`;
-      }).join('') + '</div>'
-    ).join('');
-  }
-
-  function sozleRenderStats() {
-    const s = loadSozleStats();
-    const winPct = s.played ? Math.round((s.won / s.played) * 100) : 0;
-    // A streak is alive only if the last win was today's or yesterday's puzzle —
-    // otherwise show 0 instead of a number from weeks ago
-    const streak = s.lastWonNum >= sozleDayNum() - 1 ? s.streak : 0;
-    $('#sozleStats').innerHTML = `
-      <span class="sozle-stat">${tHtml('sozle.played', { n: `<strong>${fmtNum(s.played)}</strong>` })}</span>
-      <span class="sozle-stat">${tHtml('sozle.won', { n: `<strong>${winPct}%</strong>` })}</span>
-      <span class="sozle-stat sozle-stat-streak">${icon('flame')} ${tHtml('sozle.streak', { n: `<strong>${fmtNum(streak)}</strong>` })}</span>`;
-  }
-
-  function sozleMsg(text, sticky) {
-    const el = $('#sozleMsg');
-    el.textContent = text;
-    if (text) replay(el, 'msg-in');
-    clearTimeout(sozleMsg._t);
-    if (!sticky && text) sozleMsg._t = setTimeout(() => { el.textContent = ''; }, 2200);
-  }
-
-  function sozleShareText() {
-    const n = sozle.mode === 'daily' ? `#${sozle.num}` : t('sozle.sharePractice');
-    const score = sozle.win ? sozle.guesses.length : 'X';
-    const hint = sozle.hintUsed ? ' 💡' : '';
-    const grid = sozle.evals.map(row =>
-      row.map(s => s === 'correct' ? '🟩' : s === 'present' ? '🟨' : '⬛').join('')
-    ).join('\n');
-    return `Sózle ${n} ${score}/6${hint}\n${grid}\nhttps://qaraqalpaq.vercel.app/game.html`;
-  }
-
-  function sozleEndPanel() {
-    const w = sozle.entry.w;
-    // the cheer and its icon by the number of guesses it took (keys sozle.cheer1 … 6)
-    const n = sozle.guesses.length;
-    const cheerIcon = [null, 'mood-crazy-happy', 'confetti', 'confetti', 'thumb-up', 'mood-smile', 'mood-nervous'][n];
-    const head = sozle.win ? `${escapeHtml(t('sozle.cheer' + n))} ${icon(cheerIcon)}` : escapeHtml(t('sozle.wordWas'));
-    $('#sozlePanel').innerHTML = `
-      <p class="sozle-panel-head">${head}</p>
-      <div class="sozle-answer">
-        <span class="sozle-answer-kk">${escapeHtml(w.kk)}</span>
-        <span class="sozle-answer-en">${escapeHtml(w.en)}</span>
-        <span class="sozle-answer-ru">${escapeHtml(w.ru)}</span>
-        <span class="tr-cat">${escapeHtml(catLabel(w.category))}</span>
-      </div>
-      <p class="sozle-learned">${escapeHtml(t('sozle.learned'))} ${icon('school')}</p>
-      <div class="sozle-share">
-        <button class="btn btn-primary btn-sm" id="sozleCopy">${escapeHtml(t('sozle.copy'))}</button>
-        <a class="btn btn-outline btn-sm" id="sozleTg" target="_blank" rel="noopener"
-           href="https://t.me/share/url?url=${encodeURIComponent('https://qaraqalpaq.vercel.app/game.html')}&text=${encodeURIComponent(sozleShareText())}">${escapeHtml(t('sozle.tg'))}</a>
-        <a class="btn btn-outline btn-sm" href="dictionary.html?q=${encodeURIComponent(w.kk)}">${escapeHtml(t('tr.find'))}</a>
-      </div>`;
-    $('#sozlePanel').hidden = false;
-    $('#sozleFree').hidden = false;
-    $('#sozleHint').hidden = true;
-    const copyBtn = $('#sozleCopy');
-    copyBtn.addEventListener('click', () => {
-      const done = () => { copyBtn.innerHTML = `${escapeHtml(t('sozle.copied'))} ${icon('check')}`; replay(copyBtn, 'pop'); setTimeout(() => { copyBtn.textContent = t('sozle.copy'); }, 1600); };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(sozleShareText()).then(done, done);
-      else done();
-    });
-  }
-
-  // a language switch on the Sózle page: the stats, the keys, the "· practice" label, an open
-  // hint and the end panel are drawn again (the board itself has no words)
-  LANG_REDRAW.push(() => {
-    if (typeof sozle === 'undefined' || !sozle || !$('#sozleBoard')) return;
-    sozleRenderKeys();
-    sozleRenderStats();
-    sozleRenderNum();
-    if (sozle.hintUsed && !$('#sozleHintText').hidden) sozleShowHint();
-    if (sozle.done && $('#sozlePanel') && !$('#sozlePanel').hidden) sozleEndPanel();
-  });
-
-  function sozleFinish(win) {
-    sozle.done = true;
-    sozle.win = win;
-    sozle.doneAt = Date.now(); // the feedback card waits a moment after this (see initFeedbackWidget)
-    usageAdd('sozle');   // daily and practice games alike (usage stats, v137)
-    if (sozle.mode === 'daily') {
-      const s = loadSozleStats();
-      s.current = null; // no longer in progress
-      if (s.lastPlayedNum !== sozle.num) {
-        s.played++;
-        s.lastPlayedNum = sozle.num;
-        if (win) {
-          s.won++;
-          s.dist[sozle.guesses.length - 1]++;
-          s.streak = s.lastWonNum === sozle.num - 1 ? s.streak + 1 : 1;
-          s.maxStreak = Math.max(s.maxStreak, s.streak);
-          s.lastWonNum = sozle.num;
-        } else {
-          s.streak = 0;
-        }
-        s.lastGame = { num: sozle.num, guesses: sozle.guesses, evals: sozle.evals, win, hintUsed: sozle.hintUsed };
-      }
-      saveSozleStats(s);
-      recordPractice(); // counts toward the site-wide day streak too
-    }
-    sozleRenderStats();
-    sozleEndPanel();
-    replay($('#sozlePanel'), 'panel-in'); // only for a game finished now — not for a board restored on load
-  }
-
-  function sozleSubmit() {
-    if (sozle.done) return;
-    if (sozle.cur.length < 5) {
-      sozleMsg(t('sozle.short'));
-      replay($$('#sozleBoard .sozle-row')[sozle.guesses.length], 'shake'); // the row itself says "not yet"
-      return;
-    }
-    const guess = sozle.cur;
-    const ev = sozleEval(guess, sozle.answer);
-    sozle.guesses.push(guess);
-    sozle.evals.push(ev);
-    sozle.cur = '';
-    sozleAnim = { row: sozle.guesses.length - 1, win: guess === sozle.answer };
-    sozleRenderBoard();
-    sozleRenderKeys();
-    if (guess === sozle.answer) { sozleFinish(true); return; }
-    if (sozle.guesses.length >= 6) { sozleFinish(false); return; }
-    sozleSaveCurrent();
-  }
-
-  // Today's unfinished game is saved after every guess, so a reload or a closed tab
-  // brings the board back — instead of handing out six fresh tries at the same word.
-  // Practice games are not saved.
-  function sozleSaveCurrent() {
-    if (!sozle || sozle.mode !== 'daily' || sozle.done) return;
-    const s = loadSozleStats();
-    s.current = { num: sozle.num, answer: sozle.answer, guesses: sozle.guesses, hintUsed: sozle.hintUsed };
-    saveSozleStats(s);
-  }
-
-  function sozleShowHint() {
-    const w = sozle.entry.w;
-    const el = $('#sozleHintText');
-    el.innerHTML = `${icon('bulb')} ${tHtml('sozle.means', { en: `<strong>${escapeHtml(w.en)}</strong>`, ru: escapeHtml(w.ru) })}`;
-    el.hidden = false;
-  }
-
-  function sozleKey(k) {
-    if (!sozle || sozle.done) return;
-    if (k === 'enter') { sozleSubmit(); return; }
-    if (k === 'back') { sozle.cur = sozle.cur.slice(0, -1); sozleRenderBoard(); return; }
-    if (sozle.cur.length >= 5 || !SOZLE_ALLOWED.has(k)) return;
-    sozle.cur += k;
-    sozleAnim = 'type';
-    sozleRenderBoard();
-  }
-
-  // á ǵ ı ń ó ú have no key on a physical keyboard: type the plain letter, then '.
-  // Pressing ' again turns it back.
-  const SOZLE_ACCENT = { a: 'á', g: 'ǵ', i: 'ı', n: 'ń', o: 'ó', u: 'ú', 'á': 'a', 'ǵ': 'g', 'ı': 'i', 'ń': 'n', 'ó': 'o', 'ú': 'u' };
-  function sozleAccent() {
-    if (!sozle || sozle.done || !sozle.cur) return;
-    const swap = SOZLE_ACCENT[sozle.cur.slice(-1)];
-    if (!swap) return;
-    sozle.cur = sozle.cur.slice(0, -1) + swap;
-    sozleAnim = 'type';
-    sozleRenderBoard();
-  }
-
-  // "Sózle #123" for today's word, "Sózle · practice" for a random one
-  function sozleRenderNum() {
-    $('#sozleNum').textContent = sozle.mode === 'daily' ? ` #${sozle.num}` : ' · ' + t('sozle.practice');
-  }
-
-  function sozleStart(mode) {
-    const num = sozleDayNum();
-    const entry = mode === 'daily'
-      ? sozleAnswerFor(num)
-      : (list => list[Math.floor(Math.random() * list.length)])(SOZLE_LIST.filter(e => e.w));
-    sozle = { mode, num, entry, answer: entry.key, guesses: [], evals: [], cur: '', done: false, win: false, hintUsed: false };
-    sozleRenderNum();
-    $('#sozlePanel').hidden = true;
-    $('#sozleHint').hidden = false;
-    $('#sozleHintText').hidden = true;
-    $('#sozleFree').hidden = true;
-    sozleMsg('');
-
-    // Already finished today's puzzle → restore the finished board (no replaying for stats)
-    if (mode === 'daily') {
-      const s = loadSozleStats();
-      if (s.lastGame && s.lastGame.num === num) {
-        sozle.guesses = s.lastGame.guesses;
-        sozle.evals = s.lastGame.evals;
-        sozle.done = true;
-        sozle.win = s.lastGame.win;
-        sozle.hintUsed = !!s.lastGame.hintUsed;
-        sozleRenderBoard();
-        sozleRenderKeys();
-        sozleRenderStats();
-        sozleEndPanel();
-        return;
-      }
-      // Started today's puzzle earlier and left → put the guesses back.
-      // Same day AND same answer only (the pool can change between deploys);
-      // colours are recomputed from the answer, never read from storage.
-      const c = s.current;
-      if (c && c.num === num && c.answer === entry.key && Array.isArray(c.guesses)) {
-        const valid = c.guesses
-          .filter(g => typeof g === 'string' && g.length === 5 && [...g].every(ch => SOZLE_ALLOWED.has(ch)))
-          .slice(0, 5);
-        if (!valid.includes(entry.key)) {
-          sozle.guesses = valid;
-          sozle.evals = valid.map(g => sozleEval(g, entry.key));
-        }
-        sozle.hintUsed = !!c.hintUsed;
-        if (sozle.hintUsed) sozleShowHint();
-      }
-    }
-    sozleRenderBoard();
-    sozleRenderKeys();
-    sozleRenderStats();
-  }
-
-  function initSozle() {
-    buildSozleList();
-    if (!SOZLE_LIST.length) return;
-    sozleStart('daily');
-
-    $('#sozleKeys').addEventListener('click', e => {
-      const btn = e.target.closest('.sozle-key');
-      if (btn) sozleKey(btn.dataset.key);
-    });
-    // A mouse or touch press must not leave keyboard focus on an on-screen key:
-    // otherwise the next physical Enter or Space "presses" that key a second time
-    // (click ú, type the rest, hit Enter with 4 letters → a stray second ú).
-    $('#sozleKeys').addEventListener('mousedown', e => {
-      if (e.target.closest('.sozle-key')) e.preventDefault();
-    });
-
-    document.addEventListener('keydown', e => {
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
-      if (e.target && /^(input|textarea|select)$/i.test(e.target.tagName)) return; // don't steal typing from forms
-      if (e.target && e.target.closest && e.target.closest('#navHelp, #tourCard, #tourAsk, #footerGuide, #uiLang, #streakBadge, #streakPop, #authBtn, #authModal, #profilePop')) return; // the guide, the EN / RU switch, the streak or the account, not the game
-      if (e.key === 'Enter') {
-        // Enter always submits the guess — it never "presses" a focused on-screen key
-        if (e.target && e.target.closest && e.target.closest('.sozle-key')) e.preventDefault();
-        sozleKey('enter');
-        return;
-      }
-      if (e.key === 'Backspace') { sozleKey('back'); return; }
-      // 1. The key already is a letter of the alphabet (Latin layouts, Turkish ı…)
-      const k = e.key.length === 1 ? e.key.toLowerCase() : '';
-      if (SOZLE_ALLOWED.has(k)) { sozleKey(k); return; }
-      // 2. Apostrophe (or the ` key): turn the last letter into its Karakalpak
-      //    variant — a' → á, g' → ǵ, i' → ı, n' → ń, o' → ó, u' → ú
-      if (e.code === 'Quote' || e.code === 'Backquote' || (k && "'`’ʼ´".includes(k))) {
-        e.preventDefault(); // Firefox opens quick-find on '
-        sozleAccent();
-        return;
-      }
-      // 3. A letter of another script (Russian layout: the Q key sends "й"): go by the
-      //    key's POSITION, so typing works without switching the keyboard to English
-      const pos = /^Key([A-Z])$/.exec(e.code || '');
-      if (pos && k && /\p{L}/u.test(k) && SOZLE_ALLOWED.has(pos[1].toLowerCase())) sozleKey(pos[1].toLowerCase());
-    });
-
-    $('#sozleHint').addEventListener('click', () => {
-      sozle.hintUsed = true;
-      sozleShowHint();
-      sozleSaveCurrent();
-    });
-
-    $('#sozleFree').addEventListener('click', () => sozleStart('free'));
-  }
-
-  // ===== DICTIONARY PAGE =====
-  function initDictionaryPage() {
-    buildCategoryPills();
-    setupSearch();
-    setupPillsScroll();
-    $('#wordGrid').addEventListener('click', e => {
-      const learnBtn = e.target.closest('.learn-btn');
-      if (learnBtn) {
-        e.stopPropagation();
-        handleLearnToggle(learnBtn);
-        return;
-      }
-      const card = e.target.closest('.word-card');
-      if (card) card.classList.toggle('flipped');
-    });
-    renderDictionary();
-    LANG_REDRAW.push(() => { buildCategoryPills(); renderDictionary(); });
-  }
-
-  function buildCategoryPills() {
-    const wrap = $('#categoryPills');
-    const all = ['All', ...catsByLabel()];
-    wrap.innerHTML = all.map(cat =>
-      `<button class="pill ${cat === state.category ? 'active' : ''}" data-cat="${escapeAttr(cat)}">${escapeHtml(cat === 'All' ? t('cats.allPill') : catLabel(cat))}</button>`
-    ).join('');
-    $$('.pill', wrap).forEach(pill => {
-      pill.addEventListener('click', () => {
-        setActiveCategory(pill.dataset.cat);
-        renderDictionary();
-      });
-    });
-  }
-
-  function setActiveCategory(cat) {
-    state.category = cat;
-    state.page = 1;
-    $$('#categoryPills .pill').forEach(p => p.classList.toggle('active', p.dataset.cat === cat));
-  }
-
-  function setupPillsScroll() {
-    const pills = $('#categoryPills');
-    $('#pillsLeft').addEventListener('click', () => pills.scrollBy({ left: -220, behavior: 'smooth' }));
-    $('#pillsRight').addEventListener('click', () => pills.scrollBy({ left: 220, behavior: 'smooth' }));
-  }
-
-  function setupSearch() {
-    const input = $('#searchInput');
-    let timer;
-    input.addEventListener('input', () => {
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        state.search = input.value.trim();
-        state.page = 1;
-        renderDictionary();
-      }, 120);
-    });
-  }
-
-  // 0 = the word itself (or one of its "a / b" variants), 1 = starts with the query, 2 = contains it
-  function searchRank(item, q) {
-    const isExact = map => { const hit = map.get(q); return !!hit && hit.includes(item.w); };
-    if (isExact(TRANS_INDEX.kk) || isExact(TRANS_INDEX.en) || isExact(TRANS_INDEX.ru)) return 0;
-    if (item.kk.startsWith(q) || item.en.startsWith(q) || item.ru.startsWith(q)) return 1;
-    return 2;
-  }
-
-  // The grid search folds text exactly like the translator does (foldKey), so
-  // "salem" finds "Sálem!" and "ıdıs" finds "Ídıs". Returns [{ w, rank }].
-  function getFilteredWords() {
-    const raw = norm(state.search).trim();
-    const q = foldKey(state.search);
-    const inCategory = w => state.category === 'All' || w.category === state.category;
-    if (!raw) return WORDS.filter(inCategory).map(w => ({ w, rank: 0 }));
-    if (!q) {
-      // Only punctuation typed ("!", "?") — nothing to fold, match the raw text
-      return WORDS
-        .filter(w => inCategory(w) && (norm(w.kk).includes(raw) || norm(w.en).includes(raw) || norm(w.ru).includes(raw)))
-        .map(w => ({ w, rank: 0 }));
-    }
-    if (!TRANS_INDEX) buildTranslatorIndex(); // also builds SEARCH_KEYS (folded copies of every word)
-    const out = [];
-    for (const item of SEARCH_KEYS) {
-      if (!inCategory(item.w)) continue;
-      if (item.kk.includes(q) || item.en.includes(q) || item.ru.includes(q)) out.push({ w: item.w, rank: searchRank(item, q) });
-    }
-    return out;
-  }
-
-  function renderWordOfDay() {
-    const el = $('#wordOfDay');
-    if (!el) return;
-    if (state.search || state.category !== 'All') { el.hidden = true; el.innerHTML = ''; return; }
-    const start = new Date(new Date().getFullYear(), 0, 0);
-    const dayIdx = Math.floor((Date.now() - start) / 86400000) % WORDS.length;
-    const w = WORDS[dayIdx];
-    const [[m1, l1], [m2, l2]] = meanings(w);   // the main meaning first (Russian in RU)
-    el.hidden = false;
-    el.innerHTML = `
-      <div class="wotd-card" style="--accent:${categoryColor(w.category)}">
-        <span class="wotd-label">${icon('sparkles')} ${escapeHtml(t('wotd.label'))}</span>
-        <div class="wotd-body">
-          <span class="wotd-icon">${bigIcon(categoryIcon(w.category))}</span>
-          <div class="wotd-text">
-            <span class="wotd-kk">${escapeHtml(w.kk)}</span>
-            <span class="wotd-main" lang="${l1}">${escapeHtml(m1)}</span>
-            <span class="wotd-second" lang="${l2}">${escapeHtml(m2)}</span>
-          </div>
-        </div>
-        <span class="wotd-cat">${escapeHtml(catLabel(w.category))}</span>
-      </div>`;
-  }
-
-  function handleLearnToggle(btn) {
-    const id = btn.dataset.id;
-    toggleLearned(id);
-    const learned = isLearned(id);
-    const card = btn.closest('.word-card');
-    card.classList.toggle('is-learned', learned);
-    $$('.learn-btn', card).forEach(b => { b.innerHTML = learned ? `${icon('check')} ${t('btn.learned')}` : t('btn.markLearned'); });
-    if (learned) $$('.learned-badge', card).forEach(b => replay(b, 'pop'));
-    renderProgressBar();
-    renderProgressWidget();
-  }
-
-  function renderDictionary() {
-    const filtered = getFilteredWords();
-    renderWordOfDay();
-    renderProgressBar();
-    renderProgressWidget();
-
-    const grid = $('#wordGrid');
-    const empty = $('#emptyState');
-    const paginationEl = $('#pagination');
-
-    if (filtered.length === 0) {
-      renderDictionary.lastKey = '';
-      $('#searchCount').textContent = t('dict.none');
-      grid.innerHTML = '';
-      empty.hidden = false;
-      paginationEl.innerHTML = '';
-      return;
-    }
-    empty.hidden = true;
-
-    // Best match first (only matters while searching — without a query every rank is 0),
-    // then the usual order: category, then word
-    // (in Russian the categories follow their Russian names, like the pills above the grid)
-    const catCmp = LANG === 'ru' ? (a, b) => catLabel(a).localeCompare(catLabel(b), 'ru') : (a, b) => a.localeCompare(b);
-    const sorted = filtered
-      .sort((a, b) => a.rank - b.rank || catCmp(a.w.category, b.w.category) || a.w.kk.localeCompare(b.w.kk))
-      .map(x => x.w);
-    const totalPages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
-    if (state.page > totalPages) state.page = totalPages;
-    const startIdx = (state.page - 1) * PAGE_SIZE;
-    const pageItems = sorted.slice(startIdx, startIdx + PAGE_SIZE);
-
-    $('#searchCount').textContent = t('dict.count', { n: fmtNum(pageItems.length), total: fmtNum(sorted.length), words: plural(sorted.length, 'dict.words') });
-    grid.innerHTML = pageItems.map(wordCardHtml).join('');
-    // other cards than before (search, category, page) → they come in as a quick cascade.
-    // Not on page load, not when the same cards are drawn again (language switch). Only the
-    // cards on screen (12 at most): the rest are out of sight, and 48 moving cards cost a slow
-    // phone a long first frame (measured at 6× CPU slowdown). Read all, then write.
-    const pageKey = pageItems.map(wordId).join('|');
-    if (MOTION_OK && renderDictionary.lastKey !== undefined && pageKey !== renderDictionary.lastKey) {
-      const inView = $$('.word-card', grid).slice(0, 12).filter(c => c.getBoundingClientRect().top < innerHeight);
-      inView.forEach((c, i) => { c.style.setProperty('--i', i); c.classList.add('card-in'); });
-    }
-    renderDictionary.lastKey = pageKey;
-    renderPagination(totalPages);
-  }
-
-  function wordCardHtml(w) {
-    const accent = categoryColor(w.category);
-    const catIcon = bigIcon(categoryIcon(w.category));
-    const id = wordId(w);
-    const learned = isLearned(id);
-    const learnBtnHtml = `<button class="learn-btn" data-id="${escapeAttr(id)}">${learned ? `${icon('check')} ${t('btn.learned')}` : t('btn.markLearned')}</button>`;
-    // The ✓ badge lives INSIDE each face, so it turns with the card (as a child of
-    // .word-card it stayed put in the corner while the card rotated under it), and it
-    // is the LAST ITEM OF THE TOP ROW, so a long category pill shortens with "…"
-    // instead of sliding under the badge.
-    const badgeHtml = `<span class="learned-badge" aria-hidden="true">${icon('check')}</span>`;
-    return `
-      <div class="word-card${learned ? ' is-learned' : ''}" style="--accent:${accent}">
-        <div class="word-card-inner">
-          <div class="word-card-face word-card-front">
-            <div class="word-card-top">
-              <span class="word-card-icon">${catIcon}</span>
-              <span class="word-cat-badge" title="${escapeAttr(catLabel(w.category))}">${escapeHtml(catLabel(w.category))}</span>
-              ${badgeHtml}
-            </div>
-            <span class="word-kk">${escapeHtml(w.kk)}</span>
-            <span class="word-flip-hint">${t('card.tapReveal')} ${icon('rotate-clockwise')}</span>
-            ${learnBtnHtml}
-          </div>
-          <div class="word-card-face word-card-back">
-            <div class="word-card-top"><span class="word-card-icon">${catIcon}</span>${badgeHtml}</div>
-            <div class="word-card-trans">
-              ${meanings(w).map(([text, lang], i) => `<span class="${i ? 'word-second' : 'word-main'}" lang="${lang}">${escapeHtml(text)}</span>`).join('')}
-            </div>
-            <span class="word-flip-hint">${t('card.tapBack')} ${icon('rotate')}</span>
-            ${learnBtnHtml}
-          </div>
-        </div>
-      </div>`;
-  }
-
-  function renderPagination(totalPages) {
-    const el = $('#pagination');
-    if (totalPages <= 1) { el.innerHTML = ''; return; }
-    const cur = state.page;
-    let pages = [];
-    const pushRange = (a, b) => { for (let i = a; i <= b; i++) pages.push(i); };
-
-    if (totalPages <= 7) {
-      pushRange(1, totalPages);
-    } else {
-      pages.push(1);
-      if (cur > 3) pages.push('...');
-      pushRange(Math.max(2, cur - 1), Math.min(totalPages - 1, cur + 1));
-      if (cur < totalPages - 2) pages.push('...');
-      pages.push(totalPages);
-    }
-
-    let html = `<button class="page-btn" data-page="${cur - 1}" ${cur === 1 ? 'disabled' : ''}>‹</button>`;
-    pages.forEach(p => {
-      if (p === '...') html += `<span class="page-ellipsis">…</span>`;
-      else html += `<button class="page-btn ${p === cur ? 'active' : ''}" data-page="${p}">${p}</button>`;
-    });
-    html += `<button class="page-btn" data-page="${cur + 1}" ${cur === totalPages ? 'disabled' : ''}>›</button>`;
-    el.innerHTML = html;
-
-    $$('.page-btn', el).forEach(btn => {
-      btn.addEventListener('click', () => {
-        const p = parseInt(btn.dataset.page, 10);
-        if (!p || p < 1 || p > totalPages) return;
-        state.page = p;
-        renderDictionary();
-        // Back to the category row, not to the top of the section: the heading, progress,
-        // Word of the Day and translator sit above the grid (≈1,400px of them on a phone)
-        $('.pills-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    });
-  }
-
-  // ===== FLASHCARDS PAGE =====
-  function buildSelectOptions(select) {
+function buildSelectOptions(select, allLast) {   // allLast: flashcards ("All words" last: 1,308 cards is not a learning step)
     const keep = select.value;
-    select.innerHTML = ['All Categories', ...catsByLabel()]
-      .map(cat => `<option value="${escapeAttr(cat === 'All Categories' ? 'All' : cat)}">${escapeHtml(cat === 'All Categories' ? t('cats.all') : catLabel(cat))}</option>`)
+    select.innerHTML = (allLast ? [...catsByLabel(), 'All Categories'] : ['All Categories', ...catsByLabel()])
+      .map(cat => `<option value="${escapeAttr(cat === 'All Categories' ? 'All' : cat)}">${escapeHtml(cat === 'All Categories' ? t(allLast ? 'fc.allWords' : 'cats.all') : catLabel(cat))}</option>`)
       .join('');
     if (keep) select.value = keep;
   }
 
-  function initFlashcardsPage() {
-    buildSelectOptions($('#flashCategory'));
-    $('#flashCategory').addEventListener('change', e => {
-      state.flash.category = e.target.value;
-      refreshFlashList();
-    });
-    const cardEl = $('#flashcard');
-    let lastSwipeAt = 0;
-    cardEl.addEventListener('click', () => {
-      if (Date.now() - lastSwipeAt < 400) return; // the tail of a swipe is not a tap
-      flipFlashcard();
-    });
-    $('#flashFlipBtn').addEventListener('click', flipFlashcard);
-
-    // Swipe left / right on the card = next / previous word (the page says "Swipe through").
-    // Mostly-vertical drags are ignored, so scrolling the page over the card still works.
-    let touchStart = null;
-    cardEl.addEventListener('touchstart', e => {
-      const t = e.changedTouches[0];
-      touchStart = e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null;
-    }, { passive: true });
-    cardEl.addEventListener('touchend', e => {
-      if (!touchStart) return;
-      const t = e.changedTouches[0];
-      const dx = t.clientX - touchStart.x;
-      const dy = t.clientY - touchStart.y;
-      touchStart = null;
-      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-      lastSwipeAt = Date.now();
-      stepFlashcard(dx < 0 ? 1 : -1);
-    }, { passive: true });
-
-    // Keyboard: ← → move between words, Space / Enter flip the card
-    document.addEventListener('keydown', e => {
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
-      const tag = (e.target && e.target.tagName) || '';
-      if (/^(input|textarea|select)$/i.test(tag)) return; // the category dropdown uses the arrows itself
-      if (e.target.closest && e.target.closest('#uiLang, #streakBadge, #streakPop, #authBtn, #authModal, #profilePop')) return; // ← → on the EN / RU switch pick a language; Enter on the streak / account opens it
-      if (e.key === 'ArrowRight') stepFlashcard(1);
-      else if (e.key === 'ArrowLeft') stepFlashcard(-1);
-      else if ((e.key === ' ' || e.key === 'Enter') && !/^(button|a)$/i.test(tag)) {
-        e.preventDefault(); // Space would scroll the page
-        flipFlashcard();
-      }
-    });
-    $('#flashPrev').addEventListener('click', () => stepFlashcard(-1));
-    $('#flashNext').addEventListener('click', () => stepFlashcard(1));
-    $('#flashShuffle').addEventListener('click', () => {
-      shuffle(state.flash.list);
-      state.flash.index = 0;
-      showFlashcard();
-      replay($('#flashcard'), 'shuffled');
-    });
-    const learnBtn = $('#flashLearnBtn');
-    if (learnBtn) learnBtn.addEventListener('click', () => {
-      const { list, index } = state.flash;
-      if (list.length === 0) return;
-      toggleLearned(wordId(list[index]));
-      // Only the button and the badge change — showFlashcard() would also turn the
-      // card back to its front while you are reading the translation
-      renderFlashLearned(list[index]);
-      if (isLearned(wordId(list[index]))) $$('#flashcard .learned-badge').forEach(b => replay(b, 'pop'));
-      renderProgressBar();
-    });
-    renderProgressBar();
-    refreshFlashList();
-    LANG_REDRAW.push(() => {
-      buildSelectOptions($('#flashCategory'));
-      const w = state.flash.list[state.flash.index];
-      if (w) { $('#flashCatBadge').textContent = catLabel(w.category); renderFlashMeanings(w); renderFlashLearned(w); }
-      else showFlashcard();   // "No words in this category"
-      renderProgressBar();
-    });
-  }
-
-  function renderFlashLearned(w) {
-    const learnBtn = $('#flashLearnBtn');
-    const learned = isLearned(wordId(w));
-    if (learnBtn) {
-      learnBtn.hidden = false;
-      learnBtn.innerHTML = `${icon('check')} ${learned ? t('btn.learned') : t('btn.markLearned')}`;
-      learnBtn.classList.toggle('is-learned', learned);
-    }
-    // one badge on each face of the card (see flashcards.html)
-    $$('#flashcard .learned-badge').forEach(b => b.classList.toggle('is-visible', learned));
-  }
-
-  function refreshFlashList() {
-    const cat = state.flash.category;
-    state.flash.list = WORDS.filter(w => cat === 'All' || w.category === cat);
-    state.flash.index = 0;
-    showFlashcard();
-  }
-
-  function showFlashcard() {
-    const { list, index } = state.flash;
-    const card = $('#flashcard');
-    card.classList.remove('flipped');
-    state.flash.flipped = false;
-    const learnBtn = $('#flashLearnBtn');
-    if (list.length === 0) {
-      $('#flashCatBadge').textContent = '—';
-      $('#flashWordKK').textContent = t('flash.none');
-      $('#flashMean1').textContent = '';
-      $('#flashMean2').textContent = '';
-      $('#flashProgress').textContent = '0 / 0';
-      if (learnBtn) learnBtn.hidden = true;
-      $$('#flashcard .learned-badge').forEach(b => b.classList.remove('is-visible'));
-      return;
-    }
-    const w = list[index];
-    $('#flashCatBadge').textContent = catLabel(w.category);
-    $('#flashWordKK').textContent = w.kk;
-    renderFlashMeanings(w);
-    $('#flashProgress').textContent = `${index + 1} / ${list.length}`;
-    renderFlashLearned(w);
-  }
-
-  // the back of the card: the main meaning big (Russian in the RU interface), the other under it
-  function renderFlashMeanings(w) {
-    meanings(w).forEach(([text, lang], i) => {
-      const el = $(i ? '#flashMean2' : '#flashMean1');
-      el.textContent = text;
-      el.lang = lang;
-    });
-  }
-
-  function flipFlashcard() {
-    if (state.flash.list.length === 0) return;
-    state.flash.flipped = !state.flash.flipped;
-    $('#flashcard').classList.toggle('flipped', state.flash.flipped);
-  }
-
-  function stepFlashcard(dir) {
-    const { list } = state.flash;
-    if (list.length === 0) return;
-    state.flash.index = (state.flash.index + dir + list.length) % list.length;
-    showFlashcard();
-    // the next word comes in from the right, the previous one from the left
-    const card = $('#flashcard');
-    card.classList.remove('in-next', 'in-prev');
-    replay(card, dir > 0 ? 'in-next' : 'in-prev');
-  }
-
-  // ===== QUIZ PAGE =====
-  function initQuizPage() {
-    buildSelectOptions($('#quizCategory'));
-    $('#quizStart').addEventListener('click', startQuiz);
-    $('#quizNext').addEventListener('click', nextQuizQuestion);
-    $('#quizAgain').addEventListener('click', startQuiz);          // the same category again
-    $('#quizOther').addEventListener('click', () => {              // back to the start screen
-      $('#quizResult').hidden = true;
-      $('#quizIntro').hidden = false;
-      $('#quizIntro').scrollIntoView({ block: 'nearest' });
-      $('#quizCategory').focus({ preventScroll: true });
-    });
-    setupQuizLangToggle();
-    LANG_REDRAW.push(() => { buildSelectOptions($('#quizCategory')); renderQuizFeedback(); if (!$('#quizResult').hidden) renderQuizResult(); });
-  }
+  // flashcards.html?cat=<category key> (home "Continue learning", the topic cards, today's plan):
+  // opens that topic at its first word not learned yet
+  const urlCat = () => { try { const c = new URLSearchParams(location.search).get('cat'); return c && CATEGORIES.includes(c) ? c : null; } catch (e) { return null; } };
 
   // The language of the ANSWERS (not of the interface). Musa, 2026-10-09: with the Russian
   // interface the answers are Russian too, unless the person picked English (or Russian)
   // themselves — that pick is remembered (qaraqalpaq_quiz_lang) and always wins.
   const QUIZ_LANG_KEY = 'qaraqalpaq_quiz_lang';
   function quizLangPicked() { try { const v = localStorage.getItem(QUIZ_LANG_KEY); return v === 'en' || v === 'ru' ? v : null; } catch (e) { return null; } }
-  function setQuizLang(lang) {
-    state.quiz.lang = lang;
-    $$('#quizLangToggle .lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
-    if (!$('#quizStage').hidden && state.quiz.current && !state.quiz.locked) renderQuizOptions(state.quiz.current.correct);
+const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has('lb'); } catch (e) { return false; } })();
+  const LB_LIMIT = 50, LB_PAGE = 20;
+  const lb = { tab: 'rating', status: 'loading', data: null, shown: LB_PAGE, entered: false, tick: 0 };
+  const lbHat = () => { try { return new URLSearchParams(location.search).get('lbhat') !== '0'; } catch (e) { return true; } };
+
+  // 25 made-up learners (names they might pick), MY row at #14 — clearly labelled as sample data
+  const LB_PEOPLE = [
+    // name, rating, answers, streak, week points, rating change this week
+    ['Azamat', 1748, 1840, 120, 96, 31], ['Aruzhan', 1730, 1212, 47, 132, 46], ['Dilnoza K.', 1672, 960, 12, 88, 18],
+    ['nukus_dev', 1655, 702, 3, 41, -12], ['Gulnara', 1655, 655, 0, 0, 0], ['Jasur', 1598, 540, 1, 57, 9],
+    ['Áliya', 1561, 498, 12, 104, 37], ['Madina', 1540, 430, 47, 73, 22], ['Nurlan B.', 1502, 401, 0, 12, -8],
+    ['qyzyl_qum', 1477, 388, 3, 66, 14], ['Kamila', 1450, 350, 12, 29, -3], ['Ǵayrat', 1431, 312, 1, 118, 52],
+    ['Bakhtiyar', 1398, 290, 0, 8, -15], [null, 1371, 233, 7, 64, 21], ['Zarina', 1356, 214, 12, 47, 6],
+    ['aral_wind', 1340, 198, 1, 91, 28], ['Rustam', 1302, 176, 0, 0, 0], ['Ómirbek', 1288, 9, 3, 9, 88],
+    ['Aygul', 1251, 141, 47, 35, -4], ['Timur_07', 1212, 14, 1, 14, 61], ['Daniyar', 1190, 118, 0, 22, -19],
+    ['ulpan', 1163, 97, 12, 51, 11], ['Sardor', 1120, 6, 0, 6, 74], ['Shakhzoda', 1094, 82, 3, 18, -6],
+    ['Mira', 1032, 61, 1, 27, 5],
+  ];
+  function lbMyName() { return accName() || t('lb.you'); }
+  function lbSample(variant) {
+    const meName = lbMyName();
+    let people = LB_PEOPLE.map(([name, rating, answers, streak, points, change]) => ({
+      id: name ? 'u_' + name : 'u_me', username: name || meName, rating, rated_count: answers, provisional: answers < 20,
+      streak, points, week_change: change, is_me: !name,
+    }));
+    if (variant === 'guest') people = people.filter(p => !p.is_me);
+    if (variant === 'empty') people = [];
+    if (variant === 'few') people = people.slice(0, 2);
+    if (variant === 'me-out') {
+      people = people.filter(p => !p.is_me);
+      people.push({ id: 'u_me', username: meName, rating: 942, rated_count: 31, provisional: false, streak: 7, points: 6, week_change: -9, is_me: true, outPlace: 61, outWeek: 44 });
+    }
+    const rank = (list, key) => list.map(p => ({ ...p, place: p.outPlace && key === 'rating' ? p.outPlace : p.outWeek && key === 'points' ? p.outWeek : 1 + list.filter(q => !q.outPlace && q[key] > p[key]).length }))
+      .sort((a, b) => a.place - b.place || a.username.localeCompare(b.username));
+    const rating = rank(people, 'rating'), week = rank(people.filter(p => p.points > 0 || p.is_me), 'points');
+    const me = people.find(p => p.is_me);
+    const myRank = me ? {
+      place: rating.find(p => p.is_me).place, players: variant === 'me-out' ? 85 : rating.length, rating: me.rating, rated_count: me.rated_count, provisional: me.provisional, accuracy: 71,
+      week_place: (week.find(p => p.is_me) || {}).place || null, week_points: me.points, week_players: variant === 'me-out' ? 52 : week.length,
+    } : null;
+    return { rating, week, myRank };
   }
-  function setupQuizLangToggle() {
-    const wrap = $('#quizLangToggle');
-    if (!wrap) return;
-    setQuizLang(quizLangPicked() || LANG);
-    $$('.lang-btn', wrap).forEach(btn => {
-      btn.addEventListener('click', () => {
-        try { localStorage.setItem(QUIZ_LANG_KEY, btn.dataset.lang); } catch (e) {}
-        setQuizLang(btn.dataset.lang);
-      });
+
+  const lbKey = () => lb.tab === 'week' ? 'points' : 'rating';
+
+  // the player just above me (the one to pass) and just below me, in the current tab's order
+  function lbNeighbours(rows, me) {
+    if (!me) return {};
+    const k = lbKey(), above = rows.filter(r => !r.is_me && r[k] > me[k]).sort((a, b) => a[k] - b[k])[0] || null;
+    const below = rows.filter(r => !r.is_me && r[k] <= me[k]).sort((a, b) => b[k] - a[k])[0] || null;
+    return { above, below, k };
+  }
+  function lbBarFrac(rows, me) {
+    const { above, below, k } = lbNeighbours(rows, me);
+    if (!above) return 1;
+    const lo = below ? below[k] : Math.max(0, me[k] - (above[k] - me[k]));
+    return Math.max(0.04, Math.min(1, (me[k] - lo) / Math.max(1, above[k] - lo))).toFixed(3);
+  }
+  const DUEL_NICK = 'qaraqalpaq_duel_nick', DUEL_HIST = 'qaraqalpaq_duels', DUEL_BOT = 'qaraqalpaq_duel_bot', DUEL_REVIEW = 'qaraqalpaq_duel_review';
+  // THE ADAPTIVE BOT (NEXT_MESSAGE_10): level 1–5 (starts at 2), +1 after a win, −1 after a loss by 3+.
+  // [answers after (ms) from, to, accuracy]; harder (longer) words: slower and less accurate at every level.
+  const DUEL_LEVELS = { 1: [5000, 9000, 0.55], 2: [3500, 7000, 0.65], 3: [2500, 5500, 0.75], 4: [2000, 4500, 0.8], 5: [1800, 4000, 0.88] };
+  function duBot() { try { const b = JSON.parse(localStorage.getItem(DUEL_BOT) || 'null'); if (b && DUEL_LEVELS[b.level]) return { level: b.level }; } catch (e) {} return { level: 2 }; }
+  const duRes = h => (h.walk || h.my > h.their ? 'won' : h.my < h.their ? 'lost' : 'draw');   // walk = they left: mine whatever the score
+  function duRecord() {
+    let all = []; try { all = JSON.parse(localStorage.getItem(DUEL_HIST) || '[]'); } catch (e) {}
+    if (!Array.isArray(all)) all = [];
+    all = all.filter(h => h && typeof h.opp === 'string' && Number.isFinite(h.my) && Number.isFinite(h.their));
+    const r = { all, recent: all.slice(0, 5), games: all.length, won: 0, lost: 0, draw: 0, botGames: 0, botWins: 0 };
+    all.forEach(h => {
+      const res = duRes(h);
+      r[res]++;
+      if (h.bot) { r.botGames++; if (res === 'won') r.botWins++; }
     });
-    LANG_REDRAW.push(() => { if (!quizLangPicked()) setQuizLang(LANG); });   // follows the interface until picked
-  }
-
-  const QUIZ_LANG_FIELD = { en: 'en', ru: 'ru' };
-
-  // ROUNDS (v133, the advisor): a round is QUIZ_ROUND questions, each word at most once; a
-  // category with fewer words gives a shorter round (4 at least — four options are needed).
-  // After the last answer "See results" opens the end screen (score, a cheer that fits it,
-  // the best round). "Quiz Best" on the progress tiles = the best round (PROGRESS.quizBestRound).
-  const QUIZ_ROUND = 10;
-  function startQuiz() {
-    const cat = $('#quizCategory').value;
-    state.quiz.category = cat;
-    state.quiz.pool = WORDS.filter(w => cat === 'All' || w.category === cat);
-    state.quiz.score = 0;
-    state.quiz.streak = 0;
-    state.quiz.answered = 0;
-    if (state.quiz.pool.length < 4) {
-      alert(t('quiz.tooFew'));
-      return;
-    }
-    const size = Math.min(QUIZ_ROUND, state.quiz.pool.length);
-    state.quiz.round = { size, order: shuffle(state.quiz.pool.slice()).slice(0, size), index: -1, result: null };
-    updateQuizScoreboard.last = null;   // a new round: nothing to bump from
-    $('#quizIntro').hidden = true;
-    $('#quizResult').hidden = true;
-    $('#quizBurst').replaceChildren();
-    $('#quizStage').hidden = false;
-    updateQuizScoreboard();
-    nextQuizQuestion();
-  }
-
-  function nextQuizQuestion() {
-    const round = state.quiz.round;
-    if (round.index + 1 >= round.size) { showQuizResult(); return; }
-    round.index++;
-    const correct = round.order[round.index];
-    renderQuizCount();
-    // the last question's button leads to the end screen
-    const label = $('#quizNext [data-i18n]');
-    label.dataset.i18n = round.index === round.size - 1 ? 'quiz.toResult' : 'quiz.next';
-    label.textContent = t(label.dataset.i18n);
-    $('#quizQuestionWord').textContent = correct.kk;
-    replay($('#quizQuestionWord'), 'q-in');
-    $('#quizNext').hidden = true;
-    state.quiz.feedback = null;
-    renderQuizFeedback();
-    renderQuizOptions(correct);
-  }
-
-  function renderQuizOptions(correct) {
-    const pool = state.quiz.pool;
-    const targetField = QUIZ_LANG_FIELD[state.quiz.lang] || 'en';
-
-    const distractors = [];
-    const used = new Set([correct[targetField]]);
-    let attempts = 0;
-    while (distractors.length < 3 && attempts < 200) {
-      attempts++;
-      const candidate = pool[Math.floor(Math.random() * pool.length)];
-      const val = candidate[targetField];
-      if (!used.has(val)) {
-        used.add(val);
-        distractors.push(val);
-      }
-    }
-    const options = shuffle([correct[targetField], ...distractors]);
-
-    state.quiz.current = { correct, targetField, options };
-    state.quiz.locked = false;
-
-    const optWrap = $('#quizOptions');
-    optWrap.innerHTML = options.map((opt, i) =>
-      `<button class="quiz-option${MOTION_OK ? ' opt-in' : ''}" style="--i:${i}" data-val="${escapeAttr(opt)}">${escapeHtml(opt)}</button>`
-    ).join('');
-
-    $$('.quiz-option', optWrap).forEach(btn => {
-      btn.addEventListener('click', () => handleQuizAnswer(btn));
-    });
-  }
-
-  function handleQuizAnswer(btn) {
-    if (state.quiz.locked) return;
-    state.quiz.locked = true;
-    const { correct, targetField } = state.quiz.current;
-    const correctVal = correct[targetField];
-    const chosen = btn.dataset.val;
-    const isCorrect = chosen === correctVal;
-
-    // Musa, 2026-10-09: an answer must READ as an answer. The right option turns green with a
-    // tick (and plays a short pop, see .quiz-option.correct), a wrong pick turns red with a
-    // cross, the right one is shown green anyway, the other two step back; a line under the
-    // options says it in words.
-    $$('.quiz-option').forEach(b => {
-      b.disabled = true;
-      b.classList.remove('opt-in'); // a quick answer must not keep the entrance over the green pop
-      if (b.dataset.val === correctVal) { b.classList.add('correct'); b.insertAdjacentHTML('afterbegin', icon('check') + ' '); }
-      else if (b === btn) { b.classList.add('wrong'); b.insertAdjacentHTML('afterbegin', icon('x') + ' '); }
-      else b.classList.add('is-other');
-    });
-    state.quiz.feedback = { ok: isCorrect, answer: correctVal };
-    renderQuizFeedback();
-
-    state.quiz.answered++;
-    if (isCorrect) {
-      state.quiz.score++;
-      state.quiz.streak++;
-    } else {
-      state.quiz.streak = 0;
-    }
-    recordQuizAnswer(wordId(correct), isCorrect);
-    updateQuizScoreboard();
-    $('#quizNext').hidden = false;
-    // on a phone the line and "Next Question" can sit under the fold: bring them up, but only
-    // as far as needed, and only right after the tap (never by itself)
-    const next = $('#quizNext');
-    if (next.getBoundingClientRect().bottom > innerHeight) {
-      next.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    }
-  }
-
-  // "Correct!" or "Not quite — the answer is Tie" under the options
-  function renderQuizFeedback() {
-    const el = $('#quizFeedback');
-    if (!el) return;
-    const f = state.quiz.feedback;
-    if (!f) { el.hidden = true; el.innerHTML = ''; return; }
-    const [before, after = ''] = t('quiz.wrong').split('{answer}');
-    el.className = 'quiz-feedback ' + (f.ok ? 'is-ok' : 'is-wrong');
-    el.innerHTML = f.ok
-      ? `${icon('check')} <span>${escapeHtml(t('quiz.correct'))}</span>`
-      : `${icon('x')} <span>${escapeHtml(before)}<strong>${escapeHtml(f.answer)}</strong>${escapeHtml(after)}</span>`;
-    el.hidden = false;
-  }
-
-  // "3 / 10" and the thin bar under it (the bar is scaled, so it slides)
-  function renderQuizCount() {
-    const r = state.quiz.round;
-    if (!r) return;
-    $('#quizCount').textContent = `${Math.max(1, r.index + 1)} / ${r.size}`;
-    $('#quizRoundFill').style.transform = `scaleX(${(r.index + 1) / r.size})`;
-  }
-
-  // the end of a round
-  function showQuizResult() {
-    const r = state.quiz.round, score = state.quiz.score;
-    const best = PROGRESS.quizBestRound;
-    const isNew = score > 0 && (!best || score > best.score);
-    if (isNew) { PROGRESS.quizBestRound = { score, size: r.size }; saveProgress(); }
-    r.result = { score, size: r.size, isNew, tier: score === r.size ? 'perfect' : score / r.size >= 0.7 ? 'good' : 'low' };
-    $('#quizStage').hidden = true;
-    $('#quizResult').hidden = false;
-    renderQuizResult();
-    const panel = $('#quizResult');
-    if (panel.getBoundingClientRect().top < 0 || panel.getBoundingClientRect().bottom > innerHeight) panel.scrollIntoView({ block: 'nearest' });
-    // the cheer: 10 of 10 — a burst of small tiles; 7–9 — the cup springs; less — words only.
-    // Only transform / opacity move; nothing at all under prefers-reduced-motion (MOTION_OK).
-    if (r.result.tier === 'perfect') quizConfetti($('#quizBurst'));
-    if (r.result.tier !== 'low') replay($('#quizResultIcon'), 'spring');
-    replay(panel, 'panel-in');
-  }
-  function renderQuizResult() {
-    const res = state.quiz.round && state.quiz.round.result;
-    if (!res) return;
-    const best = PROGRESS.quizBestRound;
-    const icon = $('#quizResultIcon');
-    icon.className = 'quiz-result-icon is-' + res.tier;
-    icon.innerHTML = res.tier === 'low' ? bigIcon('rocket') : TILE_ICONS.trophy;
-    $('#quizResultScore').textContent = t('quiz.result', { n: fmtNum(res.score), total: fmtNum(res.size) });
-    $('#quizResultMsg').textContent = t(res.tier === 'perfect' ? 'quiz.perfect' : res.tier === 'good' ? 'quiz.good' : 'quiz.low');
-    $('#quizResultBest').textContent = res.isNew ? t('quiz.newBest')
-      : best ? t('quiz.best', { n: fmtNum(best.score), total: fmtNum(best.size) }) : '';
-    $('#quizResultBest').classList.toggle('is-new', res.isNew);
-  }
-  // ~40 small tiles in the colours of the site fly out from the score and fall, 1.5 s, once
-  const CONFETTI_COLORS = ['#6366F1', '#818CF8', '#8b7af2', '#ab9bf5', '#34d399', '#fbbf24', '#5b9df0', '#c084fc'];
-  function quizConfetti(host) {
-    if (!host || !MOTION_OK) return;
-    host.replaceChildren();
-    const n = 40, frag = document.createDocumentFragment();
-    for (let i = 0; i < n; i++) {
-      const tile = document.createElement('i');
-      const a = (i / n) * Math.PI * 2 + (Math.random() - 0.5) * 0.5, d = 90 + Math.random() * 130;
-      tile.style.cssText = `--dx:${Math.round(Math.cos(a) * d)}px;--dy:${Math.round(Math.sin(a) * d * 0.75 - 40)}px;` +
-        `--r:${Math.round(Math.random() * 600 - 300)}deg;--d:${Math.round(Math.random() * 140)}ms;background:${CONFETTI_COLORS[i % CONFETTI_COLORS.length]}`;
-      frag.appendChild(tile);
-    }
-    host.appendChild(frag);
-    clearTimeout(quizConfetti.t);
-    quizConfetti.t = setTimeout(() => host.replaceChildren(), 1900);
-  }
-
-  function updateQuizScoreboard() {
-    $('#quizScore').textContent = state.quiz.score;
-    $('#quizStreak').textContent = state.quiz.streak;
-    $('#quizTotal').textContent = state.quiz.answered;
-    $('#quizScoreLive').textContent = state.quiz.score;
-    $('#quizStreakLive').textContent = state.quiz.streak;
-    // a point / a longer streak: the number bumps
-    const prev = updateQuizScoreboard.last;
-    if (prev && state.quiz.score > prev.score) replay($('#quizScoreLive'), 'bump');
-    if (prev && state.quiz.streak > prev.streak) replay($('#quizStreakLive'), 'bump');
-    updateQuizScoreboard.last = { score: state.quiz.score, streak: state.quiz.streak };
+    return r;
   }
 
   // ===== WORD REQUESTS & CORRECTIONS (own Google Form, no backend) =====
@@ -3287,13 +1853,27 @@
     noteField: 'entry.355778381',
   };
 
-  function initWordRequest() {
-    const form = $('#wordReqForm');
-    if (!form) return;
-    const word = $('#wordReqWord');
-    const note = $('#wordReqNote');
-    const msg = $('#wordReqMsg');
-
+  // the window (home + dictionary, NEXT_MESSAGE_17): built on the first press of a [data-req] link, the
+  // translator's "Tell us" or the dictionary's "Request this word". A native <dialog>: Esc, the focus kept
+  // inside and given back to the button are the browser's
+  let reqDlg = null;
+  function buildWordReq() {
+    const d = document.createElement('dialog');
+    d.className = 'rq'; d.id = 'wordReq';
+    d.setAttribute('aria-labelledby', 'wordReqH');
+    d.innerHTML = `<button type="button" class="auth-x rq-x" data-i18n-attr="aria-label:a11y.close">${icon('x')}</button>
+      <h2 class="rq-h" id="wordReqH" data-i18n="req.title"></h2><p class="rq-p" data-i18n="req.text"></p>
+      <form class="wordreq-form" id="wordReqForm" novalidate>
+        <input type="text" id="wordReqWord" data-i18n-attr="placeholder:req.word; aria-label:a11y.reqWord" autocomplete="off">
+        <textarea id="wordReqNote" rows="3" data-i18n-attr="placeholder:req.note; aria-label:a11y.reqNote"></textarea>
+        <button type="submit" class="ui-btn ui-btn--primary fx-press"><span data-i18n="req.send"></span></button>
+      </form>
+      <p class="wordreq-msg" id="wordReqMsg" role="status" hidden></p>`;
+    applyStrings(d);
+    document.body.appendChild(d);
+    d.addEventListener('click', e => { if (e.target === d || e.target.closest('.rq-x')) d.close(); });   // the backdrop counts as the dialog
+    d.addEventListener('close', () => document.documentElement.classList.remove('auth-open'));
+    const word = $('#wordReqWord', d), note = $('#wordReqNote', d), msg = $('#wordReqMsg', d);
     const say = (text, ok, tail) => { // tail: an icon after the text
       msg.hidden = false;
       msg.textContent = text;
@@ -3302,8 +1882,7 @@
       msg.classList.toggle('is-ok', !!ok);
       msg.classList.toggle('is-warn', !ok);
     };
-
-    form.addEventListener('submit', e => {
+    $('form', d).addEventListener('submit', e => {
       e.preventDefault();
       const w = word.value.trim();
       if (!w) { say(t('req.empty'), false); word.focus(); return; }
@@ -3320,18 +1899,23 @@
         body: body.toString(),
       }).catch(() => {});
 
-      form.reset();
+      e.target.reset();
       say(t('req.thanks'), true, icon('heart', 'ico-love'));
     });
-
-    // "Missing a word? Tell us →" inside the translator jumps here with the word filled in
+    return d;
+  }
+  function openWordReq(q) {
+    reqDlg = reqDlg || buildWordReq();
+    $('#wordReqWord').value = q || '';
+    $('#wordReqMsg').hidden = true;
+    document.documentElement.classList.add('auth-open');
+    reqDlg.showModal();
+    $(q ? '#wordReqNote' : '#wordReqWord').focus();
+  }
+  function initWordRequest() {
     document.addEventListener('click', e => {
-      const btn = e.target.closest('.tr-report');
-      if (!btn) return;
-      word.value = btn.dataset.q || '';
-      msg.hidden = true;
-      $('#wordReq').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      setTimeout(() => note.focus(), 400);
+      const b = e.target.closest('[data-req], .tr-report');   // .tr-report = "Missing a word? Tell us" inside the translator
+      if (b) openWordReq(b.dataset.q);
     });
   }
 
@@ -3344,6 +1928,31 @@
     afterGameMs: 15000,    // on the Sózle page: pause between the end of a game and the card
     storageKey: 'qaraqalpaq_feedback',
   };
+  // ONE TAP = ONE RATING SENT (NEXT_MESSAGE_15 §7), on the home card and in the pop-up alike; fb.rating remembers
+  // it. A changed rating and a later comment are new form answers, marked in the comment field
+  // ("[changed from 4]", "[comment]") so the summary can count one rating per person.
+  const fbRead = () => { try { return JSON.parse(localStorage.getItem(FEEDBACK.storageKey)) || {}; } catch (e) { return {}; } };
+  const fbWrite = fb => { try { localStorage.setItem(FEEDBACK.storageKey, JSON.stringify(fb)); } catch (e) {} };
+  function fbPost(rating, comment) {
+    const body = new URLSearchParams();
+    body.append(FEEDBACK.ratingField, String(rating));
+    if (comment) body.append(FEEDBACK.commentField, comment);
+    fetch(FEEDBACK.action, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() }).catch(() => {});
+  }
+  function fbRate(n) {
+    const fb = fbRead(), was = fb.rating;
+    if (was === n) return;
+    fbPost(n, was ? `[changed from ${was}]` : fb.done ? '[rated again]' : '');
+    fb.done = true; fb.rating = n;
+    fbWrite(fb);
+  }
+  function fbComment(text) {
+    const fb = fbRead();
+    if (text.trim() && fb.rating) fbPost(fb.rating, '[comment] ' + text.trim());
+  }
+  const fbStarsHtml = on => `<div class="feedback-stars" role="group" aria-label="${escapeAttr(t('a11y.rating'))}">${[1, 2, 3, 4, 5].map(n =>
+    `<button type="button" class="feedback-star${n <= on ? ' is-on' : ''}" data-rate="${n}" aria-pressed="${n === on}" aria-label="${escapeAttr(t('fb.star', { n, stars: plural(n, 'fb.stars') }))}">${icon('star')}</button>`).join('')}</div>`;
+  const fbCommentHtml = () => `<div class="feedback-extra"><textarea class="feedback-comment" rows="2" placeholder="${escapeAttr(t('fb.placeholder'))}" aria-label="${escapeAttr(t('a11y.fbComment'))}"></textarea><button type="button" class="feedback-send" data-fb-send>${escapeHtml(t('fb.send'))}</button></div>`;
 
   // ===== THE SITE'S RATING ON THE HOME PAGE (v133) =====
   // The advisor publishes a summary of the feedback form's answers as CSV — ONE line,
@@ -3376,14 +1985,26 @@
     const has = RATING && RATING.count > 0;
     box.classList.toggle('has-rating', !!has);
     $('#proofRatingNum').textContent = has ? RATING.avg.toFixed(1) : '';
-    $('#proofRatingLabel').innerHTML = has
-      ? escapeHtml(t('proof.ratingCount', { n: fmtNum(RATING.count), ratings: plural(RATING.count, 'proof.ratings') }))
-      : `<button type="button" class="proof-rate">${escapeHtml(t('proof.rate'))}</button>`;
+    if (has) { $('#proofRatingLabel').innerHTML = escapeHtml(t('proof.ratingCount', { n: fmtNum(RATING.count), ratings: plural(RATING.count, 'proof.ratings') })); return; }
+    // no public number yet: the 5 stars right here, one tap sends (§7)
+    const mine = fbRead().rating || 0, st = homeRate.state;
+    const line = st === 'sent' ? escapeHtml(t('fb.raxmet'))
+      : st === 'rated' ? `${escapeHtml(t('fb.raxmet'))} · <button type="button" class="ui-link" data-fb-comment>${escapeHtml(t('fb.addComment'))}</button>`
+      : mine ? `${escapeHtml(t('fb.youRated', { n: fmtNum(mine) }))} · <button type="button" class="ui-link" data-fb-change>${escapeHtml(t('fb.change'))}</button>`
+      : escapeHtml(t('proof.rate'));
+    $('#proofRatingLabel').innerHTML = `${fbStarsHtml(mine)}<span class="h-rate-t" aria-live="polite">${line}</span>${st === 'comment' ? fbCommentHtml() : ''}`;
   }
+  const homeRate = { state: '' };   // '' | 'rated' (just now) | 'comment' (box open) | 'sent'
   function initRating() {
     const box = $('#proofRating');
     if (!box) return;
-    box.addEventListener('click', e => { if (e.target.closest('.proof-rate')) openFeedbackCard(); });
+    box.addEventListener('click', e => {
+      const star = e.target.closest('[data-rate]');
+      if (star) { fbRate(+star.dataset.rate); homeRate.state = 'rated'; renderRating(); const b = $(`#proofRatingLabel [data-rate="${star.dataset.rate}"]`); if (b) b.focus(); return; }
+      if (e.target.closest('[data-fb-change]')) { const b = $('#proofRatingLabel [data-rate]'); if (b) b.focus(); return; }
+      if (e.target.closest('[data-fb-comment]')) { homeRate.state = 'comment'; renderRating(); $('#proofRatingLabel .feedback-comment').focus(); return; }
+      if (e.target.closest('[data-fb-send]')) { fbComment($('#proofRatingLabel .feedback-comment').value); homeRate.state = 'sent'; renderRating(); }
+    });
     LANG_REDRAW.push(renderRating);
     if (!RATING_CSV) { renderRating(); return; }
     box.classList.add('is-loading');   // the star only, until the answer (no "Rate the site" flashing first)
@@ -3396,119 +2017,75 @@
       .finally(() => { clearTimeout(late); renderRating(); });
   }
 
-  // "Rate the site" on the home page opens the card on purpose (v133), see initRating
-  let openFeedbackCard = () => {};
+  let feedbackMoment = () => {};   // a finished activity: the rating card may come now (initFeedbackWidget)
   function initFeedbackWidget() {
-    let fb;
-    try { fb = JSON.parse(localStorage.getItem(FEEDBACK.storageKey)) || {}; } catch (e) { fb = {}; }
-    const save = () => { try { localStorage.setItem(FEEDBACK.storageKey, JSON.stringify(fb)); } catch (e) {} };
+    const save = fb => fbWrite(fb);
     let current = null;   // the card on screen, if any
-    openFeedbackCard = () => {
-      if (current && current.isConnected) { const s = $('.feedback-star', current); if (s) s.focus(); return; }
-      if (fb.done) showThanks();   // rated already: say thanks instead of a second rating
-      else showFeedbackCard();
-    };
-    if (fb.done || fb.dismissed) return;   // the card never comes by itself again
+    if (fbRead().done || fbRead().dismissed) return;   // the card never comes by itself again
 
-    // Count time across visits/pages, pause while the tab is hidden
+    // WHEN it may come by itself (NEXT_MESSAGE_10): only right AFTER a finished activity — a quiz
+    // round, a duel, a Sózle game (feedbackMoment() is called there) — once the learner has spent
+    // FEEDBACK.showAfterSeconds on the site; never on the first visit to a page, never while the
+    // tour note / the tour is on screen (one pop-up at a time: the tour goes first), never during a
+    // duel countdown or round. Time is counted across visits, paused while the tab is hidden.
+    // The stored state is read fresh each time: the home stars write to it too.
+    const page = (location.pathname.split('/').pop() || 'index.html').replace('.html', '') || 'index';
+    const fb0 = fbRead(), seenBefore = !!(fb0.pages && fb0.pages[page]);
+    fb0.pages = Object.assign({}, fb0.pages, { [page]: 1 });
+    save(fb0);
     const tick = 5;
     const timer = setInterval(() => {
       if (document.visibilityState !== 'visible') return;
-      if (fb.done || fb.dismissed || (current && current.isConnected)) { clearInterval(timer); return; }   // opened by hand meanwhile
+      const fb = fbRead();
+      if (fb.done || fb.dismissed || (current && current.isConnected)) { clearInterval(timer); return; }
       fb.seconds = (fb.seconds || 0) + tick;
-      save();
-      if (fb.seconds >= FEEDBACK.showAfterSeconds) {
-        // Never pop up over a Sózle game in progress: on phones the card covers half
-        // the board and the keyboard. Wait until the game is over, plus a short pause
-        // so the player can read the answer and share the result first.
-        if (sozle && (!sozle.done || Date.now() - (sozle.doneAt || 0) < FEEDBACK.afterGameMs)) return;
-        clearInterval(timer);
-        showFeedbackCard();
-      }
+      save(fb);
     }, tick * 1000);
+    const busy = () => !!($('.tour-ask') || $('.nav.tour-on')
+      || ($('#duelPage') && /^(countdown|round)$/.test($('#duelPage').dataset.screen || '')));
+    const closed = () => { const fb = fbRead(); return fb.done || fb.dismissed; };
+    feedbackMoment = (delay = 2200) => {
+      if (closed() || !seenBefore || (fbRead().seconds || 0) < FEEDBACK.showAfterSeconds) return;
+      setTimeout(() => {
+        if (closed() || (current && current.isConnected) || busy()) return;
+        showFeedbackCard();
+      }, delay);
+    };
 
-    function showThanks() {
-      const card = document.createElement('div');
-      card.className = 'feedback-card';
-      card.innerHTML = `<p class="feedback-title">${escapeHtml(t('fb.thanks'))} ${icon('heart', 'ico-love')}</p><p class="feedback-sub">${escapeHtml(t('fb.thanksSub'))}</p>`;
-      document.body.appendChild(card);
-      current = card;
-      requestAnimationFrame(() => card.classList.add('is-visible'));
-      setTimeout(() => { card.classList.remove('is-visible'); setTimeout(() => card.remove(), 400); }, 2500);
-    }
-
+    // the same one-tap stars as the home card: a tap sends; then "Raxmet!" and an optional comment
     function showFeedbackCard() {
       const card = document.createElement('div');
       current = card;
       card.className = 'feedback-card';
-      card.innerHTML = `
-        <button class="feedback-close" aria-label="${escapeAttr(t('a11y.close'))}">${icon('x')}</button>
-        <p class="feedback-title">${escapeHtml(t('fb.title'))}</p>
-        <p class="feedback-sub">${escapeHtml(t('fb.sub'))}</p>
-        <div class="feedback-stars" role="radiogroup" aria-label="${escapeAttr(t('a11y.rating'))}">
-          ${[1, 2, 3, 4, 5].map(n => `<button class="feedback-star" data-val="${n}" aria-label="${escapeAttr(t('fb.star', { n, stars: plural(n, 'fb.stars') }))}">${icon('star')}</button>`).join('')}
-        </div>
-        <div class="feedback-extra" hidden>
-          <textarea class="feedback-comment" rows="2" placeholder="${escapeAttr(t('fb.placeholder'))}"></textarea>
-          <button class="feedback-send">${escapeHtml(t('fb.send'))}</button>
-        </div>`;
+      let state = '', hideT = 0;
+      const draw = () => {
+        const mine = fbRead().rating || 0;
+        card.innerHTML = `
+        <button type="button" class="feedback-close" aria-label="${escapeAttr(t('a11y.close'))}">${icon('x')}</button>
+        <p class="feedback-title">${state ? `${escapeHtml(t('fb.thanks'))} ${icon('heart', 'ico-love')}` : escapeHtml(t('fb.title'))}</p>
+        <p class="feedback-sub" aria-live="polite">${state === 'rated' ? `<button type="button" class="ui-link" data-fb-comment>${escapeHtml(t('fb.addComment'))}</button>` : escapeHtml(t(state ? 'fb.thanksSub' : 'fb.sub'))}</p>
+        ${state === 'sent' ? '' : fbStarsHtml(mine)}${state === 'comment' ? fbCommentHtml() : ''}`;
+      };
+      draw();
       document.body.appendChild(card);
       requestAnimationFrame(() => card.classList.add('is-visible'));
-      // a language switch while the card is up: its words change too (not after "Send")
-      LANG_REDRAW.push(() => {
-        if (!card.isConnected || fb.done) return;
-        $('.feedback-close', card).setAttribute('aria-label', t('a11y.close'));
-        $('.feedback-title', card).textContent = t('fb.title');
-        $('.feedback-sub', card).textContent = t('fb.sub');
-        $('.feedback-stars', card).setAttribute('aria-label', t('a11y.rating'));
-        $$('.feedback-star', card).forEach(b => { const n = +b.dataset.val; b.setAttribute('aria-label', t('fb.star', { n, stars: plural(n, 'fb.stars') })); });
-        $('.feedback-comment', card).placeholder = t('fb.placeholder');
-        $('.feedback-send', card).textContent = t('fb.send');
+      LANG_REDRAW.push(() => { if (card.isConnected && state !== 'comment') draw(); });   // a language switch while it is up
+      const hide = () => { clearTimeout(hideT); card.classList.remove('is-visible'); setTimeout(() => card.remove(), 400); };
+      card.addEventListener('click', e => {
+        const star = e.target.closest('[data-rate]');
+        if (star) {
+          fbRate(+star.dataset.rate); state = 'rated'; draw();
+          const b = $(`[data-rate="${star.dataset.rate}"]`, card); if (b) b.focus();
+          clearTimeout(hideT); hideT = setTimeout(hide, 5000);   // no comment wanted: it leaves by itself
+          return;
+        }
+        if (e.target.closest('[data-fb-comment]')) { clearTimeout(hideT); state = 'comment'; draw(); $('.feedback-comment', card).focus(); return; }
+        if (e.target.closest('[data-fb-send]')) { fbComment($('.feedback-comment', card).value); state = 'sent'; draw(); hideT = setTimeout(hide, 2000); return; }
+        if (e.target.closest('.feedback-close')) {
+          if (!state) { const fb = fbRead(); fb.dismissed = true; save(fb); }
+          hide();
+        }
       });
-
-      let rating = 0;
-      const stars = $$('.feedback-star', card);
-      const paint = () => stars.forEach((s, i) => s.classList.toggle('is-on', i < rating));
-
-      stars.forEach(star => {
-        star.addEventListener('click', () => {
-          rating = parseInt(star.dataset.val, 10);
-          paint();
-          $('.feedback-extra', card).hidden = false;
-        });
-      });
-
-      $('.feedback-close', card).addEventListener('click', () => {
-        fb.dismissed = true;
-        save();
-        hide();
-      });
-
-      $('.feedback-send', card).addEventListener('click', () => {
-        if (!rating) return;
-        const body = new URLSearchParams();
-        body.append(FEEDBACK.ratingField, String(rating));
-        const comment = $('.feedback-comment', card).value.trim();
-        if (comment) body.append(FEEDBACK.commentField, comment);
-        fetch(FEEDBACK.action, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: body.toString(),
-        }).catch(() => {});
-        fb.done = true;
-        save();
-        $('.feedback-title', card).innerHTML = `${escapeHtml(t('fb.thanks'))} ${icon('heart', 'ico-love')}`;
-        $('.feedback-sub', card).textContent = t('fb.thanksSub');
-        $('.feedback-stars', card).style.pointerEvents = 'none';
-        $('.feedback-extra', card).hidden = true;
-        setTimeout(hide, 2500);
-      });
-
-      function hide() {
-        card.classList.remove('is-visible');
-        setTimeout(() => card.remove(), 400);
-      }
     }
   }
 
@@ -3607,7 +2184,7 @@
     let stats = null;
     const draw = () => {
       if (!stats || !(stats.learners > PROOF_MIN)) return;
-      cap.removeAttribute('data-i18n-html');
+      cap.hidden = false;
       cap.innerHTML = tHtml('proof.real', {
         n: `<strong>${fmtNum(stats.learners)}</strong>`,
         people: escapeHtml(plural(stats.learners, 'proof.people')),
@@ -3650,7 +2227,12 @@
   const PROFILE_CACHE = 'qaraqalpaq_profile';   // {username, rating, rated_count} — draws the avatar before the library arrives
   const SYNC_KEY = 'qaraqalpaq_sync';           // {uid, dirty, at}
   const USERNAME_RE = /^[A-Za-zÁáǴǵÍıŃńÓóÚúА-Яа-яЁё0-9_]{3,20}$/;
-  const hasStoredSession = () => { try { return !!localStorage.getItem(SB_STORE); } catch (e) { return false; } };
+  // ?fakeauth=1, localhost only (NEXT_MESSAGE_15 / 17): replays a signed-in load: a stored session + cached profile,
+  // sign-in resolved after 1.5 s. Its library client has its own empty storage, so a real session is never touched.
+  // 2 = the cloud copy has one more learned word (tests PROGRESS_REDRAW)
+  const FAKE_AUTH = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /^[12]$/.test(new URLSearchParams(location.search).get('fakeauth') || '') ? new URLSearchParams(location.search).get('fakeauth') : '';
+  const FAKE_MS = 1500;
+  const hasStoredSession = () => { if (FAKE_AUTH) return true; try { return !!localStorage.getItem(SB_STORE); } catch (e) { return false; } };
   // the stored access token, for plain fetches (usage stats) — only while it is valid
   function storedAccessToken() {
     try {
@@ -3659,6 +2241,8 @@
     } catch (e) { return null; }
   }
   let sbClient = null, sbLoading = null;
+  // a Supabase call that never hangs: it fails after ms (no endless spinner when the server is unreachable)
+  function sbWithin(p, ms = 10000) { return Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]); }
   function loadSupabase() {
     if (sbClient) return Promise.resolve(sbClient);
     if (sbLoading) return sbLoading;
@@ -3668,7 +2252,7 @@
       s.onload = () => {
         try {
           sbClient = window.supabase.createClient(QQ.supabaseUrl, QQ.supabaseKey, {
-            auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: SB_STORE },
+            auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: FAKE_AUTH ? 'sb-fakeauth' : SB_STORE },
           });
           resolve(sbClient);
         } catch (e) { reject(e); }
@@ -3679,15 +2263,31 @@
     return sbLoading;
   }
 
-  const ACCOUNT = { user: null, profile: null };
+  // known = sign-in is resolved (a guest: at once; a stored session: once the server answered). Pages that need
+  // to know WHO is here wait for accountReady; until then they show the cached name (accName()), never "You".
+  const ACCOUNT = { user: null, profile: null, known: false };
+  let accountResolve; const accountReady = new Promise(r => { accountResolve = r; });
+  const cachedProfile = () => FAKE_AUTH ? { username: 'Test_M' } : hasStoredSession() ? readJSON(PROFILE_CACHE, null) : null;
+  const accName = () => ((ACCOUNT.profile || cachedProfile() || {}).username) || '';
+  const accUid = () => (ACCOUNT.user ? ACCOUNT.user.id : '');
+  const ACCOUNT_REDRAW = [];   // pages that show account data: run ONCE when sign-in resolves, then only on a real change
+  // THE LETTER AVATAR (NEXT_MESSAGE_9): one helper for every place a person is shown (navbar,
+  // leaderboard, profile, duel), so they look the same everywhere. A stable hash of the id picks
+  // one of 6 muted disc tones (ui.css 5c); the letter is the Karakalpak capital (Í for ı) with the
+  // usual .kl highlight. size = px (0 = from the CSS), cls = 'is-me' / 'is-first'.
+  function avatarHTML(user, size, cls) {
+    const name = (user && user.name) || '?', id = (user && user.id) || name;
+    let h = 0;
+    for (const c of id) h = (h * 31 + c.codePointAt(0)) >>> 0;
+    const letter = name === '?' ? '?' : klHtml(upKaa(Array.from(name)[0]));
+    const tone = cls && /(^|\s)is-me(\s|$)/.test(cls) ? 0 : h % 6;   // me = always the blue disc (blue = me in the duel)
+    return `<span class="ui-av${cls ? ' ' + cls : ''}" data-tone="${tone}"${size ? ` style="--s:${size}px"` : ''} aria-hidden="true">${letter}</span>`;
+  }
   const readJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
   const writeJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 
   // ---- merging two copies of the progress ----
-  function effStreak(p) {
-    const last = p && p.lastPracticeDate;
-    return last && last >= yesterdayStr() ? (p.streak || 0) : 0;
-  }
+  const effStreak = liveStreak;   // rest days included (Part 3)
   function mergeProgress(a, b) {
     a = Object.assign(defaultProgress(), a || {}); b = Object.assign(defaultProgress(), b || {});
     const out = defaultProgress();
@@ -3705,6 +2305,15 @@
     const win = ea > eb || (ea === eb && (a.lastPracticeDate || '') >= (b.lastPracticeDate || '')) ? a : b;
     out.streak = win.streak || 0; out.lastPracticeDate = win.lastPracticeDate || null;
     out.practiceDays = Array.from(new Set([...(a.practiceDays || []), ...(b.practiceDays || [])])).sort().slice(-PRACTICE_DAYS_MAX);
+    // today's plan (Part 3): the goal this device picked (else the other's), mistakes by the
+    // latest time, rest / perfect days united, the day log of the later day (same day: more rounds)
+    out.goal = a.goal || b.goal || null;
+    out.mistakes = Object.assign({}, b.mistakes);
+    for (const [id, at] of Object.entries(a.mistakes || {})) out.mistakes[id] = Math.max(out.mistakes[id] || 0, at || 0);
+    out.restDays = trimDays([...(a.restDays || []), ...(b.restDays || [])]);
+    out.perfectDays = trimDays([...(a.perfectDays || []), ...(b.perfectDays || [])]);
+    const la = a.dayLog, lb = b.dayLog;
+    out.dayLog = !la ? lb : !lb ? la : la.d !== lb.d ? (la.d > lb.d ? la : lb) : { d: la.d, rounds: Math.max(la.rounds || 0, lb.rounds || 0) };
     return out;
   }
   function mergeSozle(a, b) {
@@ -3719,16 +2328,19 @@
     return out;
   }
   const localBundle = () => ({ progress: PROGRESS, sozle: loadSozleStats() });
+  // key order does not matter when two copies are compared
+  const canonJSON = v => JSON.stringify(v, (k, x) => x && typeof x === 'object' && !Array.isArray(x) ? Object.keys(x).sort().reduce((o, k2) => { o[k2] = x[k2]; return o; }, {}) : x);
+  const bundleSig = () => canonJSON({ p: PROGRESS, s: Object.assign({}, loadSozleStats(), { current: null }) });
   function applyBundle(d) {
+    const was = bundleSig();
     const p = Object.assign(defaultProgress(), d.progress || {});
     Object.keys(PROGRESS).forEach(k => delete PROGRESS[k]);
     Object.assign(PROGRESS, p);
     try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(PROGRESS)); } catch (e) {}
     if (d.sozle) { const cur = loadSozleStats().current; saveSozleStatsRaw(Object.assign(sozleDefaultStats(), d.sozle, { current: cur })); }
-    // redraw whatever shows progress (the same list a language switch uses)
+    if (bundleSig() === was) return;   // the cloud had the same progress: nothing to redraw
     renderStreakBadge();
-    LANG_REDRAW.forEach(fn => { try { fn(); } catch (e) {} });
-    if ($('#progressWidget')) renderProgressWidget();
+    PROGRESS_REDRAW.forEach(fn => { try { fn(); } catch (e) { console.error(e); } });
     if ($('#progressBarWrap')) renderProgressBar();
   }
 
@@ -3771,40 +2383,52 @@
     }
   }
   async function loadProfile() {
-    const { data, error } = await sbClient.rpc('my_profile');
+    const { data, error } = await sbWithin(sbClient.rpc('my_profile'));
     if (error) throw error;
     if (data) { ACCOUNT.profile = data; writeJSON(PROFILE_CACHE, data); }
     renderAuthBtn();
   }
   async function onSignedIn(user, firstOnThisDevice) {
     ACCOUNT.user = user;
-    renderAuthBtn();
     try { await loadProfile(); } catch (e) {}
+    accountKnown();
     try { await pullProgress(firstOnThisDevice); } catch (e) {}
     renderStreakPop();
   }
   function onSignedOut() {
     ACCOUNT.user = null; ACCOUNT.profile = null;
     try { localStorage.removeItem(PROFILE_CACHE); localStorage.removeItem(SYNC_KEY); } catch (e) {}
-    renderAuthBtn();
+    accountKnown();
     renderStreakPop();
   }
 
   // ---- the button in the header ----
+  let authKey = null;   // who the pages were last drawn for
+  // the one place the pages hear about the account: once when sign-in goes from unknown to known, later
+  // only when the person or the name really changes
+  function accountKnown() {
+    ACCOUNT.known = true;
+    renderAuthBtn();
+    accountResolve();
+  }
   function renderAuthBtn() {
     const b = $('#authBtn');
     if (!b) return;
-    const prof = ACCOUNT.profile || (hasStoredSession() ? readJSON(PROFILE_CACHE, null) : null);
+    const prof = ACCOUNT.profile || cachedProfile();
     if (prof && prof.username) {
       const letter = Array.from(prof.username)[0].toLocaleUpperCase(LANG === 'ru' ? 'ru' : 'en').replace('I', prof.username[0] === 'ı' ? 'Í' : 'I');
       b.className = 'auth-btn is-user is-ready';
-      b.innerHTML = `<span class="auth-ava" aria-hidden="true">${escapeHtml(letter)}</span>`;
+      b.innerHTML = document.documentElement.classList.contains('ui') ? avatarHTML({ name: prof.username, id: 'u_' + prof.username }, 0, 'is-me') : `<span class="auth-ava" aria-hidden="true">${escapeHtml(letter)}</span>`;
       b.setAttribute('aria-label', t('a11y.profile', { name: prof.username }));
     } else {
       b.className = 'auth-btn is-ready';
       b.textContent = t('auth.signIn');
       b.removeAttribute('aria-label');
     }
+    const key = accUid() + '|' + accName();
+    if (!ACCOUNT.known || key === authKey) return;
+    authKey = key;
+    ACCOUNT_REDRAW.forEach(f => { try { f(); } catch (e) { console.error(e); } });
   }
 
   // ---- the sign-in / create-account window ----
@@ -3814,6 +2438,8 @@
     if (/invalid login|invalid_credentials/.test(m)) return t('auth.err.invalid');
     if (/already registered|user_already_exists|already been registered/.test(m)) return t('auth.err.exists');
     if (/username_taken|database error saving new user/.test(m)) return t('auth.err.taken');
+    if (/bad_name/.test(m)) return t('auth.err.nameFormat');
+    if (/too_many_changes/.test(m)) return t('pf.nameMany');
     if (/rate|too many|over_email_send_rate/.test(m)) return t('auth.err.rate');
     if (/password/.test(m)) return t('auth.err.password');
     if (/email/.test(m) && /invalid|valid/.test(m)) return t('auth.err.email');
@@ -3934,9 +2560,10 @@
   // ---- the profile menu (avatar) ----
   let profilePop = null;
   function drawProfilePop(confirming) {
-    const p = ACCOUNT.profile || readJSON(PROFILE_CACHE, {}) || {};
+    const p = ACCOUNT.profile || cachedProfile() || {};
     const provisional = (p.rated_count || 0) < 20;
     profilePop.innerHTML = `
+      <a class="pp-profile" href="profile.html">${icon('users-s')}<span>${escapeHtml(t('pf.title'))}</span>${icon('arrow-right', 'pp-go')}</a>
       <p class="pp-name">${escapeHtml(p.username || '')}</p>
       <div class="pp-stats">
         <div><b>${fmtNum(p.rating || 1000)}${provisional ? '<span class="pp-q" title="' + escapeHtml(t('profile.provisional')) + '">?</span>' : ''}</b><span>${escapeHtml(t('profile.rating'))}</span></div>
@@ -4001,9 +2628,20 @@
   function initAccounts() {
     const b = $('#authBtn');
     if (!b || !QQ.supabaseUrl) { if (b) b.remove(); return; }
+    if (FAKE_AUTH) {
+      setTimeout(() => { ACCOUNT.user = { id: 'fake-uid' }; ACCOUNT.profile = { username: 'Test_M', rating: 1000, rated_count: 0 }; accountKnown(); }, FAKE_MS);
+      setTimeout(() => {
+        const b = JSON.parse(JSON.stringify(localBundle()));
+        if (FAKE_AUTH === '2' && WORDS.length) b.progress.learned[wordId(WORDS[0])] = { at: Date.now() };
+        applyBundle(b);
+      }, FAKE_MS + 350);
+    }
+    if (!hasStoredSession()) accountKnown();   // a guest: known at once
     renderAuthBtn();
     LANG_REDRAW.push(renderAuthBtn);
-    b.addEventListener('click', () => (ACCOUNT.user || (hasStoredSession() && readJSON(PROFILE_CACHE, null)) ? toggleProfilePop() : openAuth('in')));
+    b.addEventListener('click', () => (ACCOUNT.user || cachedProfile() ? toggleProfilePop() : openAuth('in')));
+    const me = $('#tabBar [data-tab="me"]');   // a guest's "Me" = the sign-in window
+    if (me) me.addEventListener('click', e => { if (!ACCOUNT.user && !cachedProfile()) { e.preventDefault(); openAuth('in'); } });
     document.addEventListener('click', e => {
       // composedPath, not contains(): the menu redraws itself on "Delete account", so the
       // pressed button is already detached when this runs — it must not count as "outside"
@@ -4015,13 +2653,16 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && profilePop && !profilePop.hidden) { toggleProfilePop(false); b.focus(); } });
     window.addEventListener('resize', () => { if (profilePop && !profilePop.hidden) placeProfilePop(); });
     // already signed in on this device: load the library and sync quietly
-    if (hasStoredSession()) {
-      loadSupabase().then(async sb => {
-        const { data } = await sb.auth.getSession();
+    if (hasStoredSession() && !FAKE_AUTH) {
+      const start = () => loadSupabase().then(async sb => {
+        const { data, error } = await sb.auth.getSession();
+        if (error) throw error;   // the token could not be refreshed (network): not signed out
         if (data && data.session) await onSignedIn(data.session.user, false);
         else onSignedOut();
         sb.auth.onAuthStateChange((ev, session) => { if (ev === 'SIGNED_OUT') onSignedOut(); else if (session) ACCOUNT.user = session.user; });
-      }).catch(() => {});
+      });
+      start().catch(() => new Promise(r => setTimeout(r, 1500)).then(start))   // once more by itself
+        .catch(() => accountKnown());   // the server can't be reached: the cached name stays, pages show their "try again"
     }
     // leave with unsent changes: try once more
     document.addEventListener('visibilitychange', () => { if (document.hidden && ACCOUNT.user && readJSON(SYNC_KEY, {}).dirty) pushProgress(); });
@@ -4058,6 +2699,8 @@
       b.classList.toggle('is-lit', streakDoneToday());
     }
     b.dataset.n = n;
+    const tb = $('#tbStreak');
+    if (tb) tb.textContent = n ? fmtNum(n) : '';   // the phone tab bar, on Home (empty = hidden)
     b.setAttribute('aria-label', t('a11y.streak', { n: fmtNum(n) }));
     b.classList.add('is-ready');
     renderStreakPop();
@@ -4086,25 +2729,15 @@
     const pop = $('#streakPop');
     if (!pop) return;
     const n = currentStreak();
-    const done = new Set(PROGRESS.practiceDays || []);
-    const today = new Date();
-    const monday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - ((today.getDay() + 6) % 7));
-    const names = t('streak.wd').split(',');
-    const todayS = todayStr();
-    let week = '';
-    for (let i = 0; i < 7; i++) {
-      const d = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i);
-      const s = localDateStr(d);
-      const cls = ['sp-day', done.has(s) ? 'is-done' : '', s === todayS ? 'is-today' : '', s > todayS ? 'is-future' : ''].filter(Boolean).join(' ');
-      week += `<li class="${cls}"><span class="sp-dot">${done.has(s) ? icon('check') : ''}</span><span class="sp-wd">${escapeHtml(names[i] || '')}</span></li>`;
-    }
     const lit = streakDoneToday();
     pop.setAttribute('aria-label', t('pw.streak'));
+    // the same week row as the home "Today" card (Part 3): perfect / active / rest / missed / today
     pop.innerHTML = `
       <div class="sp-head${lit ? ' is-lit' : ''}">${sbSvg('sp-fire')}<span class="sp-days">${escapeHtml(streakDaysText(n))}</span></div>
       <p class="sp-today${lit ? ' is-lit' : ''}">${escapeHtml(t(lit ? 'streak.todayDone' : 'streak.todayNot'))}</p>
-      <ol class="sp-week" aria-label="${escapeHtml(t('streak.week'))}">${week}</ol>
-      <p class="sp-how">${escapeHtml(t('streak.how'))}</p>${QQ.supabaseUrl && !ACCOUNT.user && !hasStoredSession() ? `
+      ${weekRowHtml('sp-week')}
+      <p class="sp-how">${escapeHtml(t('streak.how'))}</p>
+      <a class="sp-progress" href="profile.html">${escapeHtml(t('pf.yourProgress'))} ${icon('arrow-right')}</a>${QQ.supabaseUrl && !ACCOUNT.user && !hasStoredSession() ? `
       <button type="button" class="sp-auth" data-open-auth="create">${escapeHtml(t('streak.signHint'))}</button>` : ''}`;
   }
   function initStreakBadge() {
@@ -4180,7 +2813,7 @@
   //   (nothing) never offered here · 'asked' the note was shown · 'seen' the tour was opened
   // The same five page names are listed in the small <script> in the <head> of every
   // html file (it hides "?" before the first paint) — keep the two lists the same.
-  const GUIDE_PAGES = ['index', 'dictionary', 'flashcards', 'quiz', 'game'];
+  const GUIDE_PAGES = ['index', 'dictionary', 'flashcards', 'quiz', 'game', 'leaderboard', 'duel', 'profile'];
   const HELP_MAX_STEPS = 3;
   // The words of the guide are in STRINGS (keys tour.* for the buttons and the note, tip.*
   // for the captions); they are read when the tour opens, so they follow the language.
@@ -4191,20 +2824,36 @@
   //   HELP_MAX_STEPS of what is left are shown. So a page may list the steps of several
   //   of its states (quiz: start screen / a question; Sózle: playing / finished).
   const HELP_TIPS = {
+    profile: [
+      ['.pf-streak', 'tip.pf.streak'],
+      ['.pf-tiles', 'tip.pf.tiles'],
+      ['.pf-settings', 'tip.pf.settings'],
+    ],
+    duel: [
+      ['.du-modes', 'tip.duel.modes'],
+      ['.du-main', 'tip.duel.bot'],
+      ['.du-recent', 'tip.duel.recent'],
+    ],
+    leaderboard: [
+      ['.lb-seg', 'tip.lb.tabs'],
+      ['#lbPodium', 'tip.lb.podium'],
+      ['#lbMe', 'tip.lb.me'],
+    ],
     index: [
       ['#translator .tr-pane-src', 'tip.index.tr'],
-      ['#streakBadge', 'tip.index.streak'],   // v136
-      ['.game-banner', 'tip.index.game'],
-      ['#wordReq .wordreq', 'tip.index.req'],
+      ['#homeToday .td-card', 'tip.index.today'],   // Part 3: the plan + the streak in one card
+      ['.h-keys', 'tip.index.keys'],   // redesign 2026-12-01: the Sózle banner is gone
+      ['#streakBadge', 'tip.index.streak'],   // v136 (4th: shown only if a step above is missing)
+      ['.h-req', 'tip.index.req'],
     ],
     dictionary: [
-      ['.search-wrap', 'tip.dict.search'],
-      ['#wordGrid .word-card', 'tip.dict.card', 'tip.dict.cardTouch'],
-      ['#wordGrid .word-card .learn-btn', 'tip.learn'],
+      ['.dc-search', 'tip.dict.search'],
+      ['#wordGrid .dc-card', 'tip.dict.card', 'tip.dict.cardTouch'],
+      ['#wordGrid .dc-learn', 'tip.learn'],
     ],
     flashcards: [
       ['#flashcard', 'tip.flash.card', 'tip.flash.cardTouch'],
-      ['#flashNext', 'tip.flash.next', null],
+      ['#flashKnow', 'tip.flash.know', null],
       ['.flash-stage', null, 'tip.flash.swipe'],
       ['#flashLearnBtn', 'tip.learn'],
     ],
@@ -4213,8 +2862,8 @@
       ['#quizCategory', 'tip.quiz.cat'],
       ['#quizStart', 'tip.quiz.start'],
       ['#quizOptions', 'tip.quiz.options'],
-      ['.quiz-top', 'tip.quiz.top'],
-      ['#quizResult .quiz-result-actions', 'tip.quiz.result'],   // the end of a round (v133)
+      ['.qz-top', 'tip.quiz.top'],
+      ['#quizResult .qz-actions', 'tip.quiz.result'],   // the end of a round (v133)
     ],
     game: [
       ['#sozleBoard', 'tip.game.board'],
@@ -4460,7 +3109,6 @@
     function open(viaKeyboard, from) {
       if (active) return;
       hideAsk();
-      if (nav) nav.classList.remove('menu-open'); // the phone menu would cover the page
       steps = collect();
       if (!steps.length) return;
       if (!ui) build();
@@ -4554,6 +3202,7 @@
       (function tick() { placeAsk(); if (ask && Date.now() < until) askRaf = requestAnimationFrame(tick); })();
     }
     function showAsk() {
+      remember('asked', '1');   // the one-time note is shown once on the whole site (NEXT_MESSAGE_13 §4)
       remember(page, 'asked'); // from this moment it never comes back on this page
       ask = document.createElement('div');
       ask.className = 'tour-ask';
@@ -4614,10 +3263,11 @@
     function offer(tries) {
       if (active || recall(page) || root.classList.contains('guide-done')) return; // "?" was pressed meanwhile
       if (!appReady) { if (tries > 0) setTimeout(() => offer(tries - 1), 250); return; } // words still loading
-      if (nav && nav.classList.contains('menu-open')) return; // busy with the menu — next time
+      if (root.classList.contains('tb-open')) return; // busy with the Learn sheet — next time
       if (visible(btn)) showAsk(); // only ever the note: the tour itself waits for a yes
     }
-    if (canRemember && HELP_TIPS[page] && !recall(page)) whenSettled(() => offer(24));
+    const askedOnce = () => recall('asked') || GUIDE_PAGES.some(p => recall(p));   // any page's note or tour = asked
+    if (canRemember && HELP_TIPS[page] && !askedOnce()) whenSettled(() => offer(24));
 
     // ---------- wiring ----------
     // A mouse press must not leave keyboard focus on "?" (same Sózle reason as in close)
@@ -4673,6 +3323,260 @@
   }
   initHelp();
 
+  // ===== UI LAYER (redesign 2026-12-01) =====
+  // Runs only on redesigned pages: <html class="ui"> + css/tokens.css + css/ui.css (rules:
+  // design/MASTER.md). What it does — transform / opacity only, nothing when MOTION_OK is false
+  // except the always-needed placing:
+  //  - the navbar: a pill with a thin blue glow line glides between the hovered / focused links
+  //    (.nv-ind, one element) and cross-fades with the current page's own pill;
+  //    the bar turns into a floating island after 40px of scroll (.ui-nav.is-island);
+  //  - cards (.fx-card): the cursor spotlight + border light and a <= 6° tilt (mouse only), a soft
+  //    ripple under a finger (.fx-press), magnetic primary buttons (mouse only);
+  //  - numbers that count up (data-to) and bars that fill (.ui-bar) when they scroll into view;
+  //  - the swoosh under the hero word (uiMark).
+  const UI_PAGE = document.documentElement.classList.contains('ui');
+  // test switch for Musa's pick of the button motion (NEXT_MESSAGE_12 §2): ?cta=press|edge|sheen, press by default
+  try { const c = new URLSearchParams(location.search).get('cta'); if (/^(edge|sheen)$/.test(c)) document.documentElement.dataset.cta = c; } catch (e) {}
+  const FINE_POINTER = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  let uiScanned = false, uiIO = null;
+
+  function uiNavIndicator() {
+    const links = $('#navLinks');
+    if (!links) return;
+    const ind = document.createElement('span');
+    ind.className = 'nv-ind';
+    ind.setAttribute('aria-hidden', 'true');
+    links.insertBefore(ind, links.firstChild);
+    // the current page's pill is CSS (.nav-link.active / .nv-cur, ui.css); this one fades in at the first
+    // hovered / focused link, glides between links, and fades out when the pointer and the focus are gone
+    let at = null;
+    const place = (a, glide) => {
+      at = a;
+      ind.classList.toggle('is-gliding', glide);
+      ind.style.transform = `translate(${a.offsetLeft}px, ${a.offsetTop}px)`;
+      ind.style.width = a.offsetWidth + 'px';
+      ind.style.height = a.offsetHeight + 'px';
+      if (!glide) void ind.offsetWidth;
+    };
+    const show = a => {
+      if (!a || !a.offsetWidth || a === at) return;
+      place(a, !!at);
+      ind.classList.add('is-on');
+      links.classList.add('is-hovering');
+    };
+    const hide = () => { at = null; ind.classList.remove('is-on'); links.classList.remove('is-hovering'); };
+    const settle = () => { const a = links.querySelector('.nav-link:hover') || links.querySelector('.nav-link:focus-visible'); a ? show(a) : hide(); };
+    const measure = () => { if (at) at.offsetWidth ? place(at, false) : hide(); };
+    const over = e => show(e.target.closest('.nav-link'));
+    links.addEventListener('mouseover', over);
+    links.addEventListener('focusin', over);
+    links.addEventListener('mouseleave', settle);
+    links.addEventListener('focusout', () => setTimeout(settle, 0));
+    new ResizeObserver(measure).observe(links);   // the links change width with the window, the language and when the font arrives
+  }
+
+  function uiNavIsland() {
+    const nav = $('.ui-nav');
+    if (!nav) return;
+    // a 1px marker 40px down the page: once it leaves the screen the bar becomes the island (no scroll listener)
+    const mark = document.createElement('i');
+    mark.setAttribute('aria-hidden', 'true');
+    mark.style.cssText = 'position:absolute;top:40px;left:0;width:1px;height:1px;pointer-events:none;visibility:hidden';
+    document.body.prepend(mark);
+    if (!('IntersectionObserver' in window)) { nav.classList.toggle('is-island', scrollY > 40); return; }
+    new IntersectionObserver(([e]) => nav.classList.toggle('is-island', !e.isIntersecting)).observe(mark);
+  }
+
+  // NEXT_MESSAGE_13 §3 — the page rests: every infinite animation pauses while its element is off-screen
+  // (one shared IntersectionObserver; at most 2 floating 3D objects move at once) and all of them pause
+  // in a hidden tab (ui.css: .anim-off, html.tab-hidden). New ones are picked up on animationstart.
+  function uiAnimRest() {
+    const d = document.documentElement;
+    document.addEventListener('visibilitychange', () => d.classList.toggle('tab-hidden', document.hidden));
+    if (!document.getAnimations || !('IntersectionObserver' in window)) return;
+    const seen = new WeakSet(), shown = new Set(), all = new Set();
+    const apply = () => {
+      const floats = [...shown].filter(el => el.closest('.ui-obj')).sort((a, b) => a.compareDocumentPosition(b) & 2 ? 1 : -1);
+      all.forEach(el => el.classList.toggle('anim-off', !shown.has(el) || floats.indexOf(el) > 1));
+    };
+    const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? shown.add(e.target) : shown.delete(e.target)); apply(); });
+    let raf = 0;
+    const scan = () => {
+      raf = 0;
+      document.getAnimations().forEach(a => {
+        const ef = a.effect, el = ef && ef.target;
+        if (!el || seen.has(el) || ef.getTiming().iterations !== Infinity) return;
+        seen.add(el); all.add(el); io.observe(el);
+      });
+    };
+    document.addEventListener('animationstart', () => { if (!raf) raf = requestAnimationFrame(scan); }, true);
+    scan();
+  }
+
+  // the cursor: spotlight + border light + tilt on the card under it, a pull on primary buttons
+  function uiPointer() {
+    let card = null, rect = null, ev = null, raf = 0;
+    const leaveCard = () => { if (!card) return; card.classList.remove('fx-hot'); card.style.removeProperty('--rx'); card.style.removeProperty('--ry'); card = null; };
+    const frame = () => {
+      raf = 0;
+      const e = ev, c = e.target.closest && e.target.closest('.fx-card');
+      if (c !== card) { leaveCard(); if (c) { card = c; rect = null; c.classList.add('fx-hot'); } }
+      if (card) {
+        if (!rect) rect = card.getBoundingClientRect();   // read here, never in the scroll handler
+        const x = e.clientX - rect.left, y = e.clientY - rect.top;
+        const max = card.classList.contains('fx-flat') ? 0 : rect.width > 520 ? 3 : 6;   // wide cards tilt less, fields not at all
+        card.style.setProperty('--sx', x + 'px'); card.style.setProperty('--sy', y + 'px');
+        card.style.setProperty('--rx', ((0.5 - y / rect.height) * 2 * max).toFixed(2) + 'deg');
+        card.style.setProperty('--ry', ((x / rect.width - 0.5) * 2 * max).toFixed(2) + 'deg');
+      }
+    };   // buttons no longer follow the cursor (Musa, NEXT_MESSAGE_12): their motion is CSS only (ui.css 5b2)
+    document.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; ev = e; if (!raf) raf = requestAnimationFrame(frame); }, { passive: true });
+    document.addEventListener('pointerleave', leaveCard);
+    addEventListener('scroll', () => { rect = null; }, { passive: true });   // stale after a scroll: measured again on the next move
+  }
+
+  // a soft ripple from the finger (touch / pen); the press scale itself is CSS (:active)
+  function uiRipple() {
+    document.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse') return;
+      const el = e.target.closest('.fx-press');
+      if (!el) return;
+      const host = el.querySelector(':scope > .fx-clip') || el, r = el.getBoundingClientRect(), size = Math.max(r.width, r.height) * 2.2;
+      const rp = document.createElement('i');
+      rp.className = 'fx-ripple';
+      rp.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - r.left - size / 2}px;top:${e.clientY - r.top - size / 2}px`;
+      host.appendChild(rp);
+      rp.addEventListener('animationend', () => rp.remove());
+    }, { passive: true });
+  }
+
+  function uiCountUp(el) {
+    const to = +el.dataset.to, suf = el.dataset.suffix || '', t0 = performance.now(), dur = 900 + Math.min(600, to);
+    if (!to) return;
+    const step = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = fmtNum(Math.round(to * e)) + suf; if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  // numbers count up and bars fill when they scroll into view — once; a redraw (language switch,
+  // cloud sync) shows the final values at once
+  function uiScan() {
+    if (!UI_PAGE || !MOTION_OK || !('IntersectionObserver' in window)) return;
+    const els = $$('.ui-bar, [data-to]');
+    if (uiScanned) { els.forEach(el => el.classList.add('is-in')); return; }
+    uiScanned = true;
+    $$('[data-to]').forEach(el => { if (+el.dataset.to) el.textContent = fmtNum(0) + (el.dataset.suffix || ''); });
+    uiIO = new IntersectionObserver(entries => entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      uiIO.unobserve(en.target);
+      en.target.classList.add('is-in');
+      if (en.target.matches('[data-to]')) uiCountUp(en.target);
+    }), { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(el => uiIO.observe(el));
+  }
+
+  // "Qaraqalpaq" in the hero gets a swoosh under it (NEXT_MESSAGE_21 §2, css/ui.css): it draws in
+  // ~300 ms after the FIRST PAINT (a timer, never an animationend) on the studio light's visits
+  // (html.light-play: first visit of a session, a reload; never with reduced motion); otherwise, and
+  // after a language switch rewrote the headline, it is simply there
+  function uiMark() {
+    const a = $('.h-hero .hero-accent');
+    if (!a || a.querySelector('.hl-swoosh')) return;
+    a.insertAdjacentHTML('beforeend', `<svg class="hl-swoosh" viewBox="0 0 1000 24.5" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hlInk"><stop offset="0"/><stop offset="1"/></linearGradient><mask id="hlDraw" maskUnits="userSpaceOnUse" x="-20" y="-20" width="1040" height="65"><path pathLength="1" d="M0 9C333 9 667 23 1000 6"/></mask></defs><path fill="url(#hlInk)" mask="url(#hlDraw)" d="M2.3 6.65C333 6.5 667 6.5 997.7 3.5Q1002 5.9 997.7 8.2C667 40.3 333 10.9 2.3 11.2Q-2 8.9 2.3 6.65Z"/></svg>`);
+    if (uiMark.played || !document.documentElement.classList.contains('light-play')) return;
+    uiMark.played = true;
+    const fp = (performance.getEntriesByName('first-paint')[0] || {}).startTime;
+    a.style.setProperty('--hl-delay', Math.round(Math.max(0, (fp == null ? performance.now() : fp) + 300 - performance.now())) + 'ms');
+    a.classList.add('hl-play');
+  }
+
+  // the theme (sun / moon button, #uiTheme): the head script already set <html data-theme> before
+  // the first paint; a click switches and REMEMBERS the choice (qaraqalpaq_theme); without a choice
+  // the page follows the system setting live. A 200 ms colour change (html.theme-anim), none on load.
+  function uiTheme() {
+    const d = document.documentElement, btns = $$('.ui-theme');   // the header's, the phone sheet's
+    const meta = $('meta[name="theme-color"]');
+    const label = () => btns.forEach(b => b.setAttribute('aria-label', t(d.dataset.theme === 'light' ? 'a11y.toDark' : 'a11y.toLight')));
+    const apply = (theme, animate) => {
+      if (animate && MOTION_OK) { d.classList.add('theme-anim'); clearTimeout(apply.t); apply.t = setTimeout(() => d.classList.remove('theme-anim'), 260); }
+      d.setAttribute('data-theme', theme);
+      if (meta) meta.content = getComputedStyle(d).getPropertyValue('--bg').trim();   // = the theme's --bg (?bg=2 included)
+      label();
+    };
+    label();
+    LANG_REDRAW.push(label);
+    btns.forEach(b => b.addEventListener('click', () => {
+      const next = d.dataset.theme === 'light' ? 'dark' : 'light';
+      try { localStorage.setItem('qaraqalpaq_theme', next); } catch (e) {}
+      apply(next, true);
+    }));
+    const sys = matchMedia('(prefers-color-scheme: light)');
+    const follow = () => { let saved = null; try { saved = localStorage.getItem('qaraqalpaq_theme'); } catch (e) {} if (saved !== 'light' && saved !== 'dark') apply(sys.matches ? 'light' : 'dark', true); };
+    if (sys.addEventListener) sys.addEventListener('change', follow);
+  }
+
+  // "Try the Translator" (data-cta="translator", css/ui.css 5b): a smooth scroll to the translator,
+  // the input gets focus, ONE blue pulse on the panel's border; reduced motion: jump, focus, no pulse.
+  function uiCta() {
+    document.addEventListener('click', e => {
+      const b = e.target.closest && e.target.closest('[data-cta="translator"]');
+      const panel = $('#translator'), input = $('#translatorInput');
+      if (!b || !panel || !input) return;
+      e.preventDefault();
+      input.focus({ preventScroll: true });
+      const r = panel.getBoundingClientRect(), seen = r.top >= 64 && r.bottom <= innerHeight;
+      if (!seen) panel.scrollIntoView({ behavior: MOTION_OK ? 'smooth' : 'instant', block: 'center' });
+      if (!MOTION_OK) return;
+      const box = panel;
+      let done = false;
+      const pulse = () => { if (done) return; done = true; box.classList.remove('is-pulse'); void box.offsetWidth; box.classList.add('is-pulse'); setTimeout(() => box.classList.remove('is-pulse'), 900); };
+      if (seen) { pulse(); return; }
+      if ('onscrollend' in window) addEventListener('scrollend', pulse, { once: true });
+      setTimeout(pulse, 900);   // no scrollend (Safari) or nothing to scroll
+    });
+  }
+
+  function initUiLayer() {
+    uiTheme();
+    uiCta();
+    if (MOTION_OK) document.documentElement.classList.add('fx-on');
+    uiNavIndicator();
+    uiNavIsland();
+    uiAnimRest();
+    if (FINE_POINTER && MOTION_OK) uiPointer();
+    if (MOTION_OK) uiRipple();
+    uiMark();
+    LANG_REDRAW.push(uiMark);   // the headline is rewritten on a language switch: the swoosh comes back drawn
+  }
+  if (UI_PAGE) initUiLayer();
+const HOME_CATS = [['Basic Phrases', 'carnelian'], ['Animal World', 'amber'], ['Food & Drinks', 'coral'], ['Numbers', 'lapis'], ['Nature, Weather & Geography', 'turquoise'], ['Anatomy & Human Body', 'jade']];
+  const HOME_LETTERS = ['á', 'ǵ', 'ı', 'ń', 'ó', 'ú'];
+  // 3dicons.co "Premium" renders (CC0), trimmed to 300px WebP; css turns them black + silver
+  const OBJ_SIZE = { bookmark: [200, 300], bulb: [300, 294], calendar: [254, 300], 'chat-bubble': [300, 272], 'chat-text': [300, 288], copy: [233, 300], fire: [231, 300], headphone: [292, 300], notebook: [272, 300], pencil: [155, 300], trophy: [229, 300], zoom: [220, 300] };
+  const obj3d = (name, cls, eager) => `<span class="ui-obj${cls ? ' ' + cls : ''}" aria-hidden="true"><img src="public/3d/${name}.webp" width="${OBJ_SIZE[name][0]}" height="${OBJ_SIZE[name][1]}" alt="" decoding="async"${eager ? '' : ' loading="lazy"'}></span>`;
+  const FX_LAYERS = '<span class="fx-clip" aria-hidden="true"><i class="fx-spot"></i><i class="fx-edge"><i></i></i></span>';
+  const uiTile = (name, size, jewel) => `<span class="ui-tile"${jewel ? ` data-jewel="${jewel}"` : ''}${size ? ` style="--s:${size}px"` : ''} aria-hidden="true">${bigIcon(name)}</span>`;
+  // the six Karakalpak letters in a word: ONLY their colour changes (css .kl)
+  // function declarations (hoisted): avatarHTML calls them while app.js is still starting up — as const they
+  // threw for every signed-in visitor (TDZ) and stopped the whole script
+  function klHtml(s) { return escapeHtml(s).replace(/[áǵıńóúÁǴÍŃÓÚ]/g, m => `<span class="kl">${m}</span>`); }
+  function upKaa(c) { return c === 'ı' ? 'Í' : c.toUpperCase(); }   // Karakalpak capital of ı is Í
+  const posOf = c => (/verb/i.test(c) ? 'verb' : /adjective/i.test(c) ? 'adjective' : /^numbers$/i.test(c) ? 'numeral' : /phrase/i.test(c) ? 'phrase' : null);
+  // counts per topic + the recommended topic ("the topic you are on"): started and unfinished
+  // with the most learned; nothing started yet → Basic Phrases
+  function homeTopics() {
+    const learned = PROGRESS.learned || {};
+    const count = {}, learnedIn = {}, samples = {}, byCat = {};
+    WORDS.forEach(w => {
+      count[w.category] = (count[w.category] || 0) + 1;
+      (byCat[w.category] = byCat[w.category] || []).push(w);
+      if (learned[wordId(w)]) learnedIn[w.category] = (learnedIn[w.category] || 0) + 1;
+      const s = (samples[w.category] = samples[w.category] || []);
+      if (s.length < 3 && w.kk.length <= 11 && !/[!?.,]/.test(w.kk)) s.push(w);
+    });
+    let rec = count['Basic Phrases'] ? 'Basic Phrases' : CATEGORIES[0], recL = 0;
+    Object.keys(count).forEach(k => { const l = learnedIn[k] || 0; if (l > recL && l < count[k]) { rec = k; recL = l; } });
+    return { count, learnedIn, samples, byCat, rec };
+  }
+
   // ===== UTIL =====
   function shuffle(arr) {
     for (let i = arr.length - 1; i > 0; i--) {
@@ -4688,5 +3592,3 @@
     }[c]));
   }
   function escapeAttr(s) { return escapeHtml(s); }
-
-})();

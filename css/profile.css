@@ -1,0 +1,173 @@
+/* =====================================================================
+   MY PROFILE LAYOUT (profile.html, D4 2026-12-11). Phone first, then two columns on desktop.
+   Reuses: the letter avatar (ui.css 5c), the podium materials + the qalpaq (5e), the stat tiles
+   (5f), the recent-duels list (5g), the week-row states for the month calendar (styles.css .tw-*).
+   Structure (not the style) from UIX Maruf Hossen "AI Security Learning App" (profile screen),
+   the streak block after Odama. Carnelian only in the streak block (it is the streak's colour).
+   NEVER a broad span / b / i selector: names hold Karakalpak letters — every piece has a class.
+   ===================================================================== */
+.pf { max-width: calc(1080px + 2 * var(--gutter)); padding-top: 28px; }
+.pf-view { display: grid; gap: 16px; }
+
+/* ---------- the header: me on a small podium block ---------- */
+.pf-head { padding: 22px; display: grid; justify-items: center; gap: 14px; text-align: center; }
+.pf-stage { position: relative; isolation: isolate; display: grid; justify-items: center; padding-top: 10px; }
+.pf-stage::before { content: ''; position: absolute; z-index: -1; left: -30%; right: -30%; top: -10%; bottom: -30px; background: radial-gradient(45% 55% at 50% 62%, var(--pod-pool), transparent 74%); pointer-events: none; }
+.pf-av { position: relative; display: block; margin-bottom: 18px; }
+.pf-av .ui-av { --s: 84px; }
+.pf-block { width: 124px; height: 62px; }
+.pf-block .lb-num { font-size: 2.3rem; }
+.pf-floor { width: 220px; height: 22px; margin: 0; }
+.pf-who { min-width: 0; display: grid; justify-items: center; gap: 4px; }
+.pf-name { max-width: 100%; overflow-wrap: anywhere; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: clamp(1.8rem, 5vw, 2.5rem); line-height: 1.05; letter-spacing: -0.03em; }
+.pf-since { font-size: 0.9rem; color: var(--text-dim); }
+.pf-chips { margin-top: 8px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.pf-chip { height: 36px; padding: 0 12px; display: inline-flex; align-items: center; gap: 6px; border-radius: var(--r-pill); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-strong); font-family: var(--font-display); font-weight: var(--fw-bold); font-size: max(0.86rem, var(--fs-min)); color: var(--text-dim); }
+.pf-chip > b { color: var(--text); font-variant-numeric: tabular-nums; }
+.pf-chip > .ico { width: 16px; height: 16px; color: var(--accent-light); }
+.pf-chip.is-lit > .ico { color: var(--accent-warm); }
+
+/* ---------- notes: loading, error, guest ---------- */
+.pf-note { padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 0.92rem; color: var(--text-dim); }
+.pf-note > span { flex: 1; min-width: 200px; }
+.pf-note.is-error { box-shadow: inset 0 0 0 1px var(--bad), var(--sh-card); }
+.pf-note .ico { width: 20px; height: 20px; color: var(--bad-hi); }
+.pf-guest { padding: 20px; display: grid; gap: 14px; box-shadow: inset 0 3px 0 var(--accent), var(--sh-card); }
+.pf-guest-go { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.pf-h2 { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.2rem; line-height: 1.25; }
+.pf-p { font-size: 0.92rem; line-height: 1.5; color: var(--text-dim); }
+.pf-skel-name { display: inline-block; width: 160px; height: 30px; }
+.pf-skel-big { width: 140px; height: 40px; }
+.pf-skel-bar { width: 100%; height: 8px; }
+.pf-skel-dot { width: 18px; height: 18px; border-radius: 50%; }
+
+/* ---------- the columns + the cards ---------- */
+.pf-grid { display: grid; gap: 16px; }
+.pf-main, .pf-side { min-width: 0; display: grid; gap: 16px; align-content: start; }
+.pf-card { padding: 20px; display: grid; gap: 12px; align-content: start; }
+.pf-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pf-card-top .ui-link { min-height: var(--touch); }
+.pf-card > .ui-btn { justify-self: start; }
+.pf-card > .ui-btn--block { justify-self: stretch; }
+.pf-big { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+.pf-big-n { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 2.4rem; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; background: var(--chrome); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--silver); }
+.pf-big-l { font-family: var(--font-display); font-weight: var(--fw-bold); color: var(--text-dim); }
+.pf-rating .lb-bar-to { display: block; }
+.pf-rating .lb-bar-to > i { background: var(--accent); box-shadow: 0 0 10px var(--accent-glow); }   /* rating = blue */
+.pf-sample { font-size: max(0.78rem, var(--fs-min)); color: var(--text-faint); }
+.pf-level { font-weight: 700; color: var(--accent-light); }
+
+/* ---------- the streak (Odama-style) + the month calendar ---------- */
+.pf-streak-top { display: flex; align-items: center; gap: 16px; }
+.pf-fire { width: 84px; flex-shrink: 0; }
+.pf-streak-t { display: grid; gap: 2px; }
+.pf-streak-n { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 3.4rem; line-height: 0.95; letter-spacing: -2px; color: var(--accent-warm); }
+.pf-streak-l { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 1.1rem; }
+.pf-streak-start { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 1.3rem; line-height: 1.2; }
+.pf-best { font-size: max(0.86rem, var(--fs-min)); font-weight: 600; color: var(--text-dim); }
+.pf-cal { margin-top: 6px; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.pf-cal-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pf-cal-t { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1rem; }
+.pf-cal-t::first-letter { text-transform: uppercase; }   /* not "capitalize": that made «Декабрь 2026 Г.» */
+.pf-cal-nav { width: var(--touch); height: var(--touch); border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: var(--tint); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+.pf-cal-nav:disabled { opacity: 0.35; cursor: default; }
+.pf-cal-nav .ico { width: 18px; height: 18px; }
+.pf-flip { transform: rotate(180deg); }
+.pf-cal-wd { list-style: none; margin: 10px 0 4px; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: max(0.7rem, var(--fs-min)); font-weight: 700; color: var(--text-faint); }
+.pf-cal-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 6px; }
+/* one day: the number in a circle + a small mark under it (NEXT_MESSAGE_11 §1 — quiet by default) */
+.pf-d { display: grid; place-items: center; }
+.pf-d-c { --s: 40px; position: relative; width: var(--s); height: var(--s); border-radius: 50%; display: grid; place-content: center; justify-items: center; gap: 2px; color: var(--text-dim); }
+.pf-d-n { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: max(0.82rem, var(--fs-min)); line-height: 1; font-variant-numeric: tabular-nums; }
+.pf-d-m { display: block; }
+.pf-d.is-before .pf-d-n, .pf-d.is-future .pf-d-n { color: var(--text-faint); }   /* no opacity: it took the text under 4.5:1 */
+.pf-d.is-missed .pf-d-c { box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+.pf-d.is-active .pf-d-c { color: var(--text); }
+.pf-d.is-active .pf-d-m { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-warm); }
+.pf-d.is-perfect .pf-d-c { background: var(--accent-warm); color: var(--accent-warm-ink); }
+.pf-d.is-perfect .pf-d-m { width: 10px; height: 10px; stroke-width: 3.6; }
+.pf-d.is-rest .pf-d-c { background: var(--tint-2); }
+.pf-d.is-rest .pf-d-m { font-style: normal; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: max(0.56rem, var(--fs-min)); line-height: 0.8; letter-spacing: -0.3px; }
+.pf-d.is-now .pf-d-c { box-shadow: inset 0 0 0 2px var(--accent); color: var(--text); }
+.pf-d.is-now .pf-d-n { font-weight: var(--fw-heavy); }
+.pf-d.is-now.is-perfect .pf-d-c { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+/* the legend */
+.pf-lg { list-style: none; margin: 12px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: max(0.74rem, var(--fs-min)); font-weight: 600; color: var(--text-dim); }
+.pf-lg li { display: inline-flex; align-items: center; gap: 6px; }
+.pf-lg-s { width: 14px; height: 14px; border-radius: 50%; display: grid; place-items: center; }
+.pf-lg-s.is-active::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-warm); }
+.pf-lg-s.is-perfect { background: var(--accent-warm); color: var(--accent-warm-ink); }
+.pf-lg-s.is-perfect .ico { width: 9px; height: 9px; stroke-width: 4; }
+.pf-lg-s.is-rest { background: var(--tint-2); box-shadow: inset 0 0 0 1px var(--line); }
+.pf-lg-s.is-missed { box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+.pf-lg-s.is-now { box-shadow: inset 0 0 0 2px var(--accent); }
+.pf-blank { list-style: none; }
+
+/* ---------- the stat tiles (ui.css 5f) ---------- */
+.pf-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+/* 2 × 2 everywhere (NEXT_MESSAGE_11 §1: no 3 + 1 hole); an odd last tile (signed in: 5) takes the whole row */
+.pf-tiles > .h-tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.h-mini { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.h-mini > div { padding: 14px 16px; border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--line); }
+.h-mini b { display: block; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.5rem; line-height: 1.1; }
+.h-mini span { font-size: max(0.85rem, var(--fs-min)); color: var(--text-dim); }
+.pf-tiles .h-tile { min-height: 168px; }
+.pf-tiles .h-num { padding-top: 76px; }
+.pf-tiles .h-invite { padding-top: 72px; max-width: none; }
+.h-tile > .pf-sz { position: absolute; top: 18px; right: 16px; }
+.pf-sz .sz-word i { width: 22px; height: 26px; font-size: max(0.78rem, var(--fs-min)); }
+/* first steps (a brand-new learner: invitations, not zeros) */
+.pf-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.pf-step { min-height: 52px; padding: 8px 12px; display: grid; grid-template-columns: 22px minmax(0, 1fr) 18px; gap: 12px; align-items: center; border-radius: 14px; background: var(--tint-1); box-shadow: inset 0 0 0 1px var(--line); color: inherit; text-decoration: none; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 0.95rem; }
+.pf-step > .ico { width: 20px; height: 20px; color: var(--accent-light); }
+.pf-step > .pf-go { width: 18px; height: 18px; color: var(--text-dim); }
+@media (hover: hover) { .pf-step:hover { box-shadow: inset 0 0 0 1px var(--line-strong); background: var(--tint); } }
+
+/* ---------- settings ---------- */
+.pf-settings { gap: 16px; }
+.pf-set, .pf-account { display: grid; gap: 8px; }
+.pf-set-l { font: var(--kicker); letter-spacing: var(--kicker-ls); text-transform: var(--kicker-tt); color: var(--text-dim); }
+.pf-seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; padding: 4px; border-radius: var(--r-pill); background: var(--surface-sunken); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.pf-seg-b { min-height: var(--touch); padding: 0 10px; border: 0; border-radius: var(--r-pill); background: none; cursor: pointer; white-space: nowrap; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: max(0.86rem, var(--fs-min)); color: var(--text-dim); transition: background-color 0.2s ease, color 0.2s ease; }
+@media (hover: hover) { .pf-seg-b[aria-pressed="false"]:hover { color: var(--text); background: var(--tint); } }
+.pf-seg-b[aria-pressed="true"] { background: var(--accent-soft); color: var(--text); box-shadow: inset 0 0 0 1.5px var(--accent-light); }
+.pf-account { padding-top: 14px; border-top: 1px solid var(--line); }
+.pf-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.pf-del { border: 0; background: none; cursor: pointer; color: var(--bad-hi); }
+.pf-rename { display: grid; gap: 8px; }
+.pf-rename-l { font-weight: 600; font-size: 0.9rem; }
+.pf-rename small { font-size: max(0.82rem, var(--fs-min)); line-height: 1.45; color: var(--text-dim); }
+.pf-danger { background: var(--bad); color: #fff; box-shadow: var(--sh-btn-edge-dark); }
+.pf-warn { font-size: 0.9rem; font-weight: 600; color: var(--bad-hi); }
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .pf-cal-grid.is-next { animation: mo-pf-next 0.3s ease-out; }
+  .pf-cal-grid.is-prev { animation: mo-pf-prev 0.3s ease-out; }
+  .pf-view:not(.no-enter) > * { animation: mo-pf-in 0.4s ease-out both; }
+}
+@keyframes mo-pf-next { from { opacity: 0; transform: translateX(16px); } }
+@keyframes mo-pf-prev { from { opacity: 0; transform: translateX(-16px); } }
+@keyframes mo-pf-in { from { opacity: 0; transform: translateY(8px); } }
+
+/* ---------- desktop: two columns ---------- */
+@media (min-width: 900px) {
+  .pf { padding-top: 40px; }
+  .pf-head { grid-template-columns: 220px minmax(0, 1fr); justify-items: start; text-align: left; padding: 24px 28px; }
+  .pf-stage { justify-self: center; }
+  .pf-who { justify-items: start; }
+  .pf-chips { justify-content: flex-start; }
+  .pf-guest { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .pf-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .pf-d-c { --s: 44px; }
+}
+/* ---------- phones: room for the Profile tab of the tab bar (D6) ---------- */
+@media (max-width: 768px) {
+  .pf { padding-top: 16px; }
+  .pf-head, .pf-card, .pf-guest, .pf-note { border-radius: var(--r-lg); }
+  .pf-tiles .h-tile { min-height: 140px; }
+  .pf-tiles .h-num { padding-top: 58px; }
+  .pf-tiles .h-invite { padding-top: 56px; }
+}
+@media (max-width: 400px) { .pf-d-c { --s: 36px; } .pf-seg-b { font-size: max(0.8rem, var(--fs-min)); padding: 0 6px; } }
+.pf-guest .pf-p { margin-top: 6px; }

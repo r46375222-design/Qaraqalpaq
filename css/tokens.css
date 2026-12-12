@@ -1,0 +1,371 @@
+/* =====================================================================
+   QARAQALPAQ TILI — DESIGN TOKENS (redesign, step 0b, 2026-12-01)
+   Every colour, radius, shadow, spacing step, type size and motion value of the new design lives
+   here. Components (css/ui.css) and page layouts (css/home.css …) use ONLY these variables —
+   no one-off values. Rules for using them: design/MASTER.md.
+   Palette (Musa, 2026-12-01): SILVER + Chrome 3D objects, a blue studio light, two accents:
+     --accent       dark blue  — interactive: nav line + pill, selection, focus, links
+     --accent-warm  carnelian  — progress: bars, streak days, today's circle, the live flame
+   Switching an accent later = change ONE line below.
+   ===================================================================== */
+/* Montserrat, self-hosted (one variable file per script, OFL): the labels of the tab bar swapped fonts on every page change while it came from Google.
+   The pages preload latin, + cyrillic when the interface is Russian */
+@font-face { font-family: 'Montserrat'; font-weight: 600 900; font-display: swap; src: url('../public/fonts/montserrat-latin-var.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Montserrat'; font-weight: 600 900; font-display: swap; src: url('../public/fonts/montserrat-latin-ext-var.woff2') format('woff2'); unicode-range: U+0100-0130, U+0132-0151, U+0154-017F, U+01F4-01F5, U+2020, U+20BD; }
+@font-face { font-family: 'Montserrat'; font-weight: 600 900; font-display: swap; src: url('../public/fonts/montserrat-cyrillic-var.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+/* Inter (the body text), self-hosted the same way: one file per script, only latin is preloaded */
+@font-face { font-family: 'Inter'; font-weight: 400 900; font-display: swap; src: url('../public/fonts/inter-latin-var.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Inter'; font-weight: 400 900; font-display: swap; src: url('../public/fonts/inter-latin-ext-var.woff2') format('woff2'); unicode-range: U+0100-0130, U+0132-0151, U+0154-017F, U+01F4-01F5, U+2020, U+20BD; }
+@font-face { font-family: 'Inter'; font-weight: 400 900; font-display: swap; src: url('../public/fonts/inter-cyrillic-var.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+
+:root {
+  /* ---------- the two accents ---------- */
+  --accent: #3d5fd6;
+  --accent-warm: #c8643f;
+  --accent-glow: rgba(96, 132, 230, 0.6);          /* the glow around --accent (nav line) */
+  --accent-soft: rgba(96, 132, 230, 0.13);         /* a tinted surface: the nav pill */
+  --accent-light: #7d9cf0;                         /* --accent on text / rings: >= 3:1 on every surface */
+  --accent-warm-hi: #e48d6a;
+  --accent-warm-ink: #fff4ef;                      /* text / glyph on a carnelian fill */
+  --accent-warm-glow: rgba(200, 100, 63, 0.45);
+
+  /* ---------- surfaces (near-black, cool) ---------- */
+  /* lifted one step (Musa, 2026-12-01: "everything below the hero feels too dark") */
+  /* lifted again (NEXT_MESSAGE_13 §2, "make the site a bit lighter"): option 1 = the default; option 2 = :root[data-bg="2"] below (?bg=2) */
+  --bg: #12151c;                                   /* the page (was #0d0f14) */
+  --surface: #1b1f28;                              /* cards */
+  --surface-2: #242934;                            /* inset areas, tracks */
+  --surface-3: #2a2f3a;                            /* keycaps */
+  --surface-sunken: #171a22;                       /* text fields, translator panes */
+  --glass: linear-gradient(160deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.02));   /* glassy cards */
+  --glass-base: rgba(18, 21, 28, 0.5);             /* under a glass card: keeps text >= 4.5:1 over the hero's Glass Fold */
+  --glass-smoke: linear-gradient(180deg, rgba(36, 39, 48, 0.74), rgba(18, 20, 26, 0.8));       /* island, modals */
+  --scrim: rgba(5, 6, 8, 0.66);                    /* behind a modal */
+  --line: rgba(255, 255, 255, 0.12);               /* borders, dividers */
+  --line-strong: rgba(255, 255, 255, 0.17);
+  --tint-1: rgba(255, 255, 255, 0.04);             /* the faintest surface tint (small boxes, the language switch) */
+  --tint: rgba(255, 255, 255, 0.06);               /* ghost buttons, chips */
+  --tint-2: rgba(255, 255, 255, 0.1);
+  --ring: rgba(255, 255, 255, 0.12);               /* the outline of a day circle */
+  --ring-faint: rgba(255, 255, 255, 0.07);         /* a future day */
+  --track: rgba(255, 255, 255, 0.08);              /* the empty part of a progress bar */
+  --wash: rgba(255, 255, 255, 0.06);               /* the light-up wash on a lit card */
+  --spot: rgba(255, 255, 255, 0.07);               /* the cursor spotlight */
+  --edge-light: rgba(255, 255, 255, 0.75);         /* the border light that follows the cursor */
+  --glass-edge: rgba(255, 255, 255, 0.12);         /* the edge of a glass card */
+  --glass-rim: rgba(214, 219, 227, 0.16);          /* the silver rim of the island and the modals */
+  --sh-deep: 0 30px 70px -24px rgba(0, 0, 0, 0.9); /* modals, the island */
+
+  /* ---------- text ---------- */
+  --text: #f4f5f7;
+  --text-dim: #a3a9b4;                             /* >= 7:1 on --surface */
+  --text-faint: #8b919c;                           /* placeholders, hints: >= 4.5:1 */
+  --text-on-silver: #121418;                       /* dark text on silver buttons: >= 9:1 */
+
+  /* ---------- silver ---------- */
+  --silver: #c3c8d0;
+  --silver-hi: #e6e9ee;
+  --silver-lo: #a9afb8;
+  --silver-grad: linear-gradient(180deg, #e6e9ee 0%, #a9afb8 100%);          /* buttons, active circles */
+  --chrome: linear-gradient(180deg, #fbfcfd 0%, #e4e8ed 30%, #b9bfc8 47%, #7f8691 53%, #aeb4bd 64%, #e9ecf0 86%, #c3c8cf 100%);   /* metal with a horizon: headline word, keycap letters */
+  --hl-word: linear-gradient(100deg, #a9bdff 0%, #f2f5fc 50%, #9fb4ec 100%);   /* the hero word: every stop >= 4.5:1 on --bg */
+  --hl-line-end: #7d9cf0;                          /* its swoosh runs from --accent to this */
+  --hl-glow: drop-shadow(0 0 12px var(--accent-glow));
+  --silver-text: linear-gradient(180deg, #f1f3f6 8%, #a9afb8 92%);           /* the six letters inside words */
+  --lit: rgba(214, 219, 227, 0.55);                /* the edge of a lit card */
+  --lit-glow: rgba(200, 208, 220, 0.16);
+
+  /* ---------- jewel tones (Karakalpak jewelry) — ONLY on topic icon tiles + their glow ---------- */
+  --jewel-carnelian: #c8643f; --jewel-carnelian-hi: #e48d6a; --jewel-carnelian-lo: #7a321d;
+  --jewel-amber: #c58b2c;     --jewel-amber-hi: #e5b866;     --jewel-amber-lo: #774f10;
+  --jewel-coral: #cf6f60;     --jewel-coral-hi: #eb9d8f;     --jewel-coral-lo: #833629;
+  --jewel-lapis: #3e5fad;     --jewel-lapis-hi: #7393d9;     --jewel-lapis-lo: #1d326c;
+  --jewel-turquoise: #2f9a93; --jewel-turquoise-hi: #62c7bf; --jewel-turquoise-lo: #11595a;
+  --jewel-jade: #4a926e;      --jewel-jade-hi: #7cc29d;      --jewel-jade-lo: #22573e;
+
+  /* ---------- right / wrong (quiz answers, duel rounds): jade + coral from the jewel set ---------- */
+  --ok: #357a57; --ok-hi: #7cc29d; --ok-soft: rgba(74, 146, 110, 0.16);   /* white on --ok >= 4.5:1 */
+  --bad: #b24e41; --bad-hi: #eb9d8f; --bad-soft: rgba(207, 111, 96, 0.16);
+
+  /* ---------- the leaderboard podium (Breathr reference, v2): solid near-black boxes seen a little from
+     above, a separate glowing blue lid, light spilling up behind the avatars and down the front,
+     a big soft blue light behind the whole podium, a dark floor with a highlight line + a reflection ---------- */
+  --pod-face: linear-gradient(180deg, #1c1f29 0%, #151820 55%, #101217 100%);
+  --pod-hl: rgba(255, 255, 255, 0.09);             /* the 1px inner top highlight */
+  --pod-edge: rgba(0, 0, 0, 0.6);                  /* the darker inner edges where blocks touch */
+  --pod-lid-top: linear-gradient(180deg, #d4defc 0%, #9db4f5 100%);   /* the lit top face of the lid */
+  --pod-lid-front: linear-gradient(180deg, #8aa5f5 0%, #3d5fd6 60%, #2c46a8 100%);
+  --pod-floor: linear-gradient(180deg, #0d1015 0%, rgba(13, 16, 21, 0.6) 60%, rgba(13, 16, 21, 0) 100%);
+  --pod-floor-line: rgba(255, 255, 255, 0.09);
+  --pod-pool: rgba(96, 132, 230, 0.35);            /* the light behind the podium */
+  --pod-num-1: linear-gradient(180deg, #ffffff 0%, #eef1f5 36%, #a3aab5 50%, #e3e7ec 64%, #ffffff 100%);   /* bright chrome */
+  --pod-num-23: linear-gradient(180deg, #c7d4fb 0%, #8aa5f5 45%, #c3c8d0 100%);                           /* blue → silver */
+  /* letter avatars: 6 muted disc tones (saturation <= 45%), picked by a stable hash; chrome ring for everyone */
+  --av-0: hsl(226 42% 22%); --av-0-hi: hsl(226 40% 31%);   /* deep blue */
+  --av-1: hsl(14 40% 21%);  --av-1-hi: hsl(14 38% 30%);    /* carnelian */
+  --av-2: hsl(186 30% 19%); --av-2-hi: hsl(186 28% 28%);   /* slate-teal */
+  --av-3: hsl(292 20% 22%); --av-3-hi: hsl(292 18% 31%);   /* plum */
+  --av-4: hsl(36 38% 19%);  --av-4-hi: hsl(36 36% 28%);    /* bronze */
+  --av-5: hsl(215 14% 23%); --av-5-hi: hsl(215 12% 32%);   /* steel */
+  --av-ink: #e6e9ee;
+
+  /* ---------- Sózle game states (white letters >= 4.5:1) ---------- */
+  --sozle-green: #2f7a55;
+  --sozle-yellow: #9c6312;
+  --sozle-grey: #2b2e35;
+
+  /* ---------- the studio light (blue, Musa's pick) ---------- */
+  /* + a faint pool at the top-left, so the corner left of the headline is not flat on wide screens */
+  --light: radial-gradient(45% 55% at 0% 0%, rgba(96, 132, 230, 0.12), rgba(96, 132, 230, 0) 72%),
+           radial-gradient(70% 60% at 50% -8%, rgba(96, 132, 230, 0.26) 0%, rgba(96, 132, 230, 0.07) 45%, rgba(96, 132, 230, 0) 80%);
+  --light-height: 1100px;
+  /* the hero's Glass Fold (js/bg-fold.js, GradFlow, MIT): its three colours + how strongly it shows */
+  --fold-c1: #3d5fd6;   /* = --accent (hex here: the shader reads it) */
+  --fold-c2: #12151c;   /* = --bg */
+  --fold-c3: #c3c8d0;   /* = --silver */
+  --fold-opacity: 0.5;  /* the calmest that still reads as glass (0.5 / 0.6 / 0.7 compared) */
+  /* the ambient light: very soft blue pools that stay in view below the studio light (a fixed layer) */
+  --ambient: radial-gradient(60% 45% at 50% 0%, rgba(96, 132, 230, 0.08), transparent 70%),
+             radial-gradient(45% 55% at 0% 50%, rgba(96, 132, 230, 0.06), transparent 70%),
+             radial-gradient(55% 50% at 100% 100%, rgba(96, 132, 230, 0.1), transparent 70%);
+  --grain-opacity: 0.05;
+
+  /* ---------- focus + selection ---------- */
+  --nav-bar: rgba(18, 21, 28, 0.6);                /* the full-width navbar glass */
+  --tb-face: #1b1d24;                              /* the tab bar's solid tone: the ring around Duel */
+  --nav-island: linear-gradient(180deg, rgba(36, 39, 48, 0.94), rgba(18, 20, 26, 0.96));   /* >= 92 %: text never reads through, blur or not (NEXT_MESSAGE_16) */
+  --ink: #12141a;                                  /* near-black buttons */
+  --focus: var(--accent-light);
+  --selection: rgba(96, 132, 230, 0.35);
+  --selection-text: #fff;
+  --caret: #9db4f5;
+
+  /* ---------- type ---------- */
+  --font-display: 'Montserrat', sans-serif;        /* headings, numbers, buttons, Karakalpak words */
+  --font-body: 'Inter', sans-serif;
+  --fs-tab: 0.875rem;
+  --fs-min: 0px;                                   /* the smallest text: 14px on phones (the media query at the end); small sizes are max(size, --fs-min) */
+  --fs-xs: max(0.72rem, var(--fs-min));   --fs-sm: max(0.86rem, var(--fs-min));   --fs-md: 1rem;   --fs-lg: 1.15rem;   --fs-xl: 1.4rem;
+  --fs-h2: clamp(1.5rem, 3vw, 2rem);
+  --fs-h1: clamp(2.4rem, 4.9vw, 4.4rem);           /* from 1280px it grows faster: see the media query at the end */
+  --fs-word: clamp(2.4rem, 3.9vw, 3.7rem);         /* a big Karakalpak word */
+  --fs-num: clamp(2.3rem, 4vw, 3.1rem);            /* big chunky numbers */
+  --fw-heavy: 900; --fw-bold: 800; --fw-semi: 700;
+  --tracking-tight: -0.04em;
+  --kicker: 800 max(0.72rem, var(--fs-min))/1.2 var(--font-display);  /* small labels: UPPERCASE + tracked here, sentence case in the cozy look (end of file) */
+  --kicker-tt: uppercase; --kicker-ls: 1.2px;
+  --text-body: var(--text-dim);                    /* running text */
+
+  /* ---------- radii ---------- */
+  --r-xs: 8px; --r-sm: 12px; --r-md: 16px; --r-lg: 24px; --r-xl: 30px; --r-pill: 999px;
+
+  /* ---------- spacing (4 / 8 rhythm) ---------- */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-7: 32px; --sp-8: 48px; --sp-9: 72px;
+  --wrap: clamp(1140px, 45vw + 564px, 1320px);     /* content width: 1140 up to 1280px, ~1255 at 1536 (Musa's screen), 1320 from 1680 */
+  --gutter: 24px;                                  /* 16px on phones (ui.css) */
+  --touch: 44px;                                   /* minimum touch target */
+
+  /* ---------- shadows ---------- */
+  --sh-card: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --sh-float: 0 30px 70px -30px rgba(0, 0, 0, 0.8);
+  --sh-btn-edge: 0 3px 0 #5d626a;                  /* the hard bottom edge of a primary button */
+  /* .fx-cta buttons (hero + word card): the hard edge is a drop-shadow FILTER (it can grow / collapse smoothly) */
+  --btn-edge: #5d626a;                             /* the silver button's edge */
+  --btn-edge-ghost: rgba(0, 0, 0, 0.8);            /* the ghost button's edge (shown through its face's alpha) */
+  --btn-rim: rgba(0, 0, 0, 0);                     /* a 1px rim around a silver button (light theme only) */
+  --cta-ghost-face: rgba(27, 31, 40, 0.6);         /* a ghost CTA's face: solid enough to carry its edge */
+  /* the PRIMARY button: silver with dark text in dark, gunmetal chrome with white text in light */
+  --btn-primary-bg: var(--silver-grad);
+  --btn-primary-ink: var(--text-on-silver);
+  --btn-primary-hl: rgba(255, 255, 255, 0.75);     /* its thin top highlight */
+  --btn-sweep: rgba(255, 255, 255, 0.9);           /* the one chrome sweep on hover */
+  --btn-lift-sh: rgba(0, 0, 0, 0.38);                /* the soft shadow under a button lifted on hover (?cta=press) */
+  --sh-btn-edge-dark: 0 3px 0 rgba(0, 0, 0, 0.55);
+  --sh-key: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 3px 0 #050607;
+  --badge-bg: radial-gradient(circle at 32% 26%, #3a3d45, #1c1e23 52%, #0c0d10 100%);   /* the round practice-mode badges */
+  --sh-badge: inset 0 2px 0 rgba(255, 255, 255, 0.14), inset 0 -10px 18px rgba(0, 0, 0, 0.4), 0 18px 34px -18px rgba(0, 0, 0, 0.9);
+  --badge-ring: rgba(255, 255, 255, 0.14);
+  --tile-hi: #464a52; --tile-base: #24272c; --tile-lo: #0d0e11; --tile-glyph: #d9dce1;   /* the neutral icon tile: graphite + silver glyph */
+  --sh-tile: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -2px 4px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 20px -12px rgba(0, 0, 0, 0.8);
+  --sh-obj: drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.35)) drop-shadow(0 0 1px rgba(230, 235, 242, 0.35)) drop-shadow(0 16px 18px rgba(0, 0, 0, 0.7));
+  --obj-chrome: grayscale(1) sepia(0.12) hue-rotate(180deg) saturate(0.7) brightness(1.18) contrast(1.12);   /* Premium 3D set → black + silver */
+  --obj-carnelian: grayscale(1) sepia(1) hue-rotate(-28deg) saturate(2.4) brightness(0.95) contrast(1.12);  /* the live flame */
+  --obj-glow: rgba(200, 210, 225, 0.14);
+
+  /* ---------- motion (transform / opacity only; reduced motion = still) ---------- */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.3, 1.25, 0.5, 1);
+  --ease-pop: cubic-bezier(0.3, 0.7, 0.3, 1.35);
+  --t-fast: 0.14s; --t-base: 0.3s; --t-slow: 0.6s;
+
+  /* ---------- layers ---------- */
+  --z-light: 0; --z-grain: 1; --z-main: 2; --z-nav: 100; --z-tab: 110; --z-pop: 160; --z-modal: 1000;
+}
+
+/* the second background option (NEXT_MESSAGE_13 §2, test ?bg=2 → html[data-bg="2"] from the head THEME script):
+   one step lighter again; dark theme only, text colours unchanged */
+:root[data-bg="2"]:not([data-theme="light"]) {
+  --bg: #161a22; --surface: #1f2430; --surface-2: #282e3a; --surface-3: #2e3440; --surface-sunken: #1b1f28;
+  --glass-base: rgba(22, 26, 34, 0.5); --nav-bar: rgba(22, 26, 34, 0.6); --cta-ghost-face: rgba(31, 36, 48, 0.6);
+  --pod-face: linear-gradient(180deg, #20232e 0%, #191c25 55%, #14161b 100%);
+  --pod-floor: linear-gradient(180deg, #11141a 0%, rgba(17, 20, 26, 0.6) 60%, rgba(17, 20, 26, 0) 100%);
+  --fold-c2: #161a22;
+  --text-faint: #939aa5;   /* #8b919c would be 4.3:1 on --surface-2 here; this is 4.8:1 */
+}
+
+/* =====================================================================
+   LIGHT THEME (Musa, 2026-12-01). <html data-theme="light"> — set before the first paint by the
+   head script (the visitor's system setting, or their remembered choice; the sun / moon button).
+   Same components, these values. Silver text turns GUNMETAL (the same horizon-line chrome in dark
+   steel); silver buttons keep dark text and get a visible edge; glass is frosted white; the blue
+   studio light is softer and switches on with "warm" only; the Chrome 3D objects stay as they are.
+   ===================================================================== */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --accent-light: #2f4cb3;                         /* accent on text / rings: >= 4.5:1 on white and --bg */
+  --accent-soft: rgba(61, 95, 214, 0.12);
+  --accent-glow: rgba(61, 95, 214, 0.45);
+  /* carnelian a touch deeper + calmer on white, so it sits next to the blue without shouting (NEXT_MESSAGE_5) */
+  --accent-warm: #b85a37;                          /* 4.6:1 on white */
+  --accent-warm-hi: #93442a;                       /* carnelian TEXT: >= 4.5:1 on every light surface (4.9:1 on --surface-sunken) */
+  --accent-warm-ink: #ffffff;
+  --accent-warm-glow: rgba(184, 90, 55, 0.3);
+
+  /* blue-tinted neutrals: the page and the blue accent belong together (NEXT_MESSAGE_5). Soft grey-blue
+     (NEXT_MESSAGE_15 §8 option 1, Musa's pick NEXT_MESSAGE_16; the only light theme): nothing pure white */
+  --bg: #dfe3ea;
+  --surface: #eef1f5;
+  --surface-2: #e6eaf0;
+  --surface-3: #f1f3f6;                            /* keycaps */
+  --surface-sunken: #d6dbe4;
+  --glass: linear-gradient(160deg, rgba(243, 245, 248, 0.86), rgba(238, 241, 245, 0.64));
+  --glass-base: rgba(238, 241, 245, 0.4);
+  --glass-smoke: linear-gradient(180deg, rgba(241, 243, 247, 0.86), rgba(232, 236, 241, 0.92));   /* frosted */
+  --scrim: rgba(15, 19, 32, 0.35);
+  --line: rgba(28, 42, 90, 0.1);
+  --line-strong: rgba(28, 42, 90, 0.17);
+  --tint-1: rgba(28, 42, 90, 0.03);
+  --tint: rgba(28, 42, 90, 0.04);
+  --tint-2: rgba(28, 42, 90, 0.07);
+  --ring: rgba(28, 42, 90, 0.16);
+  --ring-faint: rgba(28, 42, 90, 0.08);
+  --track: rgba(28, 42, 90, 0.08);
+  --wash: rgba(61, 95, 214, 0.05);
+  --spot: rgba(61, 95, 214, 0.08);
+  --edge-light: rgba(61, 95, 214, 0.55);
+  --glass-edge: rgba(28, 42, 90, 0.08);
+  --glass-rim: rgba(28, 42, 90, 0.1);
+  --sh-deep: 0 30px 70px -28px rgba(28, 42, 90, 0.32);
+
+  --text: #0f1320;
+  --text-dim: #3c4354;                             /* body: 7.7:1 on --bg, 8.7:1 on --surface, 7.1:1 on --surface-sunken */
+  --text-faint: #525a6b;                           /* placeholders: 5.4:1 on --bg, 5.0:1 on --surface-sunken */
+
+  --silver: #3a414b;
+  --silver-hi: #2b3038;                            /* used as TEXT / icon colour (outline chips, the rating star) */
+  --silver-lo: #5a626e;
+  --chrome: linear-gradient(180deg, #5a626e 0%, #3a414b 30%, #7d8592 47%, #1b1f26 53%, #454c57 64%, #2b3038 100%);   /* gunmetal */
+  --hl-word: linear-gradient(100deg, #2543b2 0%, #2b4cbd 50%, #22304f 100%);
+  --hl-glow: none;
+  --silver-text: linear-gradient(180deg, #4a515c 8%, #1d2128 92%);
+  --lit: rgba(28, 42, 90, 0.22);
+  --lit-glow: rgba(20, 30, 60, 0.14);
+
+  --light: radial-gradient(45% 55% at 0% 0%, rgba(96, 132, 230, 0.08), rgba(96, 132, 230, 0) 72%),
+           radial-gradient(70% 60% at 50% -8%, rgba(96, 132, 230, 0.16) 0%, rgba(96, 132, 230, 0.05) 45%, rgba(96, 132, 230, 0) 80%);
+  --ambient: radial-gradient(60% 45% at 50% 0%, rgba(96, 132, 230, 0.05), transparent 70%),
+             radial-gradient(45% 55% at 0% 50%, rgba(96, 132, 230, 0.035), transparent 70%),
+             radial-gradient(55% 50% at 100% 100%, rgba(96, 132, 230, 0.06), transparent 70%);
+  --grain-opacity: 0.035;
+  --fold-c2: #dfe3ea;                              /* = the light --bg */
+  /* the podium in light: GUNMETAL blocks (the same logic as the gunmetal primary button) — white
+     plastic looked flat; the blue lid + glow stay; the floor is a soft blue-grey shadow band */
+  --pod-face: linear-gradient(180deg, #2b3140 0%, #1f2431 22%, #131720 100%);
+  --pod-hl: rgba(255, 255, 255, 0.16);
+  --pod-edge: rgba(0, 0, 0, 0.55);
+  --pod-floor: linear-gradient(180deg, rgba(28, 42, 90, 0.2) 0%, rgba(28, 42, 90, 0.07) 55%, rgba(28, 42, 90, 0) 100%);
+  --pod-floor-line: rgba(255, 255, 255, 0.85);
+  --pod-pool: rgba(61, 95, 214, 0.24);
+  --av-0: hsl(226 40% 86%); --av-0-hi: hsl(226 40% 93%);
+  --av-1: hsl(14 40% 86%);  --av-1-hi: hsl(14 40% 93%);
+  --av-2: hsl(186 28% 85%); --av-2-hi: hsl(186 28% 92%);
+  --av-3: hsl(292 20% 87%); --av-3-hi: hsl(292 20% 93%);
+  --av-4: hsl(36 38% 85%);  --av-4-hi: hsl(36 38% 92%);
+  --av-5: hsl(215 16% 86%); --av-5-hi: hsl(215 16% 93%);
+  --av-ink: #1b1f2a;
+  --ok: #2f7a55; --ok-hi: #276b4a; --ok-soft: rgba(47, 122, 85, 0.1);      /* -hi = the text shade: >= 4.5:1 on white */
+  --bad: #b4483a; --bad-hi: #a23f32; --bad-soft: rgba(180, 72, 58, 0.09);
+  --nav-bar: rgba(238, 241, 245, 0.78);
+  --tb-face: #edf0f4;
+  --nav-island: linear-gradient(180deg, rgba(241, 243, 247, 0.94), rgba(232, 236, 241, 0.96));
+
+  --focus: var(--accent-light);
+  --selection: rgba(61, 95, 214, 0.22);
+  --selection-text: #0f1320;
+  --caret: #3d5fd6;
+
+  --sh-card: 0 1px 2px rgba(28, 42, 90, 0.05), 0 10px 26px -14px rgba(28, 42, 90, 0.16);
+  --sh-float: 0 24px 60px -28px rgba(28, 42, 90, 0.28);
+  /* the primary button turns GUNMETAL CHROME with white text (silver read as disabled on the pale page; NEXT_MESSAGE_6) */
+  --btn-primary-bg: linear-gradient(180deg, #4b535f 0%, #3a414b 46%, #262b33 54%, #1b1f26 100%);
+  --btn-primary-ink: #ffffff;                      /* >= 10:1 on every stop */
+  --btn-primary-hl: rgba(255, 255, 255, 0.2);
+  --btn-sweep: rgba(255, 255, 255, 0.32);
+  --btn-lift-sh: rgba(28, 42, 90, 0.2);
+  --sh-btn-edge: 0 3px 0 #0f1320;                  /* the gunmetal button's hard edge */
+  --btn-edge: #0f1320;
+  --btn-edge-ghost: rgba(28, 42, 90, 0.26);
+  --btn-rim: rgba(15, 19, 32, 0.5);
+  --cta-ghost-face: rgba(255, 255, 255, 0.72);
+  --sh-btn-edge-dark: inset 0 0 0 1px rgba(28, 42, 90, 0.1), 0 3px 0 rgba(28, 42, 90, 0.16);
+  --sh-key: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(28, 42, 90, 0.12), 0 3px 0 #c3c8d0;
+  --sh-obj: drop-shadow(0 8px 12px rgba(28, 42, 90, 0.14));   /* softer, blue-tinted: the dark objects sat heavy on the pale page */
+  /* the neutral icon tile in light: LIGHT CHROME (one material everywhere; colour only in the glyph) */
+  --badge-bg: radial-gradient(circle at 32% 26%, #ffffff, #eef1f7 52%, #d3d9e6 100%);
+  --sh-badge: inset 0 2px 0 #fff, inset 0 -10px 18px rgba(28, 42, 90, 0.08), 0 0 0 1px rgba(28, 42, 90, 0.08), 0 18px 34px -18px rgba(28, 42, 90, 0.4);
+  --badge-ring: rgba(28, 42, 90, 0.1);
+  --tile-hi: #ffffff; --tile-base: #eef1f7; --tile-lo: #d6dce8; --tile-glyph: #3a414b;
+  --sh-tile: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(28, 42, 90, 0.09), 0 1px 2px rgba(28, 42, 90, 0.12), 0 8px 16px -10px rgba(28, 42, 90, 0.35);
+  --obj-glow: rgba(61, 95, 214, 0.08);
+}
+/* wide screens (NEXT_MESSAGE_6): the headline grows from 1280px — ~4.9rem at 1536px (Musa's screen),
+   5rem max; continuous with 4.9vw at 1280px, so nothing changes below */
+@media (min-width: 1280px) { :root { --fs-h1: clamp(2.4rem, 6.125vw - 0.98rem, 5rem); } }
+
+/* =====================================================================
+   THE COZY LOOK (NEXT_MESSAGE_17 §2) — <html class="cozy">, on by default; ?cozy=0 takes the class off
+   (head THEME script, remembered). Warmer neutrals, calmer type, one level of boxes: a box inside a card has no
+   outline, only one tone step (--inner). The accents, silver letters and the light page colour stay.
+   The few switches tokens can't carry are in ui.css ("COZY").
+   ===================================================================== */
+:root.cozy {
+  --fw-heavy: 800; --fw-bold: 700; --fw-semi: 600;
+  --fs-h2: clamp(1.35rem, 2.7vw, 1.8rem);
+  --kicker: 600 max(0.8125rem, var(--fs-min))/1.35 var(--font-display); --kicker-tt: none; --kicker-ls: 0;
+}
+:root.cozy:not([data-theme="light"]) {
+  --bg: #151518; --surface: #1d1d22; --surface-2: #26262c; --surface-3: #2c2c33; --surface-sunken: #26262c; --inner: #26262c;
+  --text: #f5f2ed; --text-body: #d9d5cf; --text-dim: #b7b1a8; --text-faint: #99938b;   /* on --surface: 15 / 11.5 / 7.8 / 5.5 : 1 */
+  --glass: linear-gradient(160deg, rgba(255, 250, 242, 0.07), rgba(255, 250, 242, 0.02)); --glass-base: rgba(21, 21, 24, 0.62);
+  --glass-smoke: linear-gradient(180deg, rgba(38, 38, 43, 0.8), rgba(22, 22, 26, 0.88));
+  --nav-bar: rgba(21, 21, 24, 0.66); --tb-face: #1e1e22; --nav-island: linear-gradient(180deg, rgba(38, 38, 43, 0.94), rgba(22, 22, 26, 0.96));
+  --line: rgba(255, 246, 235, 0.09); --line-strong: rgba(255, 246, 235, 0.15);
+  --tint-1: rgba(255, 246, 235, 0.035); --tint: rgba(255, 246, 235, 0.06); --tint-2: rgba(255, 246, 235, 0.1);
+  --track: rgba(255, 246, 235, 0.1);
+  --cta-ghost-face: rgba(29, 29, 34, 0.7); --ink: #151518; --fold-c2: #151518;
+  --light: radial-gradient(70% 60% at 50% -8%, rgba(96, 132, 230, 0.17) 0%, rgba(96, 132, 230, 0.05) 45%, rgba(96, 132, 230, 0) 80%);
+  --ambient: radial-gradient(60% 45% at 50% 0%, rgba(96, 132, 230, 0.04), transparent 70%), radial-gradient(55% 50% at 100% 100%, rgba(200, 150, 110, 0.035), transparent 70%);
+  --pod-face: linear-gradient(180deg, #222228 0%, #1a1a1f 55%, #141417 100%); --pod-floor: linear-gradient(180deg, #101013 0%, rgba(16, 16, 19, 0.6) 60%, rgba(16, 16, 19, 0) 100%);
+}
+:root.cozy[data-theme="light"] {
+  --surface: #ffffff; --surface-2: #f3f4f7; --surface-3: #ffffff; --surface-sunken: #f3f4f7; --inner: #f3f4f7;
+  --text: #1f1e24; --text-body: #2b2a30; --text-dim: #4b4951; --text-faint: #615f68;   /* on white 16 / 14 / 8.9 / 6.3, --text-dim on --bg 6.9 : 1 */
+  --glass: linear-gradient(#ffffff, #ffffff); --glass-base: #ffffff; --glass-edge: rgba(30, 24, 18, 0.05);
+  --glass-smoke: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(250, 250, 251, 0.97)); --glass-rim: rgba(30, 24, 18, 0.08);
+  --nav-bar: rgba(244, 245, 248, 0.82); --tb-face: #fcfcfd; --nav-island: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(249, 249, 251, 0.97));
+  --line: rgba(30, 24, 18, 0.08); --line-strong: rgba(30, 24, 18, 0.15);
+  --tint-1: rgba(30, 24, 18, 0.028); --tint: rgba(30, 24, 18, 0.045); --tint-2: rgba(30, 24, 18, 0.075); --track: rgba(30, 24, 18, 0.08);
+  --sh-card: 0 1px 2px rgba(30, 24, 18, 0.06), 0 10px 28px rgba(30, 24, 18, 0.07);
+  --sh-float: 0 1px 2px rgba(30, 24, 18, 0.06), 0 18px 44px rgba(30, 24, 18, 0.1); --sh-deep: 0 30px 70px -24px rgba(30, 24, 18, 0.3);
+}
+@media (max-width: 768px) { :root { --fs-min: 0.875rem; } }   /* phones: no text under 14px (NEXT_MESSAGE_18 §3) */

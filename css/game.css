@@ -1,0 +1,132 @@
+/* SÓZLE — layout of game.html (redesign D5, 2026-12-11). Colours / sizes from tokens.css, shared pieces
+   from ui.css (buttons, chips, cards, keycap look). The game logic and the phone one-screen layout
+   (--sozle-chrome, styles.css) stay; this file restyles them. Green / amber ONLY for game states
+   (--sozle-green jade #2f7a55, --sozle-yellow amber #9c6312: white text >= 4.9:1). */
+
+.sz { padding-top: 40px; padding-bottom: 32px; }
+.sz .container-narrow { max-width: 560px; }
+.sz-head { text-align: center; margin-bottom: 18px; }
+.sz-title { position: relative; display: flex; justify-content: center; align-items: center; }
+.sz-h1 { margin-top: 6px; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: clamp(2rem, 4.2vw, 2.8rem); line-height: 1.04; letter-spacing: -0.03em; }
+.sz .sozle-daily-num { margin-left: 6px; font-size: 0.5em; font-weight: var(--fw-bold); letter-spacing: 0; color: var(--text-faint); }
+.sz-head p { margin: 10px auto 0; max-width: 460px; font-size: 0.95rem; line-height: 1.5; color: var(--text-dim); }
+/* exit ×: on phones only (the tab bar hides during a game in D6; for now the navbar is still there) */
+.sz-exit { display: none; position: absolute; right: 0; top: 50%; width: var(--touch); height: var(--touch); margin-top: -22px; border-radius: 50%; place-items: center; color: var(--text-dim); background: var(--tint); box-shadow: inset 0 0 0 1px var(--line); }
+.sz-exit .ico { width: 20px; height: 20px; }
+
+/* stat trio + Hint / Random word */
+.sz .sozle-topbar { max-width: 460px; margin: 0 auto 14px; gap: 10px; }
+.sz .sozle-stats { display: flex; gap: 6px; font-size: inherit; }
+.sz-stat { min-width: 64px; padding: 6px 10px; border-radius: 14px; display: grid; justify-items: center; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.sz-stat b { display: inline-flex; align-items: center; gap: 3px; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.05rem; line-height: 1.1; color: var(--text); font-variant-numeric: tabular-nums; }
+.sz-stat b .ico { width: 15px; height: 15px; color: var(--text-faint); }
+.sz-stat.is-lit b { color: var(--accent-warm-hi, var(--accent-warm)); }
+.sz-stat.is-lit b .ico { color: var(--accent-warm); }
+.sz-stat small { font-size: max(0.66rem, var(--fs-min)); font-weight: 600; color: var(--text-dim); }
+.sz .sozle-actions { gap: 6px; }
+.sz .sozle-hint-text { max-width: 460px; padding: 8px 14px; border-radius: var(--r-pill); background: var(--accent-soft); color: var(--text); font-size: 0.88rem; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-light) 40%, transparent); }
+.sz .sozle-hint-text .ico { color: var(--accent-light); }
+
+/* the board: dark bevelled keycap tiles */
+.sz-boardwrap { position: relative; }
+.sz .sozle-tile {
+  border: 0; border-radius: 10px; background: var(--surface-3); box-shadow: var(--sh-key); color: var(--text);
+  transition: transform 0.12s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+.sz .sozle-tile:empty { background: var(--surface-sunken, var(--surface)); box-shadow: inset 0 0 0 1.5px var(--line); }
+.sz .sozle-tile.is-filled { box-shadow: var(--sh-key), inset 0 0 0 1.5px var(--lit); }
+.sz .sozle-tile.is-correct { background: var(--sozle-green); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 3px 0 #1b4a33; }
+.sz .sozle-tile.is-present { background: var(--sozle-yellow); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 3px 0 #5e3b09; }
+.sz .sozle-tile.is-absent { background: var(--sz-absent); color: var(--sz-absent-ink); box-shadow: inset 0 0 0 1px var(--line); }
+.sz { --sz-absent: #1a1d23; --sz-absent-ink: var(--text-faint); }
+[data-theme="light"] .sz { --sz-absent: #c5cad3; --sz-absent-ink: #3e4452; }
+
+/* the toast: smoked glass over the top of the board ("too short", "not in list") */
+.sz .sz-toast {
+  position: absolute; z-index: 3; left: 50%; top: 42%; min-height: 0; margin: 0; padding: 9px 18px; border-radius: var(--r-pill);
+  transform: translateX(-50%); white-space: nowrap; pointer-events: none; opacity: 0;
+  background: var(--glass-smoke); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: inset 0 0 0 1px var(--glass-rim), var(--sh-float); color: var(--text); font-weight: 700; font-size: 0.88rem;
+}
+.sz .sz-toast.is-on { opacity: 1; }
+
+/* the keyboard: the same keycaps; the six letters silver until they get a game state */
+.sz .sozle-keys { max-width: 520px; }
+.sz .sozle-key {
+  border: 0; border-radius: 10px; height: 54px; background: var(--surface-3); box-shadow: var(--sh-key); color: var(--text);
+  font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 1rem;
+}
+.sz .sozle-key-wide { max-width: 70px; font-size: max(0.7rem, var(--fs-min)); letter-spacing: 0.4px; }
+.sz .sozle-key-wide:first-child { flex: 1 0 62px; }   /* ENTER touched the edges of its key */
+.sz .sozle-key:active { transform: translateY(2px); }
+@media (hover: hover) { .sz .sozle-key:hover { box-shadow: var(--sh-key), inset 0 0 0 1.5px var(--accent-light); } }
+.sz .sozle-key.is-correct { background: var(--sozle-green); color: #fff; }
+.sz .sozle-key.is-present { background: var(--sozle-yellow); color: #fff; }
+.sz .sozle-key.is-absent { background: var(--sz-absent); color: var(--sz-absent-ink); box-shadow: none; }
+.sz .sozle-foot { color: var(--text-faint); }
+.sz .sozle-kbd-hint kbd { background: var(--tint-2); border: 0; box-shadow: inset 0 -1px 0 var(--line-strong); color: var(--text-dim); }
+
+/* the guide's two colour swatches follow the game colours */
+.tour-swatch.is-correct { background: var(--sozle-green); }
+.tour-swatch.is-present { background: var(--sozle-yellow); }
+
+/* the end panel */
+.sz .sz-end { max-width: 460px; margin: 4px auto 16px; padding: 22px 22px 18px; border-radius: var(--r-xl); text-align: left; background: var(--surface); border: 1px solid var(--line); }
+.sz-end-top { display: flex; align-items: center; gap: 12px; }
+.sz-end-badge { width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; display: grid; place-items: center; color: #fff; }
+.sz-end-badge .ico { width: 22px; height: 22px; stroke-width: 2.4; }
+.sz-end-badge.is-win { background: var(--sozle-green); }
+.sz-end-badge.is-lose { background: var(--tint-2); color: var(--text-dim); }
+.sz-end-h { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.25rem; line-height: 1.15; }
+.sz-end-sub { font-size: max(0.86rem, var(--fs-min)); font-weight: 600; color: var(--text-dim); }
+.sz-end-word { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.sz-end-kk { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 2.2rem; line-height: 1.05; letter-spacing: -0.02em; }
+.sz-end-mean { margin-top: 8px; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 1.15rem; }
+.sz-end-mean2 { color: var(--text-dim); }
+.sz-end-act, .sz-end-share { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+.sz-end-share { margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+/* today's word is done: one line above the board (§4) */
+.sz-today { max-width: 460px; margin: -4px auto 12px; text-align: center; font-size: max(0.86rem, var(--fs-min)); line-height: 1.5; color: var(--text-dim); }
+.sz-today b { font-family: var(--font-display); font-weight: var(--fw-heavy); color: var(--text); font-variant-numeric: tabular-nums; }
+.sz-today .ui-link { display: inline; min-height: 0; font: inherit; font-weight: 600; padding: 0; border: 0; background: none; cursor: pointer; }
+.sz-next { margin-top: 12px; display: flex; align-items: center; gap: 6px; font-size: max(0.86rem, var(--fs-min)); color: var(--text-dim); }
+.sz-next .ico { width: 16px; height: 16px; }
+.sz-next b { font-family: var(--font-display); font-weight: var(--fw-heavy); color: var(--text); font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sz .sz-toast { transition: opacity 0.18s ease; }
+}
+
+/* ---------- phones: still ONE screen (--sozle-chrome re-measured for this layout) ---------- */
+@media (max-width: 768px) {
+  .sz-exit { display: grid; }
+}
+@media (max-width: 480px) {
+  .sz { padding-top: 0; }
+  .page-game.page-game .container-narrow { --sozle-chrome: 360px; }   /* re-measured 2026-12-11: 375 x 667 fits with the hint line */
+  .page-game.page-game .container-narrow:has(.sozle-hint-text:not([hidden])) { --sozle-chrome: 398px; }
+  .page-game.page-game .container-narrow:has(.sz-today:not([hidden])) { --sozle-chrome: 386px; }
+  .page-game.page-game .container-narrow:has(.sz-today:not([hidden])):has(.sozle-hint-text:not([hidden])) { --sozle-chrome: 424px; }
+  .sz-today { margin: -2px auto 6px; font-size: max(0.8rem, var(--fs-min)); white-space: nowrap; }
+  .sz-today-cd { display: none; }   /* one row on a phone: the countdown is in the end panel */
+  .sz-kicker { display: none; }
+  .sz-title { justify-content: flex-start; }
+  .page-game .sz-head .sz-h1 { margin: 0 0 6px; font-size: 1.45rem; line-height: 44px; }
+  .sz .sozle-topbar { margin-bottom: 8px; }
+  .sz-stat { min-width: 0; padding: 3px 5px; border-radius: 10px; }
+  .sz-stat b { font-size: 0.9rem; }
+  .sz-stat small { font-size: max(0.6rem, var(--fs-min)); }
+  .sz .sozle-actions .ui-btn { min-height: 44px; padding: 0 12px; font-size: max(0.78rem, var(--fs-min)); }
+  .sz .sozle-key { height: 50px; font-size: 0.88rem; border-radius: 8px; }
+  .sz .sozle-tile { border-radius: 7px; }
+  .sz .sz-end { padding: 18px 16px 14px; }
+  .sz-end-kk { font-size: 1.8rem; }
+}
+@media (max-width: 400px) { .sz .sozle-actions .ui-btn .ico { display: none; } }   /* stats + Hint keep one row: the game stays one screen */
+/* Safari before 15.4 has no dvh: a value with var() in it is dropped whole, the vh line before it too (styles.css) */
+@supports not (height: 100dvh) {
+  @media (max-width: 480px) {
+    .sz .sozle-board { max-width: clamp(165px, calc((100vh - var(--sozle-chrome)) / 1.2), 280px); }
+    .sz .sozle-tile { font-size: clamp(1rem, calc((100vh - var(--sozle-chrome)) / 13.5), 1.35rem); }
+  }
+}

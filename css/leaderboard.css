@@ -1,0 +1,270 @@
+/* =====================================================================
+   LEADERBOARD LAYOUT v2 (leaderboard.html, NEXT_MESSAGE_9). Phone first (390), then wider.
+   Reference: Yashar Rakei "Breathr — Leaderboard (Dark)". The PODIUM is the hero: CSS-only 3D —
+   solid near-black boxes seen a little from above, a separate glowing blue lid (a lit top face +
+   a bright front edge) overhanging each block, light spilling up behind the avatars and down the
+   front, a big soft blue light behind, a dark floor with a highlight line + a reflection.
+   Values from tokens.css (--pod-*, --av-*); avatars = .ui-av (ui.css 5c).
+   NEVER a broad span / b / i selector: names hold Karakalpak letters — every piece has a class.
+   ===================================================================== */
+.lb { max-width: calc(1180px + 2 * var(--gutter)); padding-top: 28px; }
+
+/* ---------- top: the title | the switch + my chips ---------- */
+.lb-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
+.lb-head { min-width: 0; }
+.lb-h1 { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: clamp(1.8rem, 3.6vw, 2.6rem); line-height: 1.05; letter-spacing: -0.03em; }
+.lb-sub { margin-top: 6px; max-width: 560px; font-size: 0.95rem; line-height: 1.5; color: var(--text-dim); }
+.lb-sample { display: inline-block; margin-top: 10px; padding: 4px 12px; border-radius: var(--r-pill); background: var(--tint); box-shadow: inset 0 0 0 1px var(--line-strong); font-size: max(0.76rem, var(--fs-min)); font-weight: 600; color: var(--text-dim); }
+.lb-controls { display: flex; align-items: center; gap: 10px; }
+/* the switch: 44px, both tabs one width, a glassy thumb with a lit top edge slides under the active one */
+.lb-seg { --x: 0; position: relative; display: grid; grid-template-columns: 1fr 1fr; height: var(--touch); border-radius: var(--r-pill); background: var(--surface-sunken); box-shadow: inset 0 0 0 1px var(--line-strong), inset 0 2px 6px rgba(0, 0, 0, 0.25); }
+.lb-thumb {
+  position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: var(--r-pill); pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.03)), var(--accent-soft);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), inset 0 0 0 1px rgba(125, 156, 240, 0.55), 0 6px 16px -8px var(--accent-glow);
+  transform: translateX(calc(var(--x) * 100%)); transition: transform 0.34s cubic-bezier(0.3, 1.2, 0.5, 1);
+}
+[data-theme="light"] .lb-thumb { background: linear-gradient(180deg, var(--surface-3), var(--surface)); box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(61, 95, 214, 0.45), 0 6px 14px -8px rgba(28, 42, 90, 0.45); }
+.lb-tab {
+  position: relative; z-index: 1; min-width: 104px; height: var(--touch); padding: 0 16px; border: 0; border-radius: var(--r-pill); background: none; cursor: pointer; white-space: nowrap;
+  font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 0.92rem; color: var(--text-dim); transition: color 0.2s ease;
+}
+.lb-tab[aria-pressed="true"] { color: var(--text); }
+@media (hover: hover) { .lb-tab[aria-pressed="false"]:hover { color: var(--text); } }
+.lb-chips { display: flex; gap: 8px; }
+.lb-chip {
+  min-width: 40px; height: 40px; padding: 0 11px; border-radius: 13px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  background: var(--surface); box-shadow: inset 0 1px 0 var(--pod-hl), inset 0 0 0 1px var(--line-strong), 0 6px 14px -10px rgba(0, 0, 0, 0.6); color: var(--text-faint);
+  font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 0.9rem;
+}
+.lb-chip > b { color: var(--text); font-variant-numeric: tabular-nums; }
+.lb-chip > .ico { width: 18px; height: 18px; }
+.lb-chip.is-lit > .ico { color: var(--accent-warm); }
+
+.lb-grid { margin-top: 8px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.lb-main { min-width: 0; }
+
+/* ---------- the podium (the hero) — its materials (block, lid, haze, spill, number, floor, hat) are shared: ui.css 5e ---------- */
+.lb-stage { --w1: 30%; --w23: 27%; position: relative; isolation: isolate; padding-top: 18px; }
+.lb-light {   /* the big soft blue light behind the whole podium, centred on #1 */
+  position: absolute; z-index: -1; left: -10%; right: -10%; top: -10px; bottom: -70px; pointer-events: none;   /* reaches below the floor: it fades, never cut */
+  background: radial-gradient(44% 50% at 50% 58%, var(--pod-pool), transparent 74%);
+}
+.lb-podium { list-style: none; margin: 0 auto; padding: 0; max-width: 470px; display: grid; grid-template-columns: 1fr 1.13fr 1fr; align-items: end; }
+.lb-seat { position: relative; min-width: 0; display: grid; justify-items: center; text-align: center; }
+.lb-seat.is-1 { order: 2; z-index: 2; } .lb-seat.is-2 { order: 1; } .lb-seat.is-3 { order: 3; }
+.lb-seat-top { position: relative; z-index: 2; min-width: 0; max-width: 100%; display: grid; justify-items: center; padding: 0 4px 16px; }
+.lb-pav { position: relative; display: block; }
+.lb-pav :is(.ui-av, .lb-open) { --s: 54px; }
+.is-1 .lb-pav :is(.ui-av, .lb-open) { --s: 66px; }
+.lb-pname { margin-top: 8px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 0.9rem; color: var(--text); }
+.lb-pval { margin-top: 1px; font-family: var(--font-display); font-weight: var(--fw-semi); font-size: max(0.78rem, var(--fs-min)); color: var(--text-dim); white-space: nowrap; }
+.lb-pn { font-weight: var(--fw-heavy); color: var(--text); font-variant-numeric: tabular-nums; }
+
+.is-1 .lb-block { height: 112px; } .is-2 .lb-block { height: 86px; } .is-3 .lb-block { height: 70px; }
+.is-1 .lb-num { font-size: 3.4rem; }
+.is-skel .lb-seat.is-empty .lb-seat-top { opacity: 0.45; }
+/* the room of what app.js draws is kept, so nothing below jumps (the skeleton: between a free spot and a player) */
+.lb-sub:empty { min-height: 23px; } .lb-list:empty { min-height: 453px; } .is-1 .lb-seat-top { min-height: 136px; align-content: end; }
+
+/* ---------- the list ---------- */
+.lb-list { margin-top: 12px; padding: 10px; }
+.lb-list-h { padding: 10px 10px 8px; font: var(--kicker); letter-spacing: var(--kicker-ls); text-transform: var(--kicker-tt); color: var(--text-dim); }
+.lb-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.lb-row { position: relative; min-height: 64px; padding: 8px 10px; display: grid; grid-template-columns: 26px 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; border-radius: 16px; background: var(--surface); }
+.lb-row + .lb-row:not(.is-me) { box-shadow: inset 0 1px 0 var(--line); }
+.lb-place { text-align: center; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 0.92rem; font-variant-numeric: tabular-nums; color: var(--text-dim); }
+.lb-who { min-width: 0; }
+.lb-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 0.98rem; color: var(--text); }
+.lb-you { margin-left: 4px; padding: 2px 8px; border-radius: var(--r-pill); background: var(--accent); color: #fff; font-family: var(--font-display); font-size: var(--fs-xs); font-weight: var(--fw-heavy); vertical-align: 2px; }
+.lb-meta { margin-top: 2px; display: flex; align-items: center; gap: 6px; min-width: 0; font-size: max(0.8rem, var(--fs-min)); font-weight: 600; color: var(--text-dim); white-space: nowrap; }
+.lb-st { display: inline-flex; align-items: center; gap: 3px; }
+.lb-st > .ico { width: 14px; height: 14px; color: var(--text-faint); opacity: 0.7; }
+.lb-st.is-on > .ico { color: var(--accent-warm); opacity: 1; }
+.lb-dot { color: var(--text-faint); }
+.lb-q { margin-left: 1px; font-weight: var(--fw-heavy); color: var(--accent-light); cursor: help; }
+.is-up { color: var(--ok-hi); } .is-down { color: var(--bad-hi); } .is-zero { color: var(--text-faint); }
+/* desktop columns (hidden on phones): this week's change · the rating / points */
+.lb-chg-w, .lb-val { display: none; }
+.lb-chg-w { justify-items: end; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 0.9rem; }
+.lb-chg-w > small { font-size: max(0.7rem, var(--fs-min)); font-weight: 600; color: var(--text-faint); }
+.lb-val { justify-self: end; text-align: right; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 1.15rem; font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; }
+.lb-val > small { display: block; font-size: max(0.7rem, var(--fs-min)); font-weight: 600; color: var(--text-faint); }
+.lb-ans { display: none; }
+.lb-duel { min-height: var(--touch); padding: 0 16px; }
+@media (hover: hover) { .lb-row:hover .lb-duel { background: var(--btn-primary-bg); color: var(--btn-primary-ink); box-shadow: inset 0 1px 0 var(--btn-primary-hl), var(--sh-btn-edge); } }
+.lb-duel-x { width: 0; }
+/* my row: a 3px blue edge on the left + a tint */
+.lb-row.is-me { background: linear-gradient(var(--accent-soft), var(--accent-soft)), var(--surface); box-shadow: inset 3px 0 0 var(--accent), inset 0 0 0 1px rgba(125, 156, 240, 0.35); }
+.lb-pin { margin-top: 6px; position: sticky; bottom: 10px; z-index: 3; }
+.lb-pin .lb-row { box-shadow: inset 3px 0 0 var(--accent), inset 0 0 0 1px rgba(125, 156, 240, 0.45), var(--sh-float); }
+.lb-more { margin-top: 8px; }
+.lb-more-n { color: var(--text-dim); font-weight: 600; }
+
+/* states: empty / few, error */
+.lb-state { padding: 26px 16px 22px; display: grid; justify-items: center; gap: 8px; text-align: center; }
+.lb-first, .lb-note { min-height: 431px; align-content: center; }   /* the skeleton's height (with the card's padding and border): the footer stays where it was */
+.lb-state > .ph { width: 44px; height: 44px; color: var(--text-dim); }
+.lb-state > h2 { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.2rem; }
+.lb-state > p { max-width: 360px; font-size: 0.92rem; color: var(--text-dim); }
+.lb-state > .ui-btn { margin-top: 8px; }
+
+/* skeletons (loading): soft blocks that breathe (opacity only) */
+.lb-skel { display: block; border-radius: 10px; background: var(--tint-2); }
+.lb-skel-pav { width: 54px; height: 54px; border-radius: 50%; }
+.is-1 .lb-skel-pav { width: 66px; height: 66px; }
+.lb-skel-name { width: 64px; height: 12px; margin-top: 10px; }
+.lb-skel-n { width: 18px; height: 14px; justify-self: center; }
+.lb-skel-av { width: 40px; height: 40px; border-radius: 50%; }
+.lb-skel-t { width: 60%; height: 14px; }
+.lb-podium.is-skel .lb-num, .lb-podium.is-skel .lb-lid, .lb-podium.is-skel .lb-haze, .lb-podium.is-skel .lb-spill { opacity: 0.25; }
+@media (prefers-reduced-motion: no-preference) { .lb-skel { animation: mo-skel 1.2s ease-in-out infinite alternate; } }
+@keyframes mo-skel { from { opacity: 0.45; } to { opacity: 1; } }
+
+/* ---------- the side: my place + how the rating works ---------- */
+.lb-side { display: grid; gap: 14px; align-content: start; }
+.lb-me, .lb-how { padding: 22px; display: grid; gap: 14px; }
+/* my own row is on screen (lbWatchMe): the card / the phone bar fades out, "How the rating works" takes its place */
+.lb-me, .lb-phonebar { transition: opacity 0.15s ease, visibility 0.15s; }
+.lb-how { transition: translate 0.15s ease; }
+.is-off > .lb-me, .lb-phonebar.is-off { opacity: 0; visibility: hidden; }
+.is-off > .lb-me + .lb-how { translate: 0 calc(-1 * var(--me-h, 0px)); }
+@media (prefers-reduced-motion: reduce) { .lb-me, .lb-how, .lb-phonebar { transition: none; } }
+.lb-me-who { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.lb-me-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.1rem; }
+.lb-me-place { display: flex; align-items: baseline; gap: 8px; }
+.lb-me-n { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 2.8rem; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; background: var(--chrome); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--silver); }
+.lb-me-of { font-family: var(--font-display); font-weight: var(--fw-bold); color: var(--text-dim); }
+.lb-me-none { font-size: 0.9rem; color: var(--text-dim); }
+.lb-prog > p { font-size: max(0.86rem, var(--fs-min)); font-weight: 600; color: var(--text-dim); }
+.lb-bar-to { display: block; }
+.lb-bar-to > i { background: var(--accent); box-shadow: 0 0 10px var(--accent-glow); }   /* rating / places = BLUE (carnelian is the streak's) */
+.lb-prog .ui-bar { margin-top: 8px; }
+.lb-me-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.lb-fact { padding: 12px 14px; border-radius: 16px; background: var(--tint-1); box-shadow: inset 0 0 0 1px var(--line); display: grid; gap: 2px; align-content: start; }
+.lb-fact-n { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.lb-fact-l { font-size: max(0.78rem, var(--fs-min)); font-weight: 600; color: var(--text-dim); }
+.lb-prov { font-size: max(0.72rem, var(--fs-min)); font-weight: 600; color: var(--accent-light); }
+.lb-me-guest > h2 { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.25rem; line-height: 1.2; }
+.lb-gets, .lb-how-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.lb-gets > li, .lb-how-l > li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; font-size: 0.9rem; line-height: 1.4; color: var(--text-dim); }
+.lb-gets .ico, .lb-how-l .ico { width: 20px; height: 20px; color: var(--accent-light); }
+.lb-me-in { justify-self: center; border: 0; background: none; cursor: pointer; }
+.lb-reset { padding-top: 12px; border-top: 1px solid var(--line); font-size: max(0.84rem, var(--fs-min)); font-weight: 600; color: var(--text); }
+
+/* phones: the compact "my place" bar above the tab-bar space (hidden on desktop) */
+.lb-phonebar { display: none; }
+
+/* ---------- motion: the entrance (once per page load), the tab switch ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .lb-seat.is-3 { --d: 0ms; } .lb-seat.is-2 { --d: 120ms; } .lb-seat.is-1 { --d: 240ms; }
+  .lb-enter .lb-block { animation: mo-lb-rise 0.52s cubic-bezier(0.2, 0.9, 0.25, 1.15) var(--d) both; }
+  .lb-enter .lb-lid-front, .lb-enter .lb-haze, .lb-enter .lb-spill { animation: mo-lb-glow 0.4s ease-out calc(var(--d) + 0.45s) both; }
+  .lb-enter .lb-seat-top { animation: mo-lb-drop 0.42s ease-out calc(var(--d) + 0.36s) both; }
+  .lb-enter .lb-hat { animation: mo-lb-hat 0.55s cubic-bezier(0.3, 1.45, 0.5, 1) 1.02s both; }
+  .lb-enter .lb-light { animation: mo-lb-glow 0.9s ease-out 0.2s both; }
+  .lb-enter .lb-rows > .lb-row:nth-child(-n+10) { animation: mo-lb-row 0.4s ease-out calc(0.55s + var(--i, 0) * 35ms) both; }
+  .lb-enter .lb-side > * { animation: mo-lb-drop 0.45s ease-out 0.5s both; }
+  .lb-xfade .lb-seat-top, .lb-xfade .lb-num { animation: mo-lb-fade 0.32s ease-out both; }
+  .lb-row.is-new { animation: mo-lb-fade 0.4s ease-out both; }
+  .lb-row.is-ping { animation: mo-lb-ping 0.9s ease-out; }
+}
+@keyframes mo-lb-rise { from { opacity: 0; transform: translateY(45%) scaleY(0.35); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes mo-lb-glow { from { opacity: 0; } }
+@keyframes mo-lb-drop { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
+@keyframes mo-lb-hat { from { opacity: 0; transform: translate(-4px, -18px) rotate(-34deg); } to { opacity: 1; transform: rotate(-12deg); } }
+@keyframes mo-lb-row { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes mo-lb-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mo-lb-ping { 0%, 100% { transform: none; } 30% { transform: scale(1.02); } }
+
+/* ---------- desktop: the stage spans the main column, the side column is sticky ---------- */
+@media (min-width: 960px) {
+  .lb { padding-top: 32px; }
+  .lb-grid { grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; margin-top: 4px; }
+  .lb-side { position: sticky; top: 86px; }   /* the island's height + 16px */
+  .lb-stage { padding-top: 20px; }
+  .lb-podium { max-width: none; grid-template-columns: 160px 180px 160px; justify-content: center; }
+  .lb-pav :is(.ui-av, .lb-open) { --s: 72px; } .is-1 .lb-pav :is(.ui-av, .lb-open) { --s: 88px; }
+  .lb-skel-pav { width: 72px; height: 72px; } .is-1 .lb-skel-pav { width: 88px; height: 88px; }
+  .lb-pname { font-size: 1.02rem; } .lb-pval { font-size: max(0.85rem, var(--fs-min)); }
+  .is-1 .lb-block { height: 195px; } .is-2 .lb-block { height: 150px; } .is-3 .lb-block { height: 125px; }
+  .lb-lid-top { height: 11px; } .lb-lid-front { height: 8px; }
+  .lb-num { font-size: 4rem; } .is-1 .lb-num { font-size: 5rem; }
+  .lb-floor { height: 30px; margin: 0; }
+  .lb-list { margin-top: 18px; padding: 14px; }
+  .is-1 .lb-seat-top { min-height: 161px; }
+  .lb-first, .lb-note { min-height: 442px; }
+  .lb-row { min-height: 66px; grid-template-columns: 34px 40px minmax(0, 1fr) 116px 92px 86px; gap: 14px; }
+  .lb-ans { display: inline; }
+  .lb-mval, .lb-mchg, .lb-mchg-dot { display: none; }
+  .lb-meta .lb-ans + .lb-mval { display: none; }
+  .lb-chg-w { display: grid; }
+  .lb-val { display: block; }
+  .lb-duel { justify-self: end; background: transparent; color: var(--text-dim); box-shadow: inset 0 0 0 1px var(--line-strong); }   /* desktop: quiet outline … */
+  .lb-row:focus-within .lb-duel { background: var(--btn-primary-bg); color: var(--btn-primary-ink); box-shadow: inset 0 1px 0 var(--btn-primary-hl), var(--sh-btn-edge); }   /* … primary on row focus (hover: below) */
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 959px) {
+  .lb-meta .lb-ans { display: none; }
+}
+@media (max-width: 768px) {
+  .lb { padding-top: 18px; }
+  .page-leaderboard:has(.lb-phonebar:not([hidden])) .footer { padding-bottom: 120px; }   /* the place bar floats over the tab bar */
+  .lb-top { flex-direction: column-reverse; align-items: stretch; gap: 16px; }
+  .lb-controls { justify-content: space-between; }
+  .lb-tab { min-width: 0; }
+  .lb-light { left: 0; right: 0; }
+  .lb-floor { margin: 0 -16px; }
+  .lb-list { border-radius: var(--r-lg); }
+  .lb-side { display: none; }
+  .lb-pin { display: none; }   /* the bar below does this job on phones */
+  .lb-phonebar {
+    display: block; position: fixed; z-index: calc(var(--z-tab) - 1); left: 12px; right: 12px;
+    bottom: calc(var(--tabbar-h) - 10px);   /* 8px above the bar (--tabbar-h also counts the raised Duel) */
+  }
+  /* the list fades into the page's colour from 24px above the card to the screen's edge: the card and the bar read as one */
+  .lb-phonebar::before {
+    content: ''; position: absolute; z-index: -1; inset: -24px -12px calc(10px - var(--tabbar-h)); pointer-events: none;
+    background: linear-gradient(180deg, transparent, var(--bg) 48px);
+  }
+  .lb-phonebar[hidden] { display: none; }
+  .lb-bar-in {
+    width: 100%; min-height: 60px; padding: 10px 14px 10px 10px; border: 0; border-radius: 20px; cursor: pointer; text-align: left; color: var(--text);
+    display: grid; grid-template-columns: 36px auto minmax(0, 1fr) auto; gap: 12px; align-items: center;
+    background: var(--glass-smoke); -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
+    box-shadow: inset 3px 0 0 var(--accent), inset 0 0 0 1px var(--glass-rim), var(--sh-deep);
+  }
+  .lb-bar-in.is-guest { grid-template-columns: minmax(0, 1fr) auto; padding-left: 16px; cursor: default; }
+  .lb-bar-place { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.25rem; }
+  .lb-bar-mid { min-width: 0; display: grid; gap: 6px; }
+  .lb-bar-t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: max(0.8rem, var(--fs-min)); font-weight: 700; color: var(--text-dim); }
+  .lb-bar-in.is-guest .lb-bar-t { white-space: normal; color: var(--text); font-family: var(--font-display); font-size: 0.92rem; }
+  .lb-bar-mid .ui-bar { height: 6px; }
+  .lb-bar-val { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1rem; font-variant-numeric: tabular-nums; }
+}
+@media (min-width: 600px) and (max-width: 768px) { .lb-phonebar { left: calc(50% - 280px); right: auto; width: 560px; } }   /* as wide as the tab bar */
+@media (max-width: 480px) { .lb-sub:empty { min-height: 46px; } }
+@media (max-width: 400px) {
+  .lb-tab { padding: 0 10px; font-size: max(0.86rem, var(--fs-min)); }
+  .lb-chip { padding: 0 8px; gap: 4px; }
+  .lb-row { gap: 10px; padding: 8px 6px; grid-template-columns: 22px 40px minmax(0, 1fr) auto; }
+  .lb-pav :is(.ui-av, .lb-open) { --s: 48px; } .is-1 .lb-pav :is(.ui-av, .lb-open) { --s: 58px; }
+  .is-1 .lb-seat-top { min-height: 128px; }
+  .lb-duel { padding: 0 12px; }
+}
+
+/* the real board with few players (NEXT_MESSAGE_16): an empty pedestal = a quiet dashed ring + "Free spot";
+   the invitation card (sign in / rated quiz + Challenge a friend); offline = the empty podium + one small note */
+.lb-open { display: block; width: var(--s); height: var(--s); border-radius: 50%; border: 1.5px dashed var(--line-strong); background: var(--tint-1); }
+.lb-pname.is-open { margin-bottom: 6px; color: var(--text-dim); font-size: max(0.85rem, var(--fs-min)); font-weight: var(--fw-semi); }
+.lb-first-go { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
+.lb-note { display: flex; align-items: center; gap: 12px; padding: 8px 6px; font-size: 0.92rem; color: var(--text-dim); }
+.lb-note > span { flex: 1; }
+.lb-me .ui-btn { padding-inline: 14px; font-size: 0.92rem; }   /* the Russian label is long: it touched the edges */
+
+/* ---------- phones, NEXT_MESSAGE_18 §3 ---------- */
+@media (max-width: 768px) {
+  .lb-first-go .ui-btn { max-width: 100%; padding-inline: 18px; white-space: normal; }
+  .lb-chip:first-child:not(:last-child) { display: none; }   /* the streak is in the top bar already; "This week" needs the room */
+}

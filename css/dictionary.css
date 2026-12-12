@@ -1,0 +1,180 @@
+/* DICTIONARY — layout of dictionary.html (redesign D5, 2026-12-11). Colours / sizes from tokens.css,
+   shared pieces from ui.css (word of the day + translator 5h, tiles, chips, buttons, bars).
+   Order (NEXT_MESSAGE_15 §6, compact: the first cards show at 1536 × 770): title → one progress line →
+   full-width search → the six letters → topic chips → word cards → pages → translator → word request.
+   The word of the day is on Home only. */
+
+.dc { padding-top: 32px; }
+.dc-head { min-width: 0; }
+.dc-h1 { margin-top: 8px; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.04; letter-spacing: -0.03em; }
+
+/* the progress line: the number and a blue bar side by side (no tiles here — the dictionary is a lookup tool) */
+.dc-prog:empty { min-height: 43px; } .dc-keys:empty { min-height: 50px; }   /* drawn by app.js: their room is kept */
+.dc-prog { margin-top: 12px; display: flex; align-items: center; gap: 14px; }
+.dc-prog-t { font-size: 0.9rem; font-weight: 600; color: var(--text-dim); white-space: nowrap; }
+.dc-prog-t b { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.05rem; color: var(--text); }
+.dc-prog .ui-bar { flex: 1; max-width: 240px; height: 6px; }
+
+/* the search: a big glass field + the result-count chip */
+.dc-search {
+  position: relative; max-width: none; margin: 18px 0 0; display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 12px 0 20px;
+  border-radius: var(--r-pill); background: var(--glass), var(--glass-base); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+  box-shadow: inset 0 0 0 1px var(--glass-edge), inset 0 1px 0 rgba(255, 255, 255, 0.1), var(--sh-float);
+  transition: box-shadow 0.2s ease;
+}
+.dc-search:focus-within { box-shadow: inset 0 0 0 1.5px var(--accent-light), inset 0 1px 0 rgba(255, 255, 255, 0.1), var(--sh-float); }
+.dc-search > .ico { width: 22px; height: 22px; flex-shrink: 0; color: var(--text-dim); }
+.dc-search input {
+  flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; color: var(--text);
+  font-family: var(--font-display); font-weight: var(--fw-semi); font-size: 1.1rem;
+}
+.dc-search input::placeholder { color: var(--text-faint); font-weight: 500; }
+.dc-search input::-webkit-search-cancel-button { filter: grayscale(1); opacity: 0.6; }
+.dc-count { flex-shrink: 0; white-space: nowrap; background: var(--tint-2); color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.dc-count:empty { display: none; }
+
+/* the six Karakalpak letters: keycaps (ui.css .ui-key) that type into the search */
+.dc-keys { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+
+
+/* ---------- topic chips: one row, scrolls sideways; each chip = a jewel icon tile + name + count ---------- */
+.dc-browse { margin-top: 22px; scroll-margin-top: 84px; }
+.dc-cats { position: relative; display: flex; align-items: center; gap: 8px; max-width: none; }   /* as wide as the cards (styles.css .pills-wrap: 1100px) */
+.dc-cats:has(.dc-chips:empty) { display: none; }   /* the words did not load: no empty row with arrows … */
+.dc-cats:has(.dc-chips:empty):has(+ .dc-grid[aria-busy]) { display: flex; min-height: 58px; visibility: hidden; }   /* … while they load: its room is kept */
+.dc-chips {
+  flex: 1; min-width: 0; display: flex; gap: 8px; padding: 4px 2px 10px; overflow-x: auto; scroll-snap-type: x proximity;
+  scrollbar-width: none; -webkit-mask: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 18px), transparent); mask: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 18px), transparent);
+}
+.dc-chips::-webkit-scrollbar { display: none; }
+.dc-chip {
+  flex-shrink: 0; scroll-snap-align: start; display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 14px 0 8px;
+  border: 0; border-radius: var(--r-pill); cursor: pointer; white-space: nowrap;
+  background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong), var(--sh-btn-edge-dark);
+  font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 0.88rem;
+  transition: box-shadow 0.2s ease, background-color 0.2s ease, transform var(--t-fast) ease;
+}
+.dc-chip .ui-tile { --s: 32px; border-radius: 50%; }
+.dc-chip .ui-tile .ph { width: 18px; height: 18px; }
+.dc-chip em { font-style: normal; font-size: max(0.74rem, var(--fs-min)); font-weight: var(--fw-semi); color: var(--text-faint); font-variant-numeric: tabular-nums; }
+.dc-chip:active { transform: translateY(2px); }
+.dc-chip[aria-pressed="true"] { background: var(--accent-soft); color: var(--text); box-shadow: inset 0 0 0 1.5px var(--accent-light), var(--sh-btn-edge-dark); }
+.dc-chip[aria-pressed="true"] em { color: var(--accent-light); }
+@media (hover: hover) { .dc-chip:hover:not([aria-pressed="true"]) { box-shadow: inset 0 0 0 1px var(--lit), var(--sh-btn-edge-dark); } }
+.dc-arrow {
+  flex-shrink: 0; width: var(--touch); height: var(--touch); margin-bottom: 6px; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong), var(--sh-btn-edge-dark);
+}
+.dc-arrow .ico { width: 20px; height: 20px; }
+.dc-arrow:disabled { opacity: 0.3; cursor: default; }
+
+/* ---------- word cards: dark bevelled, the word big, the topic a quiet chip; flip = rotateY ---------- */
+.dc-grid { margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.dc-card { position: relative; height: 196px; perspective: 1100px; content-visibility: auto; contain-intrinsic-size: auto 196px; overflow-clip-margin: 12px; }   /* off-screen cards skip layout + paint (NEXT_MESSAGE_13) */
+.dc-inner { position: relative; height: 100%; transform-style: preserve-3d; transition: transform 0.55s var(--ease-out); }
+.dc-card.flipped .dc-inner { transform: rotateY(180deg); }
+.dc-face {
+  position: absolute; inset: 0; border-radius: 22px; -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong), inset 0 1px 0 rgba(255, 255, 255, 0.05), var(--sh-btn-edge-dark);
+}
+.dc-back { transform: rotateY(180deg); background: var(--surface-2); }
+.dc-flip {
+  width: 100%; height: 100%; padding: 16px 18px 14px; border: 0; border-radius: inherit; background: none; color: var(--text); cursor: pointer;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-align: left;
+}
+.dc-cat { max-width: calc(100% - 40px); padding: 4px 10px; border-radius: var(--r-pill); background: var(--tint); font-size: max(0.7rem, var(--fs-min)); font-weight: var(--fw-semi); color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-shrink: 0; }
+@media (min-width: 769px) { .dc-cat { white-space: normal; border-radius: 14px; line-height: 1.3; } }   /* a long topic takes two lines instead of "…" */
+.dc-word { margin: auto 0; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: clamp(1.45rem, 2vw, 1.85rem); line-height: 1.1; letter-spacing: -0.02em; overflow-wrap: break-word; max-width: 100%; }
+.dc-word.is-long { font-size: clamp(1.2rem, 1.5vw, 1.4rem); }
+.dc-word.is-xlong { font-size: 1.05rem; line-height: 1.2; }
+.dc-mean { margin-top: auto; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 1.18rem; line-height: 1.25; overflow-wrap: anywhere; }
+.dc-mean2 { margin-bottom: auto; font-size: 0.9rem; line-height: 1.35; color: var(--text-dim); overflow-wrap: anywhere; }
+.dc-hint { display: inline-flex; align-items: center; gap: 6px; font-size: max(0.72rem, var(--fs-min)); font-weight: 600; color: var(--text-faint); }
+.dc-hint .ico { width: 14px; height: 14px; }
+@media (hover: hover) { .dc-flip:hover .dc-hint { color: var(--text-dim); } .dc-card:hover .dc-face { box-shadow: inset 0 0 0 1px var(--lit), inset 0 1px 0 rgba(255, 255, 255, 0.05), var(--sh-btn-edge-dark); } }
+.dc-flip:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* the learned toggle = ui.css 5j (.ui-learn); here only the card tint */
+.dc-card.is-learned .dc-face { background-image: linear-gradient(160deg, var(--ok-soft), transparent 70%); }
+
+/* skeleton cards while words.json loads (static in the html) */
+.dc-skel { height: 196px; border-radius: 22px; padding: 18px; display: grid; align-content: space-between; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.dc-skel i { display: block; height: 12px; width: 40%; border-radius: 6px; background: var(--tint-2); }
+.dc-skel i:nth-child(2) { height: 28px; width: 70%; }
+.dc-skel i:nth-child(3) { width: 30%; }
+
+/* empty / failed */
+.dc-state { margin-top: 18px; padding: 36px 24px; display: grid; justify-items: center; gap: 10px; text-align: center; }
+.dc-state-obj { width: 84px; margin-bottom: 6px; }
+.dc-state-h { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.35rem; line-height: 1.2; overflow-wrap: anywhere; }
+.dc-state-p { max-width: 440px; color: var(--text-dim); line-height: 1.5; }
+.dc-state-act { margin-top: 8px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+/* pages */
+.dc-pages { margin-top: 24px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; }
+.dc-pages:empty { display: none; }
+.dc-page {
+  min-width: var(--touch); height: var(--touch); padding: 0 12px; border: 0; border-radius: var(--r-pill); cursor: pointer; display: grid; place-items: center;
+  background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong), var(--sh-btn-edge-dark);
+  font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 0.9rem; font-variant-numeric: tabular-nums;
+}
+.dc-page .ico { width: 18px; height: 18px; }
+.dc-page.is-on { background: var(--accent); color: #fff; box-shadow: var(--sh-btn-edge-dark); }
+.dc-page:disabled { opacity: 0.3; cursor: default; }
+.dc-gap { padding: 0 2px; color: var(--text-faint); }
+
+/* the translator section (the home component) */
+.dc-tr { padding-bottom: 0; }
+
+/* motion: a card cascade on a new page / search, the check pops, the check dips while the card turns */
+@media (prefers-reduced-motion: no-preference) {
+  .dc-card.is-in { animation: mo-dc-in 0.34s var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 28ms); }
+  .dc-skel i { animation: mo-dc-skel 1.2s ease-in-out infinite alternate; }
+}
+@keyframes mo-dc-in { from { opacity: 0; transform: translateY(10px); } }
+@keyframes mo-dc-skel { to { opacity: 0.45; } }
+/* reduced motion: the card cross-fades instead of turning */
+@media (prefers-reduced-motion: reduce) {
+  .dc-inner { transition: none; transform: none !important; }
+  .dc-face { transition: opacity 0.2s linear; }
+  .dc-back { transform: none; opacity: 0; }
+  .dc-card.flipped .dc-front { opacity: 0; }
+  .dc-card.flipped .dc-back { opacity: 1; }
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 768px) {
+  .dc { padding-top: 24px; }
+  .dc-search { height: 56px; margin-top: 20px; padding-left: 16px; }
+  .dc-search input { font-size: 1rem; }
+  .dc-arrow { display: none; }
+  .dc-chips { padding-bottom: 6px; margin: 0 calc(var(--gutter) * -1); padding-left: var(--gutter); padding-right: var(--gutter); -webkit-mask: none; mask: none; }
+  .dc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .dc-card, .dc-skel { height: 158px; }
+  .dc-flip { padding: 12px 12px 10px; gap: 6px; }
+  .dc-word { font-size: 1.3rem; }
+  .dc-word.is-long { font-size: 1.05rem; }
+  .dc-word.is-xlong { font-size: 0.92rem; }
+  .dc-search:has(input:placeholder-shown) .dc-count { display: none; }   /* the count only while searching: room for the placeholder */
+  .dc-mean { font-size: 1rem; }
+  .dc-mean2 { font-size: max(0.8rem, var(--fs-min)); }
+  .dc-hint { font-size: max(0.66rem, var(--fs-min)); }
+  .dc-face, .dc-skel { border-radius: 18px; }
+}
+@media (max-width: 360px) { .dc-word { font-size: 1.15rem; } .dc-word.is-long { font-size: 0.98rem; } .dc-cat { font-size: max(0.64rem, var(--fs-min)); } }
+
+/* ---------- phones, NEXT_MESSAGE_18 §3 ---------- */
+@media (max-width: 768px) {
+  .dc-chips { scroll-padding: 0 var(--gutter); }   /* the first chip no longer snaps to the screen edge */
+  .dc-search #searchInput { padding: 0; }            /* the placeholder fits at 360 */
+  .dc-search #searchInput::placeholder { letter-spacing: -0.035em; }
+}
+@media (max-width: 480px) {   /* one wide card a row: two at 360 cut the topic names */
+  .dc-grid { grid-template-columns: minmax(0, 1fr); }
+  .dc-card, .dc-skel { height: 128px; contain-intrinsic-size: auto 128px; }
+}
+/* the face turned away is also hidden once the flip ends: some WebKit builds ignore backface-visibility and showed it mirrored */
+@media (prefers-reduced-motion: no-preference) {
+  .dc-card:not(.flipped) .dc-back, .dc-card.flipped .dc-front { visibility: hidden; transition: visibility 0s 0.55s; }
+}
+@supports not (overflow-clip-margin: 1px) { .dc-flip:focus-visible { outline-offset: -2px; } }   /* Safari cut the ring at the card's edge */

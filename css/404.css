@@ -1,0 +1,38 @@
+/* 404 (redesign D5, 2026-12-11) — layout only; values from tokens.css, pieces from ui.css.
+   The qalpaq (logo-mono.svg as a mask, chrome / gunmetal) over a soft blue pool, the h1, a search
+   that goes to the dictionary (?q=), three links. */
+.nf4 { min-height: calc(100vh - 220px); min-height: calc(100svh - 220px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-top: 56px; padding-bottom: var(--sp-9); }
+.nf4-hat {
+  position: relative; width: 136px; aspect-ratio: 56 / 51;
+  background: var(--chrome);
+  -webkit-mask: url(/public/assets/logo-mono.svg) center / contain no-repeat; mask: url(/public/assets/logo-mono.svg) center / contain no-repeat;
+  transform: rotate(-8deg);
+}
+.nf4::before {   /* the blue pool behind the hat */
+  content: ''; position: absolute; z-index: -1; top: 0; left: 50%; width: 340px; height: 260px; margin-left: -170px;
+  background: radial-gradient(closest-side, var(--accent-soft), transparent); pointer-events: none;
+}
+.nf4 { position: relative; isolation: isolate; }
+.nf4-code { margin-top: var(--sp-6); }
+.nf4-h1 { margin-top: 10px; max-width: 14ch; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1.05; letter-spacing: var(--tracking-tight); color: var(--text); text-wrap: balance; }
+.nf4-text { margin-top: 14px; max-width: 460px; font-size: var(--fs-lg); line-height: 1.6; color: var(--text-dim); text-wrap: balance; }
+
+.nf4-search { position: relative; width: 100%; max-width: 520px; margin-top: var(--sp-7); display: flex; gap: 8px; }
+.nf4-search > .ico { position: absolute; left: 16px; top: 50%; width: 20px; height: 20px; margin-top: -10px; color: var(--text-faint); pointer-events: none; }
+.nf4-search .ui-input { min-height: 52px; padding-left: 46px; font-size: 1rem; border-radius: var(--r-pill); }
+.nf4-search .ui-btn { flex: none; }
+
+.nf4-links { margin-top: var(--sp-6); display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .nf4-hat { animation: mo-nf-drift 6s ease-in-out infinite alternate; }
+  @keyframes mo-nf-drift { from { transform: rotate(-8deg) translateY(0); } to { transform: rotate(-4deg) translateY(-8px); } }
+}
+@media (max-width: 480px) {
+  .nf4 { padding-top: 40px; }
+  .nf4-hat { width: 108px; }
+  .nf4-search { flex-direction: column; }
+  .nf4-search > .ico { top: 26px; }
+  .nf4-links { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); }
+  .nf4-links .ui-btn { padding-left: 8px; padding-right: 8px; }
+}
