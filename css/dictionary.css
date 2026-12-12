@@ -84,9 +84,13 @@
 }
 .dc-cat { max-width: calc(100% - 40px); padding: 4px 10px; border-radius: var(--r-pill); background: var(--tint); font-size: max(0.7rem, var(--fs-min)); font-weight: var(--fw-semi); color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-shrink: 0; }
 @media (min-width: 769px) { .dc-cat { white-space: normal; border-radius: 14px; line-height: 1.3; } }   /* a long topic takes two lines instead of "…" */
-.dc-word { margin: auto 0; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: clamp(1.45rem, 2vw, 1.85rem); line-height: 1.1; letter-spacing: -0.02em; overflow-wrap: break-word; max-width: 100%; }
+.dc-word { margin: auto 0 0; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: clamp(1.45rem, 2vw, 1.85rem); line-height: 1.1; letter-spacing: -0.02em; overflow-wrap: break-word; max-width: 100%; }
 .dc-word.is-long { font-size: clamp(1.2rem, 1.5vw, 1.4rem); }
 .dc-word.is-xlong { font-size: 1.05rem; line-height: 1.2; }
+.dc-gloss {   /* the meaning under the word; two lines at most, the flip shows it whole */
+  margin: -2px 0 auto; max-width: 100%; font-size: 0.98rem; line-height: 1.3; color: var(--text-dim); overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
 .dc-mean { margin-top: auto; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 1.18rem; line-height: 1.25; overflow-wrap: anywhere; }
 .dc-mean2 { margin-bottom: auto; font-size: 0.9rem; line-height: 1.35; color: var(--text-dim); overflow-wrap: anywhere; }
 .dc-hint { display: inline-flex; align-items: center; gap: 6px; font-size: max(0.72rem, var(--fs-min)); font-weight: 600; color: var(--text-faint); }
@@ -171,7 +175,7 @@
 }
 @media (max-width: 480px) {   /* one wide card a row: two at 360 cut the topic names */
   .dc-grid { grid-template-columns: minmax(0, 1fr); }
-  .dc-card, .dc-skel { height: 128px; contain-intrinsic-size: auto 128px; }
+  .dc-card, .dc-skel { height: 144px; contain-intrinsic-size: auto 144px; }
 }
 /* the face turned away is also hidden once the flip ends: some WebKit builds ignore backface-visibility and showed it mirrored */
 @media (prefers-reduced-motion: no-preference) {

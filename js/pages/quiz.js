@@ -267,7 +267,9 @@
       requestAnimationFrame(() => requestAnimationFrame(() => {
         sh.classList.add('is-open');
         // the answers must stay visible above the sheet (short screens: 1536 × 770): scroll just enough
-        const top = innerHeight - $('.qz-sheet-in').offsetHeight - 28, over = $('#quizOptions').getBoundingClientRect().bottom - top;
+        // (and a guest's whole "Sign in…" line under them)
+        const guest = $('#quizRateGuest'), last = guest.hidden ? $('#quizOptions') : guest;
+        const top = innerHeight - $('.qz-sheet-in').offsetHeight - 28, over = last.getBoundingClientRect().bottom - top;
         if (over > 0) scrollBy({ top: over, behavior: MOTION_OK ? 'smooth' : 'instant' });
       }));
       $('#quizNext').focus({ preventScroll: true });

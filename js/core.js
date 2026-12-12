@@ -108,9 +108,9 @@
     'dc.progOf': 'of {total} words learned', 'dc.prog0': 'No words learned yet — tick the check on a card you already know.',
     'dc.noneH': 'No words here', 'dc.noneQ': 'Nothing for “{q}” yet', 'dc.noneP': 'The dictionary is still growing. Ask for this word — we read every request.',
     'dc.request': 'Request this word', 'dc.showAll': 'Show all words', 'dc.failH': 'The words didn’t load', 'dc.retry': 'Try again',
-    'dc.flipTo': '{w} — show the meaning', 'dc.flipBack': '{w} — back to the word', 'dc.learn': 'Mark “{w}” as learned', 'dc.unlearn': '“{w}” is learned — press to undo',
+    'dc.flipTo': '{w} — show the meaning', 'dc.flipBack': '{w} — back to the word', 'dc.more': 'Tap for more', 'dc.learn': 'Mark “{w}” as learned', 'dc.unlearn': '“{w}” is learned — press to undo',
     'dc.page': 'Page {n}', 'dc.prev': 'Previous page', 'dc.next': 'Next page',
-    'fc.kicker': 'Learn new words', 'fc.sub': 'Flip the card, then say if you knew it. The words you know count as learned.',
+    'fc.sub': 'Flip the card, then say if you knew it. The words you know count as learned.',
     'fc.controls': 'Card controls', 'fc.prev': 'Prev', 'fc.flip': 'Flip', 'fc.next': 'Next', 'fc.know': 'I know it',
     'fc.keys': '<kbd>Space</kbd> flip · <kbd>←</kbd> <kbd>→</kbd> move · <kbd>K</kbd> I know it',
     'fc.endH': 'You know {k} of {n}', 'fc.endSome': 'Go through the rest once more, then try the quiz.', 'fc.endAll': 'Every word in this topic is yours.',
@@ -154,8 +154,7 @@
     // the duel (D3, 2026-12-07)
     'duel.h': 'Duel', 'duel.sub': 'Same 10 words. First right answer takes the point.',
     'duel.friend': 'Challenge a friend', 'duel.friendP': 'Send a link — play now or later.',
-    'duel.random': 'Random opponent', 'duel.randomP': 'Whoever is online right now.',
-    'duel.bot': 'Practice with a bot', 'duel.botP': 'No account needed. The bot plays at a learner’s pace.',
+    'duel.bot': 'Quick match: play a bot now', 'duel.botP': 'No account needed. The bot plays at a learner’s pace.',
     'duel.nick': 'Your nickname', 'duel.nickHint': '2–20 letters, digits, spaces or _', 'duel.nickBad': 'Use 2–20 letters, digits, spaces or _.',
     'duel.recent': 'Recent duels', 'duel.rematch': 'Rematch', 'duel.won': 'Won', 'duel.lost': 'Lost', 'duel.draw': 'Draw',
     'duel.inviteH': 'Your duel link', 'duel.copy': 'Copy', 'duel.copied': 'Copied', 'duel.share': 'Share',
@@ -163,14 +162,13 @@
     'duel.waiting': 'Waiting for {name}…', 'duel.waitingFriend': 'Waiting for your friend…', 'duel.cancel': 'Cancel',
     'duel.botInstead': 'Play a bot while you wait', 'duel.linkKeeps': 'The link works for 14 days — your friend can also play later.',
     'duel.friendName': 'Your friend', 'duel.join': 'Join the duel', 'duel.joinP': 'Your friend challenged you: the same 10 words, first right answer wins.',
-    'duel.searching': 'Looking for an opponent…', 'duel.noOne': 'No one is free right now.', 'duel.playBot': 'Play a bot', 'duel.keepLooking': 'Keep looking',
     'duel.ready': 'Get ready', 'duel.of': '{n} / {total}', 'duel.you': 'You', 'duel.botTag': 'bot',
     'duel.got': '{name} got it', 'duel.missed': '{name} missed', 'duel.out': 'Wrong — you’re out of this word',
     'duel.timeUp': 'Time’s up', 'duel.nobodyGot': 'Nobody got it', 'duel.plusYou': '+1 You', 'duel.plusThem': '+1 {name}', 'duel.nobody': 'Nobody',
     'duel.exit': 'Leave the duel', 'duel.winH': 'You win!', 'duel.drawH': 'Draw', 'duel.oppWins': '{name} wins',
     'duel.soClose': 'So close — just one word in it.', 'duel.levelDrop': 'Rematch: the bot’s level drops to {n}.', 'duel.levelUp': 'The bot moves up to level {n}.',
     'duel.review': 'Review the words you missed ({n})', 'duel.clean': 'Clean sweep. Nothing to review.',
-    'duel.level': 'Level {n}', 'duel.levelChip': 'bot · level {n}', 'duel.botRecord': 'you won {w} of {g}', 'duel.botFirst': 'your first game', 'duel.play': 'Play',
+    'duel.level': 'Level {n}', 'duel.botRecord': 'you won {w} of {g}', 'duel.botFirst': 'your first game', 'duel.play': 'Play',
     'duel.howH': 'How a duel works', 'duel.how1': 'The same 10 words for both of you', 'duel.how2': 'The first right answer takes the word', 'duel.how3': 'A wrong answer locks you out of that word only',
     'duel.nickH': 'Pick a nickname', 'duel.nickP': 'Your opponent will see it.', 'duel.continue': 'Continue', 'duel.missedTag': 'missed',
     'duel.words': 'The 10 words', 'duel.backTop': 'Back to Top',
@@ -187,7 +185,7 @@
     'duel.doneWait': 'Done: {n} right. Now it’s {name}’s turn — open this link again later for the result.',
     'duel.tabH': 'You’re already in a duel in another tab', 'duel.tabP': 'Finish it there — or play here instead.',
     'duel.playHere': 'Play here', 'duel.newDuel': 'New duel',
-    'tip.duel.modes': 'Three ways to play: a friend by link, a random opponent, or a bot.',
+    'tip.duel.modes': 'Challenge a friend: send a link, then play together or each in your own time.',
     'tip.duel.bot': 'A bot at your level: it gets harder when you win, easier when you lose.',
     'tip.duel.recent': 'Your last duels — play a rematch.',
     // the leaderboard (D2, 2026-12-07)
@@ -201,12 +199,13 @@
     'lb.noPlace': 'Not on the board yet — answer a quiz round while signed in.',
     'lb.signH': 'Sign in to get on the board', 'lb.signP': 'Your quiz answers will count towards your rating.',
     'lb.emptyH': 'Be one of the first on the board', 'lb.emptyP': 'Sign in and play a rated quiz — your name goes up here.',
-    'lb.emptyPin': 'Play a rated quiz — your name goes up here.', 'lb.firstH': 'You’re one of the first here', 'lb.firstP': 'There’s room on the podium. Bring a friend.', 'lb.challenge': 'Challenge a friend', 'lb.open': 'Free spot',
+    'lb.emptyPin': 'Play a rated quiz — your name goes up here.', 'lb.firstH': 'You’re one of the first here', 'lb.firstP': 'Play another rated quiz to raise your rating.',
     'lb.offline': 'The board is offline right now. Your progress is safe on this device.',
     'qz.rateOff': 'The rating server isn’t answering — this round counts on this device.',
     'pf.nameMany': 'That’s 5 name changes today. Try again tomorrow.', 'pf.nameSave': 'Save',
-    'pf.nameRules': '3–20 characters: letters (á ǵ ı ń ó ú and Cyrillic too), digits or _. No spaces.',
-    'pf.nameBad': 'That name doesn’t fit: use 3–20 letters, digits or _, without spaces.',
+    'pf.nameRules': '3–20 characters: letters (á ǵ ı ń ó ú and Cyrillic too), digits or _.',
+    'name.short': 'At least 3 characters', 'name.long': 'At most 20 characters',
+    'name.char': '“{c}” isn’t allowed. Use letters, digits or _', 'name.spaces': 'Spaces become _',
     'qz.rateL': 'Rating', 'qz.rateTop': '#{n} on Top', 'qz.rateSign': 'Sign in to get a rating',
     'lb.playQuiz': 'Play a quiz round',
     'lb.errorH': 'The board didn’t load', 'lb.errorP': 'Check the connection and try again.', 'lb.retry': 'Try again',
@@ -223,7 +222,7 @@
     'tip.lb.podium': 'The top three of the board.',
     'tip.lb.me': 'Your place — or how to get on the board.',
     // the redesigned quiz page (D1, 2026-12-07)
-    'qz.kicker': 'Test yourself', 'qz.topic': 'Topic', 'qz.answers': 'Answers in',
+    'qz.topic': 'Topic', 'qz.answers': 'Answers in',
     'qz.review': 'Review my mistakes ({n})', 'qz.bestL': 'Best round', 'qz.exit': 'End the round',
     'qz.keys': 'Keys 1–4 pick an answer · Enter = next', 'qz.auto': 'Auto-next', 'qz.wrongH': 'Not quite',
     'qz.words': 'This round’s words', 'qz.rating': 'Rating',
@@ -272,7 +271,7 @@
     'auth.checkMail': 'Almost done: open the link in the e-mail we sent to {email}.',
     'auth.err.invalid': 'Wrong e-mail or password.', 'auth.err.exists': 'There is already an account with this e-mail — sign in instead.',
     'auth.err.taken': 'This name is taken — try another one.', 'auth.err.nameFormat': 'The name needs 3–20 letters, digits or _.',
-    'auth.err.email': 'Check the e-mail address.', 'auth.err.password': 'The password needs at least 8 characters.',
+    'auth.err.email': 'Check the e-mail address', 'auth.err.password': 'At least 8 characters',
     'auth.err.rate': 'Too many tries. Wait a minute and try again.', 'auth.err.network': 'No connection. Try again.',
     'auth.err.generic': 'Something went wrong. Try again.',
     'a11y.profile': 'Your profile: {name}',
@@ -283,7 +282,7 @@
     'streak.signHint': 'Sign in so your streak isn’t lost on another device',
     'footer.privacy': 'Privacy',
     // the privacy page (v137)
-    'priv.title': 'Privacy', 'priv.kicker': 'Your data', 'priv.toc': 'On this page',
+    'priv.title': 'Privacy', 'priv.toc': 'On this page',
     'priv.lead': 'Qaraqalpaq Tili is a free, non-commercial project. Here is exactly what it keeps — and what it doesn\'t.',
     'priv.storeH': 'What is stored',
     'priv.store': '<li><strong>Your e-mail and password</strong> — only if you create an account. The password is kept by Supabase, our database host, as a one-way hash: nobody can read it.</li><li><strong>Your name on the leaderboard</strong> — the one you choose. A real name is not needed.</li><li><strong>Your progress</strong> — learned words, quiz results (each rated answer too) and the words you got wrong (to review them), your daily goal, rating, streak and Sózle stats, so they follow you to other devices. Without an account they stay only in this browser.</li><li><strong>Duels with friends</strong> — the nickname you type (or your account name), your answers and the score. Both players and anyone with the duel link can see the names and the score. Duels are deleted after 90 days. Duels with the bot stay in this browser.</li><li><strong>Anonymous visit counters</strong> — a random device number and, for each day, how many pages, quiz answers, Sózle games and learned words. This shows how many people come back. If you are signed in, the day is linked to your account.</li><li><strong>Words the translator could not find</strong> — saved without anything about you, so we know which words to add.</li><li><strong>What you send in the feedback and “missing word” forms</strong> — it goes to Google Forms.</li>',
@@ -335,7 +334,7 @@
     'about.h': 'Who made this, and why', 'about.story': 'Hi, I’m Musa. I built Qaraqalpaq Tili because I couldn’t find a simple, modern way to learn Karakalpak online, so I made one. It’s free, and I keep adding words and new ways to practice. If a word is missing or wrong, write to me on Telegram.', 'about.kk': 'Xosh keldińiz!', 'about.kkTr': 'Welcome!',
     'about.checked': 'Every word is checked by a native speaker from Nukus.',
     'about.phrases.one': 'phrase', 'about.phrases.many': 'phrases', 'about.topics.one': 'topic', 'about.topics.many': 'topics',
-    'h.letters': 'Karakalpak letters — tap to type', 'h.lettersAria': 'Type {l} into the translator',
+    'h.letters': 'Karakalpak letters — tap to type', 'h.lettersAria': 'Type {l} into the translator', 'dc.lettersAria': 'Type {l} into the search',
     'h.wotd': 'Word of the day', 'h.learnIt': 'Learn it', 'h.inDict': 'In the dictionary', 'h.weekWords': "This week's words",
     'h.pos.verb': 'verb', 'h.pos.adjective': 'adjective', 'h.pos.numeral': 'numeral', 'h.pos.phrase': 'phrase',
     'h.total': 'Words learned', 'h.today': 'Learned today', 'h.best': 'Quiz record',
@@ -490,9 +489,9 @@
     'dc.progOf': 'из {total} слов выучено', 'dc.prog0': 'Пока ни одного выученного слова — отметь галочкой карточку, которую уже знаешь.',
     'dc.noneH': 'Здесь пусто', 'dc.noneQ': 'По запросу «{q}» пока ничего', 'dc.noneP': 'Словарь ещё растёт. Попроси добавить это слово — мы читаем каждую заявку.',
     'dc.request': 'Попросить это слово', 'dc.showAll': 'Показать все слова', 'dc.failH': 'Слова не загрузились', 'dc.retry': 'Попробовать снова',
-    'dc.flipTo': '{w} — показать перевод', 'dc.flipBack': '{w} — вернуться к слову', 'dc.learn': 'Отметить «{w}» как выученное', 'dc.unlearn': '«{w}» выучено — нажми, чтобы отменить',
+    'dc.flipTo': '{w} — показать перевод', 'dc.flipBack': '{w} — вернуться к слову', 'dc.more': 'Подробнее', 'dc.learn': 'Отметить «{w}» как выученное', 'dc.unlearn': '«{w}» выучено — нажми, чтобы отменить',
     'dc.page': 'Страница {n}', 'dc.prev': 'Предыдущая страница', 'dc.next': 'Следующая страница',
-    'fc.kicker': 'Учи новые слова', 'fc.sub': 'Переверни карточку и скажи, знаешь ли слово. Знакомые слова идут в выученные.',
+    'fc.sub': 'Переверни карточку и скажи, знаешь ли слово. Знакомые слова идут в выученные.',
     'fc.controls': 'Управление карточкой', 'fc.prev': 'Назад', 'fc.flip': 'Перевернуть', 'fc.next': 'Дальше', 'fc.know': 'Знаю',
     'fc.keys': '<kbd>Пробел</kbd> перевернуть · <kbd>←</kbd> <kbd>→</kbd> листать · <kbd>K</kbd> знаю',
     'fc.endH': 'Ты знаешь {k} из {n}', 'fc.endSome': 'Пройди оставшиеся ещё раз, а потом попробуй квиз.', 'fc.endAll': 'Все слова этой темы — твои.',
@@ -561,8 +560,7 @@
     // дуэль (D3, 2026-12-07)
     'duel.h': 'Дуэль', 'duel.sub': 'Одни и те же 10 слов. Кто первым ответит верно — тот берёт очко.',
     'duel.friend': 'Вызвать друга', 'duel.friendP': 'Отправь ссылку — играйте сейчас или позже.',
-    'duel.random': 'Случайный соперник', 'duel.randomP': 'Тот, кто сейчас в сети.',
-    'duel.bot': 'Тренировка с ботом', 'duel.botP': 'Без аккаунта. Бот играет в темпе обычного ученика.',
+    'duel.bot': 'Быстрая игра: сразись с ботом', 'duel.botP': 'Без аккаунта. Бот играет в темпе обычного ученика.',
     'duel.nick': 'Твой ник', 'duel.nickHint': '2–20 букв, цифр, пробелов или _', 'duel.nickBad': 'Нужно 2–20 букв, цифр, пробелов или _.',
     'duel.recent': 'Недавние дуэли', 'duel.rematch': 'Реванш', 'duel.won': 'Победа', 'duel.lost': 'Поражение', 'duel.draw': 'Ничья',
     'duel.inviteH': 'Ссылка на дуэль', 'duel.copy': 'Копировать', 'duel.copied': 'Скопировано', 'duel.share': 'Поделиться',
@@ -570,14 +568,13 @@
     'duel.waiting': 'Ждём: {name}…', 'duel.waitingFriend': 'Ждём твоего друга…', 'duel.cancel': 'Отмена',
     'duel.botInstead': 'Сыграть с ботом, пока ждёшь', 'duel.linkKeeps': 'Ссылка работает 14 дней — друг может сыграть и позже.',
     'duel.friendName': 'Твой друг', 'duel.join': 'Принять вызов', 'duel.joinP': 'Тебя вызвали на дуэль: 10 одинаковых слов, кто первым ответит верно — побеждает.',
-    'duel.searching': 'Ищем соперника…', 'duel.noOne': 'Сейчас никого нет.', 'duel.playBot': 'Играть с ботом', 'duel.keepLooking': 'Искать дальше',
     'duel.ready': 'Приготовься', 'duel.of': '{n} / {total}', 'duel.you': 'Ты', 'duel.botTag': 'бот',
     'duel.got': '{name} — верно!', 'duel.missed': '{name} — мимо', 'duel.out': 'Мимо — это слово уже не твоё',
     'duel.timeUp': 'Время вышло', 'duel.nobodyGot': 'Никто не угадал', 'duel.plusYou': '+1 тебе', 'duel.plusThem': '+1 — {name}', 'duel.nobody': 'Никто',
     'duel.exit': 'Выйти из дуэли', 'duel.winH': 'Победа!', 'duel.drawH': 'Ничья', 'duel.oppWins': 'Победа: {name}',
     'duel.soClose': 'Совсем чуть-чуть — всего одно слово.', 'duel.levelDrop': 'Реванш: бот опустится до уровня {n}.', 'duel.levelUp': 'Бот поднимается до уровня {n}.',
     'duel.review': 'Повторить пропущенные слова ({n})', 'duel.clean': 'Чисто! Повторять нечего.',
-    'duel.level': 'Уровень {n}', 'duel.levelChip': 'бот · уровень {n}', 'duel.botRecord': 'побед: {w} из {g}', 'duel.botFirst': 'первая игра', 'duel.play': 'Играть',
+    'duel.level': 'Уровень {n}', 'duel.botRecord': 'побед: {w} из {g}', 'duel.botFirst': 'первая игра', 'duel.play': 'Играть',
     'duel.howH': 'Как проходит дуэль', 'duel.how1': 'Вам обоим — одни и те же 10 слов', 'duel.how2': 'Кто первым ответит верно — берёт слово', 'duel.how3': 'Ошибка закрывает только это слово',
     'duel.nickH': 'Выбери ник', 'duel.nickP': 'Его увидит соперник.', 'duel.continue': 'Дальше', 'duel.missedTag': 'мимо',
     'duel.words': '10 слов', 'duel.backTop': 'К таблице лидеров',
@@ -594,7 +591,7 @@
     'duel.doneWait': 'Готово: верно {n}. Теперь ход за {name} — открой эту ссылку позже, чтобы увидеть результат.',
     'duel.tabH': 'Ты уже в дуэли в другой вкладке', 'duel.tabP': 'Доиграй там — или продолжи здесь.',
     'duel.playHere': 'Играть здесь', 'duel.newDuel': 'Новая дуэль',
-    'tip.duel.modes': 'Три способа: друг по ссылке, случайный соперник или бот.',
+    'tip.duel.modes': 'Дуэль с другом: отправь ссылку — играйте вместе или каждый в своё время.',
     'tip.duel.bot': 'Бот твоего уровня: выигрываешь — он усиливается, проигрываешь — слабеет.',
     'tip.duel.recent': 'Твои последние дуэли — сыграй реванш.',
     // таблица лидеров (D2, 2026-12-07)
@@ -608,12 +605,13 @@
     'lb.noPlace': 'Тебя пока нет в таблице — сыграй раунд квиза, войдя в аккаунт.',
     'lb.signH': 'Войди, чтобы попасть в таблицу', 'lb.signP': 'Ответы в квизе будут влиять на твой рейтинг.',
     'lb.emptyH': 'Стань одним из первых в таблице', 'lb.emptyP': 'Войди и сыграй квиз на рейтинг — твоё имя появится здесь.',
-    'lb.emptyPin': 'Сыграй квиз на рейтинг — твоё имя появится здесь.', 'lb.firstH': 'Ты среди первых в таблице', 'lb.firstP': 'На пьедестале ещё есть место. Зови друга.', 'lb.challenge': 'Вызвать друга', 'lb.open': 'Свободно',
+    'lb.emptyPin': 'Сыграй квиз на рейтинг — твоё имя появится здесь.', 'lb.firstH': 'Ты среди первых в таблице', 'lb.firstP': 'Сыграй ещё один рейтинговый квиз, чтобы поднять рейтинг.',
     'lb.offline': 'Таблица сейчас недоступна. Твой прогресс сохранён на этом устройстве.',
     'qz.rateOff': 'Сервер рейтинга не отвечает — этот раунд засчитан на этом устройстве.',
     'pf.nameMany': 'Сегодня имя менялось уже 5 раз. Попробуй завтра.', 'pf.nameSave': 'Сохранить',
-    'pf.nameRules': '3–20 символов: буквы (á ǵ ı ń ó ú и кириллица тоже), цифры или _. Без пробелов.',
-    'pf.nameBad': 'Такое имя не подходит: нужно 3–20 букв, цифр или _, без пробелов.',
+    'pf.nameRules': '3–20 символов: буквы (á ǵ ı ń ó ú и кириллица тоже), цифры или _.',
+    'name.short': 'Минимум 3 символа', 'name.long': 'Максимум 20 символов',
+    'name.char': '«{c}» нельзя. Используй буквы, цифры или _', 'name.spaces': 'Пробел заменяется на _',
     'qz.rateL': 'Рейтинг', 'qz.rateTop': '#{n} в топе', 'qz.rateSign': 'Войди, чтобы получить рейтинг',
     'lb.playQuiz': 'Сыграть раунд квиза',
     'lb.errorH': 'Таблица не загрузилась', 'lb.errorP': 'Проверь интернет и попробуй ещё раз.', 'lb.retry': 'Ещё раз',
@@ -630,7 +628,7 @@
     'tip.lb.podium': 'Тройка лидеров таблицы.',
     'tip.lb.me': 'Твоё место — или как попасть в таблицу.',
     // новая страница квиза (D1, 2026-12-07)
-    'qz.kicker': 'Проверь себя', 'qz.topic': 'Тема', 'qz.answers': 'Ответы на языке',
+    'qz.topic': 'Тема', 'qz.answers': 'Ответы на языке',
     'qz.review': 'Повторить мои ошибки ({n})', 'qz.bestL': 'Лучший раунд', 'qz.exit': 'Закончить раунд',
     'qz.keys': 'Клавиши 1–4 — ответ · Enter — дальше', 'qz.auto': 'Автопереход', 'qz.wrongH': 'Не совсем',
     'qz.words': 'Слова этого раунда', 'qz.rating': 'Рейтинг',
@@ -690,7 +688,7 @@
     'auth.checkMail': 'Почти готово: открой ссылку из письма на {email}.',
     'auth.err.invalid': 'Неверный e-mail или пароль.', 'auth.err.exists': 'Аккаунт с этим e-mail уже есть — просто войди.',
     'auth.err.taken': 'Это имя уже занято — попробуй другое.', 'auth.err.nameFormat': 'В имени нужно 3–20 букв, цифр или _.',
-    'auth.err.email': 'Проверь адрес e-mail.', 'auth.err.password': 'В пароле нужно минимум 8 символов.',
+    'auth.err.email': 'Проверь адрес e-mail', 'auth.err.password': 'Минимум 8 символов',
     'auth.err.rate': 'Слишком много попыток. Подожди минуту и попробуй снова.', 'auth.err.network': 'Нет связи. Попробуй ещё раз.',
     'auth.err.generic': 'Что-то пошло не так. Попробуй ещё раз.',
     'a11y.profile': 'Твой профиль: {name}',
@@ -700,7 +698,7 @@
     'profile.deleteYes': 'Да, удалить', 'profile.cancel': 'Отмена',
     'streak.signHint': 'Войди, чтобы стрик не потерялся на другом устройстве',
     'footer.privacy': 'Приватность',
-    'priv.title': 'Приватность', 'priv.kicker': 'Твои данные', 'priv.toc': 'На этой странице',
+    'priv.title': 'Приватность', 'priv.toc': 'На этой странице',
     'priv.lead': 'Qaraqalpaq Tili — бесплатный некоммерческий проект. Вот что именно он хранит, а что нет.',
     'priv.storeH': 'Что хранится',
     'priv.store': '<li><strong>Твой e-mail и пароль</strong> — только если ты создаёшь аккаунт. Пароль хранит Supabase (наша база данных) в виде необратимого хэша: прочитать его не может никто.</li><li><strong>Имя в таблице лидеров</strong> — то, которое ты выберешь. Настоящее имя не нужно.</li><li><strong>Твой прогресс</strong> — выученные слова, результаты квиза (и каждый ответ на рейтинг) и слова с ошибками (чтобы их повторить), цель на день, рейтинг, стрик и статистика Sózle, чтобы они были с тобой на любом устройстве. Без аккаунта всё это остаётся только в этом браузере.</li><li><strong>Дуэли с друзьями</strong> — ник, который ты вводишь (или имя аккаунта), твои ответы и счёт. Имена и счёт видят оба игрока и все, у кого есть ссылка на дуэль. Дуэли удаляются через 90 дней. Дуэли с ботом остаются в этом браузере.</li><li><strong>Анонимные счётчики посещений</strong> — случайный номер устройства и за каждый день: сколько страниц, ответов в квизе, игр Sózle и выученных слов. Так видно, сколько людей возвращается. Если ты в аккаунте, день привязывается к нему.</li><li><strong>Слова, которые не нашёл переводчик</strong> — сохраняются без каких-либо данных о тебе, чтобы мы знали, что добавить.</li><li><strong>То, что ты отправляешь в формах отзыва и «нет слова»</strong> — уходит в Google Forms.</li>',
@@ -774,7 +772,7 @@
     'about.h': 'Кто это сделал и зачем', 'about.story': 'Привет, я Муса. Я сделал Qaraqalpaq Tili, потому что не нашёл простого и современного способа учить каракалпакский онлайн, и решил сделать его сам. Сайт бесплатный, и я продолжаю добавлять слова и новые режимы. Если какого-то слова нет или в нём ошибка, напиши мне в Telegram.', 'about.kk': 'Xosh keldińiz!', 'about.kkTr': 'Добро пожаловать!',
     'about.checked': 'Каждое слово проверил носитель языка из Нукуса.',
     'about.phrases.one': 'фраза', 'about.phrases.few': 'фразы', 'about.phrases.many': 'фраз', 'about.topics.one': 'тема', 'about.topics.few': 'темы', 'about.topics.many': 'тем',
-    'h.letters': 'Каракалпакские буквы — нажми, чтобы напечатать', 'h.lettersAria': 'Напечатать {l} в переводчике',
+    'h.letters': 'Каракалпакские буквы — нажми, чтобы напечатать', 'h.lettersAria': 'Напечатать {l} в переводчике', 'dc.lettersAria': 'Напечатать {l} в поиске',
     'h.wotd': 'Слово дня', 'h.learnIt': 'Учить', 'h.inDict': 'В словаре', 'h.weekWords': 'Слова этой недели',
     'h.pos.verb': 'глагол', 'h.pos.adjective': 'прилагательное', 'h.pos.numeral': 'числительное', 'h.pos.phrase': 'фраза',
     'h.total': 'Выучено слов', 'h.today': 'Выучено сегодня', 'h.best': 'Рекорд квиза',
@@ -2446,6 +2444,63 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
     if (/network|fetch|failed to fetch|load failed/.test(m)) return t('auth.err.network');
     return t('auth.err.generic');
   }
+  // ---- a field's own error (the sign-in window, Profile → Change name): the text stands right under its field,
+  // never at the bottom of the form: there a wrong name read as a wrong password (NEXT_MESSAGE_24) ----
+  // markup: <input id="X"> + <small id="XHint"> (optional) + <p class="field-err">, siblings; '' = the field is fine
+  function fieldError(input, text) {
+    const p = input.parentNode.querySelector('.field-err');
+    p.textContent = text;
+    p.hidden = !text;
+    if (text) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+  }
+  // what exactly is wrong with a name ('' = nothing). The rule itself is USERNAME_RE only
+  function nameProblem(name) {
+    name = name.trim();   // the outer spaces go when the field is left (nameSpaces)
+    const bad = Array.from(name).find(c => !USERNAME_RE.test(c.repeat(3)));
+    if (bad) return t('name.char', { c: bad });
+    return USERNAME_RE.test(name) ? '' : t(name.length < 3 ? 'name.short' : 'name.long');
+  }
+  // spaces BETWEEN two characters become one "_" (the caret stays, the hint under the field says so); outer ones
+  // never do (Android adds a space after a suggested word) and go with done = the field is left or sent.
+  // nameRaw = the same text with our "_" still as spaces, so a "_" the person typed is never taken for ours
+  function nameSpaces(input, done) {
+    const now = input.value, old = input.nameShown || '', was = input.nameRaw || '', max = Math.min(now.length, old.length);
+    let a = 0, z = 0;   // the unchanged start and end
+    while (a < max && now[a] === old[a]) a++;
+    while (z < max - a && now[now.length - 1 - z] === old[old.length - 1 - z]) z++;
+    let raw = (was.slice(0, a) + now.slice(a, now.length - z) + was.slice(was.length - z)).replace(/(\S)\s+(?=\S)/g, '$1 ');
+    if (done) raw = raw.trim();
+    const shown = raw.replace(/(\S)\s(?=\S)/g, '$1_'), spaced = shown !== raw;
+    input.nameRaw = raw; input.nameShown = shown;
+    if (shown !== now) {
+      const at = input.selectionStart - (now.length - shown.length);
+      input.value = shown;
+      if (!done) input.setSelectionRange(at, at);
+    }
+    if (spaced) $(`#${input.id}Hint`).textContent = t('name.spaces');
+    return spaced;
+  }
+  function authProblem(input) {
+    const v = input.value;
+    if (input.name === 'username') return nameProblem(v);
+    if (input.name === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : t('auth.err.email');
+    return v.length < 8 ? t('auth.err.password') : '';
+  }
+  // while typing: an error shows only in a field that was left once (or after submit) and goes as soon as it is fixed
+  function onAuthInput(e) {
+    const f = e.target;
+    if (f.name === 'username') nameSpaces(f);
+    fieldError(f, f.dataset.left ? authProblem(f) : '');
+  }
+  function onAuthLeave(e) {
+    const f = e.target;
+    if (f.name === 'username') nameSpaces(f, true);
+    // leaving for a button (submit, a tab, ×): an error now would move the button away from under the pointer
+    if (f.tagName !== 'INPUT' || !f.value || (e.relatedTarget && e.relatedTarget.closest('button'))) return;
+    f.dataset.left = '1';
+    const text = authProblem(f);
+    if (text) fieldError(f, text);   // never cleared here: "this name is taken" stays until the name changes
+  }
   function buildAuthModal() {
     const wrap = document.createElement('div');
     wrap.className = 'auth-modal';
@@ -2463,6 +2518,8 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
       }
     });
     wrap.addEventListener('submit', onAuthSubmit);
+    wrap.addEventListener('input', onAuthInput);
+    wrap.addEventListener('focusout', onAuthLeave);
     wrap.addEventListener('click', e => {
       const tab = e.target.closest('[data-auth-tab]');
       if (tab) drawAuth(tab.dataset.authTab);
@@ -2472,6 +2529,10 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
   function drawAuth(mode, msg) {
     authModal.dataset.mode = mode;
     const create = mode === 'create';
+    // <label> outside the messages, so a screen reader hears the name, then the hint and the error as the description
+    const field = (id, label, attrs, hint) => `<div class="auth-field"><label for="${id}"><span>${escapeHtml(label)}</span></label>
+            <input id="${id}" ${attrs} required aria-describedby="${hint ? id + 'Hint ' : ''}${id}Err">
+            ${hint ? `<small id="${id}Hint">${escapeHtml(hint)}</small>` : ''}<p class="field-err" id="${id}Err" role="alert" hidden></p></div>`;
     authModal.innerHTML = `
       <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
         <button type="button" class="auth-x" data-auth-close aria-label="${escapeHtml(t('auth.close'))}">${icon('x')}</button>
@@ -2482,14 +2543,9 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
           <button type="button" role="tab" data-auth-tab="create" aria-selected="${create}" class="${create ? 'on' : ''}">${escapeHtml(t('auth.tabCreate'))}</button>
         </div>
         <form class="auth-form" novalidate>
-          ${create ? `<label class="auth-field"><span>${escapeHtml(t('auth.username'))}</span>
-            <input name="username" autocomplete="username" maxlength="20" required spellcheck="false" autocapitalize="off">
-            <small>${escapeHtml(t('auth.usernameHint'))}</small></label>` : ''}
-          <label class="auth-field"><span>${escapeHtml(t('auth.email'))}</span>
-            <input name="email" type="email" autocomplete="email" required spellcheck="false" autocapitalize="off"></label>
-          <label class="auth-field"><span>${escapeHtml(t('auth.password'))}</span>
-            <input name="password" type="password" autocomplete="${create ? 'new-password' : 'current-password'}" minlength="8" required>
-            ${create ? `<small>${escapeHtml(t('auth.passwordHint'))}</small>` : ''}</label>
+          ${create ? field('auName', t('auth.username'), 'name="username" autocomplete="username" spellcheck="false" autocapitalize="off"', t('auth.usernameHint')) : ''}
+          ${field('auMail', t('auth.email'), 'name="email" type="email" autocomplete="email" spellcheck="false" autocapitalize="off"')}
+          ${field('auPass', t('auth.password'), `name="password" type="password" autocomplete="${create ? 'new-password' : 'current-password'}"`, create && t('auth.passwordHint'))}
           <p class="auth-msg${msg && msg.ok ? ' is-ok' : ''}" role="status" aria-live="polite">${msg ? escapeHtml(msg.text) : ''}</p>
           <button type="submit" class="btn btn-primary auth-submit">${escapeHtml(t(create ? 'auth.submitCreate' : 'auth.submitIn'))}</button>
         </form>
@@ -2526,18 +2582,19 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
     const msg = form.querySelector('.auth-msg');
     const btn = form.querySelector('.auth-submit');
     const say = (text, ok) => { msg.textContent = text; msg.classList.toggle('is-ok', !!ok); };
+    if (create) nameSpaces(form.username, true);   // Enter sends without leaving the field; the browser fills in without an input event
+    const wrong = $$('input', form).filter(f => { f.dataset.left = '1'; const text = authProblem(f); fieldError(f, text); return text; });
+    if (wrong.length) { say(''); wrong[0].focus(); return; }
     const email = form.email.value.trim(), password = form.password.value;
-    const username = create ? form.username.value.trim() : '';
-    if (create && !USERNAME_RE.test(username)) { say(t('auth.err.nameFormat')); form.username.focus(); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say(t('auth.err.email')); form.email.focus(); return; }
-    if (password.length < 8) { say(t('auth.err.password')); form.password.focus(); return; }
+    const username = create ? form.username.value : '';
+    const sayAt = (name, text) => { say(''); fieldError(form[name], text); form[name].focus(); };
     btn.disabled = true; say(t('auth.busy'), true);
     try {
       const sb = await loadSupabase();
       if (create) {
         const free = await sb.rpc('username_available', { p_name: username });
         if (free.error) throw free.error;
-        if (!free.data) { say(t('auth.err.taken')); btn.disabled = false; form.username.focus(); return; }
+        if (!free.data) { btn.disabled = false; sayAt('username', t('auth.err.taken')); return; }
         const { data, error } = await sb.auth.signUp({ email, password, options: { data: { username } } });
         if (error) throw error;
         if (!data.session) {   // "Confirm email" is still on in Supabase
@@ -2552,8 +2609,11 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
         await onSignedIn(data.user, true);
       }
     } catch (err) {
-      say(authError(err));
       btn.disabled = false;
+      // the server may refuse one field too: that also goes under the field, everything else to the bottom
+      const text = authError(err);
+      const at = Object.entries({ username: ['auth.err.taken', 'auth.err.nameFormat'], email: ['auth.err.email'], password: ['auth.err.password'] }).find(([, keys]) => keys.some(k => t(k) === text));
+      if (at && form[at[0]]) sayAt(at[0], text); else say(text);
     }
   }
 
@@ -3188,11 +3248,30 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
     let ask = null, askTimer = 0, askRaf = 0;
     function placeAsk() {
       if (!ask) return;
+      if (innerWidth <= 768) {   // phones: docked above the tab bar (ui.css), on screen only while no control is under it
+        const free = askFree();
+        ask.classList.toggle('is-in', free);
+        ask.inert = !free;
+        return;
+      }
       const b = btn.getBoundingClientRect(), vw = root.clientWidth, w = ask.offsetWidth;
       const x = Math.round(Math.min(Math.max(EDGE, vw - EDGE - w), Math.max(EDGE, b.left - 10)));
       ask.style.transform = `translate3d(${x}px, ${Math.round(b.bottom + 12)}px, 0)`;
       ask.style.setProperty('--ask-caret', Math.round(Math.min(w - 20, Math.max(20, b.left + b.width / 2 - x))) + 'px');
     }
+    // no link, button or field of the page (or of the Top bar) under the note
+    function askFree() {
+      const box = ask.getBoundingClientRect();
+      return !$$('a, button, input, select, textarea, label').some(el => {
+        if (ask.contains(el)) return false;
+        const r = el.getBoundingClientRect();
+        return r.bottom > box.top && r.top < box.bottom && r.right > box.left && r.left < box.right && visible(el);
+      });
+    }
+    // a quiz round, a Sózle game, a duel (countdown + rounds): nothing pops up over it
+    const inPlay = () => root.classList.contains('du-game')
+      || !!$('#view-quiz.is-playing') && $('#quizResult').hidden
+      || !!$('#sozlePanel') && $('#sozlePanel').hidden;
     // "?" slides sideways when the home / dictionary nav shrinks into its pill:
     // keep the note under it for the half second that takes
     function trackAsk() {
@@ -3202,8 +3281,6 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
       (function tick() { placeAsk(); if (ask && Date.now() < until) askRaf = requestAnimationFrame(tick); })();
     }
     function showAsk() {
-      remember('asked', '1');   // the one-time note is shown once on the whole site (NEXT_MESSAGE_13 §4)
-      remember(page, 'asked'); // from this moment it never comes back on this page
       ask = document.createElement('div');
       ask.className = 'tour-ask';
       ask.id = 'tourAsk';
@@ -3219,6 +3296,9 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
           </div>
         </div>`;
       document.body.appendChild(ask);
+      if (innerWidth <= 768 && !askFree()) { ask.remove(); ask = null; return false; }   // a control is there: later
+      remember('asked', '1');   // the one-time note is shown once on the whole site (NEXT_MESSAGE_13 §4)
+      remember(page, 'asked'); // from this moment it never comes back on this page
       placeAsk();
       void ask.offsetWidth;
       ask.classList.add('is-in');
@@ -3229,6 +3309,7 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
       ask.addEventListener('mouseenter', () => clearTimeout(askTimer));
       ask.addEventListener('mouseleave', () => arm(4000));
       arm(15000);
+      return true;
     }
     function hideAsk() {
       if (!ask) return;
@@ -3264,7 +3345,8 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
       if (active || recall(page) || root.classList.contains('guide-done')) return; // "?" was pressed meanwhile
       if (!appReady) { if (tries > 0) setTimeout(() => offer(tries - 1), 250); return; } // words still loading
       if (root.classList.contains('tb-open')) return; // busy with the Learn sheet — next time
-      if (visible(btn)) showAsk(); // only ever the note: the tour itself waits for a yes
+      // only ever the note: the tour itself waits for a yes. Not now (a game is on, no free spot on a phone) = look again in a second
+      if (inPlay() || (visible(btn) && !showAsk())) setTimeout(() => offer(0), 1000);
     }
     const askedOnce = () => recall('asked') || GUIDE_PAGES.some(p => recall(p));   // any page's note or tour = asked
     if (canRemember && HELP_TIPS[page] && !askedOnce()) whenSettled(() => offer(24));
@@ -3549,6 +3631,22 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
   if (UI_PAGE) initUiLayer();
 const HOME_CATS = [['Basic Phrases', 'carnelian'], ['Animal World', 'amber'], ['Food & Drinks', 'coral'], ['Numbers', 'lapis'], ['Nature, Weather & Geography', 'turquoise'], ['Anatomy & Human Body', 'jade']];
   const HOME_LETTERS = ['á', 'ǵ', 'ı', 'ń', 'ó', 'ú'];
+  // a row of letter keys that type into a field at the caret (the dictionary's search, the translator). The field
+  // keeps the focus, so a phone's keyboard stays open. capitals = a capital at the start of a sentence
+  function letterKeys(row, input, capitals) {
+    const draw = () => setHTML(row, HOME_LETTERS.map(l => `<button type="button" class="ui-key fx-press" data-letter="${l}" lang="kaa" aria-label="${escapeAttr(t(capitals ? 'h.lettersAria' : 'dc.lettersAria', { l }))}"><span class="chrome-t">${l}</span></button>`).join(''));
+    draw();
+    LANG_REDRAW.push(draw);
+    row.addEventListener('mousedown', e => { if (e.target.closest('[data-letter]')) e.preventDefault(); });   // the focus stays in the field
+    row.addEventListener('click', e => {
+      const k = e.target.closest('[data-letter]');
+      if (!k) return;
+      const l = k.dataset.letter, start = capitals && /(^|[.!?…]\s|\n)\s*$/.test(input.value.slice(0, input.selectionStart));
+      input.setRangeText(start ? upKaa(l) : l, input.selectionStart, input.selectionEnd, 'end');
+      input.focus({ preventScroll: true });
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+  }
   // 3dicons.co "Premium" renders (CC0), trimmed to 300px WebP; css turns them black + silver
   const OBJ_SIZE = { bookmark: [200, 300], bulb: [300, 294], calendar: [254, 300], 'chat-bubble': [300, 272], 'chat-text': [300, 288], copy: [233, 300], fire: [231, 300], headphone: [292, 300], notebook: [272, 300], pencil: [155, 300], trophy: [229, 300], zoom: [220, 300] };
   const obj3d = (name, cls, eager) => `<span class="ui-obj${cls ? ' ' + cls : ''}" aria-hidden="true"><img src="public/3d/${name}.webp" width="${OBJ_SIZE[name][0]}" height="${OBJ_SIZE[name][1]}" alt="" decoding="async"${eager ? '' : ' loading="lazy"'}></span>`;

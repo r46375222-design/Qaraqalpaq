@@ -5,7 +5,7 @@
 
 .fc { max-width: calc(820px + 2 * var(--gutter)); padding-top: 56px; }
 .fc-head { margin-bottom: 24px; }
-.fc-h1 { margin-top: 8px; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.04; letter-spacing: -0.03em; }
+.fc-h1 { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.04; letter-spacing: -0.03em; }
 .fc-head p { margin-top: 10px; max-width: 560px; font-size: 1.02rem; line-height: 1.55; color: var(--text-dim); }
 
 /* topic select + the blue progress bar "12 / 40" */
@@ -137,7 +137,7 @@
 @media (max-width: 480px) {   /* the card and its buttons fit above the tab bar (about 500px is everything but the card) */
   .fc { padding-top: 14px; }
   .fc-head { margin-bottom: 12px; }
-  .fc-head .ui-kicker, .fc-head p { display: none; }
+  .fc-head p { display: none; }
   .fc-h1 { margin: 0; font-size: 1.5rem; }
   .fc-topic .qz-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .fc-topic .qz-sel { margin-top: 0; }

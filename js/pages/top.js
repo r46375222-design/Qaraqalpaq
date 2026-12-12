@@ -18,6 +18,10 @@
   // rows only. ?lb=sample shows the SAMPLE players (design reviews only, clearly labelled); ?lb=loading|
   // empty|few|error|guest|me-out = every state on sample data.
   
+  // FEWER THAN LB_FULL players on a tab (NEXT_MESSAGE_22 §3): the compact board — a short invitation with one
+  // button + the real rows, no podium. The loading and "can't reach it" states have no podium either.
+  // shortcut: from 8 players on the podium appears after the skeleton and pushes the list down once; draw it in the skeleton again then
+  const LB_FULL = 8;
   const LB_DUEL = true;      // the "Duel" pill opens duel.html?vs=<name> (a real friend invite; a bot only with DUEL_MOCK)
 
   function initLeaderboardPage() {
@@ -90,12 +94,11 @@
     const podium = $('#lbPodium'), list = $('#lbList'), side = $('#lbMe'), bar = $('#lbBar');
     page.setAttribute('aria-busy', lb.status === 'loading');
     if (lb.status !== 'ok') {
+      podium.hidden = true; setHTML(podium, '');
       bar.hidden = true; setHTML(side, '');
       if (lb.status === 'loading') {
-        setHTML(podium, lbPodiumHtml([null, null, null], true));
-        setHTML(list, `<p class="lb-list-h">${escapeHtml(t('lb.loading'))}</p><ol class="lb-rows">${Array.from({ length: 6 }, () => `<li class="lb-row is-skel"><span class="lb-skel lb-skel-n"></span><span class="lb-skel lb-skel-av"></span><span class="lb-skel lb-skel-t"></span></li>`).join('')}</ol>`);
+        setHTML(list, `<p class="lb-list-h">${escapeHtml(t('lb.loading'))}</p><ol class="lb-rows">${Array.from({ length: 4 }, () => `<li class="lb-row is-skel"><span class="lb-skel lb-skel-n"></span><span class="lb-skel lb-skel-av"></span><span class="lb-skel lb-skel-t"></span></li>`).join('')}</ol>`);
       } else {
-        setHTML(podium, lbPodiumHtml([null, null, null], false));
         setHTML(list, `<div class="lb-note" role="status">${icon('rotate-clockwise')}<span>${escapeHtml(t('lb.offline'))}</span><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm fx-press" data-lb-retry>${escapeHtml(t('lb.retry'))}</button></div>`);
       }
       return;
@@ -107,11 +110,14 @@
     const rows = (lb.tab === 'week' ? lb.data.week : lb.data.rating) || [];
     const inTop = rows.filter(r => r.place <= LB_LIMIT);
     const meRow = rows.find(r => r.is_me) || null;
-    setHTML(podium, lbPodiumHtml([inTop[0] || null, inTop[1] || null, inTop[2] || null], false));
-    if (inTop.length < 3) {
-      const go = guest ? `<button type="button" class="ui-btn ui-btn--primary fx-press" data-open-auth="create">${escapeHtml(t('auth.signIn'))}</button>`
+    const few = inTop.length < LB_FULL;
+    podium.hidden = few;
+    setHTML(podium, few ? '' : lbPodiumHtml(inTop.slice(0, 3)));
+    if (few) {
+      const go = guest ? `<button type="button" class="ui-btn ui-btn--primary fx-press" data-open-auth="create">${escapeHtml(t('auth.signIn'))}</button>`   // a guest's quiz is not rated
         : `<a class="ui-btn ui-btn--primary fx-press" href="quiz.html">${escapeHtml(t('lb.play'))} ${icon('arrow-right')}</a>`;
-      setHTML(list, `<div class="lb-state lb-first">${bigIcon('trophy')}<h2>${escapeHtml(t(meRow ? 'lb.firstH' : 'lb.emptyH'))}</h2><p>${escapeHtml(t(meRow ? 'lb.firstP' : guest ? 'lb.emptyP' : 'lb.emptyPin'))}</p><div class="lb-first-go">${go}<a class="ui-btn ui-btn--ghost fx-press" href="duel.html?friend=1">${icon('link')} ${escapeHtml(t('lb.challenge'))}</a></div></div>`);
+      setHTML(list, `<div class="lb-first"><div class="lb-first-t"><h2>${escapeHtml(t(meRow ? 'lb.firstH' : 'lb.emptyH'))}</h2><p>${escapeHtml(t(meRow ? 'lb.firstP' : guest ? 'lb.emptyP' : 'lb.emptyPin'))}</p></div>${go}</div>`
+        + (inTop.length ? `<h2 class="lb-list-h">${escapeHtml(t('lb.players'))}</h2><ol class="lb-rows">${inTop.map((r, i) => lbRowHtml(r, i)).join('')}</ol>` : ''));
     } else {
       const rest = inTop.slice(3), shown = rest.slice(0, lb.shown), more = rest.length - shown.length;
       const meShown = meRow && shown.includes(meRow);
@@ -121,7 +127,7 @@
     }
     setHTML(side, lbMeHtml(guest, my, rows, meRow) + lbHowHtml());
     setHTML(bar, lbBarHtml(guest, rows, meRow));
-    bar.hidden = guest && inTop.length < 3;   // the invitation card already says "Sign in"; the bar would cover it
+    bar.hidden = guest && few;   // the invitation card already says "Sign in"; the bar would cover it
     lbCountdown();
     lbWatchMe();
 
@@ -193,11 +199,10 @@
   }
 
   // the 3D podium: seats in DOM order 1, 2, 3 (read in that order), shown 2 – 1 – 3 by CSS
-  function lbPodiumHtml(seats, skel) {
+  function lbPodiumHtml(seats) {
     const hat = lbHat();
-    return `<div class="lb-light" aria-hidden="true"></div><ol class="lb-podium${skel ? ' is-skel' : ''}" aria-label="${escapeAttr(t('lb.top3'))}">${seats.map((r, i) => {
+    return `<div class="lb-light" aria-hidden="true"></div><ol class="lb-podium" aria-label="${escapeAttr(t('lb.top3'))}">${seats.map((r, i) => {
       const n = i + 1, block = `<div class="lb-block" aria-hidden="true"><i class="lb-haze"></i><i class="lb-lid"><i class="lb-lid-top"></i><i class="lb-lid-front"></i></i><i class="lb-spill"></i><span class="lb-num${n === 1 ? ' is-gold' : ''}">${n}</span></div>`;
-      if (!r) return `<li class="lb-seat is-${n} is-empty"><div class="lb-seat-top">${skel ? '<span class="lb-skel lb-skel-pav"></span><span class="lb-skel lb-skel-name"></span>' : `<span class="lb-pav"><span class="lb-open" aria-hidden="true"></span></span><b class="lb-pname is-open">${escapeHtml(t('lb.open'))}</b>`}</div>${block}</li>`;
       const val = lb.tab === 'week' ? r.points : r.rating, suf = lb.tab === 'week' ? '' : (r.provisional ? '?' : '');
       return `<li class="lb-seat is-${n}${r.is_me ? ' is-me' : ''}"><div class="lb-seat-top">
         <span class="lb-pav">${avatarHTML({ name: r.username, id: r.id }, 0, (n === 1 ? 'is-first' : '') + (r.is_me ? ' is-me' : ''))}${n === 1 && hat ? '<i class="lb-hat" aria-hidden="true"></i>' : ''}</span>

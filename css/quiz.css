@@ -9,7 +9,7 @@
    ===================================================================== */
 .qz { max-width: calc(880px + 2 * var(--gutter)); padding-top: 56px; }
 .qz-head { margin-bottom: 26px; }
-.qz-h1 { margin-top: 8px; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.04; letter-spacing: -0.03em; }
+.qz-h1 { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.04; letter-spacing: -0.03em; }
 .qz-head p { margin-top: 10px; max-width: 560px; font-size: 1.02rem; line-height: 1.55; color: var(--text-dim); }
 
 /* during a round and on its result the heading steps aside (still read by screen readers): the round gets the screen,

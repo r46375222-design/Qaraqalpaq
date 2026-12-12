@@ -55,17 +55,16 @@
 .lb-seat.is-1 { order: 2; z-index: 2; } .lb-seat.is-2 { order: 1; } .lb-seat.is-3 { order: 3; }
 .lb-seat-top { position: relative; z-index: 2; min-width: 0; max-width: 100%; display: grid; justify-items: center; padding: 0 4px 16px; }
 .lb-pav { position: relative; display: block; }
-.lb-pav :is(.ui-av, .lb-open) { --s: 54px; }
-.is-1 .lb-pav :is(.ui-av, .lb-open) { --s: 66px; }
+.lb-pav .ui-av { --s: 54px; }
+.is-1 .lb-pav .ui-av { --s: 66px; }
 .lb-pname { margin-top: 8px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 0.9rem; color: var(--text); }
 .lb-pval { margin-top: 1px; font-family: var(--font-display); font-weight: var(--fw-semi); font-size: max(0.78rem, var(--fs-min)); color: var(--text-dim); white-space: nowrap; }
 .lb-pn { font-weight: var(--fw-heavy); color: var(--text); font-variant-numeric: tabular-nums; }
 
 .is-1 .lb-block { height: 112px; } .is-2 .lb-block { height: 86px; } .is-3 .lb-block { height: 70px; }
 .is-1 .lb-num { font-size: 3.4rem; }
-.is-skel .lb-seat.is-empty .lb-seat-top { opacity: 0.45; }
-/* the room of what app.js draws is kept, so nothing below jumps (the skeleton: between a free spot and a player) */
-.lb-sub:empty { min-height: 23px; } .lb-list:empty { min-height: 453px; } .is-1 .lb-seat-top { min-height: 136px; align-content: end; }
+/* the room of what top.js draws is kept, so nothing below jumps */
+.lb-sub:empty { min-height: 23px; } .lb-list:empty { min-height: 315px; } .is-1 .lb-seat-top { min-height: 136px; align-content: end; }
 
 /* ---------- the list ---------- */
 .lb-list { margin-top: 12px; padding: 10px; }
@@ -101,23 +100,19 @@
 .lb-more { margin-top: 8px; }
 .lb-more-n { color: var(--text-dim); font-weight: 600; }
 
-/* states: empty / few, error */
-.lb-state { padding: 26px 16px 22px; display: grid; justify-items: center; gap: 8px; text-align: center; }
-.lb-first, .lb-note { min-height: 431px; align-content: center; }   /* the skeleton's height (with the card's padding and border): the footer stays where it was */
-.lb-state > .ph { width: 44px; height: 44px; color: var(--text-dim); }
-.lb-state > h2 { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.2rem; }
-.lb-state > p { max-width: 360px; font-size: 0.92rem; color: var(--text-dim); }
-.lb-state > .ui-btn { margin-top: 8px; }
+/* the compact board (fewer than 8 players): a short invitation — one tone step, no outline — over the real rows */
+.lb-first { padding: 18px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; border-radius: 18px; background: var(--inner, var(--tint-1)); }
+.lb-first-t { flex: 1 1 260px; }
+.lb-first-t > h2 { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.2rem; line-height: 1.25; }
+.lb-first-t > p { margin-top: 4px; font-size: 0.95rem; line-height: 1.45; color: var(--text-dim); }
+.lb-first + .lb-list-h { margin-top: 8px; }
+.lb-grid:has(> .lb-main > .lb-stage[hidden]) { margin-top: 18px; } .lb-stage[hidden] + .lb-list { margin-top: 0; }
 
 /* skeletons (loading): soft blocks that breathe (opacity only) */
 .lb-skel { display: block; border-radius: 10px; background: var(--tint-2); }
-.lb-skel-pav { width: 54px; height: 54px; border-radius: 50%; }
-.is-1 .lb-skel-pav { width: 66px; height: 66px; }
-.lb-skel-name { width: 64px; height: 12px; margin-top: 10px; }
 .lb-skel-n { width: 18px; height: 14px; justify-self: center; }
 .lb-skel-av { width: 40px; height: 40px; border-radius: 50%; }
 .lb-skel-t { width: 60%; height: 14px; }
-.lb-podium.is-skel .lb-num, .lb-podium.is-skel .lb-lid, .lb-podium.is-skel .lb-haze, .lb-podium.is-skel .lb-spill { opacity: 0.25; }
 @media (prefers-reduced-motion: no-preference) { .lb-skel { animation: mo-skel 1.2s ease-in-out infinite alternate; } }
 @keyframes mo-skel { from { opacity: 0.45; } to { opacity: 1; } }
 
@@ -184,8 +179,7 @@
   .lb-side { position: sticky; top: 86px; }   /* the island's height + 16px */
   .lb-stage { padding-top: 20px; }
   .lb-podium { max-width: none; grid-template-columns: 160px 180px 160px; justify-content: center; }
-  .lb-pav :is(.ui-av, .lb-open) { --s: 72px; } .is-1 .lb-pav :is(.ui-av, .lb-open) { --s: 88px; }
-  .lb-skel-pav { width: 72px; height: 72px; } .is-1 .lb-skel-pav { width: 88px; height: 88px; }
+  .lb-pav .ui-av { --s: 72px; } .is-1 .lb-pav .ui-av { --s: 88px; }
   .lb-pname { font-size: 1.02rem; } .lb-pval { font-size: max(0.85rem, var(--fs-min)); }
   .is-1 .lb-block { height: 195px; } .is-2 .lb-block { height: 150px; } .is-3 .lb-block { height: 125px; }
   .lb-lid-top { height: 11px; } .lb-lid-front { height: 8px; }
@@ -193,7 +187,6 @@
   .lb-floor { height: 30px; margin: 0; }
   .lb-list { margin-top: 18px; padding: 14px; }
   .is-1 .lb-seat-top { min-height: 161px; }
-  .lb-first, .lb-note { min-height: 442px; }
   .lb-row { min-height: 66px; grid-template-columns: 34px 40px minmax(0, 1fr) 116px 92px 86px; gap: 14px; }
   .lb-ans { display: inline; }
   .lb-mval, .lb-mchg, .lb-mchg-dot { display: none; }
@@ -249,22 +242,18 @@
   .lb-tab { padding: 0 10px; font-size: max(0.86rem, var(--fs-min)); }
   .lb-chip { padding: 0 8px; gap: 4px; }
   .lb-row { gap: 10px; padding: 8px 6px; grid-template-columns: 22px 40px minmax(0, 1fr) auto; }
-  .lb-pav :is(.ui-av, .lb-open) { --s: 48px; } .is-1 .lb-pav :is(.ui-av, .lb-open) { --s: 58px; }
+  .lb-pav .ui-av { --s: 48px; } .is-1 .lb-pav .ui-av { --s: 58px; }
   .is-1 .lb-seat-top { min-height: 128px; }
   .lb-duel { padding: 0 12px; }
 }
 
-/* the real board with few players (NEXT_MESSAGE_16): an empty pedestal = a quiet dashed ring + "Free spot";
-   the invitation card (sign in / rated quiz + Challenge a friend); offline = the empty podium + one small note */
-.lb-open { display: block; width: var(--s); height: var(--s); border-radius: 50%; border: 1.5px dashed var(--line-strong); background: var(--tint-1); }
-.lb-pname.is-open { margin-bottom: 6px; color: var(--text-dim); font-size: max(0.85rem, var(--fs-min)); font-weight: var(--fw-semi); }
-.lb-first-go { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
+/* unreachable: one small note */
 .lb-note { display: flex; align-items: center; gap: 12px; padding: 8px 6px; font-size: 0.92rem; color: var(--text-dim); }
 .lb-note > span { flex: 1; }
 .lb-me .ui-btn { padding-inline: 14px; font-size: 0.92rem; }   /* the Russian label is long: it touched the edges */
 
 /* ---------- phones, NEXT_MESSAGE_18 §3 ---------- */
 @media (max-width: 768px) {
-  .lb-first-go .ui-btn { max-width: 100%; padding-inline: 18px; white-space: normal; }
+  .lb-first { padding: 16px; } .lb-first .ui-btn { flex: 1 1 100%; white-space: normal; }
   .lb-chip:first-child:not(:last-child) { display: none; }   /* the streak is in the top bar already; "This week" needs the room */
 }
