@@ -800,6 +800,7 @@ html.ui .wordreq-msg.is-ok { color: var(--accent-light); }
    first paint: the line of a mask over the filled shape. Otherwise it is simply there. The swoosh lies under all
    the headline's text (the h1 isolates). translateY (not top, which snaps to whole pixels) = Montserrat's baseline + 0.2em: just under the q / p tails. */
 .h-hero .ui-h1 { isolation: isolate; line-height: 1.06; }
+.h-hero .ui-h1 .ht-l:last-child { margin-top: 0.12em; }   /* the swoosh ends clear of the next line: >= 3px on phones, 4px on desktop (.tmp/n22/swoosh.py) */
 .h-hero .hero-accent {
   position: relative; display: inline-block; padding-bottom: 0.05em; margin-bottom: -0.05em;   /* the ink reaches the tails */
   background: var(--hl-word); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--silver);
@@ -836,9 +837,12 @@ html.ui .tour-ask-box, html.ui .tour-card { background: var(--glass-smoke); -web
 html.ui .tour-ask-yes, html.ui .tour-next { background: var(--btn-primary-bg); color: var(--btn-primary-ink); }
 @media (hover: hover) { html.ui .tour-ask-yes:hover, html.ui .tour-next:hover { background: var(--btn-primary-bg); filter: brightness(1.06); } }
 html.ui .tour-card.is-below::before, html.ui .tour-card.is-above::before { background: #1c1e23; border-color: rgba(214, 219, 227, 0.16); }
-/* phones: the note docks at the bottom (under "?" it covered the h1 / tabs / avatar — audit 2026-12-10) */
-@media (max-width: 480px) {
-  html.ui .tour-ask { top: auto; bottom: calc(12px + env(safe-area-inset-bottom)); left: 12px; width: auto; right: 12px; max-width: none; transform: none !important; }
+/* phones: one low row docked above the tab bar; core.js placeAsk shows it only while no control is under it */
+@media (max-width: 768px) {
+  html.ui .tour-ask { top: auto; bottom: calc(var(--tabbar-h) + 6px); left: 12px; width: auto; right: 12px; max-width: 560px; margin: 0 auto; transform: none !important; }
+  html.ui .tour-ask-box { padding: 6px 6px 6px 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  html.ui .tour-ask-sub { display: none; }
+  html.ui .tour-ask button { flex-shrink: 0; white-space: nowrap; }
   html.ui .tour-ask-box { transform: translateY(12px); transform-origin: 50% 100%; }
   html.ui .tour-ask-box::before { display: none; }
   html.ui .tour-ask.is-in .tour-ask-box { transform: none; }

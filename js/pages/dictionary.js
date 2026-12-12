@@ -198,8 +198,8 @@
     const len = Array.from(kk).length;   // long words / phrases: a smaller size (never broken mid-word)
     return `<article class="dc-card${learned ? ' is-learned' : ''}" data-kk="${escapeAttr(kk)}">
       <div class="dc-inner">
-        <div class="dc-face dc-front"><button type="button" class="dc-flip" aria-label="${escapeAttr(t('dc.flipTo', { w: kk }))}"><span class="dc-cat">${cat}</span><span class="dc-word${len > 16 ? ' is-xlong' : len > 10 ? ' is-long' : ''}" lang="kaa">${klHtml(kk)}</span><span class="dc-hint">${icon('rotate-clockwise')} ${escapeHtml(t('card.tapReveal'))}</span></button></div>
-        <div class="dc-face dc-back" inert><button type="button" class="dc-flip" aria-label="${escapeAttr(t('dc.flipBack', { w: kk }))}"><span class="dc-cat">${cat}</span><span class="dc-mean" lang="${l1}">${escapeHtml(m1)}</span><span class="dc-mean2" lang="${l2}">${escapeHtml(m2)}</span><span class="dc-hint">${icon('rotate')} ${escapeHtml(t('card.tapBack'))}</span></button></div>
+        <div class="dc-face dc-front"><button type="button" class="dc-flip"><span class="dc-cat">${cat}</span><span class="dc-word${len > 16 ? ' is-xlong' : len > 10 ? ' is-long' : ''}" lang="kaa">${klHtml(kk)}</span><span class="dc-hint">${icon('rotate-clockwise')} ${escapeHtml(t('card.tapReveal'))}</span></button></div>
+        <div class="dc-face dc-back" inert><button type="button" class="dc-flip"><span class="dc-cat">${cat}</span><span class="dc-mean" lang="${l1}">${escapeHtml(m1)}</span><span class="dc-mean2" lang="${l2}">${escapeHtml(m2)}</span><span class="dc-hint">${icon('rotate')} ${escapeHtml(t('card.tapBack'))}</span></button></div>
       </div>
       <button type="button" class="dc-learn ui-learn" data-id="${escapeAttr(id)}" aria-pressed="${learned}" aria-label="${escapeAttr(t(learned ? 'dc.unlearn' : 'dc.learn', { w: kk }))}">${icon('check')}</button>
     </article>`;

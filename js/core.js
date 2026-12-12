@@ -110,7 +110,7 @@
     'dc.request': 'Request this word', 'dc.showAll': 'Show all words', 'dc.failH': 'The words didn’t load', 'dc.retry': 'Try again',
     'dc.flipTo': '{w} — show the meaning', 'dc.flipBack': '{w} — back to the word', 'dc.learn': 'Mark “{w}” as learned', 'dc.unlearn': '“{w}” is learned — press to undo',
     'dc.page': 'Page {n}', 'dc.prev': 'Previous page', 'dc.next': 'Next page',
-    'fc.kicker': 'Learn new words', 'fc.sub': 'Flip the card, then say if you knew it. The words you know count as learned.',
+    'fc.sub': 'Flip the card, then say if you knew it. The words you know count as learned.',
     'fc.controls': 'Card controls', 'fc.prev': 'Prev', 'fc.flip': 'Flip', 'fc.next': 'Next', 'fc.know': 'I know it',
     'fc.keys': '<kbd>Space</kbd> flip · <kbd>←</kbd> <kbd>→</kbd> move · <kbd>K</kbd> I know it',
     'fc.endH': 'You know {k} of {n}', 'fc.endSome': 'Go through the rest once more, then try the quiz.', 'fc.endAll': 'Every word in this topic is yours.',
@@ -154,8 +154,7 @@
     // the duel (D3, 2026-12-07)
     'duel.h': 'Duel', 'duel.sub': 'Same 10 words. First right answer takes the point.',
     'duel.friend': 'Challenge a friend', 'duel.friendP': 'Send a link — play now or later.',
-    'duel.random': 'Random opponent', 'duel.randomP': 'Whoever is online right now.',
-    'duel.bot': 'Practice with a bot', 'duel.botP': 'No account needed. The bot plays at a learner’s pace.',
+    'duel.bot': 'Quick match: play a bot now', 'duel.botP': 'No account needed. The bot plays at a learner’s pace.',
     'duel.nick': 'Your nickname', 'duel.nickHint': '2–20 letters, digits, spaces or _', 'duel.nickBad': 'Use 2–20 letters, digits, spaces or _.',
     'duel.recent': 'Recent duels', 'duel.rematch': 'Rematch', 'duel.won': 'Won', 'duel.lost': 'Lost', 'duel.draw': 'Draw',
     'duel.inviteH': 'Your duel link', 'duel.copy': 'Copy', 'duel.copied': 'Copied', 'duel.share': 'Share',
@@ -163,14 +162,13 @@
     'duel.waiting': 'Waiting for {name}…', 'duel.waitingFriend': 'Waiting for your friend…', 'duel.cancel': 'Cancel',
     'duel.botInstead': 'Play a bot while you wait', 'duel.linkKeeps': 'The link works for 14 days — your friend can also play later.',
     'duel.friendName': 'Your friend', 'duel.join': 'Join the duel', 'duel.joinP': 'Your friend challenged you: the same 10 words, first right answer wins.',
-    'duel.searching': 'Looking for an opponent…', 'duel.noOne': 'No one is free right now.', 'duel.playBot': 'Play a bot', 'duel.keepLooking': 'Keep looking',
     'duel.ready': 'Get ready', 'duel.of': '{n} / {total}', 'duel.you': 'You', 'duel.botTag': 'bot',
     'duel.got': '{name} got it', 'duel.missed': '{name} missed', 'duel.out': 'Wrong — you’re out of this word',
     'duel.timeUp': 'Time’s up', 'duel.nobodyGot': 'Nobody got it', 'duel.plusYou': '+1 You', 'duel.plusThem': '+1 {name}', 'duel.nobody': 'Nobody',
     'duel.exit': 'Leave the duel', 'duel.winH': 'You win!', 'duel.drawH': 'Draw', 'duel.oppWins': '{name} wins',
     'duel.soClose': 'So close — just one word in it.', 'duel.levelDrop': 'Rematch: the bot’s level drops to {n}.', 'duel.levelUp': 'The bot moves up to level {n}.',
     'duel.review': 'Review the words you missed ({n})', 'duel.clean': 'Clean sweep. Nothing to review.',
-    'duel.level': 'Level {n}', 'duel.levelChip': 'bot · level {n}', 'duel.botRecord': 'you won {w} of {g}', 'duel.botFirst': 'your first game', 'duel.play': 'Play',
+    'duel.level': 'Level {n}', 'duel.botRecord': 'you won {w} of {g}', 'duel.botFirst': 'your first game', 'duel.play': 'Play',
     'duel.howH': 'How a duel works', 'duel.how1': 'The same 10 words for both of you', 'duel.how2': 'The first right answer takes the word', 'duel.how3': 'A wrong answer locks you out of that word only',
     'duel.nickH': 'Pick a nickname', 'duel.nickP': 'Your opponent will see it.', 'duel.continue': 'Continue', 'duel.missedTag': 'missed',
     'duel.words': 'The 10 words', 'duel.backTop': 'Back to Top',
@@ -187,7 +185,7 @@
     'duel.doneWait': 'Done: {n} right. Now it’s {name}’s turn — open this link again later for the result.',
     'duel.tabH': 'You’re already in a duel in another tab', 'duel.tabP': 'Finish it there — or play here instead.',
     'duel.playHere': 'Play here', 'duel.newDuel': 'New duel',
-    'tip.duel.modes': 'Three ways to play: a friend by link, a random opponent, or a bot.',
+    'tip.duel.modes': 'Challenge a friend: send a link, then play together or each in your own time.',
     'tip.duel.bot': 'A bot at your level: it gets harder when you win, easier when you lose.',
     'tip.duel.recent': 'Your last duels — play a rematch.',
     // the leaderboard (D2, 2026-12-07)
@@ -223,7 +221,7 @@
     'tip.lb.podium': 'The top three of the board.',
     'tip.lb.me': 'Your place — or how to get on the board.',
     // the redesigned quiz page (D1, 2026-12-07)
-    'qz.kicker': 'Test yourself', 'qz.topic': 'Topic', 'qz.answers': 'Answers in',
+    'qz.topic': 'Topic', 'qz.answers': 'Answers in',
     'qz.review': 'Review my mistakes ({n})', 'qz.bestL': 'Best round', 'qz.exit': 'End the round',
     'qz.keys': 'Keys 1–4 pick an answer · Enter = next', 'qz.auto': 'Auto-next', 'qz.wrongH': 'Not quite',
     'qz.words': 'This round’s words', 'qz.rating': 'Rating',
@@ -283,7 +281,7 @@
     'streak.signHint': 'Sign in so your streak isn’t lost on another device',
     'footer.privacy': 'Privacy',
     // the privacy page (v137)
-    'priv.title': 'Privacy', 'priv.kicker': 'Your data', 'priv.toc': 'On this page',
+    'priv.title': 'Privacy', 'priv.toc': 'On this page',
     'priv.lead': 'Qaraqalpaq Tili is a free, non-commercial project. Here is exactly what it keeps — and what it doesn\'t.',
     'priv.storeH': 'What is stored',
     'priv.store': '<li><strong>Your e-mail and password</strong> — only if you create an account. The password is kept by Supabase, our database host, as a one-way hash: nobody can read it.</li><li><strong>Your name on the leaderboard</strong> — the one you choose. A real name is not needed.</li><li><strong>Your progress</strong> — learned words, quiz results (each rated answer too) and the words you got wrong (to review them), your daily goal, rating, streak and Sózle stats, so they follow you to other devices. Without an account they stay only in this browser.</li><li><strong>Duels with friends</strong> — the nickname you type (or your account name), your answers and the score. Both players and anyone with the duel link can see the names and the score. Duels are deleted after 90 days. Duels with the bot stay in this browser.</li><li><strong>Anonymous visit counters</strong> — a random device number and, for each day, how many pages, quiz answers, Sózle games and learned words. This shows how many people come back. If you are signed in, the day is linked to your account.</li><li><strong>Words the translator could not find</strong> — saved without anything about you, so we know which words to add.</li><li><strong>What you send in the feedback and “missing word” forms</strong> — it goes to Google Forms.</li>',
@@ -492,7 +490,7 @@
     'dc.request': 'Попросить это слово', 'dc.showAll': 'Показать все слова', 'dc.failH': 'Слова не загрузились', 'dc.retry': 'Попробовать снова',
     'dc.flipTo': '{w} — показать перевод', 'dc.flipBack': '{w} — вернуться к слову', 'dc.learn': 'Отметить «{w}» как выученное', 'dc.unlearn': '«{w}» выучено — нажми, чтобы отменить',
     'dc.page': 'Страница {n}', 'dc.prev': 'Предыдущая страница', 'dc.next': 'Следующая страница',
-    'fc.kicker': 'Учи новые слова', 'fc.sub': 'Переверни карточку и скажи, знаешь ли слово. Знакомые слова идут в выученные.',
+    'fc.sub': 'Переверни карточку и скажи, знаешь ли слово. Знакомые слова идут в выученные.',
     'fc.controls': 'Управление карточкой', 'fc.prev': 'Назад', 'fc.flip': 'Перевернуть', 'fc.next': 'Дальше', 'fc.know': 'Знаю',
     'fc.keys': '<kbd>Пробел</kbd> перевернуть · <kbd>←</kbd> <kbd>→</kbd> листать · <kbd>K</kbd> знаю',
     'fc.endH': 'Ты знаешь {k} из {n}', 'fc.endSome': 'Пройди оставшиеся ещё раз, а потом попробуй квиз.', 'fc.endAll': 'Все слова этой темы — твои.',
@@ -561,8 +559,7 @@
     // дуэль (D3, 2026-12-07)
     'duel.h': 'Дуэль', 'duel.sub': 'Одни и те же 10 слов. Кто первым ответит верно — тот берёт очко.',
     'duel.friend': 'Вызвать друга', 'duel.friendP': 'Отправь ссылку — играйте сейчас или позже.',
-    'duel.random': 'Случайный соперник', 'duel.randomP': 'Тот, кто сейчас в сети.',
-    'duel.bot': 'Тренировка с ботом', 'duel.botP': 'Без аккаунта. Бот играет в темпе обычного ученика.',
+    'duel.bot': 'Быстрая игра: сразись с ботом', 'duel.botP': 'Без аккаунта. Бот играет в темпе обычного ученика.',
     'duel.nick': 'Твой ник', 'duel.nickHint': '2–20 букв, цифр, пробелов или _', 'duel.nickBad': 'Нужно 2–20 букв, цифр, пробелов или _.',
     'duel.recent': 'Недавние дуэли', 'duel.rematch': 'Реванш', 'duel.won': 'Победа', 'duel.lost': 'Поражение', 'duel.draw': 'Ничья',
     'duel.inviteH': 'Ссылка на дуэль', 'duel.copy': 'Копировать', 'duel.copied': 'Скопировано', 'duel.share': 'Поделиться',
@@ -570,14 +567,13 @@
     'duel.waiting': 'Ждём: {name}…', 'duel.waitingFriend': 'Ждём твоего друга…', 'duel.cancel': 'Отмена',
     'duel.botInstead': 'Сыграть с ботом, пока ждёшь', 'duel.linkKeeps': 'Ссылка работает 14 дней — друг может сыграть и позже.',
     'duel.friendName': 'Твой друг', 'duel.join': 'Принять вызов', 'duel.joinP': 'Тебя вызвали на дуэль: 10 одинаковых слов, кто первым ответит верно — побеждает.',
-    'duel.searching': 'Ищем соперника…', 'duel.noOne': 'Сейчас никого нет.', 'duel.playBot': 'Играть с ботом', 'duel.keepLooking': 'Искать дальше',
     'duel.ready': 'Приготовься', 'duel.of': '{n} / {total}', 'duel.you': 'Ты', 'duel.botTag': 'бот',
     'duel.got': '{name} — верно!', 'duel.missed': '{name} — мимо', 'duel.out': 'Мимо — это слово уже не твоё',
     'duel.timeUp': 'Время вышло', 'duel.nobodyGot': 'Никто не угадал', 'duel.plusYou': '+1 тебе', 'duel.plusThem': '+1 — {name}', 'duel.nobody': 'Никто',
     'duel.exit': 'Выйти из дуэли', 'duel.winH': 'Победа!', 'duel.drawH': 'Ничья', 'duel.oppWins': 'Победа: {name}',
     'duel.soClose': 'Совсем чуть-чуть — всего одно слово.', 'duel.levelDrop': 'Реванш: бот опустится до уровня {n}.', 'duel.levelUp': 'Бот поднимается до уровня {n}.',
     'duel.review': 'Повторить пропущенные слова ({n})', 'duel.clean': 'Чисто! Повторять нечего.',
-    'duel.level': 'Уровень {n}', 'duel.levelChip': 'бот · уровень {n}', 'duel.botRecord': 'побед: {w} из {g}', 'duel.botFirst': 'первая игра', 'duel.play': 'Играть',
+    'duel.level': 'Уровень {n}', 'duel.botRecord': 'побед: {w} из {g}', 'duel.botFirst': 'первая игра', 'duel.play': 'Играть',
     'duel.howH': 'Как проходит дуэль', 'duel.how1': 'Вам обоим — одни и те же 10 слов', 'duel.how2': 'Кто первым ответит верно — берёт слово', 'duel.how3': 'Ошибка закрывает только это слово',
     'duel.nickH': 'Выбери ник', 'duel.nickP': 'Его увидит соперник.', 'duel.continue': 'Дальше', 'duel.missedTag': 'мимо',
     'duel.words': '10 слов', 'duel.backTop': 'К таблице лидеров',
@@ -594,7 +590,7 @@
     'duel.doneWait': 'Готово: верно {n}. Теперь ход за {name} — открой эту ссылку позже, чтобы увидеть результат.',
     'duel.tabH': 'Ты уже в дуэли в другой вкладке', 'duel.tabP': 'Доиграй там — или продолжи здесь.',
     'duel.playHere': 'Играть здесь', 'duel.newDuel': 'Новая дуэль',
-    'tip.duel.modes': 'Три способа: друг по ссылке, случайный соперник или бот.',
+    'tip.duel.modes': 'Дуэль с другом: отправь ссылку — играйте вместе или каждый в своё время.',
     'tip.duel.bot': 'Бот твоего уровня: выигрываешь — он усиливается, проигрываешь — слабеет.',
     'tip.duel.recent': 'Твои последние дуэли — сыграй реванш.',
     // таблица лидеров (D2, 2026-12-07)
@@ -630,7 +626,7 @@
     'tip.lb.podium': 'Тройка лидеров таблицы.',
     'tip.lb.me': 'Твоё место — или как попасть в таблицу.',
     // новая страница квиза (D1, 2026-12-07)
-    'qz.kicker': 'Проверь себя', 'qz.topic': 'Тема', 'qz.answers': 'Ответы на языке',
+    'qz.topic': 'Тема', 'qz.answers': 'Ответы на языке',
     'qz.review': 'Повторить мои ошибки ({n})', 'qz.bestL': 'Лучший раунд', 'qz.exit': 'Закончить раунд',
     'qz.keys': 'Клавиши 1–4 — ответ · Enter — дальше', 'qz.auto': 'Автопереход', 'qz.wrongH': 'Не совсем',
     'qz.words': 'Слова этого раунда', 'qz.rating': 'Рейтинг',
@@ -700,7 +696,7 @@
     'profile.deleteYes': 'Да, удалить', 'profile.cancel': 'Отмена',
     'streak.signHint': 'Войди, чтобы стрик не потерялся на другом устройстве',
     'footer.privacy': 'Приватность',
-    'priv.title': 'Приватность', 'priv.kicker': 'Твои данные', 'priv.toc': 'На этой странице',
+    'priv.title': 'Приватность', 'priv.toc': 'На этой странице',
     'priv.lead': 'Qaraqalpaq Tili — бесплатный некоммерческий проект. Вот что именно он хранит, а что нет.',
     'priv.storeH': 'Что хранится',
     'priv.store': '<li><strong>Твой e-mail и пароль</strong> — только если ты создаёшь аккаунт. Пароль хранит Supabase (наша база данных) в виде необратимого хэша: прочитать его не может никто.</li><li><strong>Имя в таблице лидеров</strong> — то, которое ты выберешь. Настоящее имя не нужно.</li><li><strong>Твой прогресс</strong> — выученные слова, результаты квиза (и каждый ответ на рейтинг) и слова с ошибками (чтобы их повторить), цель на день, рейтинг, стрик и статистика Sózle, чтобы они были с тобой на любом устройстве. Без аккаунта всё это остаётся только в этом браузере.</li><li><strong>Дуэли с друзьями</strong> — ник, который ты вводишь (или имя аккаунта), твои ответы и счёт. Имена и счёт видят оба игрока и все, у кого есть ссылка на дуэль. Дуэли удаляются через 90 дней. Дуэли с ботом остаются в этом браузере.</li><li><strong>Анонимные счётчики посещений</strong> — случайный номер устройства и за каждый день: сколько страниц, ответов в квизе, игр Sózle и выученных слов. Так видно, сколько людей возвращается. Если ты в аккаунте, день привязывается к нему.</li><li><strong>Слова, которые не нашёл переводчик</strong> — сохраняются без каких-либо данных о тебе, чтобы мы знали, что добавить.</li><li><strong>То, что ты отправляешь в формах отзыва и «нет слова»</strong> — уходит в Google Forms.</li>',
@@ -3188,11 +3184,30 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
     let ask = null, askTimer = 0, askRaf = 0;
     function placeAsk() {
       if (!ask) return;
+      if (innerWidth <= 768) {   // phones: docked above the tab bar (ui.css), on screen only while no control is under it
+        const free = askFree();
+        ask.classList.toggle('is-in', free);
+        ask.inert = !free;
+        return;
+      }
       const b = btn.getBoundingClientRect(), vw = root.clientWidth, w = ask.offsetWidth;
       const x = Math.round(Math.min(Math.max(EDGE, vw - EDGE - w), Math.max(EDGE, b.left - 10)));
       ask.style.transform = `translate3d(${x}px, ${Math.round(b.bottom + 12)}px, 0)`;
       ask.style.setProperty('--ask-caret', Math.round(Math.min(w - 20, Math.max(20, b.left + b.width / 2 - x))) + 'px');
     }
+    // no link, button or field of the page (or of the Top bar) under the note
+    function askFree() {
+      const box = ask.getBoundingClientRect();
+      return !$$('a, button, input, select, textarea, label').some(el => {
+        if (ask.contains(el)) return false;
+        const r = el.getBoundingClientRect();
+        return r.bottom > box.top && r.top < box.bottom && r.right > box.left && r.left < box.right && visible(el);
+      });
+    }
+    // a quiz round, a Sózle game, a duel (countdown + rounds): nothing pops up over it
+    const inPlay = () => root.classList.contains('du-game')
+      || !!$('#view-quiz.is-playing') && $('#quizResult').hidden
+      || !!$('#sozlePanel') && $('#sozlePanel').hidden;
     // "?" slides sideways when the home / dictionary nav shrinks into its pill:
     // keep the note under it for the half second that takes
     function trackAsk() {
@@ -3202,8 +3217,6 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
       (function tick() { placeAsk(); if (ask && Date.now() < until) askRaf = requestAnimationFrame(tick); })();
     }
     function showAsk() {
-      remember('asked', '1');   // the one-time note is shown once on the whole site (NEXT_MESSAGE_13 §4)
-      remember(page, 'asked'); // from this moment it never comes back on this page
       ask = document.createElement('div');
       ask.className = 'tour-ask';
       ask.id = 'tourAsk';
@@ -3219,6 +3232,9 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
           </div>
         </div>`;
       document.body.appendChild(ask);
+      if (innerWidth <= 768 && !askFree()) { ask.remove(); ask = null; return false; }   // a control is there: later
+      remember('asked', '1');   // the one-time note is shown once on the whole site (NEXT_MESSAGE_13 §4)
+      remember(page, 'asked'); // from this moment it never comes back on this page
       placeAsk();
       void ask.offsetWidth;
       ask.classList.add('is-in');
@@ -3229,6 +3245,7 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
       ask.addEventListener('mouseenter', () => clearTimeout(askTimer));
       ask.addEventListener('mouseleave', () => arm(4000));
       arm(15000);
+      return true;
     }
     function hideAsk() {
       if (!ask) return;
@@ -3264,7 +3281,8 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
       if (active || recall(page) || root.classList.contains('guide-done')) return; // "?" was pressed meanwhile
       if (!appReady) { if (tries > 0) setTimeout(() => offer(tries - 1), 250); return; } // words still loading
       if (root.classList.contains('tb-open')) return; // busy with the Learn sheet — next time
-      if (visible(btn)) showAsk(); // only ever the note: the tour itself waits for a yes
+      // only ever the note: the tour itself waits for a yes. Not now (a game is on, no free spot on a phone) = look again in a second
+      if (inPlay() || (visible(btn) && !showAsk())) setTimeout(() => offer(0), 1000);
     }
     const askedOnce = () => recall('asked') || GUIDE_PAGES.some(p => recall(p));   // any page's note or tour = asked
     if (canRemember && HELP_TIPS[page] && !askedOnce()) whenSettled(() => offer(24));

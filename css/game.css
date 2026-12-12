@@ -118,6 +118,13 @@
   .sz-stat small { font-size: max(0.6rem, var(--fs-min)); }
   .sz .sozle-actions .ui-btn { min-height: 44px; padding: 0 12px; font-size: max(0.78rem, var(--fs-min)); }
   .sz .sozle-key { height: 50px; font-size: 0.88rem; border-radius: 8px; }
+  /* the keyboard spans the screen; a key's tap area reaches half-way into the gaps (::after): every letter >= 30px wide from 360 */
+  .sz .sozle-keys { width: calc(100% + 32px); max-width: none; margin-inline: -16px; }   /* the container's 18px, less 2 */
+  .sz .sozle-key-row { gap: 4px; }
+  .sz .sozle-key { position: relative; flex: 1 1 0; min-width: 0; padding: 0; }
+  .sz .sozle-key::after { content: ''; position: absolute; inset: -3px -2px; }
+  .sz .sozle-key-wide:first-child { flex: 0 0 clamp(52px, calc(52px + (100vw - 360px) / 3), 62px); letter-spacing: 0; }
+  .sz .sozle-key-wide:last-child { flex: 0 0 clamp(30px, calc(30px + (100vw - 360px) / 2), 46px); }
   .sz .sozle-tile { border-radius: 7px; }
   .sz .sz-end { padding: 18px 16px 14px; }
   .sz-end-kk { font-size: 1.8rem; }
