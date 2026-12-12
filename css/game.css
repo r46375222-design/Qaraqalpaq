@@ -57,6 +57,7 @@
   font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 1rem;
 }
 .sz .sozle-key-wide { max-width: 70px; font-size: max(0.7rem, var(--fs-min)); letter-spacing: 0.4px; }
+.sz .sozle-key-wide:first-child { flex: 1 0 62px; }   /* ENTER touched the edges of its key */
 .sz .sozle-key:active { transform: translateY(2px); }
 @media (hover: hover) { .sz .sozle-key:hover { box-shadow: var(--sh-key), inset 0 0 0 1.5px var(--accent-light); } }
 .sz .sozle-key.is-correct { background: var(--sozle-green); color: #fff; }

@@ -39,7 +39,7 @@
 
 /* ---------- topic chips: one row, scrolls sideways; each chip = a jewel icon tile + name + count ---------- */
 .dc-browse { margin-top: 22px; scroll-margin-top: 84px; }
-.dc-cats { position: relative; display: flex; align-items: center; gap: 8px; }
+.dc-cats { position: relative; display: flex; align-items: center; gap: 8px; max-width: none; }   /* as wide as the cards (styles.css .pills-wrap: 1100px) */
 .dc-cats:has(.dc-chips:empty) { display: none; }   /* the words did not load: no empty row with arrows … */
 .dc-cats:has(.dc-chips:empty):has(+ .dc-grid[aria-busy]) { display: flex; min-height: 58px; visibility: hidden; }   /* … while they load: its room is kept */
 .dc-chips {
@@ -82,7 +82,8 @@
   width: 100%; height: 100%; padding: 16px 18px 14px; border: 0; border-radius: inherit; background: none; color: var(--text); cursor: pointer;
   display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-align: left;
 }
-.dc-cat { max-width: calc(100% - 40px); padding: 4px 10px; border-radius: var(--r-pill); background: var(--tint); font-size: max(0.7rem, var(--fs-min)); font-weight: var(--fw-semi); color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dc-cat { max-width: calc(100% - 40px); padding: 4px 10px; border-radius: var(--r-pill); background: var(--tint); font-size: max(0.7rem, var(--fs-min)); font-weight: var(--fw-semi); color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-shrink: 0; }
+@media (min-width: 769px) { .dc-cat { white-space: normal; border-radius: 14px; line-height: 1.3; } }   /* a long topic takes two lines instead of "…" */
 .dc-word { margin: auto 0; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: clamp(1.45rem, 2vw, 1.85rem); line-height: 1.1; letter-spacing: -0.02em; overflow-wrap: break-word; max-width: 100%; }
 .dc-word.is-long { font-size: clamp(1.2rem, 1.5vw, 1.4rem); }
 .dc-word.is-xlong { font-size: 1.05rem; line-height: 1.2; }
@@ -170,5 +171,5 @@
 }
 @media (max-width: 480px) {   /* one wide card a row: two at 360 cut the topic names */
   .dc-grid { grid-template-columns: minmax(0, 1fr); }
-  .dc-card, .dc-skel { height: 116px; contain-intrinsic-size: auto 116px; }
+  .dc-card, .dc-skel { height: 128px; contain-intrinsic-size: auto 128px; }
 }

@@ -177,7 +177,7 @@
 /* ---------- responsive ---------- */
 @media (max-width: 960px) {
   .h-hero { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 48px; }
-  .h-wotd { max-width: 600px; margin-top: 64px; }
+  .h-wotd { margin-top: 64px; }
   .td-card { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .h-modes { grid-template-columns: repeat(2, 1fr); }
   .td-left { padding: 0 0 24px; border-right: 0; border-bottom: 1px solid var(--line); }
@@ -237,6 +237,7 @@
   .h-samples > span { display: inline; padding: 0; background: none; box-shadow: none; font-size: inherit; }
   .h-samples > span + span::before { content: ' · '; opacity: 0.6; }
 }
+@media (min-width: 600px) and (max-width: 768px) { .h-keyrow { justify-content: flex-start; gap: 10px; } }
 @media (max-width: 400px) { .h-hero .ui-h1 { font-size: 2.3rem; } .ui-head h2 .ui-obj { display: none; } }   /* the heading keeps one line */
 /* phones: an invitation already says it all — the small label under it would only crowd the tile */
 

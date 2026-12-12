@@ -265,9 +265,9 @@ html.du-game .footer { display: none; }
   .du-block { height: 84px; } .du-seat.is-win .du-block { height: 118px; }
   .du-block .lb-num { font-size: 2.6rem; }
 }
+@media (max-width: 768px) { .du-pill .du-bot-tag { display: none; } }   /* it pushed the name out of the pill */
 @media (max-width: 400px) {
   .du-pill-n { display: none; }   /* phones: the avatar + the score say who is who */
-  .du-pill .du-bot-tag { display: none; }
   .du-mode { padding: 12px; gap: 12px; grid-template-columns: 46px minmax(0, 1fr) 20px; }
   .du-mode-ic { --s: 46px; }
   .du-modes { grid-template-columns: minmax(0, 1fr); }
@@ -277,7 +277,8 @@ html.du-game .footer { display: none; }
 @media (max-width: 768px) {
   :is(.du-actions .ui-btn, .du-review) { max-width: 100%; padding-inline: 18px; white-space: normal; }
   /* a round fills the screen: the word takes the spare height, the answers sit by the thumb (68px = the header) */
-  html.du-game .du-round { min-height: calc(100dvh - 106px - env(safe-area-inset-bottom)); grid-template-rows: auto auto minmax(0, 1fr) auto auto auto; }
+  html.du-game .du-round { min-height: calc(100vh - 106px); min-height: calc(100dvh - 106px - env(safe-area-inset-bottom)); grid-template-rows: auto auto minmax(0, 1fr) auto auto auto; }
   .du-q { align-content: center; }
-  html.du-game .studio-light { height: 100dvh; }   /* it is 1100px tall: an empty scroll under a round */
+  .du-stage::before { left: calc(-1 * var(--gutter)); right: calc(-1 * var(--gutter)); }   /* -15% made the result wider than the phone */
+  html.du-game .studio-light { height: 100vh; height: 100dvh; }   /* it is 1100px tall: an empty scroll under a round */
 }

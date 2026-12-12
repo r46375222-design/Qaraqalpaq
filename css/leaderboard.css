@@ -243,6 +243,7 @@
   .lb-bar-mid .ui-bar { height: 6px; }
   .lb-bar-val { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1rem; font-variant-numeric: tabular-nums; }
 }
+@media (min-width: 600px) and (max-width: 768px) { .lb-phonebar { left: calc(50% - 280px); right: auto; width: 560px; } }   /* as wide as the tab bar */
 @media (max-width: 480px) { .lb-sub:empty { min-height: 46px; } }
 @media (max-width: 400px) {
   .lb-tab { padding: 0 10px; font-size: max(0.86rem, var(--fs-min)); }
