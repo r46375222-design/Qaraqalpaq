@@ -4,7 +4,7 @@
   // ===== DICTIONARY PAGE (redesign D5, 2026-12-11; dictionary.html + css/dictionary.css) =====
   // head + progress strip + search | the word of the day (the home card) → topic chips (each its
   // jewel tile) → word cards (flip to the meaning in the "answers in" language, a small learned
-  // toggle in the corner) → pages → the translator (the home component) → word request.
+  // toggle in the corner; the meaning in the interface language is on the front too) → pages → the translator (the home component) → word request.
   // Skeleton cards sit in the html until words.json is in; a failed load shows a "Try again" card.
   function initDictionaryPage() {
     buildCategoryPills();
@@ -51,6 +51,16 @@
     LANG_REDRAW.push(() => { buildCategoryPills(); drawKeys(); renderDictionary(); });
     PROGRESS_REDRAW.push(renderDictionary);
   }
+  // PAGE 1 without a topic or a search = everyday words (48 = PAGE_SIZE), then every other word in the usual
+  // order. A word renamed in words.json just leaves this list.
+  const DC_FIRST = new Map(Object.entries({
+    'Basic Phrases': ['Sálem!', 'Sálemetsiz be!', 'Qalay?', 'Raxmet', 'Marhamat', 'Keshiriń', 'Awa', 'Yaq', 'Jaqsı', 'Xosh'],
+    'People & Family': ['Shańaraq', 'Ana', 'Áke', 'Ata', 'Áje', 'Aǵa', 'Qarındas', 'Bala', 'Dos'],
+    'Food & Drinks': ['Nan', 'Shay', 'Sút', 'Gósh', 'Palaw', 'Gúrish', 'Alma', 'Qawın', 'Duz'],
+    'Numbers': ['Bir', 'Eki', 'Úsh', 'Tórt', 'Bes', 'Altı', 'Jeti', 'Segiz', 'Toǵız', 'On'],
+    'Calendar & Time': ['Búgin', 'Erteń', 'Keshe', 'Házir', 'Tań', 'Kesh'],
+    'Home & Household': ['Esik', 'Tereze', 'Asxana', 'Kese'],
+  }).flatMap(([cat, kks]) => kks.map(kk => `${cat}::${kk}`)).map((id, i, all) => [id, i - all.length]));   // negative ranks: before everything
   const dcWordsN = n => t('h.wordsN', { n: fmtNum(n), words: plural(n, 'h.words') });
 
   function buildCategoryPills() {
@@ -113,7 +123,7 @@
     const raw = norm(state.search).trim();
     const q = foldKey(state.search);
     const inCategory = w => state.category === 'All' || w.category === state.category;
-    if (!raw) return WORDS.filter(inCategory).map(w => ({ w, rank: 0 }));
+    if (!raw) return WORDS.filter(inCategory).map(w => ({ w, rank: state.category === 'All' && DC_FIRST.get(wordId(w)) || 0 }));
     if (!q) {
       // Only punctuation typed ("!", "?") — nothing to fold, match the raw text
       return WORDS
@@ -171,7 +181,7 @@
       return;
     }
     empty.hidden = true;
-    // best match first (only while searching), then topic, then word (topics by their shown name)
+    // best match first (while searching) / the everyday words first (all topics), then topic, then word (topics by their shown name)
     const catCmp = LANG === 'ru' ? (a, b) => catLabel(a).localeCompare(catLabel(b), 'ru') : (a, b) => a.localeCompare(b);
     const sorted = filtered
       .sort((a, b) => a.rank - b.rank || catCmp(a.w.category, b.w.category) || a.w.kk.localeCompare(b.w.kk))
@@ -194,11 +204,11 @@
   }
 
   function wordCardHtml(w) {
-    const id = wordId(w), learned = isLearned(id), [[m1, l1], [m2, l2]] = dcMeanings(w), cat = escapeHtml(catLabel(w.category)), kk = w.kk;
+    const id = wordId(w), learned = isLearned(id), [[m1, l1], [m2, l2]] = dcMeanings(w), [[g, gl]] = meanings(w), cat = escapeHtml(catLabel(w.category)), kk = w.kk;
     const len = Array.from(kk).length;   // long words / phrases: a smaller size (never broken mid-word)
     return `<article class="dc-card${learned ? ' is-learned' : ''}" data-kk="${escapeAttr(kk)}">
       <div class="dc-inner">
-        <div class="dc-face dc-front"><button type="button" class="dc-flip"><span class="dc-cat">${cat}</span><span class="dc-word${len > 16 ? ' is-xlong' : len > 10 ? ' is-long' : ''}" lang="kaa">${klHtml(kk)}</span><span class="dc-hint">${icon('rotate-clockwise')} ${escapeHtml(t('card.tapReveal'))}</span></button></div>
+        <div class="dc-face dc-front"><button type="button" class="dc-flip"><span class="dc-cat">${cat}</span><span class="dc-word${len > 16 ? ' is-xlong' : len > 10 ? ' is-long' : ''}" lang="kaa">${klHtml(kk)}</span><span class="dc-gloss" lang="${gl}">${escapeHtml(g)}</span><span class="dc-hint">${icon('rotate-clockwise')} ${escapeHtml(t('dc.more'))}</span></button></div>
         <div class="dc-face dc-back" inert><button type="button" class="dc-flip"><span class="dc-cat">${cat}</span><span class="dc-mean" lang="${l1}">${escapeHtml(m1)}</span><span class="dc-mean2" lang="${l2}">${escapeHtml(m2)}</span><span class="dc-hint">${icon('rotate')} ${escapeHtml(t('card.tapBack'))}</span></button></div>
       </div>
       <button type="button" class="dc-learn ui-learn" data-id="${escapeAttr(id)}" aria-pressed="${learned}" aria-label="${escapeAttr(t(learned ? 'dc.unlearn' : 'dc.learn', { w: kk }))}">${icon('check')}</button>
