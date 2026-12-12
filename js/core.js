@@ -302,7 +302,6 @@
     'a11y.streak': 'Day streak: {n}. Show this week',
     'tip.index.streak': 'Your day streak. Learn a word, answer a quiz or play Sózle every day to keep it burning.',
     'flash.none': 'No words in this category',
-    'quiz.tooFew': 'Not enough words in this category for a quiz. Try "All Categories".',
     // Sózle
     'sozle.played': '{n} played', 'sozle.won': '{n} won', 'sozle.streak': '{n} streak',
     'sozle.enter': 'ENTER', 'a11y.backspace': 'Backspace', 'sozle.short': 'Not enough letters', 'sozle.practice': 'practice',
@@ -720,7 +719,6 @@
     'a11y.streak': 'Дней подряд: {n}. Показать неделю',
     'tip.index.streak': 'Твой стрик. Учи слово, отвечай в квизе или играй в Sózle каждый день — и огонёк не погаснет.',
     'flash.none': 'В этой категории пока нет слов',
-    'quiz.tooFew': 'В этой категории слишком мало слов для квиза. Выбери «Все категории».',
     'sozle.played': 'Игр: {n}',
     'sozle.won': 'Побед: {n}',
     'sozle.streak': 'Серия: {n}',

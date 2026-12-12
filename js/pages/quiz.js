@@ -146,10 +146,7 @@
     state.quiz.score = 0;
     state.quiz.streak = 0;
     state.quiz.answered = 0;
-    if (state.quiz.pool.length < 4 || (order && !order.length)) {
-      if (!review) alert(t('quiz.tooFew'));
-      return;
-    }
+    if (state.quiz.pool.length < 4 || (order && !order.length)) return;   // the smallest topic has 7 words
     const asks = order || state.quiz.pool.filter(w => !isGiveaway(w, state.quiz.lang));
     if (asks.length < 4) asks.push(...shuffle(state.quiz.pool.filter(w => !asks.includes(w))).slice(0, 4 - asks.length));   // a topic made of loanwords (Tech & Gadgets): still 4 questions
     const size = order ? order.length : Math.min(QUIZ_ROUND, asks.length);

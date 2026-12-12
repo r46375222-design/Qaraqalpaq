@@ -173,3 +173,8 @@
   .dc-grid { grid-template-columns: minmax(0, 1fr); }
   .dc-card, .dc-skel { height: 128px; contain-intrinsic-size: auto 128px; }
 }
+/* the face turned away is also hidden once the flip ends: some WebKit builds ignore backface-visibility and showed it mirrored */
+@media (prefers-reduced-motion: no-preference) {
+  .dc-card:not(.flipped) .dc-back, .dc-card.flipped .dc-front { visibility: hidden; transition: visibility 0s 0.55s; }
+}
+@supports not (overflow-clip-margin: 1px) { .dc-flip:focus-visible { outline-offset: -2px; } }   /* Safari cut the ring at the card's edge */

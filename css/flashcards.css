@@ -143,3 +143,10 @@
   .fc-topic .qz-sel { margin-top: 0; }
   .fc .fc-stage { --fc-h: clamp(164px, calc(100dvh - 504px), 360px); margin-top: 14px; }
 }
+/* older Safari: no dvh before 15.4, no color-mix() before 16.2 */
+@supports not (height: 100dvh) { @media (max-width: 480px) { .fc .fc-stage { --fc-h: clamp(164px, calc(100vh - 504px), 360px); } } }
+@supports not (color: color-mix(in srgb, red, red)) { .fc-deck.fc-deck-1, .fc-deck.fc-deck-2 { background: var(--surface-2); } }
+/* the face turned away is also hidden once the flip ends: some WebKit builds ignore backface-visibility and showed it mirrored */
+@media (prefers-reduced-motion: no-preference) {
+  .fc-card:not(.flipped) .fc-back, .fc-card.flipped .fc-front { visibility: hidden; transition: visibility 0s 0.42s; }
+}

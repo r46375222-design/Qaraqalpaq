@@ -1,7 +1,7 @@
 /* 404 (redesign D5, 2026-12-11) — layout only; values from tokens.css, pieces from ui.css.
    The qalpaq (logo-mono.svg as a mask, chrome / gunmetal) over a soft blue pool, the h1, a search
    that goes to the dictionary (?q=), three links. */
-.nf4 { min-height: calc(100svh - 220px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-top: 56px; padding-bottom: var(--sp-9); }
+.nf4 { min-height: calc(100vh - 220px); min-height: calc(100svh - 220px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-top: 56px; padding-bottom: var(--sp-9); }
 .nf4-hat {
   position: relative; width: 136px; aspect-ratio: 56 / 51;
   background: var(--chrome);

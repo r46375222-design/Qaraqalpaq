@@ -65,7 +65,7 @@
 .pf-streak-l { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 1.1rem; }
 .pf-streak-start { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 1.3rem; line-height: 1.2; }
 .pf-best { font-size: max(0.86rem, var(--fs-min)); font-weight: 600; color: var(--text-dim); }
-.pf-cal { margin-top: 6px; touch-action: pan-y; user-select: none; }
+.pf-cal { margin-top: 6px; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .pf-cal-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .pf-cal-t { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1rem; }
 .pf-cal-t::first-letter { text-transform: uppercase; }   /* not "capitalize": that made «Декабрь 2026 Г.» */

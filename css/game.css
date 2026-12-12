@@ -123,3 +123,10 @@
   .sz-end-kk { font-size: 1.8rem; }
 }
 @media (max-width: 400px) { .sz .sozle-actions .ui-btn .ico { display: none; } }   /* stats + Hint keep one row: the game stays one screen */
+/* Safari before 15.4 has no dvh: a value with var() in it is dropped whole, the vh line before it too (styles.css) */
+@supports not (height: 100dvh) {
+  @media (max-width: 480px) {
+    .sz .sozle-board { max-width: clamp(165px, calc((100vh - var(--sozle-chrome)) / 1.2), 280px); }
+    .sz .sozle-tile { font-size: clamp(1rem, calc((100vh - var(--sozle-chrome)) / 13.5), 1.35rem); }
+  }
+}
