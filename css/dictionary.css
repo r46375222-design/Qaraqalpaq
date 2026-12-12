@@ -9,6 +9,7 @@
 .dc-h1 { margin-top: 8px; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.04; letter-spacing: -0.03em; }
 
 /* the progress line: the number and a blue bar side by side (no tiles here — the dictionary is a lookup tool) */
+.dc-prog:empty { min-height: 43px; } .dc-keys:empty { min-height: 50px; }   /* drawn by app.js: their room is kept */
 .dc-prog { margin-top: 12px; display: flex; align-items: center; gap: 14px; }
 .dc-prog-t { font-size: 0.9rem; font-weight: 600; color: var(--text-dim); white-space: nowrap; }
 .dc-prog-t b { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.05rem; color: var(--text); }
@@ -34,12 +35,13 @@
 
 /* the six Karakalpak letters: keycaps (ui.css .ui-key) that type into the search */
 .dc-keys { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
-.dc-keys:empty { display: none; }
+
 
 /* ---------- topic chips: one row, scrolls sideways; each chip = a jewel icon tile + name + count ---------- */
 .dc-browse { margin-top: 22px; scroll-margin-top: 84px; }
 .dc-cats { position: relative; display: flex; align-items: center; gap: 8px; }
-.dc-cats:has(.dc-chips:empty) { display: none; }   /* words not loaded (yet / failed): no empty row with arrows */
+.dc-cats:has(.dc-chips:empty) { display: none; }   /* the words did not load: no empty row with arrows … */
+.dc-cats:has(.dc-chips:empty):has(+ .dc-grid[aria-busy]) { display: flex; min-height: 58px; visibility: hidden; }   /* … while they load: its room is kept */
 .dc-chips {
   flex: 1; min-width: 0; display: flex; gap: 8px; padding: 4px 2px 10px; overflow-x: auto; scroll-snap-type: x proximity;
   scrollbar-width: none; -webkit-mask: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 18px), transparent); mask: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 18px), transparent);

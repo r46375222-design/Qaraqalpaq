@@ -25,6 +25,7 @@
 
 /* word of the day: the shared card (ui.css 5h); only its place on the home page here */
 .h-wotd { position: relative; margin-top: 44px; }
+.h-wotd-wait { min-height: 406px; } .h-keys:empty { min-height: 75px; }   /* drawn by app.js: their room is kept, so nothing below jumps */
 
 /* ---------- TODAY (Part 3): the streak + the week row | today's plan (goal ring + 3 tasks) ----------
    One card, ONE HUE PER HALF (both themes, NEXT_MESSAGE_5): the streak half is carnelian (flame,

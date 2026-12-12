@@ -1540,7 +1540,10 @@
     return fetch('/public/data/words.json').then(r => { if (!r.ok) throw new Error('words.json ' + r.status); return r.text(); })
       .then(text => { const data = JSON.parse(text); wordsToCache(text); return data; });
   }
-  const phrasesReady = !HAS_TR ? Promise.resolve() : fetch('/public/data/phrases.json')
+  const idle = f => (window.requestIdleCallback || (g => setTimeout(g, 1)))(f, { timeout: 1000 });
+  // the page's own files come after this one: nothing below starts before every deferred script has run
+  const domReady = new Promise(done => document.addEventListener('DOMContentLoaded', done, { once: true }));
+  const phrasesReady = !HAS_TR ? Promise.resolve() : domReady.then(() => fetch('/public/data/phrases.json', { priority: 'low' }))
     .then(r => (r.ok ? r.json() : []))
     .then(list => { PHRASES = Array.isArray(list) ? list.filter(p => p && p.kk && p.ru && p.en) : []; })
     .catch(() => { PHRASES = []; })
@@ -1548,14 +1551,15 @@
   const cachedWords = NO_WORDS ? null : wordsFromCache();
   if (cachedWords) setTimeout(() => wordsFetch().catch(() => {}), 4000);   // refresh the cache quietly for the next visit
   (NO_WORDS ? Promise.resolve([]) : cachedWords ? Promise.resolve(cachedWords) : wordsFetch())   // from the root: 404.html can be shown at any depth (v132)
+    .then(data => domReady.then(() => data))
     .then(data => {
       WORDS = data;
       CATEGORIES = Array.from(new Set(WORDS.map(w => w.category))).sort();
       if (!NO_WORDS) WORD_IDS = new Set(WORDS.map(wordId));   // learned words that were deleted do not count (v132)
       init();
-      // the sentence engine (v135) builds its index once, when the browser is idle; a query
-      // typed before that starts it on the spot (see sentenceEngine)
-      if (window.KaaSentence) (window.requestIdleCallback || (f => setTimeout(f, 1)))(initSentenceEngine);
+      // the sentence engine (v135, 108 KB) comes when the page has loaded and the browser is idle, or as soon as
+      // the translator gets the focus (initTranslator)
+      if (HAS_TR) { if (document.readyState === 'complete') idle(loadSentenceEngine); else addEventListener('load', () => idle(loadSentenceEngine), { once: true }); }
     })
     .catch(err => {
       console.error('Failed to load dictionary data', err);
@@ -2024,11 +2028,20 @@
 
   // ===== SENTENCE ENGINE (v135, beta) =====
   // js/kaa-morph.js + kaa-lexicon.js + kaa-sentence.js = the advisor's builder of simple Russian /
-  // English sentences in Karakalpak (KARAKALPAK_GRAMMAR.md §20–§27), loaded before app.js on the
-  // two pages with a translator. KaaSentence.translate(raw, 'ru' | 'en') → { kk } or null; null is
+  // English sentences in Karakalpak (KARAKALPAK_GRAMMAR.md §20–§27), loaded by loadSentenceEngine() on the
+  // two pages with a translator, after the page itself. KaaSentence.translate(raw, 'ru' | 'en') → { kk } or null; null is
   // its honest "I can't", and then the translator shows the words one by one as before. A missing
   // or broken engine changes nothing else on the site.
   let SENT_STATE = 0;   // 0 not started · 1 ready · -1 failed or not on this page
+  let sentLoading = null;
+  function loadSentenceEngine() {
+    return sentLoading || (sentLoading = Promise.all(['kaa-morph', 'kaa-lexicon', 'kaa-sentence'].map(f => new Promise((ok, fail) => {
+      const s = document.createElement('script');
+      s.src = `/js/${f}.js?v=${DATA_V}`; s.async = false;   // in this order: each one needs the one before
+      s.onload = ok; s.onerror = fail;
+      document.head.appendChild(s);
+    }))).then(initSentenceEngine, () => { SENT_STATE = -1; }).then(() => { if (onPhrases) onPhrases(); }));   // a sentence typed meanwhile is answered again
+  }
   function initSentenceEngine() {
     if (SENT_STATE) return SENT_STATE === 1;
     try {
@@ -2041,7 +2054,9 @@
     }
     return SENT_STATE === 1;
   }
+  const sentPending = () => SENT_STATE === 0 && !window.KaaSentence;
   function sentenceEngine(raw, lang) {
+    if (sentPending()) { loadSentenceEngine(); return null; }
     if (!initSentenceEngine()) return null;
     try {
       const r = window.KaaSentence.translate(raw, lang);
@@ -2102,6 +2117,7 @@
       const sLang = lang === 'ru' ? 'ru' : !lang && latinIsEnglish(rawTokens.map(foldKey)) ? 'en' : null;
       const sent = sLang && sentenceEngine(raw, sLang);
       if (sent) return { type: 'sentence', src: sLang, kk: sent.kk, parts };
+      if (sLang && sentPending()) return { type: 'wait', src: sLang };
       if (parts.some(p => p.matches && p.matches.length)) return { type: 'phrase', parts };
     }
     return { type: 'suggest', lang, suggestions: suggestWords(key, lang) };
@@ -2211,7 +2227,11 @@
 
     let html = '';
 
-    if (res.type === 'exact') {
+    if (res.type === 'wait') {   // the sentence engine is still on its way (loadSentenceEngine runs this again)
+      trSetLangs(res.src);
+      trSetSwap('sentence');
+      out.innerHTML = '<span class="tr-output-hint" role="status">…</span>';
+    } else if (res.type === 'exact') {
       const m = res.matches[0];
       trSetLangs(res.src);
       // a Karakalpak word → its main meaning big (English; Russian in the RU interface), the
@@ -2348,7 +2368,7 @@
     if (!q || !missWorthSending(q)) return;
     if (!TRANS_INDEX) buildTranslatorIndex();
     const res = translateQuery(q);
-    if (!res || res.type === 'exact' || res.type === 'phrasebook' || res.type === 'sentence') return;   // found (also by its form, as a phrase — v134, or built by the engine — v135)
+    if (!res || res.type === 'exact' || res.type === 'phrasebook' || res.type === 'sentence' || res.type === 'wait') return;   // found (also by its form, as a phrase — v134, or built by the engine — v135)
     let sent;
     try { sent = JSON.parse(sessionStorage.getItem(MISS.store) || '[]'); } catch (e) { return; }   // no storage → no log (it could not be kept to 20)
     const key = q.toLowerCase();
@@ -2385,6 +2405,7 @@
     };
 
     input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 160); });
+    input.addEventListener('focus', loadSentenceEngine, { once: true });
     // the missed-query log: a query counts as finished 2.5 s after the last key, or when the field is left
     if (missLogOn()) {
       let missTimer;

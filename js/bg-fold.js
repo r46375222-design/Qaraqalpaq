@@ -24,7 +24,9 @@
      the hero is off-screen or the tab is hidden;
    - it keeps moving for a reader who does not touch the mouse (the 8 s idle freeze of NEXT_MESSAGE_13 is gone,
      §9; measured: the main thread stays well under 20 % busy at the hero);
-   - prefers-reduced-motion, Save-Data or <= 4 CPU cores → one still frame; no WebGL → nothing (just the studio light);
+   - prefers-reduced-motion, Save-Data or <= 4 CPU cores → one still frame; no WebGL, or WebGL without a graphics
+     card (drawn by the CPU: 1.5 s of blocked page, NEXT_MESSAGE_19) → nothing (just the studio light);
+   - it starts after the page has loaded, when the browser is idle;
    - it appears only together with the light's switch-on (css/ui.css: .hero-fold), never before;
    - test switch: ?bg=none turns it off.
    ===================================================================== */
@@ -33,6 +35,10 @@
   const box = document.querySelector('.hero-fold');
   if (!box) return;
   if (/[?&]bg=none(&|$)/.test(location.search)) { box.remove(); return; }
+  const idle = () => (window.requestIdleCallback || (f => setTimeout(f, 1)))(start, { timeout: 1000 });
+  if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
+
+  function start() {
 
   const SPEED = 0.4, SCALE = 1, NOISE = 0.12, RES = 0.5, FRAME_MS = 1000 / 30;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData) || (navigator.hardwareConcurrency || 8) <= 4;
@@ -102,7 +108,7 @@
     }`;
 
   const canvas = document.createElement('canvas');
-  const gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false, powerPreference: 'low-power' });
+  const gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true });
   if (!gl) { box.remove(); return; }   // no WebGL: just the studio light
   box.appendChild(canvas);
 
@@ -202,4 +208,5 @@
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); program = null; running = false; });
   canvas.addEventListener('webglcontextrestored', () => { if (setup()) { draw(); update(); } });
   update();
+  }
 })();

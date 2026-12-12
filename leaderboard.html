@@ -24,11 +24,9 @@
 <meta name="twitter:title" content="Leaderboard — Qaraqalpaq Tili">
 <meta name="twitter:description" content="The Qaraqalpaq Tili leaderboard: rating from quiz answers and this week's most right answers.">
 <meta name="twitter:image" content="https://qaraqalpaq.vercel.app/public/og-image.jpg?v=133">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="public/fonts/montserrat-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="public/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{if(localStorage.getItem('qaraqalpaq_lang')==='ru')document.head.insertAdjacentHTML('beforeend','<link rel="preload" href="public/fonts/montserrat-cyrillic-var.woff2" as="font" type="font/woff2" crossorigin>')}catch(e){}</script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css?v=137">
 <!-- the redesign (2026-12-01): tokens → shared components → this page's layout (design/MASTER.md) -->
 <link rel="stylesheet" href="css/tokens.css?v=138">
@@ -91,7 +89,7 @@
     </div>
     <div class="lb-grid">
       <div class="lb-main">
-        <div class="lb-stage" id="lbPodium"></div>
+        <div class="lb-stage" id="lbPodium"><div class="lb-light" aria-hidden="true"></div><ol class="lb-podium is-skel" aria-label="Top 3"><li class="lb-seat is-1 is-empty"><div class="lb-seat-top"><span class="lb-skel lb-skel-pav"></span><span class="lb-skel lb-skel-name"></span></div><div class="lb-block" aria-hidden="true"><i class="lb-haze"></i><i class="lb-lid"><i class="lb-lid-top"></i><i class="lb-lid-front"></i></i><i class="lb-spill"></i><span class="lb-num is-gold">1</span></div></li><li class="lb-seat is-2 is-empty"><div class="lb-seat-top"><span class="lb-skel lb-skel-pav"></span><span class="lb-skel lb-skel-name"></span></div><div class="lb-block" aria-hidden="true"><i class="lb-haze"></i><i class="lb-lid"><i class="lb-lid-top"></i><i class="lb-lid-front"></i></i><i class="lb-spill"></i><span class="lb-num">2</span></div></li><li class="lb-seat is-3 is-empty"><div class="lb-seat-top"><span class="lb-skel lb-skel-pav"></span><span class="lb-skel lb-skel-name"></span></div><div class="lb-block" aria-hidden="true"><i class="lb-haze"></i><i class="lb-lid"><i class="lb-lid-top"></i><i class="lb-lid-front"></i></i><i class="lb-spill"></i><span class="lb-num">3</span></div></li></ol><div class="lb-floor" aria-hidden="true"></div></div><!-- = lbPodiumHtml([null, null, null], true): the podium is there at the first paint -->
         <div class="ui-card lb-list" id="lbList"></div>
       </div>
       <aside class="lb-side" id="lbMe"></aside>
