@@ -172,6 +172,12 @@
     'duel.offlineH': 'Connection lost.', 'duel.offlineP': 'Reconnecting… your answers are kept.',
     'duel.expiredH': 'This invite has expired', 'duel.expiredP': 'Duel links work for 14 days. Start a new one.',
     'duel.usedH': 'This duel already has two players', 'duel.usedP': 'Someone else took this link. Start your own duel.',
+    'duel.netErr': 'Couldn’t reach the duel server. Try again soon — or play the bot.', 'duel.busy': 'Lots of duels right now. Try again in a few minutes.',
+    'duel.loading': 'Opening the duel…', 'duel.making': 'Making your link…', 'duel.joined': '{name} is here!', 'duel.start': 'Start the duel',
+    'duel.joinFrom': '{name} challenged you: the same 10 words, first right answer wins.', 'duel.waitHost': 'Waiting for {name} to start…',
+    'duel.playNow': 'Play now — {name} plays later', 'duel.playNowFriend': 'Play now — your friend plays later', 'duel.playWords': 'Play my 10 words',
+    'duel.asyncP': 'Play your 10 words now. {name} gets the same words; the result comes when you both have played.',
+    'duel.doneWait': 'Done: {n} right. Now it’s {name}’s turn — open this link again later for the result.',
     'duel.tabH': 'You’re already in a duel in another tab', 'duel.tabP': 'Finish it there — or play here instead.',
     'duel.playHere': 'Play here', 'duel.newDuel': 'New duel',
     'tip.duel.modes': 'Three ways to play: a friend by link, a random opponent, or a bot.',
@@ -181,13 +187,17 @@
     'lb.h': 'Leaderboard', 'lb.tabRating': 'Rating', 'lb.tabWeek': 'This week',
     'lb.subRating': 'Every quiz answer is a match against the word. Win to climb.',
     'lb.subWeek': 'Right rated answers since Monday 00:00 (Tashkent). A fresh start every week.',
-    'lb.sample': 'Sample data — made-up players, to show the design. The real board opens soon.',
+    'lb.sample': 'Sample data — made-up players, to show the design.',
     'lb.players': 'Players', 'lb.top3': 'Top 3', 'lb.place': 'Place {n}', 'lb.you': 'You', 'lb.duel': 'Duel',
     'lb.pts.one': 'point', 'lb.pts.many': 'points', 'lb.streak': 'Streak: {n}',
     'lb.myPlace': 'My place', 'lb.of': 'of {n}', 'lb.ratingL': 'Rating', 'lb.weekL': 'This week',
     'lb.noPlace': 'Not on the board yet — answer a quiz round while signed in.',
     'lb.signH': 'Sign in to get on the board', 'lb.signP': 'Your quiz answers will count towards your rating.',
-    'lb.emptyH': 'Be one of the first on the board', 'lb.emptyP': 'Sign in, play a quiz round — and your name goes up here.',
+    'lb.emptyH': 'Be one of the first on the board', 'lb.emptyP': 'Sign in and play a rated quiz — your name goes up here.',
+    'lb.emptyPin': 'Play a rated quiz — your name goes up here.', 'lb.firstH': 'You’re one of the first here', 'lb.firstP': 'There’s room on the podium. Bring a friend.', 'lb.challenge': 'Challenge a friend', 'lb.open': 'Free spot',
+    'lb.offline': 'The board is offline right now. Your progress is safe on this device.',
+    'qz.rateOff': 'The rating server isn’t answering — this round counts on this device.',
+    'pf.nameMany': 'That’s 5 name changes today. Try again tomorrow.',
     'lb.playQuiz': 'Play a quiz round',
     'lb.errorH': 'The board didn’t load', 'lb.errorP': 'Check the connection and try again.', 'lb.retry': 'Try again',
     'lb.loading': 'Loading the board…', 'lb.chipStreak': 'My streak: {n}', 'lb.chipRating': 'My rating: {n}',
@@ -266,14 +276,14 @@
     'priv.title': 'Privacy', 'priv.kicker': 'Your data', 'priv.toc': 'On this page',
     'priv.lead': 'Qaraqalpaq Tili is a free, non-commercial project. Here is exactly what it keeps — and what it doesn\'t.',
     'priv.storeH': 'What is stored',
-    'priv.store': '<li><strong>Your e-mail and password</strong> — only if you create an account. The password is kept by Supabase, our database host, as a one-way hash: nobody can read it.</li><li><strong>Your name on the leaderboard</strong> — the one you choose. A real name is not needed.</li><li><strong>Your progress</strong> — learned words, quiz results and the words you got wrong (to review them), your daily goal, rating, streak and Sózle stats, so they follow you to other devices. Without an account they stay only in this browser.</li><li><strong>Anonymous visit counters</strong> — a random device number and, for each day, how many pages, quiz answers, Sózle games and learned words. This shows how many people come back. If you are signed in, the day is linked to your account.</li><li><strong>Words the translator could not find</strong> — saved without anything about you, so we know which words to add.</li><li><strong>What you send in the feedback and “missing word” forms</strong> — it goes to Google Forms.</li>',
+    'priv.store': '<li><strong>Your e-mail and password</strong> — only if you create an account. The password is kept by Supabase, our database host, as a one-way hash: nobody can read it.</li><li><strong>Your name on the leaderboard</strong> — the one you choose. A real name is not needed.</li><li><strong>Your progress</strong> — learned words, quiz results (each rated answer too) and the words you got wrong (to review them), your daily goal, rating, streak and Sózle stats, so they follow you to other devices. Without an account they stay only in this browser.</li><li><strong>Duels with friends</strong> — the nickname you type (or your account name), your answers and the score. Both players and anyone with the duel link can see the names and the score. Duels are deleted after 90 days. Duels with the bot stay in this browser.</li><li><strong>Anonymous visit counters</strong> — a random device number and, for each day, how many pages, quiz answers, Sózle games and learned words. This shows how many people come back. If you are signed in, the day is linked to your account.</li><li><strong>Words the translator could not find</strong> — saved without anything about you, so we know which words to add.</li><li><strong>What you send in the feedback and “missing word” forms</strong> — it goes to Google Forms.</li>',
     'priv.notH': 'What is not stored',
     'priv.not': 'Our database keeps no IP addresses, no browser details, no location and no contacts. There are no ads and no advertising cookies, and no data is sold or shared. Our hosts (Vercel and Supabase) see IP addresses in short-lived technical logs, as every website host does. If your browser sends “Do Not Track” or Global Privacy Control, no visit counters are sent at all.',
     'priv.deleteH': 'How to delete your account',
-    'priv.delete': 'Sign in, press your avatar in the top right corner → <strong>Delete account</strong> → <strong>Yes, delete</strong>. The account, your name, your saved progress and your rating are deleted at once and for good. The anonymous day counters stay, but no longer point to you. Progress saved in this browser stays until you clear the site\'s data.',
+    'priv.delete': 'Sign in, press your avatar in the top right corner → <strong>Delete account</strong> → <strong>Yes, delete</strong>. The account, your name, your saved progress and your rating are deleted at once and for good. The anonymous day counters stay, but no longer point to you. Finished duels keep the name you played under until they are deleted after 90 days. Progress saved in this browser stays until you clear the site\'s data.',
     'priv.contactH': 'Questions',
     'priv.contact': 'Write to',
-    'priv.updated': 'Last updated: 30 November 2026',
+    'priv.updated': 'Last updated: 12 December 2026',
     'streak.how': 'Every day: a word, a quiz or Sózle',
     'streak.todayDone': 'Today is done',
     'streak.todayNot': 'Not yet today',
@@ -560,6 +570,12 @@
     'duel.offlineH': 'Нет связи.', 'duel.offlineP': 'Переподключаемся… ответы сохранятся.',
     'duel.expiredH': 'Срок приглашения истёк', 'duel.expiredP': 'Ссылки на дуэль работают 14 дней. Начни новую.',
     'duel.usedH': 'В этой дуэли уже двое', 'duel.usedP': 'Эту ссылку уже занял кто-то другой. Начни свою дуэль.',
+    'duel.netErr': 'Сервер дуэлей не отвечает. Попробуй чуть позже — или сыграй с ботом.', 'duel.busy': 'Сейчас очень много дуэлей. Попробуй через пару минут.',
+    'duel.loading': 'Открываем дуэль…', 'duel.making': 'Создаём ссылку…', 'duel.joined': '{name} на месте!', 'duel.start': 'Начать дуэль',
+    'duel.joinFrom': '{name} вызывает тебя на дуэль: 10 одинаковых слов, кто первым ответит верно — побеждает.', 'duel.waitHost': 'Ждём, пока {name} начнёт…',
+    'duel.playNow': 'Сыграть сейчас — {name} сыграет позже', 'duel.playNowFriend': 'Сыграть сейчас — друг сыграет позже', 'duel.playWords': 'Сыграть мои 10 слов',
+    'duel.asyncP': 'Сыграй свои 10 слов сейчас. У {name} будут те же слова; результат появится, когда сыграете оба.',
+    'duel.doneWait': 'Готово: верно {n}. Теперь ход за {name} — открой эту ссылку позже, чтобы увидеть результат.',
     'duel.tabH': 'Ты уже в дуэли в другой вкладке', 'duel.tabP': 'Доиграй там — или продолжи здесь.',
     'duel.playHere': 'Играть здесь', 'duel.newDuel': 'Новая дуэль',
     'tip.duel.modes': 'Три способа: друг по ссылке, случайный соперник или бот.',
@@ -569,13 +585,17 @@
     'lb.h': 'Таблица лидеров', 'lb.tabRating': 'Рейтинг', 'lb.tabWeek': 'Эта неделя',
     'lb.subRating': 'Каждый ответ в квизе — матч со словом. Побеждай и поднимайся.',
     'lb.subWeek': 'Верные рейтинговые ответы с понедельника, 00:00 (Ташкент). Каждую неделю — с нуля.',
-    'lb.sample': 'Пример данных — выдуманные игроки, чтобы показать дизайн. Настоящая таблица скоро.',
+    'lb.sample': 'Пример данных — выдуманные игроки, чтобы показать дизайн.',
     'lb.players': 'Игроки', 'lb.top3': 'Тройка лидеров', 'lb.place': 'Место {n}', 'lb.you': 'Ты', 'lb.duel': 'Дуэль',
     'lb.pts.one': 'очко', 'lb.pts.few': 'очка', 'lb.pts.many': 'очков', 'lb.streak': 'Серия: {n}',
     'lb.myPlace': 'Моё место', 'lb.of': 'из {n}', 'lb.ratingL': 'Рейтинг', 'lb.weekL': 'Эта неделя',
     'lb.noPlace': 'Тебя пока нет в таблице — сыграй раунд квиза, войдя в аккаунт.',
     'lb.signH': 'Войди, чтобы попасть в таблицу', 'lb.signP': 'Ответы в квизе будут влиять на твой рейтинг.',
-    'lb.emptyH': 'Стань одним из первых в таблице', 'lb.emptyP': 'Войди, сыграй раунд квиза — и твоё имя появится здесь.',
+    'lb.emptyH': 'Стань одним из первых в таблице', 'lb.emptyP': 'Войди и сыграй квиз на рейтинг — твоё имя появится здесь.',
+    'lb.emptyPin': 'Сыграй квиз на рейтинг — твоё имя появится здесь.', 'lb.firstH': 'Ты среди первых в таблице', 'lb.firstP': 'На пьедестале ещё есть место. Зови друга.', 'lb.challenge': 'Вызвать друга', 'lb.open': 'Свободно',
+    'lb.offline': 'Таблица сейчас недоступна. Твой прогресс сохранён на этом устройстве.',
+    'qz.rateOff': 'Сервер рейтинга не отвечает — этот раунд засчитан на этом устройстве.',
+    'pf.nameMany': 'Сегодня имя менялось уже 5 раз. Попробуй завтра.',
     'lb.playQuiz': 'Сыграть раунд квиза',
     'lb.errorH': 'Таблица не загрузилась', 'lb.errorP': 'Проверь интернет и попробуй ещё раз.', 'lb.retry': 'Ещё раз',
     'lb.loading': 'Загружаем таблицу…', 'lb.chipStreak': 'Моя серия: {n}', 'lb.chipRating': 'Мой рейтинг: {n}',
@@ -664,14 +684,14 @@
     'priv.title': 'Приватность', 'priv.kicker': 'Твои данные', 'priv.toc': 'На этой странице',
     'priv.lead': 'Qaraqalpaq Tili — бесплатный некоммерческий проект. Вот что именно он хранит, а что нет.',
     'priv.storeH': 'Что хранится',
-    'priv.store': '<li><strong>Твой e-mail и пароль</strong> — только если ты создаёшь аккаунт. Пароль хранит Supabase (наша база данных) в виде необратимого хэша: прочитать его не может никто.</li><li><strong>Имя в таблице лидеров</strong> — то, которое ты выберешь. Настоящее имя не нужно.</li><li><strong>Твой прогресс</strong> — выученные слова, результаты квиза и слова с ошибками (чтобы их повторить), цель на день, рейтинг, стрик и статистика Sózle, чтобы они были с тобой на любом устройстве. Без аккаунта всё это остаётся только в этом браузере.</li><li><strong>Анонимные счётчики посещений</strong> — случайный номер устройства и за каждый день: сколько страниц, ответов в квизе, игр Sózle и выученных слов. Так видно, сколько людей возвращается. Если ты в аккаунте, день привязывается к нему.</li><li><strong>Слова, которые не нашёл переводчик</strong> — сохраняются без каких-либо данных о тебе, чтобы мы знали, что добавить.</li><li><strong>То, что ты отправляешь в формах отзыва и «нет слова»</strong> — уходит в Google Forms.</li>',
+    'priv.store': '<li><strong>Твой e-mail и пароль</strong> — только если ты создаёшь аккаунт. Пароль хранит Supabase (наша база данных) в виде необратимого хэша: прочитать его не может никто.</li><li><strong>Имя в таблице лидеров</strong> — то, которое ты выберешь. Настоящее имя не нужно.</li><li><strong>Твой прогресс</strong> — выученные слова, результаты квиза (и каждый ответ на рейтинг) и слова с ошибками (чтобы их повторить), цель на день, рейтинг, стрик и статистика Sózle, чтобы они были с тобой на любом устройстве. Без аккаунта всё это остаётся только в этом браузере.</li><li><strong>Дуэли с друзьями</strong> — ник, который ты вводишь (или имя аккаунта), твои ответы и счёт. Имена и счёт видят оба игрока и все, у кого есть ссылка на дуэль. Дуэли удаляются через 90 дней. Дуэли с ботом остаются в этом браузере.</li><li><strong>Анонимные счётчики посещений</strong> — случайный номер устройства и за каждый день: сколько страниц, ответов в квизе, игр Sózle и выученных слов. Так видно, сколько людей возвращается. Если ты в аккаунте, день привязывается к нему.</li><li><strong>Слова, которые не нашёл переводчик</strong> — сохраняются без каких-либо данных о тебе, чтобы мы знали, что добавить.</li><li><strong>То, что ты отправляешь в формах отзыва и «нет слова»</strong> — уходит в Google Forms.</li>',
     'priv.notH': 'Что не хранится',
     'priv.not': 'Наша база не хранит IP-адреса, данные о браузере, местоположение и контакты. Здесь нет рекламы и рекламных cookie, данные никому не продаются и не передаются. Хостинги (Vercel и Supabase) видят IP-адреса в коротких технических журналах — как у любого сайта. Если браузер отправляет «Do Not Track» или Global Privacy Control, счётчики посещений не отправляются вовсе.',
     'priv.deleteH': 'Как удалить аккаунт',
-    'priv.delete': 'Войди, нажми на аватар справа вверху → <strong>Удалить аккаунт</strong> → <strong>Да, удалить</strong>. Аккаунт, имя, сохранённый прогресс и рейтинг удаляются сразу и навсегда. Анонимные дневные счётчики остаются, но больше не указывают на тебя. Прогресс в этом браузере остаётся, пока ты не очистишь данные сайта.',
+    'priv.delete': 'Войди, нажми на аватар справа вверху → <strong>Удалить аккаунт</strong> → <strong>Да, удалить</strong>. Аккаунт, имя, сохранённый прогресс и рейтинг удаляются сразу и навсегда. Анонимные дневные счётчики остаются, но больше не указывают на тебя. Сыгранные дуэли хранят имя, под которым ты играешь, пока не удалятся через 90 дней. Прогресс в этом браузере остаётся, пока ты не очистишь данные сайта.',
     'priv.contactH': 'Вопросы',
     'priv.contact': 'Пиши',
-    'priv.updated': 'Обновлено: 30 ноября 2026',
+    'priv.updated': 'Обновлено: 12 декабря 2026',
     'streak.how': 'Каждый день: слово, квиз или Sózle',
     'streak.todayDone': 'Сегодня уже засчитано',
     'streak.todayNot': 'Сегодня ещё нет',
@@ -3429,10 +3449,10 @@
   // QUIZ_ROUND questions: exit ×, one segment per question (right / wrong / now), the word, answers
   // A–D (keys 1–4 or A–D) → after each answer a bottom sheet "Correct! / Not quite" with a big Next
   // (Enter) → the result: score, a cheer that fits it, the record, the round's words with their
-  // translations. The ELO RATING (Part 4) hooks in here but stays OFF until 03_rating.sql is applied
-  // in Supabase (RATING_ON; Musa says when): then a signed-in learner's answers go to submit_answer
-  // and "+12" / "−8" flashes by the rating; a guest sees one quiet line under the answers.
-  const RATING_ON = false;
+  // translations. The ELO RATING (Part 4; 03_rating.sql applied 2026-12-11): a signed-in learner's
+  // answers go to submit_answer and "+12" / "−8" flashes by the rating; a guest keeps the local quiz
+  // and sees one quiet line under the answers; the server unreachable = the same quiet line, the round counts locally.
+  const RATING_ON = true;
   function initQuizPage() {
     buildSelectOptions($('#quizCategory'));
     $('#quizStart').addEventListener('click', startQuiz);
@@ -3588,6 +3608,7 @@
     $('#quizStage').hidden = false;
     $('#view-quiz').classList.add('is-playing');
     $('#quizRateGuest').hidden = !(RATING_ON && !ACCOUNT.user);
+    $('#quizRateGuest').textContent = t('qz.rateGuest');   // (the "rating server isn't answering" notice used this line)
     renderQuizRating();
     updateQuizScoreboard();
     nextQuizQuestion();
@@ -3810,8 +3831,9 @@
     $('#quizRatingNum').textContent = fmtNum(p.rating) + (p.rated_count < 20 ? '?' : '');
   }
   function quizRate(word, lang, chosen) {
-    if (!RATING_ON || !ACCOUNT.user || !sbClient) return;
-    sbClient.rpc('submit_answer', { p_word_id: wordId(word), p_lang: lang, p_chosen: chosen }).then(({ data, error }) => {
+    if (!RATING_ON || !ACCOUNT.user) return;
+    sbWithin(loadSupabase().then(sb => sb.rpc('submit_answer', { p_word_id: wordId(word), p_lang: lang, p_chosen: chosen }))).then(({ data, error }) => {
+      if (error && !/unknown_word|cooldown/.test(error.message || '')) throw error;
       if (error || !data || !ACCOUNT.profile) return;
       ACCOUNT.profile.rating = data.rating;
       ACCOUNT.profile.rated_count = data.rated_count;
@@ -3821,7 +3843,7 @@
       d.textContent = (data.delta > 0 ? '+' : '−') + fmtNum(Math.abs(data.delta));
       d.className = 'qz-delta ' + (data.delta > 0 ? 'is-up' : 'is-down');
       replay(d, 'is-flash');
-    }).catch(() => {});
+    }).catch(() => { const g = $('#quizRateGuest'); if (g && g.hidden) { g.textContent = t('qz.rateOff'); g.hidden = false; } });
   }
 
   // ===== LEADERBOARD (D2 v2, NEXT_MESSAGE_9; leaderboard.html + css/leaderboard.css) =====
@@ -3837,10 +3859,11 @@
   // Motion (once per page load, ~1.2 s): blocks rise 3 → 2 → 1, lids light up as they land, avatars
   // drop in, the hat lands last, numbers count up, rows slide in; a tab switch slides the thumb,
   // cross-fades the podium and moves the rows to their new places (FLIP). Reduced motion: none.
-  // DATA: SAMPLE players until 03_rating.sql is applied (LB_SAMPLE; clearly labelled), ?lb=loading|
-  // empty|few|error|guest|me-out shows every state; then leaderboard() / leaderboard_week() / my_rank().
-  const LB_SAMPLE = true;
-  const LB_DUEL = true;      // the "Duel" pill opens duel.html?vs=<name> (a bot duel while DUEL_MOCK)
+  // DATA: leaderboard() / leaderboard_week() / my_rank() (03_rating.sql, live since 2026-12-11): real
+  // rows only. ?lb=sample shows the SAMPLE players (design reviews only, clearly labelled); ?lb=loading|
+  // empty|few|error|guest|me-out = every state on sample data.
+  const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has('lb'); } catch (e) { return false; } })();
+  const LB_DUEL = true;      // the "Duel" pill opens duel.html?vs=<name> (a real friend invite; a bot only with DUEL_MOCK)
   const LB_LIMIT = 50, LB_PAGE = 20;
   const lb = { tab: 'rating', status: 'loading', data: null, shown: LB_PAGE, entered: false, tick: 0 };
   const lbHat = () => { try { return new URLSearchParams(location.search).get('lbhat') !== '0'; } catch (e) { return true; } };
@@ -3917,11 +3940,11 @@
       lb.data = lbSample(v); lb.status = 'ok'; renderLB(); return;
     }
     try {
-      const sb = await loadSupabase();
-      const [a, w, m] = await Promise.all([
+      const sb = await sbWithin(loadSupabase());
+      const [a, w, m] = await sbWithin(Promise.all([
         sb.rpc('leaderboard', { p_limit: LB_LIMIT }), sb.rpc('leaderboard_week', { p_limit: LB_LIMIT }),
         ACCOUNT.user ? sb.rpc('my_rank') : Promise.resolve({ data: null }),
-      ]);
+      ]));
       if (a.error || w.error) throw a.error || w.error;
       const withId = r => ({ ...r, id: 'u_' + r.username });
       lb.data = { rating: (a.data || []).map(withId), week: (w.data || []).map(withId), myRank: m.data || null };
@@ -3957,8 +3980,8 @@
         setHTML(podium, lbPodiumHtml([null, null, null], true));
         setHTML(list, `<p class="lb-list-h">${escapeHtml(t('lb.loading'))}</p><ol class="lb-rows">${Array.from({ length: 6 }, () => `<li class="lb-row is-skel"><span class="lb-skel lb-skel-n"></span><span class="lb-skel lb-skel-av"></span><span class="lb-skel lb-skel-t"></span></li>`).join('')}</ol>`);
       } else {
-        setHTML(podium, '');
-        setHTML(list, `<div class="lb-state">${bigIcon('wrench')}<h2>${escapeHtml(t('lb.errorH'))}</h2><p>${escapeHtml(t('lb.errorP'))}</p><button type="button" class="ui-btn ui-btn--ghost fx-press" data-lb-retry>${escapeHtml(t('lb.retry'))}</button></div>`);
+        setHTML(podium, lbPodiumHtml([null, null, null], false));
+        setHTML(list, `<div class="lb-note" role="status">${icon('rotate-clockwise')}<span>${escapeHtml(t('lb.offline'))}</span><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm fx-press" data-lb-retry>${escapeHtml(t('lb.retry'))}</button></div>`);
       }
       return;
     }
@@ -3971,7 +3994,9 @@
     const meRow = rows.find(r => r.is_me) || null;
     setHTML(podium, lbPodiumHtml([inTop[0] || null, inTop[1] || null, inTop[2] || null], false));
     if (inTop.length < 3) {
-      setHTML(list, `<div class="lb-state">${bigIcon('trophy')}<h2>${escapeHtml(t('lb.emptyH'))}</h2><p>${escapeHtml(t('lb.emptyP'))}</p><a class="ui-btn ui-btn--primary fx-press" href="quiz.html">${escapeHtml(t('lb.playQuiz'))} ${icon('arrow-right')}</a></div>`);
+      const go = guest ? `<button type="button" class="ui-btn ui-btn--primary fx-press" data-open-auth="create">${escapeHtml(t('auth.signIn'))}</button>`
+        : `<a class="ui-btn ui-btn--primary fx-press" href="quiz.html">${escapeHtml(t('lb.play'))} ${icon('arrow-right')}</a>`;
+      setHTML(list, `<div class="lb-state lb-first">${bigIcon('trophy')}<h2>${escapeHtml(t(meRow ? 'lb.firstH' : 'lb.emptyH'))}</h2><p>${escapeHtml(t(meRow ? 'lb.firstP' : guest ? 'lb.emptyP' : 'lb.emptyPin'))}</p><div class="lb-first-go">${go}<a class="ui-btn ui-btn--ghost fx-press" href="duel.html?friend=1">${icon('link')} ${escapeHtml(t('lb.challenge'))}</a></div></div>`);
     } else {
       const rest = inTop.slice(3), shown = rest.slice(0, lb.shown), more = rest.length - shown.length;
       const meShown = meRow && shown.includes(meRow);
@@ -3981,7 +4006,7 @@
     }
     setHTML(side, lbMeHtml(guest, my, rows, meRow) + lbHowHtml());
     setHTML(bar, lbBarHtml(guest, rows, meRow));
-    bar.hidden = false;
+    bar.hidden = guest && inTop.length < 3;   // the invitation card already says "Sign in"; the bar would cover it
     lbCountdown();
 
     // the entrance, once per page load
@@ -4042,7 +4067,7 @@
     const hat = lbHat();
     return `<div class="lb-light" aria-hidden="true"></div><ol class="lb-podium${skel ? ' is-skel' : ''}" aria-label="${escapeAttr(t('lb.top3'))}">${seats.map((r, i) => {
       const n = i + 1, block = `<div class="lb-block" aria-hidden="true"><i class="lb-haze"></i><i class="lb-lid"><i class="lb-lid-top"></i><i class="lb-lid-front"></i></i><i class="lb-spill"></i><span class="lb-num${n === 1 ? ' is-gold' : ''}">${n}</span></div>`;
-      if (!r) return `<li class="lb-seat is-${n} is-empty"><div class="lb-seat-top">${skel ? '<span class="lb-skel lb-skel-pav"></span><span class="lb-skel lb-skel-name"></span>' : `<span class="lb-pav">${avatarHTML({ name: '?', id: '?' })}</span><b class="lb-pname">—</b>`}</div>${block}</li>`;
+      if (!r) return `<li class="lb-seat is-${n} is-empty"><div class="lb-seat-top">${skel ? '<span class="lb-skel lb-skel-pav"></span><span class="lb-skel lb-skel-name"></span>' : `<span class="lb-pav"><span class="lb-open" aria-hidden="true"></span></span><b class="lb-pname is-open">${escapeHtml(t('lb.open'))}</b>`}</div>${block}</li>`;
       const val = lb.tab === 'week' ? r.points : r.rating, suf = lb.tab === 'week' ? '' : (r.provisional ? '?' : '');
       return `<li class="lb-seat is-${n}${r.is_me ? ' is-me' : ''}"><div class="lb-seat-top">
         <span class="lb-pav">${avatarHTML({ name: r.username, id: r.id }, 0, (n === 1 ? 'is-first' : '') + (r.is_me ? ' is-me' : ''))}${n === 1 && hat ? '<i class="lb-hat" aria-hidden="true"></i>' : ''}</span>
@@ -4135,13 +4160,12 @@
   // two avatars on podium blocks, the winner wears the qalpaq, the 10 words and who took each,
   // Rematch, Back to Top). Edge states: they left (walkover), connection lost, invite expired,
   // link already used, already in a duel in another tab.
-  // DATA: until 04_duel.sql is applied the opponent is a BOT (DUEL_MOCK): a sample player's name and
-  // avatar, answers after 1.8–5 s (slower on harder words), ~70 % right — it stays as "Practice with
-  // a bot" (guests too, no account). The REAL path (DuelNet: duel_create / duel_join / duel_state /
-  // duel_answer + the Realtime ping channel) is separate; switching = DUEL_MOCK = false.
+  // DATA: "Practice with a bot" = the adaptive BOT (guests too, no account; also ?dstate=). A friend duel
+  // is REAL (04_duel.sql, live since 2026-12-11: DuelNet below — duel_create / duel_join / duel_state /
+  // duel_answer + the "duel:<code>" Realtime ping); DUEL_MOCK = true turns friends back into the bot.
   // Test switch (for screenshots): ?dstate=lobby|invite|search|search-timeout|countdown|round|
   // result-win|result-lose|result-draw|left|offline|expired|used|othertab.
-  const DUEL_MOCK = true;
+  const DUEL_MOCK = false;
   const DUEL_N = 10, DUEL_WORD_MS = 15000, DUEL_PAUSE_MS = 2500, DUEL_COUNT_MS = 600, DUEL_SEARCH_MS = 20000;
   const DUEL_NICK = 'qaraqalpaq_duel_nick', DUEL_HIST = 'qaraqalpaq_duels', DUEL_BOT = 'qaraqalpaq_duel_bot', DUEL_REVIEW = 'qaraqalpaq_duel_review';
   // THE ADAPTIVE BOT (NEXT_MESSAGE_10): level 1–5 (starts at 2), +1 after a win, −1 after a loss by 3+.
@@ -4191,9 +4215,12 @@
     const pre = q.get('dstate');
     if (pre) { duPreview(pre); return; }
     const vs = q.get('vs'), code = q.get('d');
-    if (vs) { duStartBot(duOpp(vs.slice(0, 24))); return; }        // from the leaderboard's "Duel" pill
+    if (code && !DUEL_MOCK) { duNetOpen(code); return; }
+    if (q.get('bot')) { duStartBot(duOpp(q.get('bot').slice(0, 24))); return; }   // a bot rematch from the profile
+    if (vs && DUEL_MOCK) { duStartBot(duOpp(vs.slice(0, 24))); return; }        // from the leaderboard's "Duel" pill
     if (code) { du.screen = 'join'; du.joinCode = code; duRender(); return; }
     du.screen = 'lobby'; duRender();
+    if (vs || q.get('friend')) duWant('friend');   // Top's Duel pill / "Challenge a friend": a real invite
   }
 
   // one duel at a time per browser: a tab in a match answers "busy" to a new tab
@@ -4207,34 +4234,36 @@
     };
     du.chan.postMessage('ping');
   }
+  // the one small banner: "connection lost" (off = true) or a notice key (du.notice: the server said no)
   function duNet(off) {
     const el = $('#duelNet');
-    el.hidden = !off;
-    el.innerHTML = off ? `${icon('rotate-clockwise')}<b>${escapeHtml(t('duel.offlineH'))}</b> <span>${escapeHtml(t('duel.offlineP'))}</span>` : '';
+    el.hidden = !off && !du.notice;
+    el.innerHTML = off ? `${icon('rotate-clockwise')}<b>${escapeHtml(t('duel.offlineH'))}</b> <span>${escapeHtml(t('duel.offlineP'))}</span>`
+      : du.notice ? `${icon('rotate-clockwise')}<span>${escapeHtml(t(du.notice))}</span>` : '';
   }
 
   function duClick(e) {
     const a = e.target.closest('[data-du]');
     if (!a) return;
     const act = a.dataset.du;
+    if (du.notice) { du.notice = ''; duNet(false); }
     if (act === 'nick-ok') {   // the nickname sheet: check, remember, go on with the flow that asked
       const inp = $('#duNick'), v = inp ? inp.value.trim() : '';
       if (!duNickOk(v)) { $('#duNickErr').hidden = false; inp.focus(); return; }
       try { localStorage.setItem(DUEL_NICK, v); } catch (er) {}
       duGo(du.nextAct); return;
     }
-    if (act === 'friend' || act === 'random' || act === 'bot') {
-      const me = duMe();
-      let saved = ''; try { saved = localStorage.getItem(DUEL_NICK) || ''; } catch (er) {}
-      // guests type a nickname only when a real person will see it (friend / random), never for the bot
-      if (act !== 'bot' && !ACCOUNT.user && !duNickOk(saved)) { du.nextAct = act; du.screen = 'nick'; duRender(); const f = $('#duNick'); if (f) f.focus(); return; }
-      duGo(act, me); return;
-    }
+    if (act === 'friend' || act === 'random' || act === 'bot') { duWant(act); return; }
+    if (act === 'join' && !DUEL_MOCK) { duWant('join'); return; }
+    if (act === 'start') { a.disabled = true; DuelNet.start(du.net.code).then(duSync).catch(duNetFail); return; }
+    if (act === 'async') { duAsyncPlay(); return; }
+    if (act === 'rematch' && !a.dataset.opp && du.match && du.match.mode === 'net') { a.disabled = true; duNetRematch(); return; }
 
-    if (act === 'cancel' || act === 'lobby') { duClear(); if (du.match) du.match.live = false; du.match = null; du.screen = 'lobby'; duRender(); history.replaceState(null, '', 'duel.html'); return; }
-    if (act === 'play-bot') { duClear(); duStartBot(duOpp(duRandomPerson(duMe().name))); return; }
+    if (act === 'cancel' || act === 'lobby') { duNetStop(); duClear(); if (du.match) du.match.live = false; du.match = null; du.screen = 'lobby'; duRender(); history.replaceState(null, '', 'duel.html'); return; }
+    if (act === 'play-bot') { duNetStop(); duClear(); duStartBot(duOpp(duRandomPerson(duMe().name))); return; }
     if (act === 'keep') { du.screen = 'search'; du.searchAt = Date.now(); duRender(); duLater(() => { if (du.screen === 'search') { du.screen = 'search-timeout'; duRender(); } }, DUEL_SEARCH_MS); return; }
     if (act === 'join') { duStartBot(duOpp(t('duel.friendName'))); return; }
+    if (act === 'rematch' && a.dataset.opp && !a.hasAttribute('data-bot') && !DUEL_MOCK) { history.replaceState(null, '', 'duel.html?vs=' + encodeURIComponent(a.dataset.opp)); duWant('friend'); return; }
     if (act === 'rematch') { const o = a.dataset.opp ? duOpp(a.dataset.opp) : du.match && du.match.opp; duStartBot(o || duOpp(duRandomPerson(duMe().name))); return; }
     if (act === 'here') { if (du.chan) du.chan.postMessage('take'); du.busyElsewhere = false; du.screen = 'lobby'; duRender(); return; }
     if (act === 'copy') {
@@ -4243,11 +4272,19 @@
       return;
     }
     if (act === 'share' && navigator.share) { navigator.share({ title: t('duel.h'), text: t('duel.shareText'), url: $('#duLink').value }).catch(() => {}); return; }
-    if (act === 'exit') { duClear(); if (du.match) du.match.live = false; du.match = null; du.screen = 'lobby'; duRender(); return; }
+    if (act === 'exit') { duNetStop(); duClear(); if (du.match) du.match.live = false; du.match = null; du.screen = 'lobby'; duRender(); history.replaceState(null, '', 'duel.html'); return; }
     if (act === 'opt') duAnswer('me', +a.dataset.i);
+  }
+  // guests type a nickname only when a real person will see it (friend / random / join), never for the bot
+  function duWant(act) {
+    let saved = ''; try { saved = localStorage.getItem(DUEL_NICK) || ''; } catch (er) {}
+    if (act !== 'bot' && !ACCOUNT.user && !hasStoredSession() && !duNickOk(saved)) { du.nextAct = act; du.screen = 'nick'; duRender(); const f = $('#duNick'); if (f) f.focus(); return; }
+    duGo(act);
   }
   function duGo(act, me = duMe()) {
     if (du.busyElsewhere) { du.screen = 'othertab'; duRender(); return; }
+    if (act === 'join') { duNetJoin(); return; }
+    if (act === 'friend' && !DUEL_MOCK) { duNetCreate(); return; }
     if (act === 'friend') { du.code = Math.random().toString(36).slice(2, 12); du.screen = 'invite'; duRender(); }
     if (act === 'random') { du.screen = 'search'; du.searchAt = Date.now(); duRender(); duLater(() => { if (du.screen === 'search') { du.screen = 'search-timeout'; duRender(); } }, DUEL_SEARCH_MS); }
     if (act === 'bot') duStartBot(duOpp(duRandomPerson(me.name)));
@@ -4301,6 +4338,7 @@
     duLater(() => duClose(null, 'time'), DUEL_WORD_MS);
   }
   function duAnswer(who, i) {
+    if (du.match && du.match.mode === 'net') { if (who === 'me') duNetAnswer(i); return; }
     const m = du.match, r = m && m.round;
     if (!r || r.closed || r[who] !== null || du.screen !== 'round') return;
     const word = m.words[m.n - 1], ok = i === word.right;
@@ -4336,7 +4374,7 @@
     }
     // learning: every word I did not take (they took it, nobody did, or I missed) goes to "My mistakes"
     // and to quiz.html?review=duel
-    const now = Date.now(), missed = m.log.filter(l => l.winner !== 'me').map(l => wordId(l.word.w));
+    const now = Date.now(), missed = m.log.filter(l => l.winner !== 'me' && l.word && l.word.w.category).map(l => wordId(l.word.w));
     const mk = PROGRESS.mistakes || (PROGRESS.mistakes = {});
     missed.forEach(id => { mk[id] = now; });
     m.missed = missed;
@@ -4346,7 +4384,7 @@
     feedbackMoment(2600);
     try {
       const h = JSON.parse(localStorage.getItem(DUEL_HIST) || '[]');
-      h.unshift({ opp: m.opp.name, my: m.score[0], their: m.score[1], at: Date.now(), bot: m.mode === 'bot' });
+      h.unshift({ opp: m.opp.name, my: m.score[0], their: m.score[1], at: Date.now(), bot: m.mode === 'bot', code: m.code || undefined });
       localStorage.setItem(DUEL_HIST, JSON.stringify(h.slice(0, DUEL_KEEP)));
     } catch (e) {}
   }
@@ -4373,6 +4411,7 @@
     else if (s === 'countdown') v.innerHTML = duCountHtml();
     else if (s === 'round') { v.innerHTML = duRoundHtml(); duTimeBar(); }
     else if (s === 'result') setHTML(v, duResultHtml());
+    else if (s.startsWith('net-')) setHTML(v, duNetPanelHtml(s));
     else setHTML(v, duEdgeHtml(s));
     if (s === 'round') { const f = $('#duelView .qz-opt'); if (f && document.activeElement && document.activeElement.closest('#duelView')) f.focus({ preventScroll: true }); }
   }
@@ -4411,7 +4450,7 @@
             <li class="du-how-i">${icon('lock')}<span>${escapeHtml(t('duel.how3'))}</span></li></ol></div>
           ${hist.length ? `<div class="ui-card du-recent"><h2 class="du-recent-h">${escapeHtml(t('duel.recent'))}</h2><ol class="du-recent-l">${hist.map(h => {
             const res = h.my > h.their ? 'won' : h.my < h.their ? 'lost' : 'draw';
-            return `<li class="du-rec">${avatarHTML({ name: h.opp, id: 'u_' + h.opp }, 36)}<span class="du-rec-t"><b class="du-rec-n">${escapeHtml(h.opp)}${h.bot ? ` <span class="du-bot-tag">${escapeHtml(t('duel.botTag'))}</span>` : ''}</b><span class="du-rec-s is-${res}">${escapeHtml(t('duel.' + res))} · ${fmtNum(h.my)} – ${fmtNum(h.their)}</span></span><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm fx-press" data-du="rematch" data-opp="${escapeAttr(h.opp)}">${escapeHtml(t('duel.rematch'))}</button></li>`;
+            return `<li class="du-rec">${avatarHTML({ name: h.opp, id: 'u_' + h.opp }, 36)}<span class="du-rec-t"><b class="du-rec-n">${escapeHtml(h.opp)}${h.bot ? ` <span class="du-bot-tag">${escapeHtml(t('duel.botTag'))}</span>` : ''}</b><span class="du-rec-s is-${res}">${escapeHtml(t('duel.' + res))} · ${fmtNum(h.my)} – ${fmtNum(h.their)}</span></span><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm fx-press" data-du="rematch" data-opp="${escapeAttr(h.opp)}"${h.bot ? ' data-bot' : ''}>${escapeHtml(t('duel.rematch'))}</button></li>`;
           }).join('')}</ol></div>` : ''}
         </aside>
       </div>
@@ -4431,21 +4470,27 @@
     return `<div class="du-face" aria-hidden="true"><span class="du-side is-me">${duAv(left, 0, 'is-me')}<b class="du-side-n">${escapeHtml(left.name)}</b></span><span class="du-vs is-big">VS</span><span class="du-side is-opp${waiting ? ' is-waiting' : ''}">${right ? duAv(right, 0) : avatarHTML({ name: '?', id: '?' })}<b class="du-side-n">${escapeHtml(right ? right.name : '…')}</b><i class="du-dot"></i></span></div>`;
   }
   function duInviteHtml() {
-    const link = `${location.origin}${location.pathname.replace(/[^/]*$/, '')}duel.html?d=${du.code}`, vs = new URLSearchParams(location.search).get('vs');
+    const link = du.code ? `${location.origin}${location.pathname.replace(/[^/]*$/, '')}duel.html?d=${du.code}` : '', vs = new URLSearchParams(location.search).get('vs');
+    const them = du.net && du.net.them, who = them ? them.nick : vs;
+    const wait = !du.code ? t('duel.making') : them ? t('duel.joined', { name: them.nick }) : vs ? t('duel.waiting', { name: vs }) : t('duel.waitingFriend');
+    const acts = them
+      ? `<button type="button" class="ui-btn ui-btn--primary fx-press" data-du="start">${escapeHtml(t('duel.start'))} ${icon('arrow-right')}</button><button type="button" class="ui-link du-alt" data-du="async">${escapeHtml(t('duel.playNow', { name: them.nick }))}</button>`
+      : `<button type="button" class="ui-btn ui-btn--ghost fx-press" data-du="cancel">${escapeHtml(t('duel.cancel'))}</button>${du.net && du.code ? `<button type="button" class="ui-link du-alt" data-du="async">${escapeHtml(who ? t('duel.playNow', { name: who }) : t('duel.playNowFriend'))}</button>` : ''}<button type="button" class="ui-link du-alt" data-du="play-bot">${escapeHtml(t('duel.botInstead'))}</button>`;
     return `<div class="du-panel">
-      ${duVsHtml(duMe(), vs ? duOpp(vs) : null, true)}
-      <p class="du-wait"><i class="du-dot is-wait" aria-hidden="true"></i>${escapeHtml(vs ? t('duel.waiting', { name: vs }) : t('duel.waitingFriend'))}</p>
-      <div class="ui-card du-link"><span class="ui-kicker">${escapeHtml(t('duel.inviteH'))}</span>
-        <div class="du-link-row"><input class="ui-input du-link-in" id="duLink" readonly value="${escapeAttr(link)}" aria-label="${escapeAttr(t('duel.inviteH'))}">
-          <button type="button" class="ui-btn ui-btn--primary ui-btn--sm fx-press" data-du="copy">${escapeHtml(t('duel.copy'))}</button>
-          ${navigator.share ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm fx-press" data-du="share">${escapeHtml(t('duel.share'))}</button>` : ''}</div>
-        <p class="du-note">${escapeHtml(t('duel.linkKeeps'))}</p></div>
-      <div class="du-actions"><button type="button" class="ui-btn ui-btn--ghost fx-press" data-du="cancel">${escapeHtml(t('duel.cancel'))}</button><button type="button" class="ui-link du-alt" data-du="play-bot">${escapeHtml(t('duel.botInstead'))}</button></div>
+      ${duVsHtml(duMe(), who ? duOpp(who) : null, !them)}
+      <p class="du-wait"><i class="du-dot${them ? '' : ' is-wait'}" aria-hidden="true"></i>${escapeHtml(wait)}</p>
+      ${them ? '' : `<div class="ui-card du-link"><span class="ui-kicker">${escapeHtml(t('duel.inviteH'))}</span>
+        <div class="du-link-row"><input class="ui-input du-link-in" id="duLink" readonly value="${escapeAttr(link)}" placeholder="…" aria-label="${escapeAttr(t('duel.inviteH'))}">
+          <button type="button" class="ui-btn ui-btn--primary ui-btn--sm fx-press" data-du="copy"${link ? '' : ' disabled'}>${escapeHtml(t('duel.copy'))}</button>
+          ${navigator.share && link ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm fx-press" data-du="share">${escapeHtml(t('duel.share'))}</button>` : ''}</div>
+        <p class="du-note">${escapeHtml(t('duel.linkKeeps'))}</p></div>`}
+      <div class="du-actions">${acts}</div>
     </div>`;
   }
   function duJoinHtml() {
-    return `<div class="du-panel">${duVsHtml(duMe(), duOpp(t('duel.friendName')))}
-      <p class="du-wait">${escapeHtml(t('duel.joinP'))}</p>
+    const host = du.net && du.net.host;
+    return `<div class="du-panel">${duVsHtml(duMe(), duOpp(host ? host.nick : t('duel.friendName')))}
+      <p class="du-wait">${escapeHtml(host ? t('duel.joinFrom', { name: host.nick }) : t('duel.joinP'))}</p>
       <div class="du-actions"><button type="button" class="ui-btn ui-btn--primary fx-press" data-du="join">${escapeHtml(t('duel.join'))} ${icon('arrow-right')}</button><button type="button" class="ui-btn ui-btn--ghost fx-press" data-du="lobby">${escapeHtml(t('duel.cancel'))}</button></div></div>`;
   }
   function duSearchHtml(timeout) {
@@ -4462,7 +4507,7 @@
 
   function duPill(u, score, side) {
     const m = du.match, bot = side === 'opp' && m.mode === 'bot';
-    return `<div class="du-pill is-${side}" id="duPill-${side}"><span class="du-pill-av">${duAv(u, 40, side === 'me' ? 'is-me' : '')}${side === 'opp' ? '<span class="du-think" id="duThink" aria-hidden="true"><i></i><i></i><i></i></span><span class="du-miss" id="duMiss">' + escapeHtml(t('duel.missedTag')) + '</span>' : ''}</span><span class="du-pill-t"><b class="du-pill-n">${escapeHtml(u.name)}</b>${bot ? `<span class="du-bot-tag">${escapeHtml(t('duel.levelChip', { n: fmtNum(m.level || 2) }))}</span>` : ''}</span><b class="du-pill-s">${fmtNum(score)}</b></div>`;
+    return `<div class="du-pill is-${side}${side === 'opp' && m.async ? ' is-done' : ''}" id="duPill-${side}"><span class="du-pill-av">${duAv(u, 40, side === 'me' ? 'is-me' : '')}${side === 'opp' ? '<span class="du-think" id="duThink" aria-hidden="true"><i></i><i></i><i></i></span><span class="du-miss" id="duMiss">' + escapeHtml(t('duel.missedTag')) + '</span>' : ''}</span><span class="du-pill-t"><b class="du-pill-n">${escapeHtml(u.name)}</b>${bot ? `<span class="du-bot-tag">${escapeHtml(t('duel.levelChip', { n: fmtNum(m.level || 2) }))}</span>` : ''}</span><b class="du-pill-s">${fmtNum(score)}</b></div>`;
   }
   function duSegs() {
     const m = du.match;
@@ -4545,7 +4590,7 @@
     const head = res === 'win' ? t('duel.winH') : res === 'lose' ? t('duel.oppWins', { name: m.opp.name }) : t('duel.drawH');
     const line = res === 'lose' && m.levelTo < m.levelFrom ? t('duel.levelDrop', { n: fmtNum(m.levelTo) })
       : res === 'lose' && b - a === 1 ? t('duel.soClose') : res === 'win' && m.levelTo > m.levelFrom ? t('duel.levelUp', { n: fmtNum(m.levelTo) }) : '';
-    const missed = m.missed || m.log.filter(l => l.winner !== 'me').map(l => wordId(l.word.w));
+    const missed = m.missed || m.log.filter(l => l.winner !== 'me' && l.word && l.word.w.category).map(l => wordId(l.word.w));
     return `<div class="du-result is-${res}">
       <h1 class="du-res-h">${escapeHtml(head)}</h1>
       <p class="du-res-s" aria-label="${escapeAttr(`${a} – ${b}`)}">${fmtNum(a)} – ${fmtNum(b)}</p>
@@ -4553,7 +4598,7 @@
       <div class="du-stage"><div class="du-seats">${seat(m.me, a, res === 'win', 'me')}${seat(m.opp, b, res === 'lose', 'opp')}</div><div class="lb-floor" aria-hidden="true"></div></div>
       <div class="du-actions"><button type="button" class="ui-btn ui-btn--primary fx-press" data-du="rematch">${escapeHtml(t('duel.rematch'))} ${icon('arrow-right')}</button><a class="ui-btn ui-btn--ghost fx-press" href="leaderboard.html">${escapeHtml(t('duel.backTop'))}</a></div>
       ${missed.length ? `<a class="ui-btn ui-btn--ghost fx-press du-review" href="quiz.html?review=duel">${icon('rotate-clockwise')} ${escapeHtml(t('duel.review', { n: fmtNum(missed.length) }))}</a>` : `<p class="du-clean">${icon('check')} ${escapeHtml(t('duel.clean'))}</p>`}
-      <div class="ui-card du-words"><h2 class="du-words-h">${escapeHtml(t('duel.words'))}</h2><ol class="du-words-l">${m.log.map(l => {
+      <div class="ui-card du-words"><h2 class="du-words-h">${escapeHtml(t('duel.words'))}</h2><ol class="du-words-l">${m.log.filter(l => l.word).map(l => {
         const [[m1]] = meanings(l.word.w), who = l.winner === 'me' ? m.me : l.winner === 'opp' ? m.opp : null;
         return `<li class="du-w is-${l.winner || 'none'}"><b class="du-w-kk" lang="kaa">${klHtml(l.word.w.kk)}</b><span class="du-w-m">${escapeHtml(m1)}</span><span class="du-w-who">${who ? duAv(who, 28, l.winner === 'me' ? 'is-me' : '') + `<span class="du-w-name">${escapeHtml(l.winner === 'me' ? t('duel.you') : who.name)}</span>` : `<span class="du-w-name">${escapeHtml(t('duel.nobody'))}</span>`}</span></li>`;
       }).join('')}</ol></div>
@@ -4596,26 +4641,255 @@
     du.screen = s; duRender();
   }
 
-  // ---- the REAL path (04_duel.sql): off until the SQL is applied (DUEL_MOCK = false) ----
-  // The same screens; the server decides everything. duel_create / duel_join → a seat token (kept
-  // in sessionStorage per code); "duel:<code>" Realtime broadcast = only a "something changed" ping →
-  // duel_state() is the truth (a broadcast is never trusted); presence = "is my friend here".
+  // ---- the REAL friend duel (04_duel.sql) ----
+  // The server decides everything. duel_create / duel_join give a seat token (localStorage per code, so
+  // the host can close the tab and come back to the link). The "duel:<code>" Realtime ping only says
+  // "something changed": duel_state() is the truth (a broadcast is never trusted), and it is also
+  // polled every 2 s, so a duel works without Realtime. Times are the server's (du.net.off).
+  // LIVE: the host presses Start, rounds are timed by the server. ASYNC ("Play now"): each seat plays the
+  // same 10 words alone, the result comes when both have. Unreachable / refused: the lobby + one notice.
+  const DUEL_POLL_MS = 2000;
   const DuelNet = {
-    tokenKey: code => 'qaraqalpaq_duel_' + code,
-    async rpc(fn, args) { const sb = await loadSupabase(); const { data, error } = await sb.rpc(fn, args); if (error) throw error; return data; },
-    async create(nick, lang) { const d = await this.rpc('duel_create', { p_nick: nick, p_lang: lang, p_category: null }); sessionStorage.setItem(this.tokenKey(d.code), d.token); return d; },
-    async join(code, nick) { const d = await this.rpc('duel_join', { p_code: code, p_nick: nick }); sessionStorage.setItem(this.tokenKey(code), d.token); return d; },
-    state(code) { return this.rpc('duel_state', { p_code: code, p_token: sessionStorage.getItem(this.tokenKey(code)) }); },
-    start(code) { return this.rpc('duel_start', { p_code: code, p_token: sessionStorage.getItem(this.tokenKey(code)) }); },
-    answer(code, n, choice) { return this.rpc('duel_answer', { p_code: code, p_token: sessionStorage.getItem(this.tokenKey(code)), p_n: n, p_choice: choice }); },
-    async listen(code, onPing, me) {
+    key: code => 'qaraqalpaq_duel_' + code,
+    token(code) { try { return localStorage.getItem(this.key(code)); } catch (e) { return null; } },
+    keep(code, token) { try { localStorage.setItem(this.key(code), token); } catch (e) {} },
+    async rpc(fn, args) { const sb = await sbWithin(loadSupabase()); const { data, error } = await sbWithin(sb.rpc(fn, args)); if (error) throw error; return data; },
+    seat(fn, code, more) { return this.rpc(fn, { p_code: code, p_token: this.token(code), ...more }); },
+    async create(nick, lang) { const d = await this.rpc('duel_create', { p_nick: nick, p_lang: lang, p_category: null }); this.keep(d.code, d.token); return d; },
+    async join(code, nick) { const d = await this.rpc('duel_join', { p_code: code, p_nick: nick }); this.keep(code, d.token); return d; },
+    state(code) { return this.seat('duel_state', code); },
+    start(code) { return this.seat('duel_start', code); },
+    answer(code, n, choice) { return this.seat('duel_answer', code, { p_n: n, p_choice: choice }); },
+    playAsync(code) { return this.seat('duel_play_async', code); },
+    asyncNext(code) { return this.seat('duel_async_next', code); },
+    rematch(code) { return this.seat('duel_rematch', code); },
+    async listen(code, onPing) {
       const sb = await loadSupabase();
-      const ch = sb.channel('duel:' + code, { config: { presence: { key: me } } });
-      ch.on('broadcast', { event: '*' }, () => onPing()).on('presence', { event: 'sync' }, () => onPing(ch.presenceState()));
-      ch.subscribe(st => { if (st === 'SUBSCRIBED') ch.track({ at: Date.now() }); });
+      const ch = sb.channel('duel:' + code);
+      ch.on('broadcast', { event: '*' }, msg => onPing(msg)).subscribe();
       return ch;
     },
   };
+  // a duel word from the server ({kk} or a review row {kk, en, ru}) → the words.json entry (for the
+  // meaning and "My mistakes"); unknown (words.json changed) = a bare entry that is never counted
+  function duFindWord(kk, x) {
+    return WORDS.find(w => w.kk === kk && (!x || w.en === x.en)) || { kk, en: (x && x.en) || '', ru: (x && x.ru) || '', category: '' };
+  }
+  const duNetCode = e => { const m = (e && e.message) || ''; return /no_duel|closed/.test(m) ? 'expired' : /full|own_duel/.test(m) ? 'used' : ''; };
+  function duNetStop() {
+    const n = du.net;
+    if (!n) return;
+    clearInterval(n.poll); clearTimeout(n.tick);
+    if (n.ch) n.ch.unsubscribe();
+    du.net = null;
+  }
+  function duNetFail(e) {
+    const edge = duNetCode(e);
+    duNetStop(); duClear();
+    if (du.match) du.match.live = false;
+    du.match = null;
+    history.replaceState(null, '', 'duel.html');
+    if (edge) { du.screen = edge; duRender(); return; }
+    du.notice = /busy|too_many/.test((e && e.message) || '') ? 'duel.busy' : 'duel.netErr';
+    du.screen = 'lobby'; duRender(); duNet(false);
+  }
+  function duNetWatch(code) {
+    duNetStop();
+    const n = du.net = { code, off: 0 };
+    du.code = code;
+    n.poll = setInterval(duPull, DUEL_POLL_MS);
+    duPull();
+    DuelNet.listen(code, msg => {
+      if (msg && msg.event === 'rematch' && msg.payload && msg.payload.code) duNetFollow(msg.payload.code, code);
+      else duPull();
+    }).then(ch => { if (du.net === n) n.ch = ch; else ch.unsubscribe(); }).catch(() => {});   // no Realtime: the poll still works
+  }
+  async function duPull() {
+    const n = du.net;
+    if (!n || n.busy) return;
+    n.busy = true;
+    const tok = DuelNet.token(n.code);
+    try {
+      const st = await DuelNet.state(n.code);
+      if (du.net === n) { duNet(false); if (DuelNet.token(n.code) === tok) duSync(st); else setTimeout(duPull, 0); }   // I joined meanwhile: a stale answer, ask again
+    }
+    catch (e) { if (du.net === n) { if (duNetCode(e)) duNetFail(e); else duNet(true); } }   // offline: the banner, keep trying
+    finally { n.busy = false; }
+  }
+  function duNetOpen(code) { du.screen = 'net-load'; duRender(); duNetWatch(code); }
+  async function duNetCreate() {
+    du.code = null; du.screen = 'invite'; duRender();
+    try {
+      const d = await DuelNet.create(duMe().name, quizLangPicked() || LANG);
+      if (du.screen !== 'invite') return;   // cancelled meanwhile
+      const vs = new URLSearchParams(location.search).get('vs');
+      history.replaceState(null, '', 'duel.html?d=' + d.code + (vs ? '&vs=' + encodeURIComponent(vs) : ''));
+      duNetWatch(d.code); duRender();
+    } catch (e) { duNetFail(e); }
+  }
+  async function duNetJoin() {
+    const code = du.code;
+    try { await DuelNet.join(code, duMe().name); if (!du.net) duNetWatch(code); else duPull(); } catch (e) { duNetFail(e); }
+  }
+  async function duNetRematch() {
+    const code = du.match && du.match.code;
+    try { const r = await DuelNet.rematch(code); duNetFollow(r.code, code); } catch (e) { duNetFail(e); }
+  }
+  // a rematch = a new duel with the same two seats: both pages move to it (the old token works there);
+  // a ping is never trusted: the server must say that my seat is in that duel
+  // shortcut: both press Rematch within the same second = two new duels, each waits in its own; add a rematch link column when it happens
+  async function duNetFollow(code, from) {
+    if (!du.net || du.net.code !== from) return;
+    const tok = DuelNet.token(from);
+    try { const st = await DuelNet.rpc('duel_state', { p_code: code, p_token: tok }); if (!st.me || !du.net || du.net.code !== from) return; } catch (e) { return; }
+    DuelNet.keep(code, tok);
+    duClear(); du.match = null;
+    history.replaceState(null, '', 'duel.html?d=' + code);
+    du.screen = 'net-load'; duRender(); duNetWatch(code);
+  }
+  // the server's state → the screens
+  function duSync(st) {
+    const n = du.net;
+    if (!n || n.done || !st || st.code !== n.code) return;
+    n.off = Date.parse(st.now) - Date.now(); n.lang = st.lang;
+    const ps = st.players || [];
+    n.seat = st.me; n.mine = ps.find(p => p.me) || null; n.them = ps.find(p => !p.me) || null; n.host = ps[0] || null;
+    if (!st.me) {   // a visitor with the link
+      if (st.can_join) { if (du.screen !== 'nick') { du.screen = 'join'; duRender(); } return; }
+      duNetStop(); du.screen = st.status === 'expired' ? 'expired' : 'used'; duRender(); return;
+    }
+    if (st.status === 'expired') { duNetStop(); du.screen = 'expired'; duRender(); return; }
+    if (st.status === 'done') { duNetDone(st); return; }
+    if (n.playing) return;   // async play drives itself
+    if (st.status === 'waiting') { du.screen = st.me === 1 ? 'invite' : 'net-wait'; duRender(); return; }
+    if (st.status === 'async') { du.screen = n.mine && n.mine.finished ? 'net-done-wait' : 'net-async'; duRender(); return; }
+    if (st.status === 'live') duLive(st);
+  }
+  function duNetMatch(extra) {
+    const n = du.net;
+    if (!du.match || du.match.code !== n.code) {
+      du.match = { mode: 'net', code: n.code, live: true, me: duMe(), opp: duOpp(n.them ? n.them.nick : t('duel.friendName')), lang: n.lang, words: [], n: 0, score: [0, 0], log: [], round: null, ...extra };
+      if (du.chan) du.chan.postMessage('busy');
+    }
+    if (n.them) du.match.opp = duOpp(n.them.nick);
+    return du.match;
+  }
+  function duLive(st) {
+    const n = du.net, r = st.round, m = duNetMatch();
+    if (!r) return;
+    const sc = seat => ((st.players || []).find(p => p.seat === seat) || {}).score || 0;
+    m.score = [sc(n.seat), sc(3 - n.seat)];
+    // a closed round not shown yet: the reveal
+    if (r.last && m.round && !m.round.closed && r.last.n === m.n) {
+      const w = m.words[m.n - 1], winner = r.last.winner == null ? null : r.last.winner === n.seat ? 'me' : 'opp', why = winner ? null : m.round.me ? 'both' : 'time';
+      w.right = r.last.right; m.round.closed = true;
+      m.log[m.n - 1] = { word: w, winner, why };
+      duPaint({ reveal: true, winner, why });
+    }
+    const now = Date.now() + n.off, starts = Date.parse(r.starts_at), ends = Date.parse(r.ends_at);
+    if (r.n > m.n && r.kk && !r.closed) {   // the next word is on
+      while (m.log.length < r.n - 1) m.log.push({ word: null, winner: null });   // rounds missed by a reload
+      m.n = r.n;
+      m.words[r.n - 1] = { w: duFindWord(r.kk), opts: r.opts, right: -1 };
+      m.round = { at: starts - n.off, me: r.answered ? { i: -1 } : null, opp: null, closed: false };
+      du.screen = 'round'; duRender();
+      if (r.answered) $$('#duelView .qz-opt').forEach(b => { b.disabled = true; });
+    } else if (r.n === 1 && !r.kk && du.screen !== 'countdown') {   // 3 · 2 · 1 before the first word
+      du.screen = 'countdown'; du.count = Math.max(1, Math.min(3, Math.ceil((starts - now) / 1000))); duRender();
+      for (let k = du.count - 1; k >= 1; k--) duLater(() => { if (du.screen === 'countdown') { du.count = k; duRender(); } }, starts - now - k * 1000);
+    }
+    // the server closes a round whose time is up when asked: ask right after it ends / the next word starts
+    clearTimeout(n.tick);
+    const at = now < starts ? starts : !r.closed && now < ends ? ends : 0;
+    if (at) n.tick = setTimeout(duPull, at - now + 150);
+  }
+  async function duNetAnswer(i) {
+    const m = du.match, r = m && m.round, n = du.net;
+    if (!n || !r || r.closed || r.me || du.screen !== 'round') return;
+    r.me = { i };
+    $$('#duelView .qz-opt').forEach(b => { b.disabled = true; });
+    try {
+      const res = await DuelNet.answer(n.code, m.n, i);
+      if (du.match !== m) return;
+      if (m.async) {   // alone: the word closes for me at once
+        const w = m.words[m.n - 1]; w.right = res.right; r.closed = true;
+        if (res.correct) m.score[0]++;
+        if (!res.correct) duPaint({ meWrong: i });
+        m.log[m.n - 1] = { word: w, winner: res.correct ? 'me' : null, why: 'both' };
+        duPaint({ reveal: true, winner: res.correct ? 'me' : null, why: 'both' });
+        clearTimeout(n.tick); n.tick = setTimeout(duAsyncNextQ, DUEL_PAUSE_MS);
+        return;
+      }
+      if (!res.late && !res.correct) duPaint({ meWrong: i });
+      if (res.state) duSync(res.state);
+    } catch (e) {
+      r.me = null; $$('#duelView .qz-opt').forEach(b => { b.disabled = false; });
+      if (duNetCode(e)) duNetFail(e); else duNet(true);
+    }
+  }
+  // async: the server serves one word at a time and times it (a reload keeps the clock)
+  async function duAsyncPlay() {
+    const n = du.net;
+    if (!n) return;
+    n.playing = true;
+    try { duAsyncShow(await DuelNet.playAsync(n.code)); } catch (e) { n.playing = false; duNetFail(e); }
+  }
+  async function duAsyncNextQ() {
+    const n = du.net;
+    if (!n) return;
+    try { duAsyncShow(await DuelNet.asyncNext(n.code)); } catch (e) { if (duNetCode(e)) duNetFail(e); else { duNet(true); clearTimeout(n.tick); n.tick = setTimeout(duAsyncNextQ, DUEL_POLL_MS); } }
+  }
+  function duAsyncShow(q) {
+    const n = du.net;
+    if (!n || !q) return;
+    duNet(false);
+    if (q.finished) { n.playing = false; duSync(q.state); return; }
+    const m = duNetMatch({ async: true });
+    m.async = true;
+    while (m.log.length < q.n - 1) m.log.push({ word: null, winner: null });
+    m.n = q.n;
+    m.words[q.n - 1] = { w: duFindWord(q.kk), opts: q.opts, right: -1 };
+    const off = Date.parse(q.now) - Date.now();
+    m.round = { at: Date.parse(q.served_at) - off, me: null, opp: null, closed: false };
+    du.screen = 'round'; duRender();
+    clearTimeout(n.tick);
+    n.tick = setTimeout(() => {   // time is up: the server counts it wrong when it serves the next word
+      if (m.round.closed) return;
+      m.round.closed = true; m.log[m.n - 1] = { word: m.words[m.n - 1], winner: null, why: 'time' };
+      duPaint({ reveal: true, winner: null, why: 'time' });
+      n.tick = setTimeout(duAsyncNextQ, DUEL_PAUSE_MS);
+    }, Math.max(0, Date.parse(q.ends_at) - Date.parse(q.now)) + 150);
+  }
+  // the end: the server's review (both seats' answers, the right meaning) → the usual result screen
+  function duNetDone(st) {
+    const n = du.net;
+    if (n.done) return;
+    n.done = true;
+    clearInterval(n.poll); clearTimeout(n.tick);   // the channel stays: a rematch arrives on it
+    const ps = st.players || [], mine = n.seat, them = 3 - mine, p = seat => ps.find(x => x.seat === seat) || {};
+    const log = (st.review || []).map(x => {
+      const a = x['seat' + mine], b = x['seat' + them];
+      return { word: { w: duFindWord(x.kk, x), opts: [], right: -1 }, winner: a ? 'me' : b ? 'opp' : null };
+    });
+    duClear();
+    du.match = { mode: 'net', code: n.code, live: true, me: duMe(), opp: duOpp(p(them).nick || t('duel.friendName')), lang: st.lang,
+      words: log.map(l => l.word), n: DUEL_N, score: [p(mine).score || 0, p(them).score || 0], log, round: null };
+    let seen = []; try { seen = JSON.parse(localStorage.getItem(DUEL_HIST) || '[]'); } catch (e) {}
+    if (Array.isArray(seen) && seen.some(h => h && h.code === n.code)) { du.match.live = false; du.screen = 'result'; duRender(); return; }
+    duFinish();
+  }
+  function duNetPanelHtml(s) {
+    const n = du.net || {}, other = n.seat === 2 ? n.host : n.them, name = other ? other.nick : t('duel.friendName');
+    const vs = duVsHtml(duMe(), other ? duOpp(other.nick) : null, s !== 'net-async');
+    const leave = `<button type="button" class="ui-btn ui-btn--ghost fx-press" data-du="lobby">${escapeHtml(t('duel.cancel'))}</button>`;
+    if (s === 'net-load') return `<div class="du-panel">${vs}<p class="du-wait"><i class="du-dot is-wait" aria-hidden="true"></i>${escapeHtml(t('duel.loading'))}</p><div class="du-actions">${leave}</div></div>`;
+    if (s === 'net-wait') return `<div class="du-panel">${vs}<p class="du-wait"><i class="du-dot is-wait" aria-hidden="true"></i>${escapeHtml(t('duel.waitHost', { name }))}</p>
+      <div class="du-actions"><button type="button" class="ui-btn ui-btn--primary fx-press" data-du="async">${escapeHtml(t('duel.playNow', { name }))}</button>${leave}</div></div>`;
+    if (s === 'net-async') return `<div class="du-panel">${vs}<p class="du-wait">${escapeHtml(t('duel.asyncP', { name }))}</p>
+      <div class="du-actions"><button type="button" class="ui-btn ui-btn--primary fx-press" data-du="async">${escapeHtml(t('duel.playWords'))} ${icon('arrow-right')}</button>${leave}</div></div>`;
+    return `<div class="du-panel">${vs}<p class="du-wait">${escapeHtml(t('duel.doneWait', { n: fmtNum((n.mine && n.mine.score) || 0), name }))}</p>
+      <div class="du-actions"><button type="button" class="ui-btn ui-btn--primary fx-press" data-du="lobby">${escapeHtml(t('duel.newDuel'))}</button><a class="ui-btn ui-btn--ghost fx-press" href="leaderboard.html">${escapeHtml(t('duel.backTop'))}</a></div></div>`;
+  }
 
   // ===== MY PROFILE (D4, NEXT_MESSAGE_10 §3; profile.html + css/profile.css) =====
   // Phone first. Header: me on a small podium block (ui.css 5e; the qalpaq if I am #1 on Top), name,
@@ -4628,7 +4902,7 @@
   // one "Create an account" card. A brand-new learner sees first steps, not zeros.
   // DATA: local PROGRESS / Sózle / duel stats; the rating is SAMPLE data while LB_SAMPLE is on (said
   // on the card), then my_rank() + leaderboard(). Test switch: ?pstate=guest|signed|empty|loading|error.
-  const RENAME_ON = false;
+  const RENAME_ON = true;     // set_username (05_profile.sql, applied 2026-12-11)
   const pf = { y: 0, m: 0, confirmDel: false, pstate: '' };
 
   function initProfilePage() {
@@ -4651,6 +4925,16 @@
     renderProfile();
   }
 
+  // the real rating for the signed-in learner: my_rank() + the board (for "N points to pass X"), once per
+  // account; unreachable = the local numbers + the one "Try again" note
+  function pfLoadRank() {
+    if (!ACCOUNT.user || pf.rankFor === ACCOUNT.user.id) return;
+    pf.rankFor = ACCOUNT.user.id; pf.rankErr = false; pf.real = null;
+    sbWithin(loadSupabase().then(sb => Promise.all([sb.rpc('my_rank'), sb.rpc('leaderboard', { p_limit: LB_LIMIT })])))
+      .then(([m, b]) => { if (m.error || b.error) throw m.error || b.error; pf.real = { rank: m.data, rows: (b.data || []).map(r => ({ ...r, id: 'u_' + r.username })) }; })
+      .catch(() => { pf.rankErr = true; })
+      .then(() => { pf.patch = !pf.rankErr; renderProfile(); pf.patch = false; });
+  }
   function pfMode() {
     if (pf.pstate) return pf.pstate;
     return ACCOUNT.user || hasStoredSession() ? 'signed' : 'guest';
@@ -4724,7 +5008,9 @@
     const name = (ACCOUNT.profile && ACCOUNT.profile.username) || (guest || empty ? nick : '') || (guest || empty ? t('pf.guestName') : t('lb.you'));
     const me = { name, id: 'u_me' };
     const sample = LB_SAMPLE && signed ? lbSample('') : null;
-    const myRow = sample ? sample.rating.find(r => r.is_me) : null, rank = sample ? sample.myRank : null;
+    if (signed && !sample && mode === 'signed') pfLoadRank();
+    const real = !sample && signed && pf.real, rows = sample ? sample.rating : real ? real.rows : [];
+    const myRow = rows.find(r => r.is_me) || null, rank = sample ? sample.myRank : real && real.rank && real.rank.place ? real.rank : null;
     const top1 = rank && rank.place === 1;
     const first = pfFirstDay(), since = first ? new Date(first + 'T12:00:00').toLocaleDateString(LANG === 'ru' ? 'ru-RU' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
     // local numbers
@@ -4737,7 +5023,7 @@
     const mistakes = empty ? 0 : recentMistakes().length;
     const hist = rec.recent;
     let duelReview = []; try { duelReview = empty ? [] : JSON.parse(localStorage.getItem(DUEL_REVIEW) || '[]'); } catch (e) {}
-    const loading = mode === 'loading', error = mode === 'error';
+    const loading = mode === 'loading', error = mode === 'error' || (signed && !sample && pf.rankErr);
 
     const block = `<div class="lb-block pf-block" aria-hidden="true"><i class="lb-haze"></i><i class="lb-lid"><i class="lb-lid-top"></i><i class="lb-lid-front"></i></i><i class="lb-spill"></i>${rank ? `<span class="lb-num${top1 ? ' is-gold' : ''}">${fmtNum(rank.place)}</span>` : ''}</div>`;
     const head = `<div class="ui-card pf-head">
@@ -4756,15 +5042,19 @@
     // the rating (signed in)
     let ratingCard = '';
     if (signed) {
-      if (loading) ratingCard = `<div class="ui-card pf-card"><span class="ui-kicker">${escapeHtml(t('pf.ratingH'))}</span><span class="lb-skel pf-skel-big"></span><span class="lb-skel pf-skel-bar"></span></div>`;
+      const waiting = !sample && !real && !pf.rankErr && mode === 'signed';   // the card keeps its place until my_rank() answers
+      if (loading || waiting) ratingCard = `<div class="ui-card pf-card pf-rating"><span class="ui-kicker">${escapeHtml(t('pf.ratingH'))}</span><span class="lb-skel pf-skel-big"></span><span class="lb-skel pf-skel-bar"></span></div>`;
       else if (rank && myRow) {
         lb.tab = 'rating';
-        const { above, k } = lbNeighbours(sample.rating, myRow);
+        const { above, k } = lbNeighbours(rows, myRow);
         const need = above ? above[k] - myRow[k] + 1 : 0;
         ratingCard = `<div class="ui-card pf-card pf-rating"><div class="pf-card-top"><span class="ui-kicker">${escapeHtml(t('pf.ratingH'))}</span><a class="ui-link" href="leaderboard.html">${escapeHtml(t('pf.openTop'))} ${icon('arrow-right')}</a></div>
           <p class="pf-big"><b class="pf-big-n">${fmtNum(rank.rating)}${rank.provisional ? '?' : ''}</b><span class="pf-big-l">#${fmtNum(rank.place)} ${escapeHtml(t('lb.of', { n: fmtNum(rank.players) }))}</span></p>
-          ${above ? `<p class="pf-p">${escapeHtml(t('lb.toPass', { n: fmtNum(need), pts: plural(need, 'lb.pts'), name: above.username, place: fmtNum(above.place) }))}</p><span class="ui-bar lb-bar-to is-in" aria-hidden="true"><i style="--f:${lbBarFrac(sample.rating, myRow)}"></i></span>` : ''}
+          ${above ? `<p class="pf-p">${escapeHtml(t('lb.toPass', { n: fmtNum(need), pts: plural(need, 'lb.pts'), name: above.username, place: fmtNum(above.place) }))}</p><span class="ui-bar lb-bar-to is-in" aria-hidden="true"><i style="--f:${lbBarFrac(rows, myRow)}"></i></span>` : ''}
           ${LB_SAMPLE ? `<p class="pf-sample">${escapeHtml(t('pf.sample'))}</p>` : ''}</div>`;
+      } else if (real) {   // signed in, no rated answer yet
+        ratingCard = `<div class="ui-card pf-card pf-rating"><div class="pf-card-top"><span class="ui-kicker">${escapeHtml(t('pf.ratingH'))}</span><a class="ui-link" href="leaderboard.html">${escapeHtml(t('pf.openTop'))} ${icon('arrow-right')}</a></div>
+          <p class="pf-p">${escapeHtml(t('lb.noPlace'))}</p><a class="ui-btn ui-btn--ghost fx-press" href="quiz.html">${escapeHtml(t('lb.play'))} ${icon('arrow-right')}</a></div>`;
       }
     }
     // the streak: Odama-style block + the month calendar (carnelian is allowed here: it is the streak)
@@ -4779,7 +5069,7 @@
     const tiles = `<div class="pf-tiles">
       ${tile('bulb', learned, '', t('h.total'), learned ? 'dictionary.html' : 'flashcards.html', t('h.firstWord'))}
       ${tile('trophy', qb ? qb.score : 0, qb ? '/' + qb.size : '', t('h.best'), 'quiz.html', t('h.firstRecord'))}
-      ${signed && rank ? tile('notebook', rank.rated_count || 0, '', (rank.accuracy != null ? t('pf.ratedL', { p: fmtNum(rank.accuracy) }) : t('pf.ratedL0')), 'quiz.html', t('pf.firstRated')) : ''}
+      ${signed ? tile('notebook', rank ? rank.rated_count || 0 : 0, '', (rank && rank.accuracy != null ? t('pf.ratedL', { p: fmtNum(rank.accuracy) }) : t('pf.ratedL0')), 'quiz.html', t('pf.firstRated')) : ''}
       ${tile(szMini, sz.won, '', t('pf.sozleL', { p: fmtNum(sz.played), s: fmtNum(sz.maxStreak || 0) }), 'game.html', t('pf.firstSozle'), sz.played > 0)}
       ${tile('chat-bubble', duelWins, '', t('pf.duelsL', { l: fmtNum(duelLost) }), 'duel.html', t('pf.firstDuel'), duelGames > 0)}
     </div>`;
@@ -4796,7 +5086,7 @@
       ${duelGames ? `<p class="pf-p">${escapeHtml(t(duelDraws ? 'pf.wld' : 'pf.wl', { w: fmtNum(duelWins), l: fmtNum(duelLost), d: fmtNum(duelDraws) }))} · <span class="pf-level">${escapeHtml(t('pf.botLevel', { n: fmtNum(bot.level) }))}</span></p>` : `<p class="pf-p">${escapeHtml(t('pf.noDuels'))}</p><a class="ui-btn ui-btn--primary fx-press" href="duel.html">${escapeHtml(t('pf.firstDuel'))} ${icon('arrow-right')}</a>`}
       ${hist.length ? `<ol class="du-recent-l pf-recent">${hist.map(h => {
         const res = h.my > h.their ? 'won' : h.my < h.their ? 'lost' : 'draw';
-        return `<li class="du-rec">${avatarHTML({ name: h.opp, id: 'u_' + h.opp }, 36)}<span class="du-rec-t"><b class="du-rec-n">${escapeHtml(h.opp)}${h.bot ? ` <span class="du-bot-tag">${escapeHtml(t('duel.botTag'))}</span>` : ''}</b><span class="du-rec-s is-${res}">${escapeHtml(t('duel.' + res))} · ${fmtNum(h.my)} – ${fmtNum(h.their)}</span></span><a class="ui-btn ui-btn--ghost ui-btn--sm fx-press" href="duel.html?vs=${encodeURIComponent(h.opp)}">${escapeHtml(t('duel.rematch'))}</a></li>`;
+        return `<li class="du-rec">${avatarHTML({ name: h.opp, id: 'u_' + h.opp }, 36)}<span class="du-rec-t"><b class="du-rec-n">${escapeHtml(h.opp)}${h.bot ? ` <span class="du-bot-tag">${escapeHtml(t('duel.botTag'))}</span>` : ''}</b><span class="du-rec-s is-${res}">${escapeHtml(t('duel.' + res))} · ${fmtNum(h.my)} – ${fmtNum(h.their)}</span></span><a class="ui-btn ui-btn--ghost ui-btn--sm fx-press" href="duel.html?${h.bot ? 'bot' : 'vs'}=${encodeURIComponent(h.opp)}">${escapeHtml(t('duel.rematch'))}</a></li>`;
       }).join('')}</ol>` : ''}
       ${duelReview.length ? `<a class="ui-btn ui-btn--ghost ui-btn--block fx-press" href="quiz.html?review=duel">${icon('rotate-clockwise')} ${escapeHtml(t('pf.duelWords', { n: fmtNum(duelReview.length) }))}</a>` : ''}</div>`;
     // settings
@@ -4812,7 +5102,16 @@
           : `<div class="pf-row">${RENAME_ON ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm fx-press" data-pf="rename">${escapeHtml(t('pf.rename'))}</button>` : ''}<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm fx-press" data-pf="signout">${escapeHtml(t('profile.signOut'))}</button><button type="button" class="ui-link pf-del" data-pf="delete">${escapeHtml(t('profile.delete'))}</button></div>`}</div>` : ''}
     </div>`;
     if (v.firstChild) v.classList.add('no-enter');   // the cards come in once per page load (§3)
-    setHTML(v, `${head}${note}${guestCard}<div class="pf-grid"><div class="pf-main">${ratingCard}${streakCard}${firstSteps}${tiles}</div><aside class="pf-side">${mistakesCard}${duelsCard}${settings}</aside></div>`);
+    const html = `${head}${note}${guestCard}<div class="pf-grid"><div class="pf-main">${ratingCard}${streakCard}${firstSteps}${tiles}</div><aside class="pf-side">${mistakesCard}${duelsCard}${settings}</aside></div>`;
+    if (!pf.patch || !v.firstChild) { setHTML(v, html); return; }
+    // the rating has arrived: only its parts change, the page is not drawn again
+    const d = document.createElement('div');
+    d.innerHTML = html;
+    ['.pf-av', '.pf-block', '.pf-chips', '.pf-rating', '.pf-tiles > a:nth-child(3)'].forEach(sel => {
+      const a = $(sel, v), b = $(sel, d);
+      if (a && b) a.replaceWith(b);
+    });
+    v.__html = html;
   }
 
   async function pfClick(e) {
@@ -4821,7 +5120,7 @@
     const act = b.dataset.pf, val = b.dataset.val;
     if (act === 'prev') pfMonth(-1);
     if (act === 'next') pfMonth(1);
-    if (act === 'retry') { pf.pstate = ''; renderProfile(); }
+    if (act === 'retry') { pf.pstate = ''; pf.rankErr = false; pf.rankFor = null; renderProfile(); }
     if (act === 'goal') { PROGRESS.goal = +val; saveProgress(); renderProfile(); }
     if (act === 'alang') { try { localStorage.setItem(QUIZ_LANG_KEY, val); } catch (er) {} renderProfile(); }
     if (act === 'theme' && document.documentElement.dataset.theme !== val && $('#uiTheme')) { $('#uiTheme').click(); renderProfile(); }
@@ -5223,6 +5522,8 @@
     } catch (e) { return null; }
   }
   let sbClient = null, sbLoading = null;
+  // a Supabase call that never hangs: it fails after ms (no endless spinner when the server is unreachable)
+  function sbWithin(p, ms = 10000) { return Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]); }
   function loadSupabase() {
     if (sbClient) return Promise.resolve(sbClient);
     if (sbLoading) return sbLoading;
@@ -5404,6 +5705,8 @@
     if (/invalid login|invalid_credentials/.test(m)) return t('auth.err.invalid');
     if (/already registered|user_already_exists|already been registered/.test(m)) return t('auth.err.exists');
     if (/username_taken|database error saving new user/.test(m)) return t('auth.err.taken');
+    if (/bad_name/.test(m)) return t('auth.err.nameFormat');
+    if (/too_many_changes/.test(m)) return t('pf.nameMany');
     if (/rate|too many|over_email_send_rate/.test(m)) return t('auth.err.rate');
     if (/password/.test(m)) return t('auth.err.password');
     if (/email/.test(m) && /invalid|valid/.test(m)) return t('auth.err.email');

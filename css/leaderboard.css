@@ -55,15 +55,15 @@
 .lb-seat.is-1 { order: 2; z-index: 2; } .lb-seat.is-2 { order: 1; } .lb-seat.is-3 { order: 3; }
 .lb-seat-top { position: relative; z-index: 2; min-width: 0; max-width: 100%; display: grid; justify-items: center; padding: 0 4px 16px; }
 .lb-pav { position: relative; display: block; }
-.lb-pav .ui-av { --s: 54px; }
-.is-1 .lb-pav .ui-av { --s: 66px; }
+.lb-pav :is(.ui-av, .lb-open) { --s: 54px; }
+.is-1 .lb-pav :is(.ui-av, .lb-open) { --s: 66px; }
 .lb-pname { margin-top: 8px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 0.9rem; color: var(--text); }
 .lb-pval { margin-top: 1px; font-family: var(--font-display); font-weight: var(--fw-semi); font-size: 0.78rem; color: var(--text-dim); white-space: nowrap; }
 .lb-pn { font-weight: var(--fw-heavy); color: var(--text); font-variant-numeric: tabular-nums; }
 
 .is-1 .lb-block { height: 112px; } .is-2 .lb-block { height: 86px; } .is-3 .lb-block { height: 70px; }
 .is-1 .lb-num { font-size: 3.4rem; }
-.lb-seat.is-empty .lb-seat-top { opacity: 0.45; }
+.is-skel .lb-seat.is-empty .lb-seat-top { opacity: 0.45; }
 
 /* ---------- the list ---------- */
 .lb-list { margin-top: 12px; padding: 10px; }
@@ -175,7 +175,7 @@
   .lb-side { position: sticky; top: 86px; }   /* the island's height + 16px */
   .lb-stage { padding-top: 20px; }
   .lb-podium { max-width: none; grid-template-columns: 160px 180px 160px; justify-content: center; }
-  .lb-pav .ui-av { --s: 72px; } .is-1 .lb-pav .ui-av { --s: 88px; }
+  .lb-pav :is(.ui-av, .lb-open) { --s: 72px; } .is-1 .lb-pav :is(.ui-av, .lb-open) { --s: 88px; }
   .lb-skel-pav { width: 72px; height: 72px; } .is-1 .lb-skel-pav { width: 88px; height: 88px; }
   .lb-pname { font-size: 1.02rem; } .lb-pval { font-size: 0.85rem; }
   .is-1 .lb-block { height: 195px; } .is-2 .lb-block { height: 150px; } .is-3 .lb-block { height: 125px; }
@@ -230,6 +230,14 @@
   .lb-tab { padding: 0 10px; font-size: 0.86rem; }
   .lb-chip { padding: 0 8px; gap: 4px; }
   .lb-row { gap: 10px; padding: 8px 6px; grid-template-columns: 22px 40px minmax(0, 1fr) auto; }
-  .lb-pav .ui-av { --s: 48px; } .is-1 .lb-pav .ui-av { --s: 58px; }
+  .lb-pav :is(.ui-av, .lb-open) { --s: 48px; } .is-1 .lb-pav :is(.ui-av, .lb-open) { --s: 58px; }
   .lb-duel { padding: 0 12px; }
 }
+
+/* the real board with few players (NEXT_MESSAGE_16): an empty pedestal = a quiet dashed ring + "Free spot";
+   the invitation card (sign in / rated quiz + Challenge a friend); offline = the empty podium + one small note */
+.lb-open { display: block; width: var(--s); height: var(--s); border-radius: 50%; border: 1.5px dashed var(--line-strong); background: var(--tint-1); }
+.lb-pname.is-open { margin-bottom: 6px; color: var(--text-dim); font-size: 0.85rem; font-weight: var(--fw-semi); }
+.lb-first-go { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
+.lb-note { display: flex; align-items: center; gap: 12px; padding: 8px 6px; font-size: 0.92rem; color: var(--text-dim); }
+.lb-note > span { flex: 1; }

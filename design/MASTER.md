@@ -199,7 +199,7 @@ on screen · ` ` old style. Musa's OK is noted per page. Light-theme sections th
 - [x|x] Question: exit ×, one segment per question (right jade / wrong coral / now blue), "3 / 10", Score + Streak (carnelian) chips, the big word (`.kl` letters), answers A–D as chunky rows with a letter tile (hover / focus = blue outline), keys 1–4 / A–D, Enter = next; the heading steps aside during a round (screen readers keep it)
 - [x|x] Answer feedback: bottom sheet (smoked glass, a jade / coral top line, icon, "Correct! / Not quite — the answer", big Next that gets focus); the page scrolls so the answers stay above it (1536 × 770); phones: full width with safe-area
 - [x|x] Result: 3D trophy (7+) / pencil, chrome score "8 / 10", cheer, record (carnelian), One more round / Another category, the round's 10 words with both meanings; confetti in the site's colours only at 10 / 10
-- [~|~] Rating "+12 / −8" by the rating chip + the guest line "Sign in — your answers count": BUILT but OFF (`RATING_ON = false` in app.js) until 03_rating.sql is applied — then switch on and test live
+- [~|~] Rating "+12 / −8" by the rating chip + the guest line "Sign in — your answers count": ON since NEXT_MESSAGE_16 (tested with faked answers; Musa checks signed in); server unreachable = one quiet line, the round counts locally
 ### Sózle — game.html
 - [x|x] (D5, 2026-12-11 — waiting for Musa's OK; css/game.css) Board: dark bevelled keycap tiles; jade #2f7a55 / amber #9c6312 only for game states (white ≥ 4.9:1); one phone screen (`--sozle-chrome` 360 / 398, 375 × 667 fits)
 - [x|x] Keyboard (same keycaps, á ǵ ı ń ó ú silver until they get a state), smoked-glass toasts over the board (checked on screen)
@@ -218,7 +218,7 @@ Entry: "My profile" at the top of the avatar menu (`.pp-profile`); on phones the
 - [x|x] Settings: daily goal (Casual / Regular / Serious), quiz answer language, theme (Dark / Light, via #uiTheme), interface language; account: sign out, delete account (confirm); change name ONLY with `RENAME_ON = true` after supabase/05_profile.sql (`set_username`, ≤ 5 a day) is applied
 - [x|x] Guest view: the same local stats, "Create an account to keep this on every device" card, no rating
 - [x|x] States: loading (cloud not yet in), error (local data shown + "Try again"), no practice yet ("Your first steps": flashcards, quiz, duel with the bot)
-- [ | ] REAL DATA: rating / place / accuracy from `my_rank()` once 03_rating.sql is applied; rename once 05_profile.sql is applied
+- [x|x] REAL DATA (NEXT_MESSAGE_16): rating / place / accuracy from `my_rank()` + the board (the card keeps its place as a skeleton, only the rating parts are patched); no rated answer yet = "Not on the board yet" + Play a rated quiz; rename on, its errors in plain words
 
 ### Leaderboard — leaderboard.html (v2 2026-12-07, NEXT_MESSAGE_9 §1 — on SAMPLE data, waiting for Musa's OK; css/leaderboard.css, app.js "LEADERBOARD")
 Reference: Yashar Rakei "Breathr — Leaderboard (Dark)" (`Claude outputs/refs/10-leaderboard-breathr-phone.png`), phone first. v1 was "so long, so plain" (6.5/10).
@@ -231,7 +231,7 @@ Reference: Yashar Rakei "Breathr — Leaderboard (Dark)" (`Claude outputs/refs/1
 - [x|x] Side (desktop, sticky at island + 16px): My place (#14 of 25, a bar "28 points to pass X (#13)" / "on top, N ahead of Y", Rating ("provisional: N more answers") + This week, Play a rated quiz) + How the rating works (3 rules from 03_rating.sql; week tab: "Resets Monday 00:00 Tashkent — in 2d 14h", live); phones: a compact bar above the tab-bar space (avatar, #14, mini bar "27 to #13", rating; tap = scroll to my row); guests: "Sign in to get on the board" + what you get
 - [x|x] Top bar: 44px switch with a glassy thumb (lit top edge), 40px chips (flame + streak, the rosette rating mark — our logo motif, not a trophy)
 - [x|x] States (`?lb=` while on sample data): loading, empty / few, error, guest, me-out; ties share a place
-- [ | ] REAL DATA: `LB_SAMPLE = false` once 03_rating.sql is applied — leaderboard() / leaderboard_week() now return `week_change` (+ the week board rating / answers), ties = equal rating
+- [x|x] REAL DATA (NEXT_MESSAGE_16): real rows only, sample players only with `?lb=`. 0–2 players: real ones on the podium, empty pedestals = a dashed ring + "Free spot", a card "Be one of the first on the board" (Sign in / Play a rated quiz + Challenge a friend; on the board already: "You’re one of the first here"); guests on phones: no bottom bar then. Unreachable: the empty podium + one small note + Try again (10 s limit)
 
 ### Polish of Top + Duel (NEXT_MESSAGE_10 §1, 2026-12-07)
 - [x|x] The qalpaq is WORN: 50% of the avatar, on the ring at ~11 o'clock, the brim overlapping the ring by ~25%, a contact shadow (Top #1 + the duel winner)
@@ -251,7 +251,7 @@ Rules = 04_duel.sql (10 words, 15 s each, first right answer takes it, wrong = o
 - [x|x] Result: You win! / You lose / Draw + "7 – 5", the two on podium blocks (winner taller, wears the qalpaq, chrome number), Rematch + Back to Top, the 10 words with who took each; a finished duel counts as practice (streak)
 - [x|x] Edge: they left (walkover), connection lost (offline banner, `online`/`offline` events), invite expired, duel full, already in a duel in another tab (BroadcastChannel 'qq-duel', "Play here")
 - [x|x] Wiring: "Duel" in the nav (7 links fit 769–1366 EN / RU; the wordmark hides 769–1279), the leaderboard's Duel pills → duel.html?vs=<name> (a bot duel with that player), tour (3 steps), GUIDE_PAGES + head scripts
-- [ | ] REAL: `DUEL_MOCK = false` once 04_duel.sql is applied — DuelNet (duel_create / join / state / start / answer + the "duel:<code>" ping channel + presence) is written but never run; then test two browsers live, async, expired, full
+- [x|x] REAL friend duels (NEXT_MESSAGE_16; tested live, two browsers): invite → "{name} is here!" + Start (host), "Waiting for {name} to start" (friend), live rounds timed by the server, "Play now — {name} plays later" (async, 14 days), rematch moves both, reload resumes, third visitor / expired / unreachable. Top’s Duel pill and a friend’s Rematch = a real invite, never a bot under a real name
 
 ### Duel v2 (NEXT_MESSAGE_10 §2, 2026-12-11)
 - [x|x] ADAPTIVE BOT (`DUEL_LEVELS`, localStorage `qaraqalpaq_duel_bot`, starts at 2; +1 after a win, −1 after a loss by 3+): 1 = 5–9 s / 55 %, 2 = 3.5–7 s / 65 %, 3 = 2.5–5.5 s / 75 %, 4 = 2–4.5 s / 80 %, 5 = 1.8–4 s / 88 %; a harder (longer) word is slower (up to +35 % of the range) and −12 % accurate at every level; chip "bot · level N" by its name (desktop; phones hide names)
