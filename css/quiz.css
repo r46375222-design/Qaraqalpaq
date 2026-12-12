@@ -110,7 +110,7 @@
 .qz-rate-d.is-down { color: var(--bad-hi); }
 .qz-best.is-new { color: var(--accent-warm-hi); font-weight: var(--fw-heavy); }   /* a record = progress: carnelian */
 .qz-actions { margin-top: 22px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-.qz-log-h { margin-top: 32px; justify-self: stretch; text-align: left; font: var(--kicker); letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-dim); }
+.qz-log-h { margin-top: 32px; justify-self: stretch; text-align: left; font: var(--kicker); letter-spacing: var(--kicker-ls); text-transform: var(--kicker-tt); color: var(--text-dim); }
 .qz-log { list-style: none; margin: 10px 0 0; padding: 0; justify-self: stretch; display: grid; gap: 6px; text-align: left; }
 .qz-log li { display: grid; grid-template-columns: 28px minmax(0, 1fr) minmax(0, 1.2fr); gap: 12px; align-items: center; padding: 10px 14px; border-radius: 14px; background: var(--tint-1); box-shadow: inset 0 0 0 1px var(--line); }
 .qz-log-i { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--ok-soft); color: var(--ok-hi); }

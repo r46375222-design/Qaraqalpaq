@@ -67,7 +67,8 @@
 .pf-best { font-size: 0.86rem; font-weight: 600; color: var(--text-dim); }
 .pf-cal { margin-top: 6px; touch-action: pan-y; user-select: none; }
 .pf-cal-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.pf-cal-t { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1rem; text-transform: capitalize; }
+.pf-cal-t { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1rem; }
+.pf-cal-t::first-letter { text-transform: uppercase; }   /* not "capitalize": that made «Декабрь 2026 Г.» */
 .pf-cal-nav { width: var(--touch); height: var(--touch); border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: var(--tint); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
 .pf-cal-nav:disabled { opacity: 0.35; cursor: default; }
 .pf-cal-nav .ico { width: 18px; height: 18px; }
@@ -106,6 +107,10 @@
 .pf-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 /* 2 × 2 everywhere (NEXT_MESSAGE_11 §1: no 3 + 1 hole); an odd last tile (signed in: 5) takes the whole row */
 .pf-tiles > .h-tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.h-mini { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.h-mini > div { padding: 14px 16px; border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--line); }
+.h-mini b { display: block; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.5rem; line-height: 1.1; }
+.h-mini span { font-size: 0.85rem; color: var(--text-dim); }
 .pf-tiles .h-tile { min-height: 168px; }
 .pf-tiles .h-num { padding-top: 76px; }
 .pf-tiles .h-invite { padding-top: 72px; max-width: none; }
@@ -121,7 +126,7 @@
 /* ---------- settings ---------- */
 .pf-settings { gap: 16px; }
 .pf-set, .pf-account { display: grid; gap: 8px; }
-.pf-set-l { font: var(--kicker); letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-dim); }
+.pf-set-l { font: var(--kicker); letter-spacing: var(--kicker-ls); text-transform: var(--kicker-tt); color: var(--text-dim); }
 .pf-seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; padding: 4px; border-radius: var(--r-pill); background: var(--surface-sunken); box-shadow: inset 0 0 0 1px var(--line-strong); }
 .pf-seg-b { min-height: var(--touch); padding: 0 10px; border: 0; border-radius: var(--r-pill); background: none; cursor: pointer; white-space: nowrap; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 0.86rem; color: var(--text-dim); transition: background-color 0.2s ease, color 0.2s ease; }
 @media (hover: hover) { .pf-seg-b[aria-pressed="false"]:hover { color: var(--text); background: var(--tint); } }

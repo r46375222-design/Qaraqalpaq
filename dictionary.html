@@ -103,7 +103,6 @@
     <div class="ui-sec dc-tr">
       <div class="ui-head"><div><h2 data-i18n="tr.title">Instant Translator</h2><p data-i18n="dc.trSub">A word or a short phrase — Karakalpak, English or Russian.</p></div></div>
       <div class="h-tr">
-        <span class="ui-obj h-tr-obj is-float" aria-hidden="true"><img src="public/3d/chat-text.webp" width="300" height="288" alt="" decoding="async" loading="lazy"></span>
         <div class="translator translator-panes" id="translator">
       <div class="tr-langbar">
         <span class="tr-lang" id="trLangSrc" data-i18n="tr.detect">Detect language</span>
@@ -122,21 +121,7 @@
       <div class="translator-results" id="translatorResults" hidden></div>
     </div>
       </div>
-    </div>
-  </section>
-
-  <section class="wordreq-section ui-wrap" id="wordReq">
-    <div class="wordreq">
-      <div class="wordreq-head">
-        <h3 data-i18n="req.title">Missing a word? Spotted a mistake?</h3>
-        <p data-i18n="req.text">Tell us the word — we read every message and keep the dictionary growing.</p>
-      </div>
-      <form class="wordreq-form" id="wordReqForm" novalidate>
-        <input type="text" id="wordReqWord" placeholder="Word or phrase in any language" aria-label="The missing word" data-i18n-attr="placeholder:req.word; aria-label:a11y.reqWord" autocomplete="off">
-        <textarea id="wordReqNote" rows="2" placeholder="Correct spelling, meaning or context (optional)" aria-label="Details (optional)" data-i18n-attr="placeholder:req.note; aria-label:a11y.reqNote"></textarea>
-        <button type="submit" class="ui-btn ui-btn--primary fx-press"><span data-i18n="req.send">Send it in</span></button>
-      </form>
-      <p class="wordreq-msg" id="wordReqMsg" hidden></p>
+      <div class="h-tr-links"><button type="button" class="ui-link h-req" data-req data-i18n="req.link">Missing a word or spotted a mistake?</button></div>
     </div>
   </section>
 </main>
@@ -148,7 +133,7 @@
       <span>QARAQALPAQ TILI</span>
     </div>
     <p data-i18n="footer.tagline">Keeping the Karakalpak language alive, one word at a time.</p>
-    <p class="footer-contact"><span data-i18n="footer.questions">Questions?</span> <a href="https://t.me/MusXD" target="_blank" rel="noopener">@MusXD</a><span class="footer-sep" aria-hidden="true">·</span><button type="button" class="footer-guide" id="footerGuide" title="A quick tour of this page" data-i18n-attr="title:footer.guideTitle" data-i18n="footer.guide">Guide</button><span class="footer-sep" aria-hidden="true">·</span><a href="privacy.html" data-i18n="footer.privacy">Privacy</a></p>
+    <p class="footer-contact"><span data-i18n="footer.questions">Questions?</span> <a href="https://t.me/MusXD" target="_blank" rel="noopener">@MusXD</a><span class="footer-sep" aria-hidden="true">·</span><button type="button" class="footer-guide" id="footerGuide" title="A quick tour of this page" data-i18n-attr="title:footer.guideTitle" data-i18n="footer.guide">Guide</button><span class="footer-sep" aria-hidden="true">·</span><a href="/#about" data-i18n="footer.about">About</a><span class="footer-sep" aria-hidden="true">·</span><a href="privacy.html" data-i18n="footer.privacy">Privacy</a></p>
   </div>
 </footer>
 

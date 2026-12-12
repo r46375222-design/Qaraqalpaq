@@ -67,7 +67,7 @@
 
 /* ---------- the list ---------- */
 .lb-list { margin-top: 12px; padding: 10px; }
-.lb-list-h { padding: 10px 10px 8px; font: var(--kicker); letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-dim); }
+.lb-list-h { padding: 10px 10px 8px; font: var(--kicker); letter-spacing: var(--kicker-ls); text-transform: var(--kicker-tt); color: var(--text-dim); }
 .lb-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .lb-row { position: relative; min-height: 64px; padding: 8px 10px; display: grid; grid-template-columns: 26px 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; border-radius: 16px; background: var(--surface); }
 .lb-row + .lb-row:not(.is-me) { box-shadow: inset 0 1px 0 var(--line); }
@@ -241,3 +241,4 @@
 .lb-first-go { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
 .lb-note { display: flex; align-items: center; gap: 12px; padding: 8px 6px; font-size: 0.92rem; color: var(--text-dim); }
 .lb-note > span { flex: 1; }
+.lb-me .ui-btn { padding-inline: 14px; font-size: 0.92rem; }   /* the Russian label is long: it touched the edges */

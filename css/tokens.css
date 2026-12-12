@@ -139,7 +139,9 @@
   --fs-num: clamp(2.3rem, 4vw, 3.1rem);            /* big chunky numbers */
   --fw-heavy: 900; --fw-bold: 800; --fw-semi: 700;
   --tracking-tight: -0.04em;
-  --kicker: 800 0.72rem/1.2 var(--font-display);  /* small UPPERCASE labels (+ letter-spacing 1.2px) */
+  --kicker: 800 0.72rem/1.2 var(--font-display);  /* small labels: UPPERCASE + tracked here, sentence case in the cozy look (end of file) */
+  --kicker-tt: uppercase; --kicker-ls: 1.2px;
+  --text-body: var(--text-dim);                    /* running text */
 
   /* ---------- radii ---------- */
   --r-xs: 8px; --r-sm: 12px; --r-md: 16px; --r-lg: 24px; --r-xl: 30px; --r-pill: 999px;

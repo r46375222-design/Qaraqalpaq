@@ -324,28 +324,34 @@
     'tip.index.game': 'A new Karakalpak word to guess every day.',
     'tip.index.req': 'Missing a word or spotted a mistake? Tell us here.',
     // HOME (redesign 2026-12-01): the new home page; {n} = counted from the data, never typed in
+    'h.mine': '{n} {words} learned · {d} {days} this month', 'h.days.one': 'day', 'h.days.many': 'days', 'td.sub': 'Here’s your plan for today.',
+    'req.link': 'Missing a word or spotted a mistake?', 'footer.about': 'About',
+    // ABOUT (home, #about). about.story = 2–3 sentences by Musa; about.kk = one line in Karakalpak (the same in EN and RU), about.kkTr = its translation
+    'about.h': 'Who made this, and why', 'about.story': '[Musa’s text]', 'about.kk': '[Karakalpak line]', 'about.kkTr': '[translation]',
+    'about.checked': 'Every word is checked by a native speaker from Nukus.',
+    'about.phrases.one': 'phrase', 'about.phrases.many': 'phrases', 'about.topics.one': 'topic', 'about.topics.many': 'topics',
     'h.letters': 'Karakalpak letters — tap to type', 'h.lettersAria': 'Type {l} into the translator',
     'h.wotd': 'Word of the day', 'h.learnIt': 'Learn it', 'h.inDict': 'In the dictionary', 'h.weekWords': "This week's words",
     'h.pos.verb': 'verb', 'h.pos.adjective': 'adjective', 'h.pos.numeral': 'numeral', 'h.pos.phrase': 'phrase',
-    'h.progress': 'Your progress', 'h.total': 'Words learned', 'h.today': 'Learned today', 'h.best': 'Quiz record',
+    'h.total': 'Words learned', 'h.today': 'Learned today', 'h.best': 'Quiz record',
     'h.firstWord': 'Learn your first word', 'h.startToday': 'Start with one word today', 'h.firstRecord': 'Set your first record',
     'h.streakN.one': 'day streak', 'h.streakN.many': 'day streak',
     'h.streakStart': 'Start your streak today', 'h.streakSub': 'A word, a quiz or a Sózle game a day keeps it alive',
     'h.days30': 'Days practised in 30 days', 'h.weekLearned': 'Words learned this week',
-    'h.lesson': 'Lesson', 'h.cont': 'Continue learning', 'h.ofWords': '{a} of {b} words learned', 'h.nextWords': 'Next words', 'h.go': 'Continue',
-    'h.phrase': 'Phrase of the day', 'h.morePh': 'More from the phrasebook', 'h.tryIt': 'Try it in the translator',
+    'h.cont': 'Continue learning', 'h.ofWords': '{a} of {b} words learned', 'h.nextWords': 'Next words', 'h.go': 'Continue',
+    'h.phrase': 'Phrase of the day', 'h.tryIt': 'Try it in the translator',
     'h.practice': 'Practice',
-    'h.m.dictK': 'Words', 'h.m.dictP': '{n} words in three languages',
-    'h.m.flashK': 'Practice', 'h.m.flashP': 'Flip, remember, repeat',
-    'h.m.quizK': 'Review', 'h.m.quizP': 'Four options, one right answer',
-    'h.m.sozleK': 'Game', 'h.m.sozleP': 'Guess the word of the day',
-    'h.steps': 'First steps', 'h.stepsP': 'Small goals for your first days',
-    'h.s1': 'Learn your first 10 words', 'h.s2': 'Keep a 3-day streak', 'h.s3': 'Finish a quiz round', 'h.s4': 'Play a game of Sózle', 'h.done': 'Done',
-    'h.launchK': 'Just launched', 'h.launchH': 'Be among the first learners', 'h.launchP': 'Qaraqalpaq online, from the very first word. Every word is checked by a native speaker from Nukus.',
+    'h.m.dictP': '{n} words in three languages',
+    'h.m.flashP': 'Flip, remember, repeat',
+    'h.m.quizP': 'Four options, one right answer',
+    'h.m.sozleP': 'Guess the word of the day',
+    'h.steps': 'First steps',
+    'h.s1': 'Learn your first 10 words', 'h.s2': 'Keep a 3-day streak', 'h.s3': 'Finish a quiz round', 'h.s4': 'Play a game of Sózle',
+   
     'h.words.one': 'word', 'h.words.many': 'words', 'h.wordsN': '{n} {words}',
     'h.topics': 'Pick a topic', 'h.allTopics': 'All {n} topics', 'h.upNext': 'Up next', 'h.learnedLw': 'learned',
     // the "Today" card: today's plan + the streak (Part 3, 2026-12-07)
-    'td.h': 'Today', 'td.plan': 'Today’s plan',
+    'td.plan': 'Today’s plan',
     'td.goal': 'Goal: {n} {words} a day', 'td.change': 'Change', 'td.goalAria': 'Change the daily goal',
     'td.pickH': 'Pick your daily goal', 'td.pickP': 'How many new words a day? You can change it any time.',
     'td.g.casual': 'Casual', 'td.g.regular': 'Regular', 'td.g.serious': 'Serious', 'td.gN': '{n} {words} a day',
@@ -759,27 +765,32 @@
     'tip.index.game': 'Каждый день новое слово — угадай его.',   // №51
     'tip.index.req': 'Нет нужного слова или нашлась ошибка? Напиши здесь.',
     // HOME (redesign 2026-12-01)
+    'h.mine': '{n} {words} выучено · {d} {days} практики в этом месяце', 'h.days.one': 'день', 'h.days.few': 'дня', 'h.days.many': 'дней', 'td.sub': 'Вот план на сегодня.',
+    'req.link': 'Нет нужного слова или нашлась ошибка?', 'footer.about': 'О сайте',
+    'about.h': 'Кто это сделал и зачем', 'about.story': '[Текст Мусы]', 'about.kk': '[Karakalpak line]', 'about.kkTr': '[перевод]',
+    'about.checked': 'Каждое слово проверил носитель языка из Нукуса.',
+    'about.phrases.one': 'фраза', 'about.phrases.few': 'фразы', 'about.phrases.many': 'фраз', 'about.topics.one': 'тема', 'about.topics.few': 'темы', 'about.topics.many': 'тем',
     'h.letters': 'Каракалпакские буквы — нажми, чтобы напечатать', 'h.lettersAria': 'Напечатать {l} в переводчике',
     'h.wotd': 'Слово дня', 'h.learnIt': 'Учить', 'h.inDict': 'В словаре', 'h.weekWords': 'Слова этой недели',
     'h.pos.verb': 'глагол', 'h.pos.adjective': 'прилагательное', 'h.pos.numeral': 'числительное', 'h.pos.phrase': 'фраза',
-    'h.progress': 'Твой прогресс', 'h.total': 'Выучено слов', 'h.today': 'Выучено сегодня', 'h.best': 'Рекорд квиза',
+    'h.total': 'Выучено слов', 'h.today': 'Выучено сегодня', 'h.best': 'Рекорд квиза',
     'h.firstWord': 'Выучи первое слово', 'h.startToday': 'Начни сегодня с одного слова', 'h.firstRecord': 'Поставь первый рекорд',
     'h.streakN.one': 'день подряд', 'h.streakN.few': 'дня подряд', 'h.streakN.many': 'дней подряд',
     'h.streakStart': 'Начни серию сегодня', 'h.streakSub': 'Слово, квиз или Sózle в день — и серия живёт',
     'h.days30': 'Дней практики за 30 дней', 'h.weekLearned': 'Выучено за неделю',
-    'h.lesson': 'Урок', 'h.cont': 'Продолжай учить', 'h.ofWords': 'Выучено {a} из {b}', 'h.nextWords': 'Следующие слова', 'h.go': 'Продолжить',
-    'h.phrase': 'Фраза дня', 'h.morePh': 'Ещё из разговорника', 'h.tryIt': 'Попробуй в переводчике',
+    'h.cont': 'Продолжай учить', 'h.ofWords': 'Выучено {a} из {b}', 'h.nextWords': 'Следующие слова', 'h.go': 'Продолжить',
+    'h.phrase': 'Фраза дня', 'h.tryIt': 'Попробуй в переводчике',
     'h.practice': 'Практика',
-    'h.m.dictK': 'Слова', 'h.m.dictP': '{n} {words} на трёх языках',
-    'h.m.flashK': 'Практика', 'h.m.flashP': 'Переверни, запомни, повтори',
-    'h.m.quizK': 'Повторение', 'h.m.quizP': 'Четыре варианта, один верный',
-    'h.m.sozleK': 'Игра', 'h.m.sozleP': 'Угадай слово дня',
-    'h.steps': 'Первые шаги', 'h.stepsP': 'Маленькие цели на первые дни',
-    'h.s1': 'Выучи первые 10 слов', 'h.s2': 'Держи серию 3 дня', 'h.s3': 'Пройди раунд квиза', 'h.s4': 'Сыграй в Sózle', 'h.done': 'Готово',
-    'h.launchK': 'Мы только запустились', 'h.launchH': 'Будь среди первых', 'h.launchP': 'Каракалпакский онлайн — с самого первого слова. Каждое слово проверил носитель языка из Нукуса.',
+    'h.m.dictP': '{n} {words} на трёх языках',
+    'h.m.flashP': 'Переверни, запомни, повтори',
+    'h.m.quizP': 'Четыре варианта, один верный',
+    'h.m.sozleP': 'Угадай слово дня',
+    'h.steps': 'Первые шаги',
+    'h.s1': 'Выучи первые 10 слов', 'h.s2': 'Держи серию 3 дня', 'h.s3': 'Пройди раунд квиза', 'h.s4': 'Сыграй в Sózle',
+   
     'h.words.one': 'слово', 'h.words.few': 'слова', 'h.words.many': 'слов', 'h.wordsN': '{n} {words}',
     'h.topics': 'Выбери тему', 'h.allTopics': 'Все темы ({n})', 'h.upNext': 'Дальше', 'h.learnedLw': 'выучено',
-    'td.h': 'Сегодня', 'td.plan': 'План на сегодня',
+    'td.plan': 'План на сегодня',
     'td.goal': 'Цель: {n} {words} в день', 'td.change': 'Изменить', 'td.goalAria': 'Изменить цель на день',
     'td.pickH': 'Выбери цель на день', 'td.pickP': 'Сколько новых слов в день? Поменять можно в любой момент.',
     'td.g.casual': 'Легко', 'td.g.regular': 'Обычно', 'td.g.serious': 'Серьёзно', 'td.gN': '{n} {words} в день',
@@ -1530,7 +1541,7 @@
     return fetch('/public/data/words.json').then(r => { if (!r.ok) throw new Error('words.json ' + r.status); return r.text(); })
       .then(text => { const data = JSON.parse(text); wordsToCache(text); return data; });
   }
-  if (HAS_TR) fetch('/public/data/phrases.json')
+  const phrasesReady = !HAS_TR ? Promise.resolve() : fetch('/public/data/phrases.json')
     .then(r => (r.ok ? r.json() : []))
     .then(list => { PHRASES = Array.isArray(list) ? list.filter(p => p && p.kk && p.ru && p.en) : []; })
     .catch(() => { PHRASES = []; })
@@ -3026,15 +3037,8 @@
     if (MOTION_OK) replay($('.dc-learn', card), 'is-turning');
   }
 
-  // "Request this word" (0 results): the word-request form below, the word filled in
-  function dcRequest(q) {
-    const w = $('#wordReqWord'), msg = $('#wordReqMsg');
-    if (!w) return;
-    w.value = q;
-    if (msg) msg.hidden = true;
-    $('#wordReq').scrollIntoView({ behavior: MOTION_OK ? 'smooth' : 'auto', block: 'center' });
-    setTimeout(() => { ($('#wordReqNote') || w).focus({ preventScroll: true }); }, MOTION_OK ? 450 : 0);
-  }
+  // "Request this word" (0 results): the word-request window, the word filled in
+  const dcRequest = q => openWordReq(q);
 
   function handleLearnToggle(btn) {
     const id = btn.dataset.id;
@@ -3803,7 +3807,7 @@
     const r = state.quiz.round, res = r && r.result;
     if (!res) return;
     const best = PROGRESS.quizBestRound;
-    $('#quizResultIcon').innerHTML = obj3d(res.tier === 'low' ? 'pencil' : 'trophy', 'qz-res-obj' + (res.tier === 'low' ? '' : ' is-float'), true);
+    $('#quizResultIcon').innerHTML = obj3d(res.tier === 'low' ? 'pencil' : 'trophy', 'qz-res-obj', true);
     $('#quizResultScore').innerHTML = `<b class="qz-score-n">${fmtNum(res.score)}</b><span class="qz-score-of">/ ${fmtNum(res.size)}</span>`;
     $('#quizResultScore').setAttribute('aria-label', t('quiz.result', { n: fmtNum(res.score), total: fmtNum(res.size) }));
     $('#quizResultMsg').textContent = t(res.tier === 'perfect' ? 'quiz.perfect' : res.tier === 'good' ? 'quiz.good' : 'quiz.low');
@@ -5170,21 +5174,25 @@
       }
     }
     // the streak: Odama-style block + the month calendar (carnelian is allowed here: it is the streak)
-    const streakCard = `<div class="ui-card pf-card pf-streak"><div class="pf-streak-top">${obj3d('fire', 'pf-fire is-float' + (lit ? ' is-warm' : ''), true)}
+    const streakCard = `<div class="ui-card pf-card pf-streak"><div class="pf-streak-top">${obj3d('fire', 'pf-fire' + (lit ? ' is-warm' : ''), true)}
         <div class="pf-streak-t">${streak ? `<b class="pf-streak-n">${fmtNum(streak)}</b><span class="pf-streak-l">${escapeHtml(plural(streak, 'h.streakN'))}</span>` : `<b class="pf-streak-start">${escapeHtml(t('h.streakStart'))}</b>`}
           <span class="pf-best">${escapeHtml(t('pf.best', { n: fmtNum(best) }))}</span></div></div>
       ${pfCalHtml()}</div>`;
     // the stat tiles (ui.css 5f)
     // has = something to count (a lost duel still shows "0 won · 1 lost", not an invitation)
     const tile = (o, n, suffix, label, href, invite, has = !!n) => `<a class="ui-card h-tile fx-card fx-press" href="${href}">${FX_LAYERS}${o.startsWith('<') ? o : obj3d(o)}${has ? `<b class="h-num">${fmtNum(n)}${suffix}</b>` : `<b class="h-invite">${escapeHtml(invite)}</b>`}<span>${escapeHtml(label)}</span></a>`;
+    const d30 = localDateStr(new Date(Date.now() - 29 * 86400000)), days30 = empty ? 0 : (PROGRESS.practiceDays || []).filter(d => d >= d30).length;
+    const todayN = empty ? 0 : wordsLearnedToday(), monday = parseDay(mondayOf(todayStr())).getTime();
+    const weekN = Object.entries(PROGRESS.learned || {}).filter(([id, e]) => countsAsWord(id) && e && e.at >= monday).length;
     const szMini = '<span class="ui-obj pf-sz" aria-hidden="true"><span class="sz-word"><i class="g">S</i><i class="y">Ó</i><i>Z</i></span></span>';
     const tiles = `<div class="pf-tiles">
       ${tile('bulb', learned, '', t('h.total'), learned ? 'dictionary.html' : 'flashcards.html', t('h.firstWord'))}
       ${tile('trophy', qb ? qb.score : 0, qb ? '/' + qb.size : '', t('h.best'), 'quiz.html', t('h.firstRecord'))}
       ${signed ? tile('notebook', rank ? rank.rated_count || 0 : 0, '', (rank && rank.accuracy != null ? t('pf.ratedL', { p: fmtNum(rank.accuracy) }) : t('pf.ratedL0')), 'quiz.html', t('pf.firstRated')) : ''}
       ${tile(szMini, sz.won, '', t('pf.sozleL', { p: fmtNum(sz.played), s: fmtNum(sz.maxStreak || 0) }), 'game.html', t('pf.firstSozle'), sz.played > 0)}
+      ${tile('calendar', todayN, '', t('h.today'), 'flashcards.html', t('h.startToday'))}
       ${tile('chat-bubble', duelWins, '', t('pf.duelsL', { l: fmtNum(duelLost) }), 'duel.html', t('pf.firstDuel'), duelGames > 0)}
-    </div>`;
+    </div>${days30 ? `<div class="h-mini"><div><b>${fmtNum(days30)}</b><span>${escapeHtml(t('h.days30'))}</span></div><div><b>${fmtNum(weekN)}</b><span>${escapeHtml(t('h.weekLearned'))}</span></div></div>` : ''}`;
     const firstSteps = empty || (!learned && !qb && !sz.played && !duelGames) ? `<div class="ui-card pf-card pf-first"><span class="ui-kicker">${escapeHtml(t('pf.firstH'))}</span><ol class="pf-steps">
         <li><a class="pf-step" href="flashcards.html">${icon('sparkles')}<span>${escapeHtml(t('pf.step1'))}</span>${icon('arrow-right', 'pf-go')}</a></li>
         <li><a class="pf-step" href="quiz.html">${icon('bulb')}<span>${escapeHtml(t('pf.step2'))}</span>${icon('arrow-right', 'pf-go')}</a></li>
@@ -5295,13 +5303,27 @@
     noteField: 'entry.355778381',
   };
 
-  function initWordRequest() {
-    const form = $('#wordReqForm');
-    if (!form) return;
-    const word = $('#wordReqWord');
-    const note = $('#wordReqNote');
-    const msg = $('#wordReqMsg');
-
+  // the window (home + dictionary, NEXT_MESSAGE_17): built on the first press of a [data-req] link, the
+  // translator's "Tell us" or the dictionary's "Request this word". A native <dialog>: Esc, the focus kept
+  // inside and given back to the button are the browser's
+  let reqDlg = null;
+  function buildWordReq() {
+    const d = document.createElement('dialog');
+    d.className = 'rq'; d.id = 'wordReq';
+    d.setAttribute('aria-labelledby', 'wordReqH');
+    d.innerHTML = `<button type="button" class="auth-x rq-x" data-i18n-attr="aria-label:a11y.close">${icon('x')}</button>
+      <h2 class="rq-h" id="wordReqH" data-i18n="req.title"></h2><p class="rq-p" data-i18n="req.text"></p>
+      <form class="wordreq-form" id="wordReqForm" novalidate>
+        <input type="text" id="wordReqWord" data-i18n-attr="placeholder:req.word; aria-label:a11y.reqWord" autocomplete="off">
+        <textarea id="wordReqNote" rows="3" data-i18n-attr="placeholder:req.note; aria-label:a11y.reqNote"></textarea>
+        <button type="submit" class="ui-btn ui-btn--primary fx-press"><span data-i18n="req.send"></span></button>
+      </form>
+      <p class="wordreq-msg" id="wordReqMsg" role="status" hidden></p>`;
+    applyStrings(d);
+    document.body.appendChild(d);
+    d.addEventListener('click', e => { if (e.target === d || e.target.closest('.rq-x')) d.close(); });   // the backdrop counts as the dialog
+    d.addEventListener('close', () => document.documentElement.classList.remove('auth-open'));
+    const word = $('#wordReqWord', d), note = $('#wordReqNote', d), msg = $('#wordReqMsg', d);
     const say = (text, ok, tail) => { // tail: an icon after the text
       msg.hidden = false;
       msg.textContent = text;
@@ -5310,8 +5332,7 @@
       msg.classList.toggle('is-ok', !!ok);
       msg.classList.toggle('is-warn', !ok);
     };
-
-    form.addEventListener('submit', e => {
+    $('form', d).addEventListener('submit', e => {
       e.preventDefault();
       const w = word.value.trim();
       if (!w) { say(t('req.empty'), false); word.focus(); return; }
@@ -5328,18 +5349,23 @@
         body: body.toString(),
       }).catch(() => {});
 
-      form.reset();
+      e.target.reset();
       say(t('req.thanks'), true, icon('heart', 'ico-love'));
     });
-
-    // "Missing a word? Tell us →" inside the translator jumps here with the word filled in
+    return d;
+  }
+  function openWordReq(q) {
+    reqDlg = reqDlg || buildWordReq();
+    $('#wordReqWord').value = q || '';
+    $('#wordReqMsg').hidden = true;
+    document.documentElement.classList.add('auth-open');
+    reqDlg.showModal();
+    $(q ? '#wordReqNote' : '#wordReqWord').focus();
+  }
+  function initWordRequest() {
     document.addEventListener('click', e => {
-      const btn = e.target.closest('.tr-report');
-      if (!btn) return;
-      word.value = btn.dataset.q || '';
-      msg.hidden = true;
-      $('#wordReq').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      setTimeout(() => note.focus(), 400);
+      const b = e.target.closest('[data-req], .tr-report');   // .tr-report = "Missing a word? Tell us" inside the translator
+      if (b) openWordReq(b.dataset.q);
     });
   }
 
@@ -5608,7 +5634,7 @@
     let stats = null;
     const draw = () => {
       if (!stats || !(stats.learners > PROOF_MIN)) return;
-      cap.removeAttribute('data-i18n-html');
+      cap.hidden = false;
       cap.innerHTML = tHtml('proof.real', {
         n: `<strong>${fmtNum(stats.learners)}</strong>`,
         people: escapeHtml(plural(stats.learners, 'proof.people')),
@@ -6261,7 +6287,7 @@
       ['#homeToday .td-card', 'tip.index.today'],   // Part 3: the plan + the streak in one card
       ['.h-keys', 'tip.index.keys'],   // redesign 2026-12-01: the Sózle banner is gone
       ['#streakBadge', 'tip.index.streak'],   // v136 (4th: shown only if a step above is missing)
-      ['#wordReq .wordreq', 'tip.index.req'],
+      ['.h-req', 'tip.index.req'],
     ],
     dictionary: [
       ['.dc-search', 'tip.dict.search'],
@@ -6983,9 +7009,9 @@
   if (UI_PAGE) initUiLayer();
 
   // ===== HOME (redesign 2026-12-01): index.html =====
-  // Order of the page: hero (headline, buttons, the six letters | word of the day) → translator →
-  // your progress → continue learning + phrase of the day → practice → first steps + just launched
-  // → word request → pick a topic. Everything shown is real: the visitor's own progress
+  // Order of the page (NEXT_MESSAGE_17, 9 sections → 6): hero (headline, buttons, the six letters | word of the
+  // day) → translator → today (greeting, streak, plan; a first visit: the first steps are the plan) → continue
+  // learning → practice → pick a topic, then About. Everything shown is real: the visitor's own progress
   // (PROGRESS, Sózle stats), words.json, phrases.json — no invented numbers. A first-time visitor
   // sees invitations instead of zeros. Redrawn on a language switch and after a cloud sync
   // (applyBundle runs LANG_REDRAW).
@@ -6999,6 +7025,8 @@
   // a CTA button (css/ui.css 5b, the same markup as the hero's two buttons in index.html)
   const CTA_FX = '<span class="cta-fx" aria-hidden="true"><i class="cta-wash"></i><i class="cta-sweep"></i></span><span class="cta-ring" aria-hidden="true"><i class="cta-comet"></i></span>';
   const ctaHtml = (kind, href, label, ico) => `<a class="ui-btn ui-btn--${kind} fx-press fx-cta" href="${escapeAttr(href)}">${CTA_FX}<span class="cta-pair">${icon(ico, 'cta-ico')}<span class="cta-l">${escapeHtml(label)}</span></span></a>`;
+  const lineTile = name => `<span class="ui-tile is-line" aria-hidden="true">${icon(name)}</span>`;   // a small line icon (Today's tasks, Practice)
+  const SZ_TILE = '<span class="ui-tile td-sz" aria-hidden="true"><span class="sz-word"><i class="g">S</i><i class="y">Ó</i></span></span>';
   const uiTile = (name, size, jewel) => `<span class="ui-tile"${jewel ? ` data-jewel="${jewel}"` : ''}${size ? ` style="--s:${size}px"` : ''} aria-hidden="true">${bigIcon(name)}</span>`;
   // the six Karakalpak letters in a word: ONLY their colour changes (css .kl)
   // function declarations (hoisted): avatarHTML calls them while app.js is still starting up — as const they
@@ -7039,9 +7067,9 @@
         <div class="h-chips">${pos ? `<span class="ui-chip ui-chip--outline">${escapeHtml(t('h.pos.' + pos))}</span>` : ''}<span class="ui-chip">${escapeHtml(catLabel(w.category))}</span></div>
         <p class="h-mean" lang="${l1}">${escapeHtml(m1)}</p><p class="h-mean2" lang="${l2}">${escapeHtml(m2)}</p>
         <div class="h-actions">${ctaHtml('primary ui-btn--sm', 'flashcards.html', t('h.learnIt'), 'arrow-right')}${ctaHtml('ghost ui-btn--sm', 'dictionary.html?q=' + encodeURIComponent(w.kk), t('h.inDict'), 'book-open')}</div>
-        <div class="h-week"><span class="ui-kicker">${escapeHtml(t('h.weekWords'))}</span><ol>${days}</ol></div>
+        <div class="h-week"><ol aria-label="${escapeAttr(t('h.weekWords'))}">${days}</ol></div>
       </div>
-      ${obj3d('bookmark', 'h-wotd-obj is-float', true)}`;
+      ${obj3d('bookmark', 'h-wotd-obj', true)}`;
   }
 
   const jewelOf = k => catJewel(k);
@@ -7068,34 +7096,47 @@
   // three choices again. Tasks link to: flashcards on the current topic · a quiz round on the
   // recent mistakes (or on that topic) · today's Sózle.
   let todayPicking = false;
+  // the greeting: phrases.json only (its own translation under it); no such phrase = "Sálem!"
+  function homeGreeting() {
+    const h = new Date().getHours(), want = h >= 5 && h < 12 ? 'Qayırlı tań!' : h >= 12 && h < 18 ? 'Qayırlı kún!' : 'Qayırlı kesh!';
+    const p = PHRASES.find(x => x.kk === want) || PHRASES.find(x => x.kk === 'Sálem!') || { kk: 'Sálem!', en: 'Hi!', ru: 'Привет!' };
+    const name = accName();
+    return { kk: name ? `${p.kk.replace(/!$/, '')}, ${name}!` : p.kk, tr: LANG === 'ru' ? p.ru : p.en };
+  }
   function renderHomeToday() {
     const box = $('#homeToday');
     if (!box || !WORDS.length) return;
     const streak = currentStreak(), lit = streakDoneToday();
     const st = planStatus(), { rec } = homeTopics();
-    const goalSet = !!PROGRESS.goal, picking = !goalSet || todayPicking;
+    const total = totalWordsLearned(), played = loadSozleStats().played || 0, quizzed = !!(PROGRESS.quizBestRound && PROGRESS.quizBestRound.score);
+    const pDays = PROGRESS.practiceDays || [], isNew = !total && !pDays.length && !played && !quizzed;   // nothing done yet: the first steps are the plan
+    const goalSet = !!PROGRESS.goal, picking = !isNew && (!goalSet || todayPicking);
     const mistakes = recentMistakes().length;
     const wordsW = n => plural(n, 'h.words');
     // rest day: this week's one is used (written down or pending) → say so; else the rule
     const wk = weekStates(), restUsed = wk.some(d => d.st === 'rest');
     const task = (x, ic, title, sub, href) => `<li><a class="td-task${x.done ? ' is-done' : x.have ? ' is-going' : ''} fx-press" href="${href}">
-        ${ic}<span class="td-task-t"><b>${escapeHtml(title)}</b><small>${escapeHtml(sub)}</small></span>
+        ${ic}<span class="td-task-t"><b>${escapeHtml(title)}</b>${sub ? `<small>${escapeHtml(sub)}</small>` : ''}</span>
         <em>${x.done ? `${icon('check')}<span>${escapeHtml(t('td.done'))}</span>` : `${fmtNum(x.have)} / ${fmtNum(x.need)}`}</em></a></li>`;
     const [tLearn, tQuiz, tSoz] = st.tasks;
-    const tasks = `<ol class="td-tasks">
-      ${task(tLearn, `<span class="ui-tile td-obj" aria-hidden="true">${obj3d('copy')}</span>`, plural(st.goal, 'td.t1').replace('{n}', fmtNum(st.goal)), t('td.topic', { cat: catLabel(rec) }), flashHref(rec))}
-      ${task(tQuiz, `<span class="ui-tile td-obj" aria-hidden="true">${obj3d('pencil')}</span>`, mistakes ? t('td.t2r') : t('td.t2q'), mistakes ? plural(mistakes, 'td.t2rP').replace('{n}', fmtNum(mistakes)) : t('td.topic', { cat: catLabel(rec) }), mistakes ? 'quiz.html?review=1' : 'quiz.html?cat=' + encodeURIComponent(rec))}
-      ${task(tSoz, '<span class="ui-tile td-sz" aria-hidden="true"><span class="sz-word"><i class="g">S</i><i class="y">Ó</i></span></span>', t('td.t3'), t('td.t3P'), 'game.html')}
+    const first = (need, ic, title, href) => task({ have: 0, need }, ic, title, '', href);
+    const tasks = isNew ? `<ol class="td-tasks">
+      ${first(10, lineTile('copy-s'), t('h.s1'), 'flashcards.html')}${first(1, lineTile('bulb'), t('h.s3'), 'quiz.html')}${first(1, SZ_TILE, t('h.s4'), 'game.html')}${first(3, lineTile('flame'), t('h.s2'), 'flashcards.html')}
+    </ol>` : `<ol class="td-tasks">
+      ${task(tLearn, lineTile('copy-s'), plural(st.goal, 'td.t1').replace('{n}', fmtNum(st.goal)), t('td.topic', { cat: catLabel(rec) }), flashHref(rec))}
+      ${task(tQuiz, lineTile('bulb'), mistakes ? t('td.t2r') : t('td.t2q'), mistakes ? plural(mistakes, 'td.t2rP').replace('{n}', fmtNum(mistakes)) : t('td.topic', { cat: catLabel(rec) }), mistakes ? 'quiz.html?review=1' : 'quiz.html?cat=' + encodeURIComponent(rec))}
+      ${task(tSoz, SZ_TILE, t('td.t3'), t('td.t3P'), 'game.html')}
     </ol>`;
     const picker = `<div class="td-pick" role="group" aria-labelledby="tdPickH">
       <b id="tdPickH">${escapeHtml(t('td.pickH'))}</b><p>${escapeHtml(t('td.pickP'))}</p>
       <div class="td-pick-row">${Object.entries(PLAN_GOALS).map(([k, n]) => `<button type="button" class="td-goal fx-press" data-goal="${n}" aria-pressed="${st.goal === n && goalSet}"><b>${escapeHtml(t('td.g.' + k))}</b><span>${escapeHtml(t('td.gN', { n: fmtNum(n), words: wordsW(n) }))}</span></button>`).join('')}</div>
     </div>`;
-    const ringC = 2 * Math.PI * 52;
-    box.innerHTML = `<div class="ui-head fx-rv"><h2>${escapeHtml(t('td.h'))}</h2>${goalSet && !todayPicking ? `<button type="button" class="ui-link td-change" data-goal-change aria-label="${escapeAttr(t('td.goalAria'))}">${escapeHtml(t('td.goal', { n: fmtNum(st.goal), words: wordsW(st.goal) }))} · <u>${escapeHtml(t('td.change'))}</u></button>` : ''}</div>
+    const ringC = 2 * Math.PI * 52, hi = homeGreeting(), nTasks = isNew ? 4 : st.tasks.length;
+    const month = todayStr().slice(0, 7), mDays = pDays.filter(d => d.startsWith(month)).length;
+    setHTML(box, `<div class="ui-head fx-rv"><div><h2 lang="kaa">${klHtml(hi.kk)}</h2><p>${escapeHtml(hi.tr)} ${escapeHtml(t('td.sub'))}</p></div>${!isNew && goalSet && !todayPicking ? `<button type="button" class="ui-link td-change" data-goal-change aria-label="${escapeAttr(t('td.goalAria'))}">${escapeHtml(t('td.goal', { n: fmtNum(st.goal), words: wordsW(st.goal) }))} · <u>${escapeHtml(t('td.change'))}</u></button>` : ''}</div>
       <div class="ui-card td-card${st.perfect ? ' is-perfect' : ''} fx-card fx-rv">${FX_LAYERS}
         <div class="td-left">
-          <div class="td-streak">${obj3d('fire', 'td-fire is-float' + (lit ? ' is-warm' : ''))}
+          <div class="td-streak">${obj3d('fire', 'td-fire' + (lit ? ' is-warm' : ''))}
             <div class="td-streak-t">${streak ? `<b class="td-num${lit ? ' is-lit' : ''}" data-to="${streak}">${fmtNum(streak)}</b><span class="td-num-l">${escapeHtml(plural(streak, 'h.streakN'))}</span>` : `<span class="td-start">${escapeHtml(t('h.streakStart'))}</span>`}
               <small>${escapeHtml(t('td.keep'))}</small></div></div>
           ${weekRowHtml('td-week')}
@@ -7104,111 +7145,68 @@
         <div class="td-right">
           ${picking ? picker : ''}
           <div class="td-plan">
-            <div class="td-ring" role="img" aria-label="${escapeAttr(t('td.plan') + ': ' + t('td.ringOf', { a: st.done, b: st.tasks.length }) + ' ' + t('td.ringL'))}">
+            <div class="td-ring" role="img" aria-label="${escapeAttr(t('td.plan') + ': ' + t('td.ringOf', { a: st.done, b: nTasks }) + ' ' + t('td.ringL'))}">
               <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle class="td-ring-bg" cx="60" cy="60" r="52"/><circle class="td-ring-fg" cx="60" cy="60" r="52" stroke-dasharray="${ringC.toFixed(1)}" style="--off:${(ringC * (1 - st.frac)).toFixed(1)}" transform="rotate(-90 60 60)"/></svg>
-              <span class="td-ring-in">${st.perfect ? icon('check') : `<b>${fmtNum(st.done)}<small>/${fmtNum(st.tasks.length)}</small></b>`}<span>${escapeHtml(st.perfect ? t('td.done') : t('td.ringL'))}</span></span>
+              <span class="td-ring-in">${st.perfect ? icon('check') : `<b>${fmtNum(st.done)}<small>/${fmtNum(nTasks)}</small></b>`}<span>${escapeHtml(st.perfect ? t('td.done') : t('td.ringL'))}</span></span>
             </div>
-            <div class="td-plan-t"><span class="ui-kicker">${escapeHtml(t('td.plan'))}</span>
+            <div class="td-plan-t"><span class="ui-kicker">${escapeHtml(t(isNew ? 'h.steps' : 'td.plan'))}</span>
               ${st.perfect ? `<b class="td-perfect">${escapeHtml(t('td.perfect'))}</b><p>${escapeHtml(t('td.perfectP'))}</p>` : ''}
               ${tasks}</div>
           </div>
         </div>
-      </div>`;
+      </div>
+      ${isNew ? '' : `<p class="h-mine fx-rv"><span>${escapeHtml(t('h.mine', { n: fmtNum(total), words: plural(total, 'h.words'), d: fmtNum(mDays), days: plural(mDays, 'h.days') }))}</span><a class="ui-link" href="profile.html">${escapeHtml(t('pf.title'))} ${icon('arrow-right', 'ui-arrow')}</a></p>`}`);
   }
 
   function renderHome() {
-    if (!$('#homeProgress') || !WORDS.length) return;
+    if (!$('#homeLearn') || !WORDS.length) return;
     renderHomeToday();
-    const soz = loadSozleStats();
-    const learned = PROGRESS.learned || {};
-    const now = new Date(), today = localDateStr(now);
-    const streak = currentStreak();
-    const learnedToday = Object.values(learned).filter(e => e && localDateStr(new Date(e.at)) === today).length;
-    const total = Object.keys(learned).filter(id => WORD_IDS.has(id)).length;
-    const qb = PROGRESS.quizBestRound && PROGRESS.quizBestRound.score ? PROGRESS.quizBestRound : null;
-    const days = new Set(PROGRESS.practiceDays || []);
-    const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
-    const d30 = localDateStr(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 29));
-    const days30 = [...days].filter(d => d >= d30 && d <= today).length;
-    const weekLearned = Object.values(learned).filter(e => e && e.at >= mon.getTime()).length;
+    const learned = PROGRESS.learned || {}, now = new Date();
     const wordsN = n => t('h.wordsN', { n: fmtNum(n), words: plural(n, 'h.words') });
-    const num = (n, suffix = '') => `<b class="h-num" data-to="${n}"${suffix ? ` data-suffix="${suffix}"` : ''}>${fmtNum(n)}${suffix}</b>`;
-
-    // 1. your progress — three tiles (a first-time visitor sees invitations) + the streak card
-    const tile = (o, n, suffix, label, href, key, invite) => `<a class="ui-card h-tile${key ? ' is-key' : ''} fx-card fx-press fx-rv" href="${href}">${FX_LAYERS}
-      ${obj3d(o)}${n ? num(n, suffix) : `<b class="h-invite">${escapeHtml(invite)}</b>`}<span>${escapeHtml(label)}</span></a>`;
-    // (the streak card that stood here is now part of the "Today" card above, renderHomeToday)
-    $('#homeProgress').innerHTML = `<div class="ui-head fx-rv"><h2>${escapeHtml(t('h.progress'))}</h2></div>
-      <div class="h-tiles">${tile('bulb', total, '', t('h.total'), total ? 'dictionary.html' : 'flashcards.html', true, t('h.firstWord'))}${tile('calendar', learnedToday, '', t('h.today'), 'flashcards.html', false, t('h.startToday'))}${tile('trophy', qb ? qb.score : 0, qb ? '/' + qb.size : '', t('h.best'), 'quiz.html', false, t('h.firstRecord'))}</div>
-      ${days30 ? `<div class="h-mini fx-rv"><div><b data-to="${days30}">${fmtNum(days30)}</b><span>${escapeHtml(t('h.days30'))}</span></div><div><b data-to="${weekLearned}">${fmtNum(weekLearned)}</b><span>${escapeHtml(t('h.weekLearned'))}</span></div></div>` : ''}`;
-
     const { count, learnedIn, byCat, samples, rec } = homeTopics();
 
-    // 2. continue learning (a lesson card) + phrase of the day (a whole sentence; the same
-    //    part of the phrasebook fills the card, so the two cards stand equally tall)
+    // 1. continue learning: one lesson card; the phrase of the day is one line in it
     const nextW = (byCat[rec] || []).filter(w => !learned[wordId(w)]).slice(0, 3);
     const recN = count[rec] || 0, recLearned = learnedIn[rec] || 0;
     const sentences = PHRASES.filter(x => /\s/.test(x.kk.trim()));
     const dayN = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
-    const ph1 = sentences.length ? sentences[dayN % sentences.length] : null;
-    const more = ph1 ? PHRASES.filter(x => x.cat === ph1.cat && x !== ph1).slice(0, 3) : [];
-    if (ph1 && more.length < 3) more.push(...PHRASES.filter(x => x !== ph1 && !more.includes(x)).slice(0, 3 - more.length));
-    const phMain = x => (LANG === 'ru' ? x.ru : x.en), phSecond = x => (LANG === 'ru' ? x.en : x.ru);
-    $('#homeLearn').innerHTML = `<div class="h-learn">
-      <div class="ui-card h-lesson fx-card fx-rv">${FX_LAYERS}${obj3d('notebook', 'is-float')}
-        <span class="ui-chip ui-chip--outline">${escapeHtml(t('h.lesson'))}</span>
-        <div class="h-lesson-head">${uiTile(categoryIcon(rec), 52, jewelOf(rec))}<div><span class="ui-kicker">${escapeHtml(t('h.cont'))}</span><h3>${escapeHtml(catLabel(rec))}</h3></div></div>
-        <div class="h-lesson-prog"><small>${escapeHtml(t('h.ofWords', { a: fmtNum(recLearned), b: fmtNum(recN) }))}</small><div class="ui-bar"><i style="--f:${recN ? recLearned / recN : 0}"></i></div></div>
-        ${nextW.length ? `<span class="ui-kicker">${escapeHtml(t('h.nextWords'))}</span><ul class="h-next">${nextW.map(w => `<li><b lang="kaa">${klHtml(w.kk)}</b><span>${escapeHtml(meanings(w)[0][0])}</span></li>`).join('')}</ul>` : ''}
-        <a class="ui-btn ui-btn--primary ui-btn--block fx-press" href="${flashHref(rec)}">${escapeHtml(t('h.go'))} ${icon('arrow-right', 'ui-arrow')}</a>
-      </div>
-      ${ph1 ? `<div class="ui-card h-phrase fx-card fx-rv">${FX_LAYERS}${obj3d('chat-bubble', 'is-float')}
-        <span class="ui-kicker">${escapeHtml(t('h.phrase'))}</span>
-        <p class="h-phrase-kk" lang="kaa">${klHtml(ph1.kk)}</p>
-        <p class="h-mean">${escapeHtml(phMain(ph1))}</p><p class="h-mean2">${escapeHtml(phSecond(ph1))}</p>
-        <span class="ui-kicker">${escapeHtml(t('h.morePh'))}</span>
-        <ul class="h-next">${more.map(x => `<li><button type="button" class="h-next-btn fx-press" data-try="${escapeAttr(x.kk)}"><b lang="kaa">${klHtml(x.kk)}</b><span>${escapeHtml(phMain(x))}</span></button></li>`).join('')}</ul>
-        <button type="button" class="ui-btn ui-btn--ghost ui-btn--block fx-press" data-try="${escapeAttr(ph1.kk)}">${escapeHtml(t('h.tryIt'))}</button>
-      </div>` : ''}</div>`;
+    const ph = sentences.length ? sentences[dayN % sentences.length] : null;
+    setHTML($('#homeLearn'), `<div class="ui-head fx-rv"><h2>${escapeHtml(t('h.cont'))}</h2></div>
+      <div class="ui-card h-lesson fx-card fx-rv">${FX_LAYERS}
+        <div class="h-lesson-l">
+          <div class="h-lesson-head">${uiTile(categoryIcon(rec), 52, jewelOf(rec))}<h3>${escapeHtml(catLabel(rec))}</h3></div>
+          <div class="h-lesson-prog"><small>${escapeHtml(t('h.ofWords', { a: fmtNum(recLearned), b: fmtNum(recN) }))}</small><div class="ui-bar"><i style="--f:${recN ? recLearned / recN : 0}"></i></div></div>
+          <a class="ui-btn ui-btn--primary fx-press" href="${flashHref(rec)}">${escapeHtml(t('h.go'))} ${icon('arrow-right', 'ui-arrow')}</a>
+        </div>
+        ${nextW.length ? `<div class="h-lesson-r"><span class="ui-kicker">${escapeHtml(t('h.nextWords'))}</span><ul class="h-next">${nextW.map(w => `<li><b lang="kaa">${klHtml(w.kk)}</b><span>${escapeHtml(meanings(w)[0][0])}</span></li>`).join('')}</ul></div>` : ''}
+        ${ph ? `<p class="h-phrase"><span class="h-phrase-l">${escapeHtml(t('h.phrase'))}</span><b lang="kaa">${klHtml(ph.kk)}</b><span>${escapeHtml(LANG === 'ru' ? ph.ru : ph.en)}</span><button type="button" class="ui-link" data-try="${escapeAttr(ph.kk)}">${escapeHtml(t('h.tryIt'))}</button></p>` : ''}
+      </div>`);
 
-    // 3. practice — round mode badges
+    // 2. practice — the four tools, small line icons
     const modes = [
-      ['zoom', 'dictionary.html', 'h.m.dictK', t('nav.dictionary'), t('h.m.dictP', { n: fmtNum(WORDS.length), words: plural(WORDS.length, 'h.words') })],
-      ['copy', 'flashcards.html', 'h.m.flashK', t('nav.flashcards'), t('h.m.flashP')],
-      ['pencil', 'quiz.html', 'h.m.quizK', t('nav.quiz'), t('h.m.quizP')],
-      [null, 'game.html', 'h.m.sozleK', null, t('h.m.sozleP')],
+      ['search', 'dictionary.html', t('nav.dictionary'), t('h.m.dictP', { n: fmtNum(WORDS.length), words: plural(WORDS.length, 'h.words') })],
+      ['copy-s', 'flashcards.html', t('nav.flashcards'), t('h.m.flashP')],
+      ['bulb', 'quiz.html', t('nav.quiz'), t('h.m.quizP')],
+      [null, 'game.html', 'Sózle', t('h.m.sozleP')],
     ];
-    $('#homeModes').innerHTML = `<div class="ui-head fx-rv"><h2>${escapeHtml(t('h.practice'))}</h2></div>
-      <div class="h-modes">${modes.map(([o, href, k, name, p]) => `<a class="ui-card h-mode fx-card fx-press fx-rv" href="${href}">${FX_LAYERS}
-        <span class="h-badge" aria-hidden="true">${o ? obj3d(o) : '<span class="sz-word"><i class="g">S</i><i class="y">Ó</i><i>Z</i></span>'}</span>
-        <span class="ui-chip">${escapeHtml(t(k))}</span>
-        <h3>${name ? escapeHtml(name) : '<span class="sz-word" aria-label="Sózle"><i class="g">S</i><i class="y">Ó</i><i class="g">Z</i><i>L</i><i class="y">E</i></span>'}</h3><p>${escapeHtml(p)}</p>
-        ${arrowGo()}</a>`).join('')}</div>`;
+    setHTML($('#homeModes'), `<div class="ui-head fx-rv"><h2>${obj3d('copy')}${escapeHtml(t('h.practice'))}</h2></div>
+      <div class="h-modes">${modes.map(([ic, href, name, p]) => `<a class="ui-card h-mode fx-card fx-press fx-rv" href="${href}">${FX_LAYERS}
+        ${ic ? lineTile(ic) : SZ_TILE}<h3>${escapeHtml(name)}</h3><p>${escapeHtml(p)}</p></a>`).join('')}</div>`);
 
-    // 4. first steps (the "Just launched" card beside it is static markup: initRealProof and
-    //    renderRating draw into it)
-    const played = soz.played || 0;
-    const step = (ic, title, have, need, href) => {
-      const f = Math.min(1, have / need), done = have >= need;
-      return `<a class="h-step${done ? ' is-done' : ''} fx-press" href="${href}">${uiTile(ic, 44)}
-        <div><b>${escapeHtml(title)}</b><div class="ui-bar"><i style="--f:${f}"></i></div></div>
-        <em>${done ? escapeHtml(t('h.done')) : fmtNum(Math.min(have, need)) + ' / ' + fmtNum(need)}</em></a>`;
-    };
-    $('#homeSteps').innerHTML = `<h3>${escapeHtml(t('h.steps'))}</h3><p>${escapeHtml(t('h.stepsP'))}</p>
-      ${step('books', t('h.s1'), total, 10, 'flashcards.html')}${step('flame', t('h.s2'), streak, 3, 'flashcards.html')}${step('trophy', t('h.s3'), qb ? 1 : 0, 1, 'quiz.html')}${step('rocket', t('h.s4'), played, 1, 'game.html')}`;
-    const chip = $('#homeWordsChip');
-    if (chip) chip.textContent = wordsN(WORDS.length);
+    // about: the three numbers, counted from the data
+    setHTML($('#aboutNums'), [[WORDS.length, 'h.words'], [PHRASES.length, 'about.phrases'], [CATEGORIES.length, 'about.topics']].filter(([n]) => n)
+      .map(([n, k]) => `<div><dd>${fmtNum(n)}</dd><dt>${escapeHtml(plural(n, k))}</dt></div>`).join(''));
 
-    // 5. pick a topic — dark cards, each topic's icon tile in its own jewel tone; the
+    // 3. pick a topic — dark cards, each topic's icon tile in its own jewel tone; the
     //    recommended one is lit (border + glow + "Up next"), never filled
-    $('#homeCats').innerHTML = `<div class="ui-head fx-rv"><h2>${escapeHtml(t('h.topics'))}</h2><a href="dictionary.html">${escapeHtml(t('h.allTopics', { n: fmtNum(CATEGORIES.length) }))} ${icon('arrow-right', 'ui-arrow')}</a></div>
+    setHTML($('#homeCats'), `<div class="ui-head fx-rv"><h2>${obj3d('notebook')}${escapeHtml(t('h.topics'))}</h2><a href="dictionary.html">${escapeHtml(t('h.allTopics', { n: fmtNum(CATEGORIES.length) }))} ${icon('arrow-right', 'ui-arrow')}</a></div>
       <div class="h-cats">${HOME_CATS.filter(([k]) => count[k]).map(([key, jewel]) => {
         const n = count[key], l = learnedIn[key] || 0, isRec = key === rec;
         return `<a class="ui-card h-cat${isRec ? ' is-rec' : ''} fx-card fx-press fx-rv" data-jewel="${jewel}" href="${flashHref(key)}">${FX_LAYERS}
           <div class="h-cat-top"><div>${isRec ? `<span class="h-next-k">${escapeHtml(t('h.upNext'))}</span>` : ''}<h3>${escapeHtml(catLabel(key))}</h3><span class="h-n">${escapeHtml(wordsN(n))}</span></div>${uiTile(categoryIcon(key), 56, jewel)}</div>
           <div class="h-samples" lang="kaa">${(samples[key] || []).map(w => `<span title="${escapeAttr(meanings(w)[0][0])}">${klHtml(w.kk)}</span>`).join('')}</div>
           <div class="h-cat-foot"><div class="h-prog"><small>${fmtNum(l)} / ${fmtNum(n)}<span class="lw"> ${escapeHtml(t('h.learnedLw'))}</span></small><div class="ui-bar"><i style="--f:${n ? l / n : 0}"></i></div></div>${arrowGo()}</div></a>`;
-      }).join('')}</div>`;
+      }).join('')}</div>`);
     uiScan();
   }
 
@@ -7230,12 +7228,13 @@
   function initHome() {
     renderHomeKeys();
     renderHomeWotd();
-    renderHome();
     LANG_REDRAW.push(renderHomeKeys, renderHomeWotd, renderHome);
     PROGRESS_REDRAW.push(renderHome);
-    // the phrases may arrive after the words: draw the phrase of the day then
-    const prev = onPhrases;
-    onPhrases = () => { if (prev) prev(); renderHome(); };
+    ACCOUNT_REDRAW.push(() => { renderHomeToday(); uiScan(); });   // the name in the greeting
+    // the greeting and the phrase of the day need phrases.json: wait for it a moment, so the page is drawn once;
+    // a hash (#about from the footer of another page) was too early for the browser, the sections were empty
+    const first = () => { renderHome(); const at = /^#[\w-]+$/.test(location.hash) && $(location.hash); if (at) at.scrollIntoView({ behavior: 'instant' }); };
+    Promise.race([phrasesReady, new Promise(done => setTimeout(done, 600))]).then(() => { first(); phrasesReady.then(renderHome); });
     // a day may have passed while the tab was in the background
     document.addEventListener('visibilitychange', () => { if (!document.hidden) { renderHomeToday(); uiScan(); } });
     // keys: a mouse click keeps the caret in the translator

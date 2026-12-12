@@ -91,7 +91,6 @@
   <section class="ui-sec ui-wrap" id="translator-home">
     <div class="ui-head"><div><h2 data-i18n="tr.title">Instant Translator</h2><p data-i18n="tr.sub">Type any word in Qaraqalpaq, English or Russian — it detects the language and translates instantly, right in your browser.</p></div></div>
     <div class="h-tr">
-      <span class="ui-obj h-tr-obj is-float" aria-hidden="true"><img src="public/3d/chat-text.webp" width="300" height="288" alt="" decoding="async" loading="lazy"></span>
       <div class="translator translator-panes" id="translator">
       <div class="tr-langbar">
         <span class="tr-lang" id="trLangSrc" data-i18n="tr.detect">Detect language</span>
@@ -110,52 +109,32 @@
       <div class="translator-results" id="translatorResults" hidden></div>
     </div>
     </div>
-    <a class="ui-link h-more" href="dictionary.html" data-i18n="home.exploreAll">Explore all 1,308 words in the dictionary →</a>
+    <div class="h-tr-links"><a class="ui-link h-more" href="dictionary.html" data-i18n="home.exploreAll">Explore all 1,308 words in the dictionary →</a><button type="button" class="ui-link h-req" data-req data-i18n="req.link">Missing a word or spotted a mistake?</button></div>
   </section>
 
-  <!-- drawn by app.js (HOME): today (streak + today's plan + the week) · your progress · continue learning + phrase of the day · practice -->
+  <!-- drawn by app.js (HOME): today (greeting + streak + plan) · continue learning · practice · pick a topic -->
   <section class="ui-sec ui-wrap" id="homeToday"></section>
-  <section class="ui-sec ui-wrap" id="homeProgress"></section>
   <section class="ui-sec ui-wrap" id="homeLearn"></section>
   <section class="ui-sec ui-wrap" id="homeModes"></section>
-
-  <!-- first steps (app.js) + just launched (static: initRealProof writes real numbers into the
-       caption once there are > 50 learners; renderRating draws the rating / "Rate the site") -->
-  <section class="ui-sec ui-wrap">
-    <div class="h-launch">
-      <div class="ui-card h-steps fx-rv" id="homeSteps"></div>
-      <div class="ui-card h-hello fx-card fx-rv">
-        <span class="fx-clip" aria-hidden="true"><i class="fx-spot"></i><i class="fx-edge"><i></i></i></span>
-        <span class="ui-obj is-float" aria-hidden="true"><img src="public/3d/headphone.webp" width="292" height="300" alt="" decoding="async" loading="lazy"></span>
-        <span class="ui-kicker" data-i18n="h.launchK">Just launched</span>
-        <h3 data-i18n="h.launchH">Be among the first learners</h3>
-        <p class="avatar-caption" data-i18n-html="h.launchP">Qaraqalpaq online, from the very first word. Every word is checked by a native speaker from Nukus.</p>
-        <div class="h-row">
-          <span class="ui-chip ui-chip--lg" id="homeWordsChip">1,308 words</span>
-          <span class="h-rating" id="proofRating"><span class="proof-rating"><svg class="ico proof-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873l-6.158 -3.245"/></svg><span class="proof-rating-num" id="proofRatingNum"></span></span><span id="proofRatingLabel"><button type="button" class="proof-rate" data-i18n="proof.rate">Rate the site</button></span></span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WORD REQUEST / CORRECTION -->
-  <section class="wordreq-section ui-wrap" id="wordReq">
-    <div class="wordreq">
-      <div class="wordreq-head">
-        <h3 data-i18n="req.title">Missing a word? Spotted a mistake?</h3>
-        <p data-i18n="req.text">Tell us the word — we read every message and keep the dictionary growing.</p>
-      </div>
-      <form class="wordreq-form" id="wordReqForm" novalidate>
-        <input type="text" id="wordReqWord" placeholder="Word or phrase in any language" aria-label="The missing word" data-i18n-attr="placeholder:req.word; aria-label:a11y.reqWord" autocomplete="off">
-        <textarea id="wordReqNote" rows="2" placeholder="Correct spelling, meaning or context (optional)" aria-label="Details (optional)" data-i18n-attr="placeholder:req.note; aria-label:a11y.reqNote"></textarea>
-        <button type="submit" class="ui-btn ui-btn--primary fx-press"><span data-i18n="req.send">Send it in</span></button>
-      </form>
-      <p class="wordreq-msg" id="wordReqMsg" hidden></p>
-    </div>
-  </section>
-
-  <!-- pick a topic (app.js) — the very bottom of the page -->
   <section class="ui-sec ui-wrap" id="homeCats"></section>
+
+  <!-- ABOUT: who made this and why. Musa's own words = the strings about.story / about.kk / about.kkTr in
+       app.js (EN + RU); the three numbers are counted from the data; the stars = renderRating -->
+  <section class="ui-sec ui-wrap" id="about" aria-labelledby="aboutH">
+    <div class="ui-card h-about fx-rv">
+      <div class="h-about-by"><span class="ui-av h-about-av" data-tone="0" aria-hidden="true">M</span>
+        <p class="h-about-ask"><span data-i18n="footer.questions">Questions?</span> <a href="https://t.me/MusXD" target="_blank" rel="noopener">Telegram @MusXD</a></p></div>
+      <div class="h-about-t">
+        <h2 id="aboutH" data-i18n="about.h">Who made this, and why</h2>
+        <p class="h-about-story" data-i18n="about.story">[Musa's text]</p>
+        <p class="h-about-kk"><b lang="kaa" data-i18n="about.kk">[Karakalpak line]</b><span data-i18n="about.kkTr">[translation]</span></p>
+        <p class="h-about-check" data-i18n="about.checked">Every word is checked by a native speaker from Nukus.</p>
+        <p class="h-about-check avatar-caption" hidden></p>
+        <dl class="h-about-n" id="aboutNums"></dl>
+        <span class="h-rating" id="proofRating"><span class="proof-rating"><svg class="ico proof-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873l-6.158 -3.245"/></svg><span class="proof-rating-num" id="proofRatingNum"></span></span><span id="proofRatingLabel"><button type="button" class="proof-rate" data-i18n="proof.rate">Rate the site</button></span></span>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="footer">
@@ -165,7 +144,7 @@
       <span>QARAQALPAQ TILI</span>
     </div>
     <p data-i18n="footer.tagline">Keeping the Karakalpak language alive, one word at a time.</p>
-    <p class="footer-contact"><span data-i18n="footer.questions">Questions?</span> <a href="https://t.me/MusXD" target="_blank" rel="noopener">@MusXD</a><span class="footer-sep" aria-hidden="true">·</span><button type="button" class="footer-guide" id="footerGuide" title="A quick tour of this page" data-i18n-attr="title:footer.guideTitle" data-i18n="footer.guide">Guide</button><span class="footer-sep" aria-hidden="true">·</span><a href="privacy.html" data-i18n="footer.privacy">Privacy</a></p>
+    <p class="footer-contact"><span data-i18n="footer.questions">Questions?</span> <a href="https://t.me/MusXD" target="_blank" rel="noopener">@MusXD</a><span class="footer-sep" aria-hidden="true">·</span><button type="button" class="footer-guide" id="footerGuide" title="A quick tour of this page" data-i18n-attr="title:footer.guideTitle" data-i18n="footer.guide">Guide</button><span class="footer-sep" aria-hidden="true">·</span><a href="#about" data-i18n="footer.about">About</a><span class="footer-sep" aria-hidden="true">·</span><a href="privacy.html" data-i18n="footer.privacy">Privacy</a></p>
   </div>
 </footer>
 

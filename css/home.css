@@ -1,9 +1,8 @@
 /* =====================================================================
    HOME PAGE LAYOUT (index.html, redesign 2026-12-01). Only the arrangement of the home page:
    every look comes from the shared components in ui.css and the values from tokens.css.
-   Order: hero (headline, buttons, six letters | word of the day) → translator → your progress →
-   continue learning + phrase of the day → practice → first steps + just launched → word request →
-   pick a topic (very bottom).
+   Order: hero (headline, buttons, six letters | word of the day) → translator → today → continue learning →
+   practice → pick a topic → about.
    ===================================================================== */
 
 /* ---------- hero: ~58 / 42 ---------- */
@@ -26,14 +25,6 @@
 
 /* word of the day: the shared card (ui.css 5h); only its place on the home page here */
 .h-wotd { position: relative; margin-top: 44px; }
-
-/* ---------- translator (the panel: ui.css 5h) ---------- */
-.h-more { margin-top: 10px; }
-
-/* ---------- your progress: three tiles with a 3D object + the streak card ---------- */
-/* the three progress tiles: the shared STAT TILES (ui.css 5f) */
-
-.h-mini { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
 /* ---------- TODAY (Part 3): the streak + the week row | today's plan (goal ring + 3 tasks) ----------
    One card, ONE HUE PER HALF (both themes, NEXT_MESSAGE_5): the streak half is carnelian (flame,
@@ -105,79 +96,54 @@
 .td-task.is-done em .ico { width: 15px; height: 15px; stroke-width: 2.6; }
 .td-task.is-done .td-task-t b { color: var(--text-dim); }
 .td-sz .sz-word { gap: 2px; }
-/* the three task tiles are ONE material in both themes (graphite in dark, light chrome in light —
-   NEXT_MESSAGE_6): learn = the Flashcards 3D cards, quiz = the Quiz 3D pencil (as on the Practice
-   badges), Sózle = its letter squares, small */
-.td-obj .ui-obj { width: 80%; }
-.td-obj .ui-obj::before { display: none; }
-.td-obj .ui-obj img { filter: var(--obj-chrome) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35)); }
 .td-sz .sz-word i { width: 12px; height: 15px; border-radius: 3px; font-size: 0.5rem; box-shadow: none; }
 [data-theme="light"] .td-card.is-perfect { border-color: var(--line); box-shadow: var(--sh-card); }
-.h-mini > div { padding: 12px 14px; border-radius: var(--r-md); background: var(--tint-1); box-shadow: inset 0 0 0 1px var(--line); }
-.h-mini b { display: block; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.5rem; line-height: 1.1; }
-.h-mini span { font-size: 0.76rem; font-weight: 600; color: var(--text-dim); }
 
-/* ---------- continue learning (a lesson card) + phrase of the day: equal heights ---------- */
-.h-learn { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: stretch; }
-.h-lesson, .h-phrase { padding: 26px; display: flex; flex-direction: column; align-items: flex-start; }
-.h-lesson > .ui-obj { position: absolute; top: -36px; right: 22px; width: 96px; }
-.h-phrase > .ui-obj { position: absolute; top: -32px; right: 22px; width: 100px; }
-.h-lesson-head { margin-top: 16px; display: flex; align-items: center; gap: 14px; }
-.h-lesson-head h3 { margin-top: 2px; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.1; letter-spacing: -0.5px; }
-.h-lesson-prog { margin-top: 18px; width: 100%; }
-.h-lesson-prog small { display: block; margin-bottom: 8px; font-size: 0.82rem; font-weight: var(--fw-semi); color: var(--text-dim); }
+/* one line of real numbers under the Today card → the profile */
+.h-mine { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; color: var(--text-dim); }
+
+/* ---------- continue learning: the topic + its bar | the next three words; the phrase of the day = one line ---------- */
+.h-lesson { padding: 28px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 40px; align-items: center; }
+.h-lesson-head { display: flex; align-items: center; gap: 14px; }
+.h-lesson-head h3 { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: clamp(1.4rem, 2.4vw, 1.8rem); line-height: 1.15; letter-spacing: -0.5px; }
+.h-lesson-prog { margin: 18px 0 20px; }
+.h-lesson-prog small { display: block; margin-bottom: 8px; font-size: 0.88rem; color: var(--text-dim); }
 .h-lesson-prog .ui-bar { height: 10px; }
-.h-lesson > .ui-kicker, .h-phrase > .ui-kicker:not(:first-of-type) { margin-top: 20px; }
-.h-phrase > .ui-kicker:first-of-type { padding-right: 110px; }
-.h-next { list-style: none; margin: 10px 0 20px; padding: 0; width: 100%; display: grid; gap: 6px; }
-.h-next li, .h-next-btn { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 14px; background: var(--tint-1); box-shadow: inset 0 0 0 1px var(--line); }
-.h-next li:has(> .h-next-btn) { padding: 0; background: none; box-shadow: none; }
-.h-next-btn { width: 100%; min-height: var(--touch); text-align: left; color: inherit; overflow: hidden; }
-@media (hover: hover) { .h-next-btn:hover { box-shadow: inset 0 0 0 1px var(--line-strong); } }
+.h-next { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+.h-next li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 14px; background: var(--tint-1); box-shadow: inset 0 0 0 1px var(--line); }
 .h-next b { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 1.05rem; }
-.h-next li > span, .h-next-btn > span { font-size: 0.86rem; color: var(--text-dim); text-align: right; }
-.h-lesson .ui-btn--block, .h-phrase .ui-btn--block { margin-top: auto; }
-.h-phrase-kk { margin-top: 16px; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.12; letter-spacing: -0.6px; }
-.h-phrase .h-mean { font-size: 1.15rem; margin-top: 12px; }
+.h-next li > span { font-size: 0.9rem; color: var(--text-dim); text-align: right; }
+.h-phrase { grid-column: 1 / -1; padding-top: 14px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; color: var(--text-dim); }
+.h-phrase-l { font-size: 0.88rem; }
+.h-phrase b { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 1.1rem; color: var(--text); }
+.h-phrase .ui-link { margin-left: auto; border: 0; background: none; cursor: pointer; }
 
-/* ---------- practice: round mode badges ---------- */
+/* a section's one 3D object sits beside its title */
+.ui-head h2 .ui-obj { display: inline-block; width: 40px; margin: -14px 14px -10px 0; vertical-align: middle; }
+
+/* ---------- practice: four tools, a small line icon each ---------- */
 .h-modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-.h-mode { padding: 22px; display: flex; flex-direction: column; align-items: flex-start; }
-.h-badge {
-  position: relative; width: 108px; height: 108px; border-radius: 50%; display: grid; place-items: center;
-  background: radial-gradient(circle at 50% 62%, var(--obj-glow), transparent 66%), var(--badge-bg);
-  box-shadow: var(--sh-badge);
-}
-.h-badge::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--badge-ring); pointer-events: none; }
-.h-badge .ui-obj { width: 70%; transform: translateY(-6%); }
-.h-badge .ui-obj::before { display: none; }
-@media (hover: hover) { .fx-card:hover .h-badge .ui-obj { transform: translateY(-14%) rotate(-8deg) scale(1.08); } }
-.h-badge .sz-word i { width: 24px; height: 26px; font-size: 0.8rem; }
-.h-mode .ui-chip { margin-top: 18px; }
-.h-mode h3 { margin-top: 10px; min-height: 32px; display: flex; align-items: center; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.3rem; letter-spacing: -0.4px; }
-.h-mode p { margin-top: 4px; font-size: 0.88rem; color: var(--text-dim); }
-.h-mode .ui-go { margin-top: 18px; }
+.h-mode { padding: 22px; }
+.h-mode h3 { margin-top: 16px; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 1.2rem; letter-spacing: -0.3px; }
+.h-mode p { margin-top: 4px; font-size: 0.95rem; line-height: 1.5; color: var(--text-dim); }
 
-/* ---------- first steps + just launched ---------- */
-.h-launch { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; }
-.h-steps { padding: 26px 26px 14px; }
-.h-steps h3, .h-hello h3 { font-family: var(--font-display); }
-.h-steps h3 { font-weight: var(--fw-bold); font-size: 1.15rem; }
-.h-steps > p { margin-top: 4px; font-size: 0.86rem; color: var(--text-dim); }
-.h-step { display: grid; grid-template-columns: 44px 1fr auto; gap: 14px; align-items: center; margin: 0 -10px; padding: 14px 10px; border-radius: 14px; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
-.h-step:last-child { border-bottom: 0; }
-.h-step b { display: block; font-family: var(--font-display); font-weight: var(--fw-semi); font-size: 0.95rem; }
-.h-step .ui-bar { margin-top: 8px; }
-.h-step em { font-style: normal; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 0.85rem; color: var(--text-dim); white-space: nowrap; }
-.h-step.is-done em { color: var(--text); background: var(--tint-2); padding: 5px 10px; border-radius: var(--r-pill); }
-@media (hover: hover) { .h-step:hover { background: var(--tint); } .h-step:hover .ui-tile { transform: translateY(-2px) scale(1.06); } }
-.h-hello { padding: 30px; display: flex; flex-direction: column; min-height: 330px; }
-.h-hello > .ui-obj { position: absolute; top: 22px; right: 20px; width: 120px; }
-.h-hello h3 { margin-top: 10px; max-width: 66%; font-weight: var(--fw-heavy); font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.05; letter-spacing: -0.8px; }
-.h-hello > .ui-kicker { max-width: 66%; }
-.h-hello > p { margin-top: 12px; max-width: 66%; font-size: 0.98rem; line-height: 1.55; color: var(--text-dim); }
-.h-hello > p strong { color: var(--text); }
-.h-row { margin-top: auto; padding-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+/* ---------- about: one calm card ---------- */
+#about { scroll-margin-top: 40px; }
+.h-about { padding: 32px; display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 32px; }
+.h-about-by { display: grid; justify-items: center; align-content: start; gap: 14px; text-align: center; }
+.h-about-av { --s: 112px; }
+.h-about-ask { font-size: 0.95rem; line-height: 1.6; color: var(--text-dim); }
+.h-about-ask a { display: inline-flex; align-items: center; min-height: var(--touch); font-weight: 600; color: var(--accent-light); }
+.h-about h2 { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: var(--fs-h2); letter-spacing: -0.6px; }
+.h-about-story { margin-top: 12px; max-width: 66ch; font-size: 1.05rem; line-height: 1.65; }
+.h-about-kk { margin-top: 16px; display: grid; gap: 4px; }
+.h-about-kk b { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 1.2rem; }
+.h-about-kk span, .h-about-check { line-height: 1.6; color: var(--text-dim); }
+.h-about-check { margin-top: 14px; }
+.h-about-n { margin: 18px 0 10px; display: flex; flex-wrap: wrap; gap: 12px 36px; }
+.h-about-n > div { display: grid; }
+.h-about-n dd { margin: 0; font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.9rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.h-about-n dt { order: 1; font-size: 0.9rem; color: var(--text-dim); }
 /* the site's rating (app.js renderRating): "★ 4.8 · 12 ratings", or "Rate the site" */
 .h-rating { display: inline-flex; align-items: center; gap: 8px; min-height: var(--touch); }
 .h-rating .proof-rating { display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-display); font-weight: var(--fw-bold); color: var(--silver-hi); }
@@ -200,7 +166,7 @@
 .h-cat { padding: 22px; display: flex; flex-direction: column; }
 .h-cat-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .h-cat h3 { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.3rem; line-height: 1.12; letter-spacing: -0.4px; }
-.h-cat .h-next-k { display: block; margin-bottom: 6px; font: var(--kicker); letter-spacing: 1.2px; text-transform: uppercase; color: var(--j-hi); }
+.h-cat .h-next-k { display: block; margin-bottom: 6px; font: var(--kicker); letter-spacing: var(--kicker-ls); text-transform: var(--kicker-tt); color: var(--j-hi); }
 .h-n { display: block; margin-top: 6px; font-weight: var(--fw-semi); font-size: 0.85rem; color: var(--text-dim); }
 .h-samples { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px; }
 .h-samples > span { padding: 5px 10px; border-radius: var(--r-pill); font-size: 0.8rem; font-weight: var(--fw-semi); background: var(--tint); box-shadow: inset 0 0 0 1px var(--line); }
@@ -209,14 +175,12 @@
 .h-prog small { display: block; margin-bottom: 7px; font-weight: var(--fw-semi); font-size: 0.78rem; color: var(--text-dim); }
 
 /* ---------- responsive ---------- */
-@media (max-width: 1100px) { .h-modes { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 960px) {
   .h-hero { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 48px; }
   .h-wotd { max-width: 600px; margin-top: 64px; }
-  .h-learn { grid-template-columns: 1fr; gap: 44px; }
   .td-card { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .h-modes { grid-template-columns: repeat(2, 1fr); }
   .td-left { padding: 0 0 24px; border-right: 0; border-bottom: 1px solid var(--line); }
-  .h-launch { grid-template-columns: 1fr; }
   .h-cats { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 768px) {
@@ -224,9 +188,19 @@
   .h-cta .ui-btn { flex: 1 1 auto; }
   .h-keyrow { justify-content: space-between; }
   .h-keyrow .ui-key { flex: 1; max-width: 52px; height: 46px; }
-  .h-lesson, .h-phrase { padding: 22px 18px; }
-  .h-lesson > .ui-obj { width: 72px; top: -30px; right: 12px; }
-  .h-phrase > .ui-obj { width: 76px; top: -28px; right: 12px; }
+  .h-lesson { grid-template-columns: minmax(0, 1fr); padding: 22px 18px; gap: 20px; border-radius: var(--r-lg); }
+  .h-phrase .ui-link { margin-left: 0; }
+  .h-mode { padding: 18px 16px; }
+  .h-mode h3 { font-size: 1.05rem; }
+  .h-mode p { font-size: 0.88rem; }
+  .h-about { grid-template-columns: minmax(0, 1fr); padding: 24px 18px; gap: 22px; border-radius: var(--r-lg); }
+  .h-about-by { grid-template-columns: auto 1fr; justify-items: start; align-items: center; align-content: center; text-align: left; }
+  .h-about-av { --s: 64px; }
+  .h-about-n { gap: 12px 26px; }
+  .ui-head h2 .ui-obj { width: 32px; }
+  #homeToday .ui-head { flex-wrap: wrap; gap: 8px; }
+  #homeToday .ui-head > div { flex: 1 1 100%; }
+  .td-change { padding: 0; }
   .td-card { padding: 20px 16px; border-radius: var(--r-lg); }
   .td-fire { width: 72px; }
   .td-num { font-size: 3.2rem; }
@@ -251,16 +225,7 @@
   .td-task .ui-tile { --s: 40px !important; }
   .td-task-t b { font-size: 0.92rem; }
   .h-modes { gap: 10px; }
-  .h-mode { padding: 16px 14px; }
-  .h-badge { width: 84px; height: 84px; }
-  .h-mode h3 { font-size: 1.08rem; }
-  .h-mode p { font-size: 0.8rem; }
-  .h-steps { padding: 22px 18px 8px; border-radius: var(--r-lg); }
-  .h-hello { padding: 22px 20px 20px; min-height: 0; border-radius: var(--r-lg); }
-  .h-hello > .ui-obj { width: 84px; top: 16px; right: 14px; }
-  .h-hello h3 { max-width: 64%; }
-  .h-hello > p { max-width: none; }
-  .h-cats { gap: 10px; }
+          .h-cats { gap: 10px; }
   .h-cat { min-width: 0; padding: 16px 14px 14px; border-radius: var(--r-lg); }
   .h-cat-top { flex-direction: column-reverse; gap: 14px; }
   .h-cat .ui-tile { --s: 46px !important; }

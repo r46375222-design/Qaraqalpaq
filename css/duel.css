@@ -42,7 +42,7 @@
 .du-face .du-vs { margin-bottom: 27px; }   /* centred on the avatars, not on avatar + name */
 .du-hero-floor { width: 320px; max-width: 100%; height: 22px; margin: 0 auto 14px; }
 .du-nick { display: grid; gap: 6px; }
-.du-nick-l { font: var(--kicker); letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-dim); }
+.du-nick-l { font: var(--kicker); letter-spacing: var(--kicker-ls); text-transform: var(--kicker-tt); color: var(--text-dim); }
 .du-nick-err { font-size: 0.84rem; font-weight: 600; color: var(--bad-hi); }
 .du-modes { display: grid; gap: 10px; }
 .du-mode {
@@ -73,7 +73,7 @@
 /* How a duel works: three short steps */
 .du-aside { display: grid; gap: 14px; align-content: start; }
 .du-how { padding: 18px; }
-.du-how-h, .du-recent-h { font: var(--kicker); letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-dim); margin-bottom: 10px; }
+.du-how-h, .du-recent-h { font: var(--kicker); letter-spacing: var(--kicker-ls); text-transform: var(--kicker-tt); color: var(--text-dim); margin-bottom: 10px; }
 .du-how-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .du-how-i { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; align-items: center; font-size: 0.92rem; color: var(--text); }
 .du-how-i > .ico { width: 36px; height: 36px; padding: 8px; border-radius: 12px; background: var(--tint-2); color: var(--accent-light); }
@@ -107,7 +107,7 @@
   background: var(--pod-num-1); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: #fff;
 }
 [data-theme="light"] .du-count-n { background: var(--chrome); -webkit-background-clip: text; background-clip: text; }
-.du-ready { font: var(--kicker); letter-spacing: 1.6px; text-transform: uppercase; color: var(--text-dim); }
+.du-ready { font: var(--kicker); letter-spacing: var(--kicker-ls); text-transform: var(--kicker-tt); color: var(--text-dim); }
 .du-edge-ic { --s: 60px; }
 .du-edge-ic > .ico { width: 28px; height: 28px; }
 .du-edge-p { max-width: 380px; color: var(--text-dim); }
@@ -185,7 +185,7 @@
 .du-stage .lb-floor { margin: 0; height: 28px; }
 .du-result > .du-actions { margin-top: 10px; }
 .du-words { width: 100%; margin-top: 10px; padding: 16px; text-align: left; }
-.du-words-h { font: var(--kicker); letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-dim); margin: 2px 4px 8px; }
+.du-words-h { font: var(--kicker); letter-spacing: var(--kicker-ls); text-transform: var(--kicker-tt); color: var(--text-dim); margin: 2px 4px 8px; }
 .du-words-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .du-w { min-height: 48px; padding: 6px 8px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) 128px; gap: 12px; align-items: center; }   /* ONE grid for every row: word | meaning | who */
 .du-w + .du-w { border-top: 1px solid var(--line); }
