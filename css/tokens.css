@@ -68,6 +68,9 @@
   --silver-lo: #a9afb8;
   --silver-grad: linear-gradient(180deg, #e6e9ee 0%, #a9afb8 100%);          /* buttons, active circles */
   --chrome: linear-gradient(180deg, #fbfcfd 0%, #e4e8ed 30%, #b9bfc8 47%, #7f8691 53%, #aeb4bd 64%, #e9ecf0 86%, #c3c8cf 100%);   /* metal with a horizon: headline word, keycap letters */
+  --hl-word: linear-gradient(100deg, #a9bdff 0%, #f2f5fc 50%, #9fb4ec 100%);   /* the hero word: every stop >= 4.5:1 on --bg */
+  --hl-line-end: #7d9cf0;                          /* its swoosh runs from --accent to this */
+  --hl-glow: drop-shadow(0 0 12px var(--accent-glow));
   --silver-text: linear-gradient(180deg, #f1f3f6 8%, #a9afb8 92%);           /* the six letters inside words */
   --lit: rgba(214, 219, 227, 0.55);                /* the edge of a lit card */
   --lit-glow: rgba(200, 208, 220, 0.16);
@@ -262,6 +265,8 @@
   --silver-hi: #2b3038;                            /* used as TEXT / icon colour (outline chips, the rating star) */
   --silver-lo: #5a626e;
   --chrome: linear-gradient(180deg, #5a626e 0%, #3a414b 30%, #7d8592 47%, #1b1f26 53%, #454c57 64%, #2b3038 100%);   /* gunmetal */
+  --hl-word: linear-gradient(100deg, #2543b2 0%, #2b4cbd 50%, #22304f 100%);
+  --hl-glow: none;
   --silver-text: linear-gradient(180deg, #4a515c 8%, #1d2128 92%);
   --lit: rgba(28, 42, 90, 0.22);
   --lit-glow: rgba(20, 30, 60, 0.14);

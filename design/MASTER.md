@@ -20,7 +20,7 @@ win. This folder is not deployed (`.vercelignore`). Visual reference: the approv
 - SCRIPTS since v138: there is no app.js any more. `js/core.js` (every page: language, storage, streak, account, navbar, UI layer, shared helpers) → `js/translator.js` (Home, Dictionary) → `js/pages/<page>.js`. Plain `defer` scripts, one shared global scope, no build step; `init()` runs after all of them. Where this file says app.js "BLOCK", grep the block name in `js/`. Code used by two or more pages goes to core.js. Every local script and style tag carries the same `?v=`: vercel.json caches versioned /js and /css for a year, so a release WITHOUT a bump does not reach returning visitors. A changed picture in public/3d needs a new file name.
 - app.js "UI LAYER" runs only on `html.ui`: navbar indicator + island, card light / spotlight /
   tilt, touch ripples, count-up numbers (`data-to`), filling bars
-  (`.ui-bar`). Page code goes in its own app.js block (e.g. "HOME").
+  (`.ui-bar`), the swoosh under the hero word (`uiMark`). Page code goes in its own app.js block (e.g. "HOME").
 - When every page is redesigned: delete the dead parts of styles.css and app.js (WebGL hero,
   phone mock-up, showcase / features / CTA styles and strings, tubelight, pill nav).
 
@@ -176,7 +176,7 @@ on screen · ` ` old style. Musa's OK is noted per page. Light-theme sections th
 - [x|x] Phone top bar: logo · streak · avatar / Sign in · "?"
 
 ### Home — index.html (done 2026-12-01, waiting for Musa's OK)
-- [x|x] Hero (NEXT_MESSAGE_23, replaces the gradient word + swoosh): h1 = "Xosh keldińiz!" (`.ht-kk`, solid text colour, only the ń in `--accent`, one line at every width) + a smaller second line (`.ht-sub`, the translation + what the site is); no pill above it, no gradient, underline, glow or letter animation; the count in `#homeSub` comes from words.json. Check with `.tmp/n23/hero.py`. Buttons, á ǵ ı ń ó ú keycaps (type into the translator), Word of the day + this week's words
+- [x|x] Hero: headline (gradient word `--hl-word` + a hand-drawn swoosh under it that draws in once on the studio light's visits, NEXT_MESSAGE_21; the highlighted word never shares a line with what follows it; if the h1's font, size or line-height changes, re-check that the swoosh clears the letters), buttons, á ǵ ı ń ó ú keycaps (type into the translator), Word of the day + this week's words
 - [x|x] Translator, full width (word found, phrase, no match checked; sentence / several matches use the same restyled panes)
 - [x|x] Your progress: tiles + streak card — with progress / first visit (invitations)
 - [x|x] Continue learning (lesson card) + Phrase of the day (equal heights; phrases send to the translator)
@@ -302,6 +302,7 @@ Rules = 04_duel.sql (10 words, 15 s each, first right answer takes it, wrong = o
 
 ### Impeccable fixes (NEXT_MESSAGE_22, 2026-12-12) — these win over older lines above
 - [x|x] Duel: the main card = "Quick match: play a bot now", under it "Challenge a friend". A bot is named as a bot wherever its name stands: `duTag(u)` (the tag: countdown, round, result seats, recent duels), `duSay(u)` ("Aruzhan (bot)" in sentences), "Bot" in the word list. Phones show the tag instead of the name in the round
+- [x|x] Hero: `.ht-l:last-child` sits 0.12em lower, the swoosh is >= 3px (phones) / 4px (desktop) clear of the next line; measure with `.tmp/n22/swoosh.py`
 - [x|x] Tour note: never in play (`inPlay()`: quiz round, Sózle game, duel); <= 768px one low row above the tab bar, on screen only while no control is under it (`askFree()`), otherwise it waits and is not used up
 - [x|x] Quiz on phones: the page scrolls until a guest's "Sign in…" line is whole above the sheet
 - [x|x] Dictionary: the meaning in the interface language on the front (`.dc-gloss`); page 1 = `DC_FIRST` (48 everyday words), then the old order

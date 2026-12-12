@@ -786,13 +786,31 @@ html.ui .wordreq-msg.is-ok { color: var(--accent-light); }
 /* ---------- 17. BRAND MOTIFS ----------
    .kl  = one of á ǵ ı ń ó ú inside a word: ONLY the colour changes (silver), font / size /
           baseline stay the word's own (never style it through a broad "span" selector)
-   .sz-word = the Sózle squares (green / yellow only for game states) */
+   .sz-mini / .sz-word = the Sózle squares (green / yellow only for game states) */
 .kl { background: var(--silver-text); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--silver); font: inherit; letter-spacing: inherit; text-transform: inherit; vertical-align: baseline; }
-.sz-word .g { background: var(--sozle-green); }
-.sz-word .y { background: var(--sozle-yellow); }
+.sz-mini { display: inline-flex; gap: 2px; }
+.sz-mini i { width: 8px; height: 8px; border-radius: 2px; background: #3a3d45; }
+.sz-mini .g, .sz-word .g { background: var(--sozle-green); }
+.sz-mini .y, .sz-word .y { background: var(--sozle-yellow); }
 .sz-word { display: inline-flex; gap: 4px; }
 .sz-word i { display: grid; place-items: center; width: 30px; height: 32px; border-radius: 7px; background: var(--sozle-grey); color: #fff; font-style: normal; font-weight: var(--fw-heavy); font-size: 0.95rem; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45); }
 @media (max-width: 768px) { .sz-word { gap: 2px; } .sz-word i { width: 22px; height: 26px; font-size: max(0.75rem, var(--fs-min)); border-radius: 5px; } }
+/* "Qaraqalpaq" in the hero (NEXT_MESSAGE_21): gradient ink + a hand-drawn swoosh under it (.hl-swoosh, core.js
+   uiMark). On the studio light's visits (.hl-play) the swoosh draws in once, left -> right, ~300 ms after the
+   first paint: the line of a mask over the filled shape. Otherwise it is simply there. The swoosh lies under all
+   the headline's text (the h1 isolates). translateY (not top, which snaps to whole pixels) = Montserrat's baseline + 0.2em: just under the q / p tails. */
+.h-hero .ui-h1 { isolation: isolate; line-height: 1.06; }
+.h-hero .ui-h1 .ht-l:last-child { margin-top: 0.12em; }   /* the swoosh ends clear of the next line: >= 3px on phones, 4px on desktop (.tmp/n22/swoosh.py) */
+.h-hero .hero-accent {
+  position: relative; display: inline-block; padding-bottom: 0.05em; margin-bottom: -0.05em;   /* the ink reaches the tails */
+  background: var(--hl-word); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--silver);
+}
+.hl-swoosh { position: absolute; z-index: -1; left: 0.03em; top: 0; transform: translateY(1.095em); width: calc(100% - 0.045em); height: 0.14em; overflow: visible; pointer-events: none; filter: var(--hl-glow); }
+.hl-swoosh stop { stop-color: var(--accent); }
+.hl-swoosh stop + stop { stop-color: var(--hl-line-end); }
+.hl-swoosh mask path { fill: none; stroke: #fff; stroke-width: 40; stroke-linecap: round; stroke-dasharray: 1 2; }
+@media (prefers-reduced-motion: no-preference) { .hl-play .hl-swoosh mask path { animation: mo-hl-draw 900ms cubic-bezier(0.22, 1, 0.36, 1) var(--hl-delay, 300ms) backwards; } }
+@keyframes mo-hl-draw { from { stroke-dashoffset: 1.05; } to { stroke-dashoffset: 0; } }
 
 /* ---------- 18. REVEAL ON SCROLL (app.js setupReveal: html.reveal-on + [data-reveal]; without
    app.js nothing is ever hidden). On redesigned pages it uses `translate`, so the cards' own
