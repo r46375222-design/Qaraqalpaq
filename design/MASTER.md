@@ -118,10 +118,10 @@ win. This folder is not deployed (`.vercelignore`). Visual reference: the approv
 - Text ≥ 4.5:1 (3:1 large) — never reach a dim shade with `opacity` on text (it drops the ratio; the
   self-check now multiplies it in), use `--text-dim` / `--text-faint`; text ≥ 11px, on phones ≥ 14px (`--fs-min`: write a small size as `max(0.8rem, var(--fs-min))`; exceptions: the tab bar's streak badge, letters inside avatars, the Sózle day number); focus ring on
   everything; touch targets ≥ 44px (exceptions — geometry: the seven day circles on a 360px phone
-  ~41px wide; the Sózle keyboard keys 25–28 × 50px at 390, 12 keys a row); inputs 16px on phones;
+  ~41px wide; the Sózle letter keys on phones: 26px wide at 360–390 with a tap area >= 30 × 56px, 11 keys a row, edge to edge); inputs 16px on phones;
   every field has a name (`aria-label` / `<label class="sr-only">`), never a placeholder alone.
 - Every page: a skip link (`.skip-link` → `<main id="main" tabindex="-1">`) as the first Tab stop.
-- A kicker says something the h1 doesn't ("Test yourself" over "Quiz Mode", not "Quiz").
+- A kicker says something the h1 doesn't, in EN and RU; one that only restates it is removed (NEXT_MESSAGE_22: quiz, flashcards, privacy have none; kept: the dictionary's three languages, "Word game" over Sózle, "Error 404").
 - Every UI string in STRINGS_EN + STRINGS_RU; numbers that depend on the data (word / topic counts)
   are computed (`{n}`), never typed in. A first-time visitor sees invitations, not rows of zeros.
 - No invented numbers, transcriptions or audio.
@@ -255,7 +255,7 @@ Reference: Yashar Rakei "Breathr — Leaderboard (Dark)" (`Claude outputs/refs/1
 Rules = 04_duel.sql (10 words, 15 s each, first right answer takes it, wrong = out of that word, nobody on both wrong / time, 2.5 s between words, 3 · 2 · 1 first). Ref: Abu Hossain "Quiz Battle" — BLUE = me, CARNELIAN = opponent, chrome VS. Reuses the answer tiles (ui.css 5d), the podium materials + the qalpaq (ui.css 5e), the avatars (5c; my disc is always blue). Test switch `?dstate=`.
 - [x|x] Lobby: me VS ? + "Duel" + one line; guests a nickname (2–20, = duel_nick_ok); Challenge a friend / Random opponent / Practice with a bot; Recent duels (last 5, local while mocked) with Rematch
 - [x|x] Invite: two avatars + chrome VS + presence dot, "Waiting for your friend…", link card (Copy, Share = navigator.share), "works 14 days", Cancel, "Play a bot while you wait"; ?d=<code> = the friend's "Join the duel"
-- [x|x] Random: radar search; after 20 s "No one is free right now" → Play a bot / Keep looking
+- Random opponent: REMOVED in NEXT_MESSAGE_22 (there was no matchmaking behind it)
 - [x|x] Countdown 3 · 2 · 1 (600 ms, chrome numbers)
 - [x|x] Round (fits 390 × 700): me pill | "4 / 10" + draining time bar | opponent pill; one segment per word (blue / carnelian / none / now); the word card + tiles A–D (keys 1–4); "Aruzhan got it" + their avatar pulses; wrong locks only you out; strip "+1 You / +1 Aruzhan / Nobody" (~900 ms); "Leave the duel"
 - [x|x] Result: You win! / You lose / Draw + "7 – 5", the two on podium blocks (winner taller, wears the qalpaq, chrome number), Rematch + Back to Top, the 10 words with who took each; a finished duel counts as practice (streak)
@@ -299,6 +299,14 @@ Rules = 04_duel.sql (10 words, 15 s each, first right answer takes it, wrong = o
 - [x] Loading: styles.css pruned by `.tmp/n13/deadcss.py` (154 → 68 KB, pixel-diffed on all 10 pages), dead JS + 71 strings out, words.json skipped on Top / privacy / 404 + cached in localStorage by `?v=`, phrases only with a translator, Inter 400/600/700/900 only, dictionary scripts deferred
 - [x] app.js split DONE in NEXT_MESSAGE_19 (v138; core.js 270 KB raw, page files 13–55 KB). The old target: app.js split into core + page files (core + page ≤ 150 KB), styles.css ≤ 40 KB (the rest are live classes overridden by ui.css — needs a per-rule look), home words.json lazy (the hero's Word of the day needs it at once)
 - [x|x] §4: one day mark (`dayMark`) for the week row, streak pop-up and profile calendar — a missed day is an empty outline, no "!"; the tour note asks once per SITE (`qaraqalpaq_guide_asked`); flashcards open on the plan topic (`homeTopics().rec`), "All words" last, `?cat=` wins
+
+### Impeccable fixes (NEXT_MESSAGE_22, 2026-12-12) — these win over older lines above
+- [x|x] Duel: the main card = "Quick match: play a bot now", under it "Challenge a friend". A bot is named as a bot wherever its name stands: `duTag(u)` (the tag: countdown, round, result seats, recent duels), `duSay(u)` ("Aruzhan (bot)" in sentences), "Bot" in the word list. Phones show the tag instead of the name in the round
+- [x|x] Hero: `.ht-l:last-child` sits 0.12em lower, the swoosh is >= 3px (phones) / 4px (desktop) clear of the next line; measure with `.tmp/n22/swoosh.py`
+- [x|x] Tour note: never in play (`inPlay()`: quiz round, Sózle game, duel); <= 768px one low row above the tab bar, on screen only while no control is under it (`askFree()`), otherwise it waits and is not used up
+- [x|x] Quiz on phones: the page scrolls until a guest's "Sign in…" line is whole above the sheet
+- [x|x] Dictionary: the meaning in the interface language on the front (`.dc-gloss`); page 1 = `DC_FIRST` (48 everyday words), then the old order
+- [x|x] Top with fewer than `LB_FULL` = 8 players on a tab: no podium, a short invitation with ONE button (guest: Sign in, else a rated quiz) + the real rows. Loading and unreachable have no podium either; from 8 players on put the podium back into the skeleton
 
 ### Cleanup (last, before the merge)
 - [ | ] Delete dead CSS (styles.css: hero, showcase, phone mock-up, features, CTA, tubelight, pill nav …) and dead app.js (WebGL `initDottedSurface`, `initPhoneMockup`, `setupBannerTiles`, unused strings)
