@@ -22,6 +22,13 @@
   }
   let homeWotdPick = 0;
 
+  // the line under the title: the real word count (data-n = the count in the html, until words.json is here)
+  function renderHomeSub() {
+    const el = $('#homeSub'), n = WORDS.length || +el.dataset.n;
+    el.textContent = t('hero.sub', { n: fmtNum(n), words: plural(n, 'h.words') });
+  }
+  renderHomeSub();   // at once, so a Russian page does not stay English until the words arrive
+
   function renderHomeKeys() {
     const box = $('#homeKeys');
     if (!box) return;
@@ -191,9 +198,10 @@
   }
 
   function initHome() {
+    renderHomeSub();
     renderHomeKeys();
     renderHomeWotd();
-    LANG_REDRAW.push(renderHomeKeys, renderHomeWotd, renderHome);
+    LANG_REDRAW.push(renderHomeSub, renderHomeKeys, renderHomeWotd, renderHome);
     PROGRESS_REDRAW.push(renderHome);
     ACCOUNT_REDRAW.push(() => { renderHomeToday(); uiScan(); });   // the name in the greeting
     // the greeting and the phrase of the day need phrases.json: wait for it a moment, so the page is drawn once;

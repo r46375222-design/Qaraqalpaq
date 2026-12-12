@@ -8,16 +8,11 @@
 /* ---------- hero: ~58 / 42 ---------- */
 .h-hero { display: grid; grid-template-columns: 1.38fr 1fr; gap: 56px; align-items: center; padding-top: 84px; }
 .h-hero > * { min-width: 0; }
-.h-tag {
-  display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px 8px 12px; border-radius: var(--r-pill);
-  background: var(--tint); box-shadow: inset 0 0 0 1px var(--line);
-  font-family: var(--font-display); font-weight: var(--fw-semi); font-size: max(0.8rem, var(--fs-min)); color: var(--text-dim);
-}
-.h-tag .ht-tag:first-of-type { color: var(--text); }
-.h-hero .ui-h1 { margin-top: 22px; }
-.h-hero .ui-h1 .ht-l { white-space: normal; }
-.h-hero .ui-h1 .ht-l:last-child { display: block; }   /* the highlighted word never shares a line with what follows it */
-/* "Learn Qaraqalpaq" fits one line: a wider text column, the headline 2 % smaller than --fs-h1 */
+/* "Xosh keldińiz!" = one line at every width; the second line of the h1 is the translation + what the site is */
+.h-hero .ui-h1 { line-height: 1.06; }
+.h-hero .ht-kk { display: block; }
+.h-hero .ht-n { color: var(--accent); }
+.h-hero .ht-sub { display: block; margin-top: 0.6em; font-size: max(1.25rem, calc(var(--fs-h1) * 0.36)); font-weight: var(--fw-bold); line-height: 1.25; letter-spacing: -0.01em; text-wrap: balance; }
 @media (min-width: 1280px) { .h-hero { grid-template-columns: 1.49fr 1fr; --fs-h1: clamp(2.4rem, 6vw - 0.96rem, 4.9rem); } }
 .h-sub { margin-top: 20px; max-width: max(540px, calc(var(--fs-h1) * 7.7));   /* grows in step with the headline on wide screens */
    font-size: 1.08rem; line-height: 1.6; color: var(--text-dim); }
@@ -178,7 +173,7 @@
 
 /* ---------- responsive ---------- */
 @media (max-width: 960px) {
-  .h-hero { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 48px; }
+  .h-hero { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 48px; --fs-h1: clamp(2rem, 10.8vw, 4rem); }
   .h-wotd { margin-top: 64px; }
   .td-card { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .h-modes { grid-template-columns: repeat(2, 1fr); }
@@ -240,8 +235,7 @@
   .h-samples > span + span::before { content: ' · '; opacity: 0.6; }
 }
 @media (min-width: 600px) and (max-width: 768px) { .h-keyrow { justify-content: flex-start; gap: 10px; } }
-@media (max-width: 400px) { .h-hero .ui-h1 { font-size: 2.3rem; } .ui-head h2 .ui-obj { display: none; } }   /* the heading keeps one line */
-@media (max-width: 359px) { .h-hero .ui-h1 { font-size: 2rem; } }   /* "Learn Qaraqalpaq" keeps one line */
+@media (max-width: 400px) { .ui-head h2 .ui-obj { display: none; } }   /* the heading keeps one line */
 /* phones: an invitation already says it all — the small label under it would only crowd the tile */
 
 /* light theme: the light jewel shade is too pale on white — "Up next" takes the deep one */

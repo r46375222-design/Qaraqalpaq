@@ -55,11 +55,8 @@
     'footer.tagline': 'Keeping the Karakalpak language alive, one word at a time.', 'footer.questions': 'Questions?',
     'footer.guide': 'Guide', 'footer.guideTitle': 'A quick tour of this page',
     // home
-    // v133 (the advisor): "Tili" alone means nothing — the full name. Two nowrap parts, so a narrow
-    // phone breaks the line only after the name
-    'hero.tag': '<span class="ht-tag">Qaraqalpaq Tili</span> <span class="ht-tag">— your gateway to Karakalpak</span>',
-    'hero.title': '<span class="ht-l">Learn</span> <span class="hero-accent ht-l">Qaraqalpaq</span> <span class="ht-l">the modern way.</span>',
-    'hero.sub': 'An instant translator, dictionary, flashcards and quizzes built for a new generation of learners — fast, bold, and actually fun.',
+    'hero.title': '<span class="ht-kk" lang="kaa">Xosh keldi<span class="ht-n">ń</span>iz!</span> <span class="ht-sub">Welcome! Learn Karakalpak online, free.</span>',
+    'hero.sub': '{n} {words}, each checked by a native speaker from Nukus. Translate, look things up, and practise with flashcards, quizzes and duels.',
     'hero.try': 'Try the Translator', 'cta.exploreDict': 'Explore the Dictionary',
     'stat.words': 'Words', 'stat.categories': 'Categories', 'stat.languages': 'Languages',
     'home.exploreAll': 'Explore all 1,308 words in the dictionary →',
@@ -407,9 +404,8 @@
     'footer.questions': 'Есть вопросы?',
     'footer.guide': 'Подсказки',
     'footer.guideTitle': 'Короткая экскурсия по странице',
-    'hero.tag': '<span class="ht-tag">Qaraqalpaq Tili</span> <span class="ht-tag">— твой путь в каракалпакский</span>',   // v133
-    'hero.title': '<span class="ht-l">Учи</span> <span class="hero-accent ht-l">каракалпакский</span> <span class="ht-l">по-новому.</span>',
-    'hero.sub': 'Мгновенный переводчик, словарь, карточки и квизы для нового поколения — быстро, ярко и по-настоящему весело.',
+    'hero.title': '<span class="ht-kk" lang="kaa">Xosh keldi<span class="ht-n">ń</span>iz!</span> <span class="ht-sub">Добро пожаловать! Учи&nbsp;каракалпакский онлайн, бесплатно.</span>',
+    'hero.sub': '{n} {words}, каждое проверено носителем языка из Нукуса. Переводи, ищи слова и тренируйся: карточки, квизы и дуэли.',
     'hero.try': 'Попробуй переводчик',
     'cta.exploreDict': 'Открой словарь',
     'stat.words': 'Слова',
@@ -3350,8 +3346,7 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
   //    the bar turns into a floating island after 40px of scroll (.ui-nav.is-island);
   //  - cards (.fx-card): the cursor spotlight + border light and a <= 6° tilt (mouse only), a soft
   //    ripple under a finger (.fx-press), magnetic primary buttons (mouse only);
-  //  - numbers that count up (data-to) and bars that fill (.ui-bar) when they scroll into view;
-  //  - the swoosh under the hero word (uiMark).
+  //  - numbers that count up (data-to) and bars that fill (.ui-bar) when they scroll into view.
   const UI_PAGE = document.documentElement.classList.contains('ui');
   // test switch for Musa's pick of the button motion (NEXT_MESSAGE_12 §2): ?cta=press|edge|sheen, press by default
   try { const c = new URLSearchParams(location.search).get('cta'); if (/^(edge|sheen)$/.test(c)) document.documentElement.dataset.cta = c; } catch (e) {}
@@ -3491,21 +3486,6 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
     els.forEach(el => uiIO.observe(el));
   }
 
-  // "Qaraqalpaq" in the hero gets a swoosh under it (NEXT_MESSAGE_21 §2, css/ui.css): it draws in
-  // ~300 ms after the FIRST PAINT (a timer, never an animationend) on the studio light's visits
-  // (html.light-play: first visit of a session, a reload; never with reduced motion); otherwise, and
-  // after a language switch rewrote the headline, it is simply there
-  function uiMark() {
-    const a = $('.h-hero .hero-accent');
-    if (!a || a.querySelector('.hl-swoosh')) return;
-    a.insertAdjacentHTML('beforeend', `<svg class="hl-swoosh" viewBox="0 0 1000 24.5" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hlInk"><stop offset="0"/><stop offset="1"/></linearGradient><mask id="hlDraw" maskUnits="userSpaceOnUse" x="-20" y="-20" width="1040" height="65"><path pathLength="1" d="M0 9C333 9 667 23 1000 6"/></mask></defs><path fill="url(#hlInk)" mask="url(#hlDraw)" d="M2.3 6.65C333 6.5 667 6.5 997.7 3.5Q1002 5.9 997.7 8.2C667 40.3 333 10.9 2.3 11.2Q-2 8.9 2.3 6.65Z"/></svg>`);
-    if (uiMark.played || !document.documentElement.classList.contains('light-play')) return;
-    uiMark.played = true;
-    const fp = (performance.getEntriesByName('first-paint')[0] || {}).startTime;
-    a.style.setProperty('--hl-delay', Math.round(Math.max(0, (fp == null ? performance.now() : fp) + 300 - performance.now())) + 'ms');
-    a.classList.add('hl-play');
-  }
-
   // the theme (sun / moon button, #uiTheme): the head script already set <html data-theme> before
   // the first paint; a click switches and REMEMBERS the choice (qaraqalpaq_theme); without a choice
   // the page follows the system setting live. A 200 ms colour change (html.theme-anim), none on load.
@@ -3561,8 +3541,6 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
     uiAnimRest();
     if (FINE_POINTER && MOTION_OK) uiPointer();
     if (MOTION_OK) uiRipple();
-    uiMark();
-    LANG_REDRAW.push(uiMark);   // the headline is rewritten on a language switch: the swoosh comes back drawn
   }
   if (UI_PAGE) initUiLayer();
 const HOME_CATS = [['Basic Phrases', 'carnelian'], ['Animal World', 'amber'], ['Food & Drinks', 'coral'], ['Numbers', 'lapis'], ['Nature, Weather & Geography', 'turquoise'], ['Anatomy & Human Body', 'jade']];
