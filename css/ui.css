@@ -41,7 +41,7 @@ html.ui body::before {
   content: ''; position: fixed; inset: 0; z-index: var(--z-grain); pointer-events: none; opacity: var(--grain-opacity);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-html.ui main { position: relative; z-index: var(--z-main); padding-top: 0; background: none; }
+html.ui main { position: relative; z-index: calc(var(--z-main) + 1); padding-top: 0; background: none; }   /* over the footer (--z-main): the quiz sheet and Top's bar are fixed INSIDE main, the footer took their taps */
 html.ui ::selection { background: var(--selection); color: var(--selection-text); -webkit-text-fill-color: var(--selection-text); }
 html.ui :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 :where(html.ui a) { color: inherit; }   /* zero specificity: never beats a component's own colour (a silver button keeps its dark text) */
