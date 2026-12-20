@@ -115,6 +115,7 @@
       else if (e.key === ' ' && !/^(button|a)$/i.test(tag)) { e.preventDefault(); flipFlashcard(); }   // Space would scroll
     });
     refreshFlashList();
+    loadExamples().then(() => fcExample());
     let i = want ? state.flash.list.findIndex(w => wordId(w) === want) : -1;
     if (i < 0 && want) i = state.flash.list.findIndex(w => w.kk === want);
     if (i < 0) i = state.flash.list.findIndex(w => !isLearned(wordId(w)));   // else the first one not learned yet
@@ -183,11 +184,13 @@
     $('#flashWordBack').innerHTML = klHtml(w.kk);
     dcMeanings(w).forEach(([text, lang], i) => { const el = $(i ? '#flashMean2' : '#flashMean1'); el.textContent = text; el.lang = lang; });
     $('#fcFlipFront').setAttribute('aria-label', t('dc.flipTo', { w: w.kk }));
-    $('#fcFlipBack').setAttribute('aria-label', t('dc.flipBack', { w: w.kk }));
+    fcExample(w);
     toggle.hidden = false;
     fcLearnedState(w);
     if (had) $(state.flash.flipped ? '#fcFlipBack' : '#fcFlipFront').focus({ preventScroll: true });
   }
+
+  function fcExample(w = state.flash.list[state.flash.index]) { $('#flashEx').innerHTML = w ? exampleHtml(wordId(w)) : ''; }
 
   function fcLearnedState(w) {
     const on = isLearned(wordId(w)), toggle = $('#flashLearnToggle');

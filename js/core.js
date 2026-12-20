@@ -110,7 +110,7 @@
     'dc.noneH': 'No words here', 'dc.noneQ': 'Nothing for “{q}” yet', 'dc.noneP': 'The dictionary is still growing. Ask for this word — we read every request.',
     'dc.noneIn': 'No “{q}” in {t}', 'dc.noneInP': 'Other topics have it: {n}.', 'dc.inAll': 'Search all topics',
     'dc.request': 'Request this word', 'dc.showAll': 'Show all words', 'dc.failH': 'The words didn’t load', 'dc.retry': 'Try again',
-    'dc.flipTo': '{w} — show the meaning', 'dc.flipBack': '{w} — back to the word', 'dc.more': 'Tap for more', 'dc.learn': 'Mark “{w}” as learned', 'dc.unlearn': '“{w}” is learned — press to undo',
+    'dc.flipTo': '{w} — show the meaning', 'dc.more': 'Tap for more', 'dc.learn': 'Mark “{w}” as learned', 'dc.unlearn': '“{w}” is learned — press to undo',
     'dc.page': 'Page {n}', 'dc.prev': 'Previous page', 'dc.next': 'Next page',
     'fc.sub': 'Flip the card, then say if you knew it. The words you know count as learned.',
     'fc.controls': 'Card controls', 'fc.prev': 'Prev', 'fc.flip': 'Flip', 'fc.next': 'Next', 'fc.know': 'I know it',
@@ -121,7 +121,7 @@
     'a11y.scrollLeft': 'scroll left', 'a11y.scrollRight': 'scroll right',
     'cats.all': 'All Categories', 'cats.allPill': 'All', 'fc.allWords': 'All words',
     // word cards and flashcards
-    'card.tapReveal': 'Tap to reveal', 'card.tapBack': 'Tap to go back', 'btn.markLearned': 'Mark as Learned', 'btn.learned': 'Learned',
+    'ex.h': 'Example:', 'ex.draft': 'Draft', 'card.tapReveal': 'Tap to reveal', 'card.tapBack': 'Tap to go back', 'btn.markLearned': 'Mark as Learned', 'btn.learned': 'Learned',
     'flash.title': 'Flashcard Mode', 'flash.sub': 'Tap the card to flip. Swipe through and lock in new words.',
     'flash.shuffle': 'Shuffle', 'flash.flip': 'Flip Card', 'a11y.prev': 'previous', 'a11y.next': 'next',
     // quiz
@@ -471,6 +471,7 @@
     'mock.all': 'Все',
     'mock.animals': 'Животные',
     'mock.food': 'Еда',
+    'ex.h': 'Пример:', 'ex.draft': 'Черновик',
     'card.tapReveal': 'Нажми, чтобы открыть',
     'quiz.whatMean': 'Что это значит?',
     'mock.hello': 'Привет',
@@ -494,7 +495,7 @@
     'dc.noneH': 'Здесь пусто', 'dc.noneQ': 'По запросу «{q}» пока ничего', 'dc.noneP': 'Словарь ещё растёт. Попроси добавить это слово — мы читаем каждую заявку.',
     'dc.noneIn': 'В теме {t} нет «{q}»', 'dc.noneInP': 'Зато есть в других темах: {n}.', 'dc.inAll': 'Искать во всех темах',
     'dc.request': 'Попросить это слово', 'dc.showAll': 'Показать все слова', 'dc.failH': 'Слова не загрузились', 'dc.retry': 'Попробовать снова',
-    'dc.flipTo': '{w} — показать перевод', 'dc.flipBack': '{w} — вернуться к слову', 'dc.more': 'Подробнее', 'dc.learn': 'Отметить «{w}» как выученное', 'dc.unlearn': '«{w}» выучено — нажми, чтобы отменить',
+    'dc.flipTo': '{w} — показать перевод', 'dc.more': 'Подробнее', 'dc.learn': 'Отметить «{w}» как выученное', 'dc.unlearn': '«{w}» выучено — нажми, чтобы отменить',
     'dc.page': 'Страница {n}', 'dc.prev': 'Предыдущая страница', 'dc.next': 'Следующая страница',
     'fc.sub': 'Переверни карточку и скажи, знаешь ли слово. Знакомые слова идут в выученные.',
     'fc.controls': 'Управление карточкой', 'fc.prev': 'Назад', 'fc.flip': 'Перевернуть', 'fc.next': 'Дальше', 'fc.know': 'Знаю',
@@ -1792,6 +1793,7 @@ function buildSelectOptions(select, allLast) {   // allLast: flashcards ("All wo
   const urlCat = () => { try { const c = new URLSearchParams(location.search).get('cat'); return c && CATEGORIES.includes(c) ? c : null; } catch (e) { return null; } };
 
   const navNew = () => { const n = performance.getEntriesByType('navigation')[0]; return !n || n.type === 'navigate'; };   // a link was followed (not a reload, not Back)
+  const flashHref = (cat, kk) => `flashcards.html?cat=${encodeURIComponent(cat)}` + (kk ? `&w=${encodeURIComponent(kk)}` : '');
   const dictHref = w => `dictionary.html?q=${encodeURIComponent(w.kk)}&w=${encodeURIComponent(wordId(w))}`;   // this very entry first
 
   // the address (o) and history.state (st) keep what is on screen: a reload and Back return to it. Typed text goes to st
@@ -1799,6 +1801,18 @@ function buildSelectOptions(select, allLast) {   // allLast: flashcards ("All wo
     const u = new URL(location.href);
     Object.entries(o).forEach(([k, v]) => { if (v) u.searchParams.set(k, v); else u.searchParams.delete(k); });
     try { history.replaceState({ ...history.state, ...st }, '', u); } catch (e) {}   // Safari allows 100 per 30 s
+  }
+
+  // EXAMPLES (public/data/examples.json, by word id): a sentence + a short note for the everyday words (DC_FIRST).
+  // ok: true = Musa has confirmed the Karakalpak. The others are drafts: seen on localhost only, never on the live site
+  const EX_DRAFTS = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  let EXAMPLES = {};
+  const loadExamples = () => fetch('/public/data/examples.json', { priority: 'low' }).then(r => (r.ok ? r.json() : {})).then(x => { EXAMPLES = x; }).catch(() => {});   // no file: just no examples
+  function exampleHtml(id) {
+    const x = EXAMPLES[id], ru = LANG === 'ru';
+    if (!x || !(x.ok || EX_DRAFTS)) return '';
+    return `<span class="ui-ex"><span class="sr-only">${escapeHtml(t('ex.h'))} </span><span class="ui-ex-kk" lang="kaa">${klHtml(x.kk)}</span><span class="ui-ex-tr">${escapeHtml(ru ? x.ru : x.en)}</span>
+      <span class="ui-ex-note">${x.ok ? '' : `<b>${escapeHtml(t('ex.draft'))}</b> `}${escapeHtml(ru ? x.noteRu : x.noteEn)}</span></span>`;
   }
 
   // The language of the ANSWERS (not of the interface). Musa, 2026-10-09: with the Russian

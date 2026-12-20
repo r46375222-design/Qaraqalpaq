@@ -776,6 +776,14 @@ html.ui .feedback-sub .ui-link { display: inline; min-height: 0; padding: 0; bor
 @keyframes mo-learn-dip { 20%, 75% { opacity: 0; } }
 @media (max-width: 768px) { .ui-learn { top: 0; right: 0; } }
 
+/* ---------- 5k. EXAMPLE (js/core.js exampleHtml): a sentence, its translation and a short note on the back of a
+   dictionary card or a flashcard ---------- */
+.ui-ex { display: grid; gap: 2px; max-width: 100%; padding-top: 8px; border-top: 1px solid var(--line); line-height: 1.35; overflow-wrap: break-word; }
+.ui-ex-kk { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 0.98rem; color: var(--text); }
+.ui-ex-tr { font-size: 0.88rem; color: var(--text-dim); }
+.ui-ex-note { margin-top: 4px; font-size: max(0.8rem, var(--fs-min)); color: var(--text-dim); }
+.ui-ex-note b { padding: 1px 7px; border-radius: var(--r-pill); background: var(--accent-soft); color: var(--text); font-weight: var(--fw-semi); }
+
 /* ---------- 15. FOOTER ---------- */
 html.ui .footer { position: relative; z-index: var(--z-main); margin-top: 56px; padding: 40px var(--gutter) 56px; background: none; border-top: 1px solid var(--line); color: var(--text-dim); text-align: center; }
 html.ui .footer-brand span { color: var(--text); font-family: var(--font-display); font-weight: var(--fw-bold); letter-spacing: 0.6px; }

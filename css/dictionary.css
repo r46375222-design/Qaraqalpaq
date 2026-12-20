@@ -93,6 +93,17 @@
 }
 .dc-mean { margin-top: auto; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 1.18rem; line-height: 1.25; overflow-wrap: anywhere; }
 .dc-mean2 { margin-bottom: auto; font-size: 0.9rem; line-height: 1.35; color: var(--text-dim); overflow-wrap: anywhere; }
+/* a turned card is as tall as its back needs (the example): it grows in place, no text is cut */
+.dc-card.flipped { height: auto; min-height: 196px; align-self: start; content-visibility: visible; }
+.dc-card.flipped .dc-inner { height: auto; min-height: inherit; display: grid; }
+.dc-card.flipped .dc-back { position: relative; inset: auto; display: grid; }
+.dc-back { overflow: hidden; }
+.dc-mean2:has(+ .ui-ex) { margin-bottom: 0; }
+.dc-back .ui-ex { width: 100%; margin-bottom: auto; }
+.dc-back .dc-hint { max-width: calc(100% - 34px); text-align: left; }
+.dc-go { position: absolute; right: 2px; bottom: 0; width: var(--touch); height: var(--touch); display: grid; place-items: center; color: var(--accent-light); }   /* this word in flashcards */
+.dc-go .ico { width: 20px; height: 20px; }
+.dc-go:focus-visible { outline: 2px solid var(--focus); outline-offset: -4px; border-radius: 14px; }
 .dc-hint { display: inline-flex; align-items: center; gap: 6px; font-size: max(0.72rem, var(--fs-min)); font-weight: 600; color: var(--text-faint); }
 .dc-hint .ico { width: 14px; height: 14px; }
 @media (hover: hover) { .dc-flip:hover .dc-hint { color: var(--text-dim); } .dc-card:hover .dc-face { box-shadow: inset 0 0 0 1px var(--lit), inset 0 1px 0 rgba(255, 255, 255, 0.05), var(--sh-btn-edge-dark); } }
@@ -155,6 +166,7 @@
   .dc-chips { padding-bottom: 6px; margin: 0 calc(var(--gutter) * -1); padding-left: var(--gutter); padding-right: var(--gutter); -webkit-mask: none; mask: none; }
   .dc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .dc-card, .dc-skel { height: 158px; }
+  .dc-card.flipped { min-height: 158px; }
   .dc-flip { padding: 12px 12px 10px; gap: 6px; }
   .dc-word { font-size: 1.3rem; }
   .dc-word.is-long { font-size: 1.05rem; }
@@ -176,6 +188,7 @@
 @media (max-width: 480px) {   /* one wide card a row: two at 360 cut the topic names */
   .dc-grid { grid-template-columns: minmax(0, 1fr); }
   .dc-card, .dc-skel { height: 144px; contain-intrinsic-size: auto 144px; }
+  .dc-card.flipped { min-height: 144px; }
 }
 /* the face turned away is also hidden once the flip ends: some WebKit builds ignore backface-visibility and showed it mirrored */
 @media (prefers-reduced-motion: no-preference) {

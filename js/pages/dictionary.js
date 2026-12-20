@@ -44,6 +44,7 @@
     // the six letters under the search type into it at the caret (the word of the day lives on Home only, §6)
     letterKeys($('#dcKeys'), $('#searchInput'));
     renderDictionary();
+    loadExamples();   // a card gets its example when it is turned (dcFlip)
     LANG_REDRAW.push(() => { buildCategoryPills(); renderDictionary(); });
     PROGRESS_REDRAW.push(renderDictionary);
   }
@@ -140,6 +141,7 @@
   function dcFlip(card) {
     const on = !card.classList.contains('flipped');
     const [front, back] = $$('.dc-face', card);
+    if (on && !$('.ui-ex', back)) $('.dc-mean2', back).insertAdjacentHTML('afterend', exampleHtml($('.dc-learn', card).dataset.id));
     card.classList.toggle('flipped', on);
     front.inert = on; back.inert = !on;
     const had = card.contains(document.activeElement);
@@ -211,7 +213,7 @@
     return `<article class="dc-card${learned ? ' is-learned' : ''}" data-kk="${escapeAttr(kk)}">
       <div class="dc-inner">
         <div class="dc-face dc-front"><button type="button" class="dc-flip"><span class="dc-cat">${cat}</span><span class="dc-word${len > 16 ? ' is-xlong' : len > 10 ? ' is-long' : ''}" lang="kaa">${klHtml(kk)}</span><span class="dc-gloss" lang="${gl}">${escapeHtml(g)}</span><span class="dc-hint">${icon('rotate-clockwise')} ${escapeHtml(t('dc.more'))}</span></button></div>
-        <div class="dc-face dc-back" inert><button type="button" class="dc-flip"><span class="dc-cat">${cat}</span><span class="dc-mean" lang="${l1}">${escapeHtml(m1)}</span><span class="dc-mean2" lang="${l2}">${escapeHtml(m2)}</span><span class="dc-hint">${icon('rotate')} ${escapeHtml(t('card.tapBack'))}</span></button></div>
+        <div class="dc-face dc-back" inert><button type="button" class="dc-flip"><span class="dc-cat">${cat}</span><span class="dc-mean" lang="${l1}">${escapeHtml(m1)}</span><span class="dc-mean2" lang="${l2}">${escapeHtml(m2)}</span><span class="dc-hint">${icon('rotate')} ${escapeHtml(t('card.tapBack'))}</span></button><a class="dc-go" href="${escapeAttr(flashHref(w.category, kk))}" aria-label="${escapeAttr(t('sz.flash') + ': ' + kk)}" title="${escapeAttr(t('sz.flash'))}">${icon('school')}</a></div>
       </div>
       <button type="button" class="dc-learn ui-learn" data-id="${escapeAttr(id)}" aria-pressed="${learned}" aria-label="${escapeAttr(t(learned ? 'dc.unlearn' : 'dc.learn', { w: kk }))}">${icon('check')}</button>
     </article>`;

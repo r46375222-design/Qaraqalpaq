@@ -172,7 +172,7 @@
       <p class="sz-end-mean" lang="${l1}">${escapeHtml(m1)}</p><p class="sz-end-mean2" lang="${l2}">${escapeHtml(m2)}</p>
       <div class="sz-end-act">
         <button type="button" class="ui-btn ui-btn--primary ui-btn--sm fx-press" data-sz-another>${icon('arrow-right')} ${escapeHtml(t('sz.another'))}</button>
-        <a class="ui-btn ui-btn--ghost ui-btn--sm fx-press" href="flashcards.html?cat=${encodeURIComponent(w.category)}&w=${encodeURIComponent(w.kk)}">${icon('school')} ${escapeHtml(t('sz.flash'))}</a>
+        <a class="ui-btn ui-btn--ghost ui-btn--sm fx-press" href="${escapeAttr(flashHref(w.category, w.kk))}">${icon('school')} ${escapeHtml(t('sz.flash'))}</a>
         <a class="ui-btn ui-btn--ghost ui-btn--sm fx-press" href="${escapeAttr(dictHref(w))}">${escapeHtml(t('tr.find'))}</a>
       </div>
       <div class="sz-end-share">

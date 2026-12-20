@@ -47,14 +47,13 @@
         <p class="h-word" lang="kaa">${klHtml(w.kk)}</p>
         <div class="h-chips">${pos ? `<span class="ui-chip ui-chip--outline">${escapeHtml(t('h.pos.' + pos))}</span>` : ''}<span class="ui-chip">${escapeHtml(catLabel(w.category))}</span></div>
         <p class="h-mean" lang="${l1}">${escapeHtml(m1)}</p><p class="h-mean2" lang="${l2}">${escapeHtml(m2)}</p>
-        <div class="h-actions">${ctaHtml('primary ui-btn--sm', flashHref(w.category) + '&w=' + encodeURIComponent(w.kk), t('h.learnIt'), 'arrow-right')}${ctaHtml('ghost ui-btn--sm', dictHref(w), t('h.inDict'), 'book-open')}</div>
+        <div class="h-actions">${ctaHtml('primary ui-btn--sm', flashHref(w.category, w.kk), t('h.learnIt'), 'arrow-right')}${ctaHtml('ghost ui-btn--sm', dictHref(w), t('h.inDict'), 'book-open')}</div>
         <div class="h-week"><ol aria-label="${escapeAttr(t('h.weekWords'))}">${days}</ol></div>
       </div>
       ${obj3d('bookmark', 'h-wotd-obj', true)}`;
   }
 
   const jewelOf = k => catJewel(k);
-  const flashHref = cat => 'flashcards.html?cat=' + encodeURIComponent(cat);
 
   // ---- TODAY (Part 3): the streak + today's plan + the week row, right after the translator ----
   // The daily goal is asked once, inline, in this card (never a pop-up); "Change" opens the same
