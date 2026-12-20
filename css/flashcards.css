@@ -130,7 +130,7 @@
   .fc-know { width: 100%; }
   .fc-keyhint { display: none; }
 }
-@media (max-width: 400px) { .fc-key span { display: none; } .fc-key { gap: 0; } }
+@media (max-width: 400px) { .fc-key { position: relative; gap: 0; } .fc-key span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }   /* icons only, but the words stay the buttons' names for screen readers */
 @media (hover: none) { .fc-keyhint { display: none; } }
 
 /* ---------- phones, NEXT_MESSAGE_18 §3 ---------- */
