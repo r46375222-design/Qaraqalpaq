@@ -432,6 +432,20 @@
     b.title = t(key);
   }
 
+  // THE PAIR ⇄ holds on to: "At" is both a horse and a name, so a word put into the field by ⇄ is not looked up
+  // afresh: it stays the entry it came from, and ⇄ again gives back the text that was typed ("name" → At → "name").
+  // trShown = the answer on screen {type, m, src, to}; trPair = the swapped one, valid while the field holds q.
+  let trShown = null, trPair = null;
+  function trPinned(res) {
+    const p = trPair, r = res || {};
+    const words = (r.type === 'exact' ? r.matches : r.words) || [], phrases = (r.type === 'exact' ? r.phrases : r.items) || [];
+    return p.type === 'exact'
+      ? { type: 'exact', src: p.src, matches: [p.m, ...words.filter(w => w !== p.m)].slice(0, 4), lemma: words.includes(p.m) ? r.lemma : '', phrases }
+      : { type: 'phrasebook', src: p.src, items: [p.m, ...phrases.filter(x => x.kk !== p.m.kk)].slice(0, PHRASE_MAX), words };
+  }
+  // the entry's meanings, the language the learner came from first
+  const trMeanings = m => { const ms = meanings(m); return trPair && ms[1][1] === trPair.backSrc ? [ms[1], ms[0]] : ms; };
+
   function trSetLangs(src) {
     const srcEl = $('#trLangSrc');
     const dstEl = $('#trLangDst');
@@ -502,7 +516,8 @@
   function renderTranslation(raw) {
     const results = $('#translatorResults');
     const out = $('#translatorOutput');
-    const res = translateQuery(raw);
+    if (trPair && trPair.q !== raw) trPair = null;   // typed over: a new question
+    const res = trPair ? trPinned(translateQuery(raw)) : translateQuery(raw);
     if (!res || (res.type !== 'exact' && res.type !== 'phrasebook' && res.type !== 'sentence')) renderTranslation.last = null;
     if (!res) {
       results.hidden = true; results.innerHTML = '';
@@ -524,8 +539,9 @@
       // a Karakalpak word → its main meaning big (English; Russian in the RU interface), the
       // other one under it. An English or Russian word → the Karakalpak word big, under it the
       // meaning in the third language.
-      const [main, second] = meanings(m);
+      const [main, second] = trMeanings(m);
       const big = res.src === 'kk' ? primaryText(main[0]) : m.kk;
+      trShown = { type: 'exact', m, src: res.src, to: res.src === 'kk' ? main[1] : 'kk' };
       const sub = res.src === 'kk' ? second[0] : (res.src === 'ru' ? primaryText(m.en) : m.ru);
       // a NEW translation rises in; typing on while the answer stays the same moves nothing
       trSetSwap('word', big);
@@ -549,8 +565,9 @@
       // (main language first) and «Из разговорника». ⇄ works as for a word.
       const p = res.items[0];
       trSetLangs(res.src);
-      const [main, second] = meanings(p);
+      const [main, second] = trMeanings(p);
       const big = res.src === 'kk' ? main[0] : p.kk;
+      trShown = { type: 'phrasebook', m: p, src: res.src, to: res.src === 'kk' ? main[1] : 'kk' };
       const subs = res.src === 'kk' ? [second] : [main, second];
       trSetSwap('word', big);
       const isNew = MOTION_OK && big !== renderTranslation.last;
@@ -731,7 +748,9 @@
       }
       swapTip.classList.remove('is-on');
       btn.style.setProperty('--turn', ++turns);
-      input.value = btn.dataset.q;
+      const back = input.value.trim(), q = (trPair && trPair.q === back ? trPair.back : btn.dataset.q).trim();
+      trPair = { q, type: trShown.type, m: trShown.m, src: trShown.to, back, backSrc: trShown.src };
+      input.value = q;
       clearTimeout(timer);
       run();
     };
