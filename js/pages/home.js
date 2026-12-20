@@ -76,7 +76,10 @@
     const total = totalWordsLearned(), played = loadSozleStats().played || 0, quizzed = !!(PROGRESS.quizBestRound && PROGRESS.quizBestRound.score);
     const pDays = PROGRESS.practiceDays || [], isNew = !total && !pDays.length && !played && !quizzed;   // nothing done yet: the first steps are the plan
     const goalSet = !!PROGRESS.goal, picking = !isNew && (!goalSet || todayPicking);
-    const mistakes = recentMistakes().length;
+    const mistakes = recentMistakes().length, quizT = st.tasks[1];
+    // the quiz task says what earns (or earned) its tick; mistakes made today stay in sight under a done quiz round
+    const redo = mistakes > 0 && (quizT.review || quizT.done);
+    const quizSub = redo ? plural(mistakes, 'td.t2rP').replace('{n}', fmtNum(mistakes)) : quizT.review ? t('pf.noMistakes') : t('td.topic', { cat: catLabel(rec) });
     const wordsW = n => plural(n, 'h.words');
     // rest day: this week's one is used (written down or pending) → say so; else the rule
     const wk = weekStates(), restUsed = wk.some(d => d.st === 'rest');
@@ -89,7 +92,7 @@
       ${first(10, lineTile('copy-s'), t('h.s1'), 'flashcards.html')}${first(1, lineTile('bulb'), t('h.s3'), 'quiz.html')}${first(1, SZ_TILE, t('h.s4'), 'game.html')}${first(3, lineTile('flame'), t('h.s2'), 'flashcards.html')}
     </ol>` : `<ol class="td-tasks">
       ${task(tLearn, lineTile('copy-s'), plural(st.goal, 'td.t1').replace('{n}', fmtNum(st.goal)), t('td.topic', { cat: catLabel(rec) }), flashHref(rec))}
-      ${task(tQuiz, lineTile('bulb'), mistakes ? t('td.t2r') : t('td.t2q'), mistakes ? plural(mistakes, 'td.t2rP').replace('{n}', fmtNum(mistakes)) : t('td.topic', { cat: catLabel(rec) }), mistakes ? 'quiz.html?review=1' : 'quiz.html?cat=' + encodeURIComponent(rec))}
+      ${task(tQuiz, lineTile('bulb'), t(tQuiz.review ? 'td.t2r' : 'td.t2q'), quizSub, redo ? 'quiz.html?review=1' : 'quiz.html?cat=' + encodeURIComponent(rec))}
       ${task(tSoz, SZ_TILE, t('td.t3'), t('td.t3P'), 'game.html')}
     </ol>`;
     const picker = `<div class="td-pick" role="group" aria-labelledby="tdPickH">

@@ -1027,7 +1027,7 @@
     // TODAY'S PLAN (Part 3, 2026-12-07): goal = words a day (5 / 10 / 20; null = not picked yet,
     // the plan uses 10), mistakes = {wordId: time of the last wrong quiz answer} (a right answer
     // removes it), restDays / perfectDays = local dates (the last PRACTICE_DAYS_MAX), dayLog =
-    // {d: local date, rounds: quiz rounds finished that day}
+    // {d: local date, rounds: quiz rounds finished that day, reviews: how many of them were on mistakes}
     return { learned: {}, quizCorrect: {}, quizBestRound: null, streak: 0, lastPracticeDate: null, practiceDays: [], goal: null, mistakes: {}, restDays: [], perfectDays: [], dayLog: null };
   }
 
@@ -1241,16 +1241,19 @@
     const since = Date.now() - MISTAKE_DAYS * 86400000;
     return Object.entries(PROGRESS.mistakes || {}).filter(([id, at]) => at >= since && countsAsWord(id)).sort((a, b) => b[1] - a[1]).map(([id]) => id);
   }
-  function roundsToday() { const l = PROGRESS.dayLog; return l && l.d === todayStr() ? l.rounds || 0 : 0; }
+  const dayCount = k => { const l = PROGRESS.dayLog; return l && l.d === todayStr() ? l[k] || 0 : 0; };   // k: rounds | reviews
   function sozleDoneToday() {
     try { return loadSozleStats().lastPlayedNum === sozleDayNum(); } catch (e) { return false; }
   }
   function planStatus() {
     const goal = planGoal();
-    const learned = wordsLearnedToday(), rounds = roundsToday(), soz = sozleDoneToday();
+    const learned = wordsLearnedToday(), soz = sozleDoneToday(), reviews = dayCount('reviews');
+    // "Review your mistakes" is ticked by a review round only. Mistakes made TODAY wait for tomorrow's plan:
+    // a finished quiz round must not turn into an open review
+    const review = reviews > 0 || recentMistakes().some(id => localDateStr(new Date(PROGRESS.mistakes[id])) < todayStr());
     const tasks = [
       { id: 'learn', have: Math.min(learned, goal), need: goal },
-      { id: 'quiz', have: Math.min(rounds, 1), need: 1 },
+      { id: 'quiz', have: Math.min(review ? reviews : dayCount('rounds'), 1), need: 1, review },
       { id: 'sozle', have: soz ? 1 : 0, need: 1 },
     ];
     tasks.forEach(x => { x.done = x.have >= x.need; });
@@ -1264,9 +1267,8 @@
     PROGRESS.perfectDays = trimDays([...(PROGRESS.perfectDays || []), today]);
     return true;
   }
-  function planRoundDone() {
-    const today = todayStr();
-    PROGRESS.dayLog = { d: today, rounds: roundsToday() + 1 };
+  function planRoundDone(review) {
+    PROGRESS.dayLog = { d: todayStr(), rounds: dayCount('rounds') + 1, reviews: dayCount('reviews') + (review ? 1 : 0) };
     planCheck();
     saveProgress();
   }
@@ -2311,7 +2313,7 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
     out.restDays = trimDays([...(a.restDays || []), ...(b.restDays || [])]);
     out.perfectDays = trimDays([...(a.perfectDays || []), ...(b.perfectDays || [])]);
     const la = a.dayLog, lb = b.dayLog;
-    out.dayLog = !la ? lb : !lb ? la : la.d !== lb.d ? (la.d > lb.d ? la : lb) : { d: la.d, rounds: Math.max(la.rounds || 0, lb.rounds || 0) };
+    out.dayLog = !la ? lb : !lb ? la : la.d !== lb.d ? (la.d > lb.d ? la : lb) : { d: la.d, rounds: Math.max(la.rounds || 0, lb.rounds || 0), reviews: Math.max(la.reviews || 0, lb.reviews || 0) };
     return out;
   }
   function mergeSozle(a, b) {

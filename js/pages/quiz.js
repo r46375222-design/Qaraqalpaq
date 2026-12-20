@@ -311,7 +311,7 @@
     const best = PROGRESS.quizBestRound;
     const isNew = score > 0 && !state.quiz.review && (!best || score > best.score);   // a short review round sets no record
     if (isNew) PROGRESS.quizBestRound = { score, size: r.size };
-    planRoundDone();   // today's plan: a quiz round finished (saves)
+    planRoundDone(state.quiz.review);   // today's plan: a quiz round finished (saves)
     feedbackMoment();
     r.result = { score, size: r.size, isNew, tier: score === r.size ? 'perfect' : score / r.size >= 0.7 ? 'good' : 'low' };
     $('#quizStage').hidden = true;
