@@ -7,7 +7,14 @@
   // toggle in the corner; the meaning in the interface language is on the front too) → pages → the translator (the home component) → word request.
   // Skeleton cards sit in the html until words.json is in; a failed load shows a "Try again" card.
   function initDictionaryPage() {
+    // the address: q + w (the entry's id) = the word a link asked for, cat = the topic, p = the page. A typed search is
+    // kept in history.state only: the address goes to the visit counter (Vercel), typed text must not
+    const url = new URLSearchParams(location.search), typed = (history.state || {}).q;
+    state.search = $('#searchInput').value = (typed !== undefined ? typed : url.get('q') || '').trim();
+    state.pick = url.get('w') || '';
     buildCategoryPills();
+    if (urlCat()) setActiveCategory(urlCat());
+    state.page = Math.max(1, Math.floor(+url.get('p')) || 1);
     setupSearch();
     setupPillsScroll();
     $('#categoryPills').addEventListener('click', e => {
@@ -24,6 +31,7 @@
     });
     $('#emptyState').addEventListener('click', e => {
       if (e.target.closest('[data-dc="request"]')) { dcRequest(state.search.trim()); return; }
+      if (e.target.closest('[data-dc="topics"]')) { setActiveCategory('All'); renderDictionary(); $('#searchInput').focus({ preventScroll: true }); return; }
       if (e.target.closest('[data-dc="all"]')) { $('#searchInput').value = ''; state.search = ''; setActiveCategory('All'); renderDictionary(); $('#searchInput').focus(); }
     });
     $('#pagination').addEventListener('click', e => {
@@ -91,15 +99,17 @@
       clearTimeout(timer);
       timer = setTimeout(() => {
         state.search = input.value.trim();
+        state.pick = '';
         state.page = 1;
         renderDictionary();
       }, 120);
     });
   }
 
-  // 0 = the word itself (or one of its "a / b" variants), 1 = starts with the query, 2 = contains it
+  // -1 = the very word that was asked for (a link, "Find in dictionary"), 0 = the word itself (or one of its "a / b" variants), 1 = starts with the query, 2 = contains it
   function searchRank(item, q) {
     const isExact = map => { const hit = map.get(q); return !!hit && hit.includes(item.w); };
+    if (wordId(item.w) === state.pick) return -1;
     if (isExact(TRANS_INDEX.kk) || isExact(TRANS_INDEX.en) || isExact(TRANS_INDEX.ru)) return 0;
     if (item.kk.startsWith(q) || item.en.startsWith(q) || item.ru.startsWith(q)) return 1;
     return 2;
@@ -107,11 +117,11 @@
 
   // The grid search folds text exactly like the translator does (foldKey), so
   // "salem" finds "Sálem!" and "ıdıs" finds "Ídıs". Returns [{ w, rank }].
-  function getFilteredWords() {
+  function getFilteredWords(topic = state.category) {
     const raw = norm(state.search).trim();
     const q = foldKey(state.search);
-    const inCategory = w => state.category === 'All' || w.category === state.category;
-    if (!raw) return WORDS.filter(inCategory).map(w => ({ w, rank: state.category === 'All' && DC_FIRST.get(wordId(w)) || 0 }));
+    const inCategory = w => topic === 'All' || w.category === topic;
+    if (!raw) return WORDS.filter(inCategory).map(w => ({ w, rank: topic === 'All' && DC_FIRST.get(wordId(w)) || 0 }));
     if (!q) {
       // Only punctuation typed ("!", "?") — nothing to fold, match the raw text
       return WORDS
@@ -156,16 +166,19 @@
     renderProgressBar();
     const grid = $('#wordGrid'), empty = $('#emptyState'), pages = $('#pagination'), count = $('#searchCount');
     grid.removeAttribute('aria-busy');
+    const keep = () => urlSet({ q: state.pick && state.search, w: state.search && state.pick, cat: state.category === 'All' ? '' : state.category, p: state.page > 1 ? state.page : '' }, { q: state.search });
     if (filtered.length === 0) {
       renderDictionary.lastKey = '';
       count.textContent = t('dict.none');
       grid.innerHTML = '';
       pages.innerHTML = '';
       const q = state.search.trim();
+      const other = q && state.category !== 'All' ? getFilteredWords('All').length : 0;   // the topic has none, the dictionary does
+      keep();
       empty.hidden = false;
-      empty.innerHTML = `${obj3d('zoom', 'dc-state-obj')}<h2 class="dc-state-h">${escapeHtml(q ? t('dc.noneQ', { q }) : t('dc.noneH'))}</h2>
-        <p class="dc-state-p">${escapeHtml(t(q ? 'dc.noneP' : 'dict.empty'))}</p>
-        <div class="dc-state-act">${q ? `<button type="button" class="ui-btn ui-btn--primary fx-press" data-dc="request">${escapeHtml(t('dc.request'))} ${icon('arrow-right')}</button>` : ''}<button type="button" class="ui-btn ui-btn--ghost fx-press" data-dc="all">${escapeHtml(t('dc.showAll'))}</button></div>`;
+      empty.innerHTML = `${obj3d('zoom', 'dc-state-obj')}<h2 class="dc-state-h">${escapeHtml(other ? t('dc.noneIn', { q, t: catLabel(state.category) }) : q ? t('dc.noneQ', { q }) : t('dc.noneH'))}</h2>
+        <p class="dc-state-p">${escapeHtml(other ? t('dc.noneInP', { n: fmtNum(other) }) : t(q ? 'dc.noneP' : 'dict.empty'))}</p>
+        <div class="dc-state-act">${other ? `<button type="button" class="ui-btn ui-btn--primary fx-press" data-dc="topics">${escapeHtml(t('dc.inAll'))} ${icon('arrow-right')}</button>` : q ? `<button type="button" class="ui-btn ui-btn--primary fx-press" data-dc="request">${escapeHtml(t('dc.request'))} ${icon('arrow-right')}</button>` : ''}<button type="button" class="ui-btn ui-btn--ghost fx-press" data-dc="all">${escapeHtml(t('dc.showAll'))}</button></div>`;
       return;
     }
     empty.hidden = true;
@@ -176,6 +189,7 @@
       .map(x => x.w);
     const totalPages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
     if (state.page > totalPages) state.page = totalPages;
+    keep();
     const startIdx = (state.page - 1) * PAGE_SIZE;
     const pageItems = sorted.slice(startIdx, startIdx + PAGE_SIZE);
     count.textContent = dcWordsN(sorted.length);

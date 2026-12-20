@@ -20,7 +20,7 @@
     $('#quizExit').addEventListener('click', () => quizToIntro());
     $('#quizReview').addEventListener('click', () => startQuiz({ review: true }));
     $('#quizCategory').addEventListener('change', e => {   // the address follows the picked topic: a reload keeps it
-      history.replaceState(null, '', e.target.value === 'All' ? location.pathname : '?cat=' + encodeURIComponent(e.target.value));
+      urlSet({ cat: e.target.value === 'All' ? '' : e.target.value, review: '' });
       renderQuizIntro();
     });
     document.addEventListener('keydown', quizKeys);
@@ -40,7 +40,7 @@
     renderQuizIntro();
     // quiz.html?review=1 (today's plan: your recent mistakes) or ?cat=<key> (a round on a topic) starts a round
     // straight away; not after a reload or Back, and never over an unfinished round: that one is offered first
-    const nav = performance.getEntriesByType('navigation')[0], fresh = (!nav || nav.type === 'navigate') && !savedRound();
+    const fresh = navNew() && !savedRound();
     let duelIds = []; try { duelIds = JSON.parse(localStorage.getItem('qaraqalpaq_duel_review') || '[]'); } catch (e) {}
     if (fresh && q.get('review') === '1' && recentMistakes().length) startQuiz({ review: true });
     else if (fresh && q.get('review') === 'duel' && duelIds.length) startQuiz({ review: true, ids: duelIds });   // the words a duel slipped

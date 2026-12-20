@@ -16,6 +16,7 @@
     search: '',
     category: 'All',
     page: 1,
+    pick: '',   // dictionary: the word id that was asked for, shown first (At = horse / name)
     flash: { category: 'All', list: [], index: 0, flipped: false },
     quiz: { category: 'All', lang: 'en', pool: [], current: null, score: 0, streak: 0, answered: 0, locked: false },
   };
@@ -107,6 +108,7 @@
     'dc.trSub': 'A word or a short phrase — Karakalpak, English or Russian.',
     'dc.progOf': 'of {total} words learned', 'dc.prog0': 'No words learned yet — tick the check on a card you already know.',
     'dc.noneH': 'No words here', 'dc.noneQ': 'Nothing for “{q}” yet', 'dc.noneP': 'The dictionary is still growing. Ask for this word — we read every request.',
+    'dc.noneIn': 'No “{q}” in {t}', 'dc.noneInP': 'Other topics have it: {n}.', 'dc.inAll': 'Search all topics',
     'dc.request': 'Request this word', 'dc.showAll': 'Show all words', 'dc.failH': 'The words didn’t load', 'dc.retry': 'Try again',
     'dc.flipTo': '{w} — show the meaning', 'dc.flipBack': '{w} — back to the word', 'dc.more': 'Tap for more', 'dc.learn': 'Mark “{w}” as learned', 'dc.unlearn': '“{w}” is learned — press to undo',
     'dc.page': 'Page {n}', 'dc.prev': 'Previous page', 'dc.next': 'Next page',
@@ -490,6 +492,7 @@
     'dc.trSub': 'Слово или короткая фраза — по-каракалпакски, по-английски или по-русски.',
     'dc.progOf': 'из {total} слов выучено', 'dc.prog0': 'Пока ни одного выученного слова — отметь галочкой карточку, которую уже знаешь.',
     'dc.noneH': 'Здесь пусто', 'dc.noneQ': 'По запросу «{q}» пока ничего', 'dc.noneP': 'Словарь ещё растёт. Попроси добавить это слово — мы читаем каждую заявку.',
+    'dc.noneIn': 'В теме {t} нет «{q}»', 'dc.noneInP': 'Зато есть в других темах: {n}.', 'dc.inAll': 'Искать во всех темах',
     'dc.request': 'Попросить это слово', 'dc.showAll': 'Показать все слова', 'dc.failH': 'Слова не загрузились', 'dc.retry': 'Попробовать снова',
     'dc.flipTo': '{w} — показать перевод', 'dc.flipBack': '{w} — вернуться к слову', 'dc.more': 'Подробнее', 'dc.learn': 'Отметить «{w}» как выученное', 'dc.unlearn': '«{w}» выучено — нажми, чтобы отменить',
     'dc.page': 'Страница {n}', 'dc.prev': 'Предыдущая страница', 'dc.next': 'Следующая страница',
@@ -1613,11 +1616,10 @@
     initWordRequest();
     initFeedbackWidget();
     initRating();
-    // dictionary.html?q=word ("Find in dictionary" pressed on another page): search the
-    // grid for it right away. Last on purpose — everything above the grid has its final
+    // dictionary.html?q=word ("Find in dictionary" pressed on another page): the grid has searched for it
+    // (initDictionaryPage), here it comes into view. Last on purpose — everything above the grid has its final
     // height by now, so the scroll lands on the search field.
-    const q = new URLSearchParams(location.search).get('q');
-    if (q && $('#wordGrid')) findInDictionary(q);
+    if (state.search && navNew()) $('.search-wrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
     setupReveal();
     appReady = true;
   }
@@ -1778,6 +1780,16 @@ function buildSelectOptions(select, allLast) {   // allLast: flashcards ("All wo
   // flashcards.html?cat=<category key> (home "Continue learning", the topic cards, today's plan):
   // opens that topic at its first word not learned yet
   const urlCat = () => { try { const c = new URLSearchParams(location.search).get('cat'); return c && CATEGORIES.includes(c) ? c : null; } catch (e) { return null; } };
+
+  const navNew = () => { const n = performance.getEntriesByType('navigation')[0]; return !n || n.type === 'navigate'; };   // a link was followed (not a reload, not Back)
+  const dictHref = w => `dictionary.html?q=${encodeURIComponent(w.kk)}&w=${encodeURIComponent(wordId(w))}`;   // this very entry first
+
+  // the address (o) and history.state (st) keep what is on screen: a reload and Back return to it. Typed text goes to st
+  function urlSet(o, st) {
+    const u = new URL(location.href);
+    Object.entries(o).forEach(([k, v]) => { if (v) u.searchParams.set(k, v); else u.searchParams.delete(k); });
+    try { history.replaceState({ ...history.state, ...st }, '', u); } catch (e) {}   // Safari allows 100 per 30 s
+  }
 
   // The language of the ANSWERS (not of the interface). Musa, 2026-10-09: with the Russian
   // interface the answers are Russian too, unless the person picked English (or Russian)

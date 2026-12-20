@@ -20,7 +20,7 @@
     const d = new Date(Date.now() + offset * 86400000);
     return WORDS[Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000) % WORDS.length];
   }
-  let homeWotdPick = 0;
+  let homeWotdPick = history.state && history.state.wotdDay === todayStr() ? history.state.wotd : 0;   // the day picked before Back / a reload
 
   function renderHomeKeys() {
     const box = $('#homeKeys');
@@ -47,7 +47,7 @@
         <p class="h-word" lang="kaa">${klHtml(w.kk)}</p>
         <div class="h-chips">${pos ? `<span class="ui-chip ui-chip--outline">${escapeHtml(t('h.pos.' + pos))}</span>` : ''}<span class="ui-chip">${escapeHtml(catLabel(w.category))}</span></div>
         <p class="h-mean" lang="${l1}">${escapeHtml(m1)}</p><p class="h-mean2" lang="${l2}">${escapeHtml(m2)}</p>
-        <div class="h-actions">${ctaHtml('primary ui-btn--sm', flashHref(w.category) + '&w=' + encodeURIComponent(w.kk), t('h.learnIt'), 'arrow-right')}${ctaHtml('ghost ui-btn--sm', 'dictionary.html?q=' + encodeURIComponent(w.kk), t('h.inDict'), 'book-open')}</div>
+        <div class="h-actions">${ctaHtml('primary ui-btn--sm', flashHref(w.category) + '&w=' + encodeURIComponent(w.kk), t('h.learnIt'), 'arrow-right')}${ctaHtml('ghost ui-btn--sm', dictHref(w), t('h.inDict'), 'book-open')}</div>
         <div class="h-week"><ol aria-label="${escapeAttr(t('h.weekWords'))}">${days}</ol></div>
       </div>
       ${obj3d('bookmark', 'h-wotd-obj', true)}`;
@@ -231,6 +231,6 @@
         return;
       }
       const day = e.target.closest('.ui-hit[data-off]');
-      if (day) { homeWotdPick = +day.dataset.off; renderHomeWotd(); const b = $(`.ui-hit[data-off="${homeWotdPick}"]`); if (b) b.focus(); }
+      if (day) { homeWotdPick = +day.dataset.off; urlSet({}, { wotd: homeWotdPick, wotdDay: todayStr() }); renderHomeWotd(); const b = $(`.ui-hit[data-off="${homeWotdPick}"]`); if (b) b.focus(); }
     });
   }
