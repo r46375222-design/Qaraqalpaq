@@ -310,6 +310,7 @@
     'sozle.wordWas': 'The word was:', 'sozle.learned': 'You just learned a Karakalpak word',
     'sozle.copy': 'Copy result', 'sozle.copied': 'Copied', 'sozle.tg': 'Share on Telegram',
     'sozle.sharePractice': '(practice)',   // in the copied result instead of "#123"
+    'sz.correct': 'right spot', 'sz.present': 'wrong spot', 'sz.absent': 'not in the word',   // a guessed letter's state, in words
     'sz.kicker': 'Word game', 'sz.exit': 'Leave the game', 'sz.played': 'Played', 'sz.won': 'Won', 'sz.streak': 'Streak',
     'sz.solved': 'Solved in {n} of 6', 'sz.lost': 'Not this time', 'sz.flash': 'Practise in flashcards', 'sz.next': 'Next word in', 'sz.another': 'Play another word', 'sz.todayWon': "Today's word: solved in {n}/6", 'sz.todayLost': "Today's word: not solved", 'sz.nextIn': 'next word in',
     // word request
@@ -737,6 +738,7 @@
     'sozle.copied': 'Скопировано',
     'sozle.tg': 'Поделиться в Telegram',
     'sozle.sharePractice': '(тренировка)',
+    'sz.correct': 'на своём месте', 'sz.present': 'не на своём месте', 'sz.absent': 'нет в слове',
     'sz.kicker': 'Игра в слова', 'sz.exit': 'Выйти из игры', 'sz.played': 'Сыграно', 'sz.won': 'Побед', 'sz.streak': 'Серия',
     'sz.solved': 'Угадано за {n} из 6', 'sz.lost': 'В этот раз не вышло', 'sz.flash': 'Учить в карточках', 'sz.next': 'Новое слово через', 'sz.another': 'Сыграть ещё слово', 'sz.todayWon': 'Слово дня: угадано за {n}/6', 'sz.todayLost': 'Слово дня: не угадано', 'sz.nextIn': 'новое через',
     'req.empty': 'Сначала напиши слово.',
@@ -1231,7 +1233,7 @@
 
   // ---- TODAY'S PLAN (Part 3) ----
   // Up to three tasks a day, from the learner's own data: (1) learn GOAL new words (the topic
-  // they are on), (2) finish a quiz round (on their recent mistakes, or on that topic), (3) play
+  // they are on), (2) a round on their recent mistakes, or with none from before today any quiz round, (3) play
   // today's Sózle. The streak rule does not change (any practice keeps it); the whole plan done =
   // a "perfect day" (perfectDays, blue in the week row).
   const PLAN_GOALS = { casual: 5, regular: 10, serious: 20 };
