@@ -41,7 +41,7 @@
 .qz-fact-l { font-family: var(--font-display); font-weight: var(--fw-semi); font-size: max(0.82rem, var(--fs-min)); color: var(--text-dim); }
 
 /* ---------- the round (the word card + the answer tiles A–D are shared: ui.css 5d) ---------- */
-.qz-stage { scroll-margin-top: 96px; transition: padding-bottom 0.3s ease; }
+.qz-stage { transition: padding-bottom 0.3s ease; }
 .qz-stage.has-sheet { padding-bottom: 150px; }            /* room for the sheet: nothing hides under it */
 .qz-top { display: grid; grid-template-columns: var(--touch) minmax(0, 1fr) auto; gap: 14px; align-items: center; }
 .qz-exit { width: var(--touch); height: var(--touch); border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: var(--tint); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong); }
@@ -98,7 +98,7 @@
 .qz-auto input:focus-visible { outline: 2px solid var(--accent-light); outline-offset: 2px; }
 
 /* ---------- the result ---------- */
-.qz-result { position: relative; scroll-margin-top: 96px; padding: 34px 28px 28px; display: grid; justify-items: center; text-align: center; }
+.qz-result { position: relative; padding: 34px 28px 28px; display: grid; justify-items: center; text-align: center; }
 .qz-res-obj { width: 104px; }
 .qz-score { margin-top: 10px; display: flex; align-items: baseline; gap: 8px; }
 .qz-score-n { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: clamp(3.4rem, 8vw, 5rem); line-height: 1; letter-spacing: -0.04em; background: var(--chrome); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--silver); }

@@ -48,6 +48,7 @@
   const LANG_KEY = 'qaraqalpaq_lang';
   const STRINGS_EN = {
     // nav and footer (every page)
+    'ttl.home': 'Qaraqalpaq Tili — Learn Karakalpak Online', 'ttl.dictionary': 'Dictionary — Qaraqalpaq Tili', 'ttl.flashcards': 'Flashcards — Qaraqalpaq Tili', 'ttl.quiz': 'Quiz — Qaraqalpaq Tili', 'ttl.game': 'Sózle — The Karakalpak Word Game | Qaraqalpaq Tili', 'ttl.top': 'Leaderboard — Qaraqalpaq Tili', 'ttl.duel': 'Duel — Qaraqalpaq Tili', 'ttl.profile': 'My profile — Qaraqalpaq Tili', 'ttl.privacy': 'Privacy — Qaraqalpaq Tili', 'ttl.404': 'Page not found — Qaraqalpaq Tili',   // the browser tab
     'nav.home': 'Home', 'nav.dictionary': 'Dictionary', 'nav.flashcards': 'Flashcards', 'nav.quiz': 'Quiz', 'nav.top': 'Top', 'nav.duel': 'Duel', 'nav.learn': 'Learn', 'nav.me': 'Me',
     'a11y.logo': 'Qaraqalpaq Tili logo', 'a11y.help': 'How to use this site', 'a11y.tabs': 'Main menu',
     'a11y.skip': 'Skip to content', 'a11y.trInput': 'Text to translate', 'a11y.reqWord': 'The missing word', 'a11y.reqNote': 'Details (optional)', 'a11y.fbComment': 'Your comment',
@@ -288,14 +289,14 @@
     'priv.title': 'Privacy', 'priv.toc': 'On this page',
     'priv.lead': 'Qaraqalpaq Tili is a free, non-commercial project. Here is exactly what it keeps — and what it doesn\'t.',
     'priv.storeH': 'What is stored',
-    'priv.store': '<li><strong>Your e-mail and password</strong> — only if you create an account. The password is kept by Supabase, our database host, as a one-way hash: nobody can read it.</li><li><strong>Your name on the leaderboard</strong> — the one you choose. A real name is not needed.</li><li><strong>Your progress</strong> — learned words, quiz results (each rated answer too) and the words you got wrong (to review them), your daily goal, rating, streak and Sózle stats, so they follow you to other devices. Without an account they stay only in this browser.</li><li><strong>Duels with friends</strong> — the nickname you type (or your account name), your answers and the score. Both players and anyone with the duel link can see the names and the score. Duels are deleted after 90 days. Duels with the bot stay in this browser.</li><li><strong>Anonymous visit counters</strong> — a random device number and, for each day, how many pages, quiz answers, Sózle games and learned words. This shows how many people come back. If you are signed in, the day is linked to your account.</li><li><strong>Words the translator could not find</strong> — saved without anything about you, so we know which words to add.</li><li><strong>What you send in the feedback and “missing word” forms</strong> — it goes to Google Forms.</li>',
+    'priv.store': '<li><strong>Your e-mail and password</strong> — only if you create an account. The password is kept by Supabase, our database host, as a one-way hash: nobody can read it.</li><li><strong>Your name on the leaderboard</strong> — the one you choose. A real name is not needed.</li><li><strong>Your progress</strong> — learned words, quiz results (each rated answer too) and the words you got wrong (to review them), your daily goal, rating, streak and Sózle stats, so they follow you to other devices. Without an account they stay only in this browser. An unfinished quiz round is also kept only in this browser.</li><li><strong>Duels with friends</strong> — the nickname you type (or your account name), your answers and the score. Both players and anyone with the duel link can see the names and the score. Duels are deleted after 90 days. Duels with the bot stay in this browser.</li><li><strong>Anonymous visit counters</strong> — a random device number and, for each day, how many pages, quiz answers, Sózle games and learned words. This shows how many people come back. If you are signed in, the day is linked to your account.</li><li><strong>Words the translator could not find</strong> — saved without anything about you, so we know which words to add.</li><li><strong>What you send in the feedback and “missing word” forms</strong> — it goes to Google Forms.</li>',
     'priv.notH': 'What is not stored',
     'priv.not': 'Our database keeps no IP addresses, no browser details, no location and no contacts. There are no ads and no advertising cookies, and no data is sold or shared. Our hosts (Vercel and Supabase) see IP addresses in short-lived technical logs, as every website host does. If your browser sends “Do Not Track” or Global Privacy Control, no visit counters are sent at all.',
     'priv.deleteH': 'How to delete your account',
     'priv.delete': 'Sign in, press your avatar in the top right corner → <strong>Delete account</strong> → <strong>Yes, delete</strong>. The account, your name, your saved progress and your rating are deleted at once and for good. The anonymous day counters stay, but no longer point to you. Finished duels keep the name you played under until they are deleted after 90 days. Progress saved in this browser stays until you clear the site\'s data.',
     'priv.contactH': 'Questions',
     'priv.contact': 'Write to',
-    'priv.updated': 'Last updated: 12 December 2026',
+    'priv.updated': 'Last updated: 20 December 2026',
     'streak.how': 'Every day: a word, a quiz or Sózle',
     'streak.todayDone': 'Today is done',
     'streak.todayNot': 'Not yet today',
@@ -397,6 +398,7 @@
   };
   // Russian, built in portion by portion after Musa's "ок" (tone «ты», gender-neutral wording).
   const STRINGS_RU = {
+    'ttl.home': 'Qaraqalpaq Tili — каракалпакский язык онлайн', 'ttl.dictionary': 'Словарь — Qaraqalpaq Tili', 'ttl.flashcards': 'Карточки — Qaraqalpaq Tili', 'ttl.quiz': 'Квиз — Qaraqalpaq Tili', 'ttl.game': 'Sózle — каракалпакская игра в слова | Qaraqalpaq Tili', 'ttl.top': 'Топ — Qaraqalpaq Tili', 'ttl.duel': 'Дуэль — Qaraqalpaq Tili', 'ttl.profile': 'Мой профиль — Qaraqalpaq Tili', 'ttl.privacy': 'Приватность — Qaraqalpaq Tili', 'ttl.404': 'Страница не найдена — Qaraqalpaq Tili',   // the browser tab
     'nav.home': 'Главная',
     'nav.dictionary': 'Словарь',
     'nav.flashcards': 'Карточки',
@@ -708,14 +710,14 @@
     'priv.title': 'Приватность', 'priv.toc': 'На этой странице',
     'priv.lead': 'Qaraqalpaq Tili — бесплатный некоммерческий проект. Вот что именно он хранит, а что нет.',
     'priv.storeH': 'Что хранится',
-    'priv.store': '<li><strong>Твой e-mail и пароль</strong> — только если ты создаёшь аккаунт. Пароль хранит Supabase (наша база данных) в виде необратимого хэша: прочитать его не может никто.</li><li><strong>Имя в таблице лидеров</strong> — то, которое ты выберешь. Настоящее имя не нужно.</li><li><strong>Твой прогресс</strong> — выученные слова, результаты квиза (и каждый ответ на рейтинг) и слова с ошибками (чтобы их повторить), цель на день, рейтинг, стрик и статистика Sózle, чтобы они были с тобой на любом устройстве. Без аккаунта всё это остаётся только в этом браузере.</li><li><strong>Дуэли с друзьями</strong> — ник, который ты вводишь (или имя аккаунта), твои ответы и счёт. Имена и счёт видят оба игрока и все, у кого есть ссылка на дуэль. Дуэли удаляются через 90 дней. Дуэли с ботом остаются в этом браузере.</li><li><strong>Анонимные счётчики посещений</strong> — случайный номер устройства и за каждый день: сколько страниц, ответов в квизе, игр Sózle и выученных слов. Так видно, сколько людей возвращается. Если ты в аккаунте, день привязывается к нему.</li><li><strong>Слова, которые не нашёл переводчик</strong> — сохраняются без каких-либо данных о тебе, чтобы мы знали, что добавить.</li><li><strong>То, что ты отправляешь в формах отзыва и «нет слова»</strong> — уходит в Google Forms.</li>',
+    'priv.store': '<li><strong>Твой e-mail и пароль</strong> — только если ты создаёшь аккаунт. Пароль хранит Supabase (наша база данных) в виде необратимого хэша: прочитать его не может никто.</li><li><strong>Имя в таблице лидеров</strong> — то, которое ты выберешь. Настоящее имя не нужно.</li><li><strong>Твой прогресс</strong> — выученные слова, результаты квиза (и каждый ответ на рейтинг) и слова с ошибками (чтобы их повторить), цель на день, рейтинг, стрик и статистика Sózle, чтобы они были с тобой на любом устройстве. Без аккаунта всё это остаётся только в этом браузере. Незаконченный раунд квиза тоже хранится только в этом браузере.</li><li><strong>Дуэли с друзьями</strong> — ник, который ты вводишь (или имя аккаунта), твои ответы и счёт. Имена и счёт видят оба игрока и все, у кого есть ссылка на дуэль. Дуэли удаляются через 90 дней. Дуэли с ботом остаются в этом браузере.</li><li><strong>Анонимные счётчики посещений</strong> — случайный номер устройства и за каждый день: сколько страниц, ответов в квизе, игр Sózle и выученных слов. Так видно, сколько людей возвращается. Если ты в аккаунте, день привязывается к нему.</li><li><strong>Слова, которые не нашёл переводчик</strong> — сохраняются без каких-либо данных о тебе, чтобы мы знали, что добавить.</li><li><strong>То, что ты отправляешь в формах отзыва и «нет слова»</strong> — уходит в Google Forms.</li>',
     'priv.notH': 'Что не хранится',
     'priv.not': 'Наша база не хранит IP-адреса, данные о браузере, местоположение и контакты. Здесь нет рекламы и рекламных cookie, данные никому не продаются и не передаются. Хостинги (Vercel и Supabase) видят IP-адреса в коротких технических журналах — как у любого сайта. Если браузер отправляет «Do Not Track» или Global Privacy Control, счётчики посещений не отправляются вовсе.',
     'priv.deleteH': 'Как удалить аккаунт',
     'priv.delete': 'Войди, нажми на аватар справа вверху → <strong>Удалить аккаунт</strong> → <strong>Да, удалить</strong>. Аккаунт, имя, сохранённый прогресс и рейтинг удаляются сразу и навсегда. Анонимные дневные счётчики остаются, но больше не указывают на тебя. Сыгранные дуэли хранят имя, под которым ты играешь, пока не удалятся через 90 дней. Прогресс в этом браузере остаётся, пока ты не очистишь данные сайта.',
     'priv.contactH': 'Вопросы',
     'priv.contact': 'Пиши',
-    'priv.updated': 'Обновлено: 12 декабря 2026',
+    'priv.updated': 'Обновлено: 20 декабря 2026',
     'streak.how': 'Каждый день: слово, квиз или Sózle',
     'streak.todayDone': 'Сегодня уже засчитано',
     'streak.todayNot': 'Сегодня ещё нет',
@@ -3075,7 +3077,12 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
         </div>`;
       catcher.hidden = veil.hidden = hole.hidden = card.hidden = true;
       ui = { catcher, veil, hole, shade, ring, card, text: $('.tour-text', card), count: $('.tour-count', card), skip: $('.tour-skip', card), next: $('.tour-next', card) };
-      catcher.addEventListener('click', close); // a click anywhere outside the caption
+      catcher.addEventListener('click', e => { // a click anywhere outside the caption
+        const el = steps[at].el, field = el.matches('input, textarea') ? el : $('input, textarea', el);
+        close();
+        const r = field && field.getBoundingClientRect(); // on the lit field itself: start typing
+        if (r && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) field.focus();
+      });
       ui.skip.addEventListener('click', close);
       ui.next.addEventListener('click', () => go(1));
     }

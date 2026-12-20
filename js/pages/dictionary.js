@@ -23,6 +23,14 @@
       setActiveCategory(chip.dataset.cat);
       renderDictionary();
     });
+    $('#categoryPills').addEventListener('keydown', e => {   // one Tab stop for all the topics: the arrows move between them
+      const chips = $$('#categoryPills .dc-chip'), i = chips.indexOf(document.activeElement);
+      const to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: chips.length - 1 }[e.key];
+      if (i < 0 || to === undefined) return;
+      e.preventDefault();
+      const next = chips[(to + chips.length) % chips.length];
+      chips[i].tabIndex = -1; next.tabIndex = 0; next.focus();
+    });
     $('#wordGrid').addEventListener('click', e => {
       const learn = e.target.closest('.dc-learn');
       if (learn) { handleLearnToggle(learn); return; }
@@ -66,14 +74,14 @@
     WORDS.forEach(w => { count[w.category] = (count[w.category] || 0) + 1; });
     wrap.innerHTML = ['All', ...catsByLabel()].map(cat => {
       const all = cat === 'All';
-      return `<button type="button" class="dc-chip fx-press" data-cat="${escapeAttr(cat)}" aria-pressed="${cat === state.category}">${all ? uiTile('books', 30) : uiTile(categoryIcon(cat), 30, catJewel(cat))}<span class="dc-chip-l">${escapeHtml(all ? t('cats.allPill') : catLabel(cat))}</span><em>${fmtNum(all ? WORDS.length : count[cat] || 0)}</em></button>`;
+      return `<button type="button" class="dc-chip fx-press" data-cat="${escapeAttr(cat)}" aria-pressed="${cat === state.category}" tabindex="${cat === state.category ? 0 : -1}">${all ? uiTile('books', 30) : uiTile(categoryIcon(cat), 30, catJewel(cat))}<span class="dc-chip-l">${escapeHtml(all ? t('cats.allPill') : catLabel(cat))}</span><em>${fmtNum(all ? WORDS.length : count[cat] || 0)}</em></button>`;
     }).join('');
   }
 
   function setActiveCategory(cat) {
     state.category = cat;
     state.page = 1;
-    $$('#categoryPills .dc-chip').forEach(p => p.setAttribute('aria-pressed', p.dataset.cat === cat));
+    $$('#categoryPills .dc-chip').forEach(p => { p.setAttribute('aria-pressed', p.dataset.cat === cat); p.tabIndex = p.dataset.cat === cat ? 0 : -1; });
     const on = $('#categoryPills .dc-chip[aria-pressed="true"]');
     const row = $('#categoryPills');
     if (on && row) {   // keep the chosen chip in view (horizontal only — the page does not jump)

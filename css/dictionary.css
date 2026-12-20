@@ -11,7 +11,7 @@
 /* the progress line: the number and a blue bar side by side (no tiles here — the dictionary is a lookup tool) */
 .dc-prog:empty { min-height: 43px; } .dc-keys:empty { min-height: 50px; }   /* drawn by app.js: their room is kept */
 .dc-prog { margin-top: 12px; display: flex; align-items: center; gap: 14px; }
-.dc-prog-t { font-size: 0.9rem; font-weight: 600; color: var(--text-dim); white-space: nowrap; }
+.dc-prog-t { font-size: 0.9rem; font-weight: 600; color: var(--text-dim); }
 .dc-prog-t b { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: 1.05rem; color: var(--text); }
 .dc-prog .ui-bar { flex: 1; max-width: 240px; height: 6px; }
 
@@ -38,7 +38,7 @@
 
 
 /* ---------- topic chips: one row, scrolls sideways; each chip = a jewel icon tile + name + count ---------- */
-.dc-browse { margin-top: 22px; scroll-margin-top: 84px; }
+.dc-browse { margin-top: 22px; }
 .dc-cats { position: relative; display: flex; align-items: center; gap: 8px; max-width: none; }   /* as wide as the cards (styles.css .pills-wrap: 1100px) */
 .dc-cats:has(.dc-chips:empty) { display: none; }   /* the words did not load: no empty row with arrows … */
 .dc-cats:has(.dc-chips:empty):has(+ .dc-grid[aria-busy]) { display: flex; min-height: 58px; visibility: hidden; }   /* … while they load: its room is kept */

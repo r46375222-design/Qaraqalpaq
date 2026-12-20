@@ -138,6 +138,23 @@
   .sz .sz-end { padding: 18px 16px 14px; }
   .sz-end-kk { font-size: 1.8rem; }
 }
+/* ---------- a phone on its side: the board on the left, everything else beside it, one screen ---------- */
+@media (orientation: landscape) and (max-height: 480px) {
+  .sz { padding-top: 10px; }
+  .sz .container-narrow { max-width: 860px; display: grid; grid-template-columns: calc((100vh - 94px) / 1.2) minmax(0, 1fr); grid-template-columns: calc((100dvh - 94px) / 1.2) minmax(0, 1fr); column-gap: 20px; align-items: start; }
+  .sz .container-narrow > * { grid-column: 2; width: 100%; }
+  .sz .sz-boardwrap { grid-column: 1; grid-row: 1 / span 7; }
+  .sz .sozle-foot { grid-column: 1 / -1; }
+  .sz .sozle-board { max-width: none; margin: 0; gap: 4px; }
+  .sz .sozle-row { gap: 4px; }
+  .sz .sozle-tile { font-size: 1.2rem; border-radius: 7px; }
+  .sz .container-narrow > .sz-head { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }   /* for screen readers; the logo is the way out */
+  .sz .sozle-topbar { max-width: none; margin: 0 0 8px; }
+  .sz .sozle-keys { max-width: none; }
+  .sz .sozle-key { height: 44px; flex: 1 1 0; min-width: 0; padding: 0; }
+  .sz .sozle-key-wide:first-child { flex: 0 0 58px; }
+  .sz .sozle-key-wide:last-child { flex: 0 0 40px; }
+}
 @media (max-width: 400px) { .sz .sozle-actions .ui-btn .ico { display: none; } }   /* stats + Hint keep one row: the game stays one screen */
 /* Safari before 15.4 has no dvh: a value with var() in it is dropped whole, the vh line before it too (styles.css) */
 @supports not (height: 100dvh) {
