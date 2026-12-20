@@ -47,7 +47,7 @@
         <p class="h-word" lang="kaa">${klHtml(w.kk)}</p>
         <div class="h-chips">${pos ? `<span class="ui-chip ui-chip--outline">${escapeHtml(t('h.pos.' + pos))}</span>` : ''}<span class="ui-chip">${escapeHtml(catLabel(w.category))}</span></div>
         <p class="h-mean" lang="${l1}">${escapeHtml(m1)}</p><p class="h-mean2" lang="${l2}">${escapeHtml(m2)}</p>
-        <div class="h-actions">${ctaHtml('primary ui-btn--sm', 'flashcards.html', t('h.learnIt'), 'arrow-right')}${ctaHtml('ghost ui-btn--sm', 'dictionary.html?q=' + encodeURIComponent(w.kk), t('h.inDict'), 'book-open')}</div>
+        <div class="h-actions">${ctaHtml('primary ui-btn--sm', flashHref(w.category) + '&w=' + encodeURIComponent(w.kk), t('h.learnIt'), 'arrow-right')}${ctaHtml('ghost ui-btn--sm', 'dictionary.html?q=' + encodeURIComponent(w.kk), t('h.inDict'), 'book-open')}</div>
         <div class="h-week"><ol aria-label="${escapeAttr(t('h.weekWords'))}">${days}</ol></div>
       </div>
       ${obj3d('bookmark', 'h-wotd-obj', true)}`;
