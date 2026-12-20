@@ -30,6 +30,8 @@
 .qz-seg .lang-btn.active { background: var(--accent-soft); color: var(--text); box-shadow: inset 0 0 0 1.5px var(--accent-light); }
 .qz-go { margin-top: 12px; display: grid; gap: 10px; }
 .qz-go .ui-btn--block { min-height: 54px; }
+.qz-open { display: grid; gap: 8px; }
+.qz-open p { font-size: 0.95rem; color: var(--text-dim); }
 .qz-intro-r { display: grid; justify-items: center; gap: 18px; text-align: center; }
 .qz-obj { width: 92px; }
 .qz-facts { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }

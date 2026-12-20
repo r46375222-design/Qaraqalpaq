@@ -223,6 +223,7 @@
     'tip.lb.me': 'Your place — or how to get on the board.',
     // the redesigned quiz page (D1, 2026-12-07)
     'qz.topic': 'Topic', 'qz.answers': 'Answers in',
+    'qz.cont': 'Continue the round', 'qz.open': 'Unfinished round: {a} of {b}',
     'qz.review': 'Review my mistakes ({n})', 'qz.bestL': 'Best round', 'qz.exit': 'End the round',
     'qz.keys': 'Keys 1–4 pick an answer · Enter = next', 'qz.auto': 'Auto-next', 'qz.wrongH': 'Not quite',
     'qz.words': 'This round’s words', 'qz.rating': 'Rating',
@@ -630,6 +631,7 @@
     'tip.lb.me': 'Твоё место — или как попасть в таблицу.',
     // новая страница квиза (D1, 2026-12-07)
     'qz.topic': 'Тема', 'qz.answers': 'Ответы на языке',
+    'qz.cont': 'Продолжить раунд', 'qz.open': 'Незаконченный раунд: {a} из {b}',
     'qz.review': 'Повторить мои ошибки ({n})', 'qz.bestL': 'Лучший раунд', 'qz.exit': 'Закончить раунд',
     'qz.keys': 'Клавиши 1–4 — ответ · Enter — дальше', 'qz.auto': 'Автопереход', 'qz.wrongH': 'Не совсем',
     'qz.words': 'Слова этого раунда', 'qz.rating': 'Рейтинг',
@@ -1274,6 +1276,17 @@
     planCheck();
     saveProgress();
   }
+
+  // AN UNFINISHED QUIZ ROUND, kept on this device after every answer (js/pages/quiz.js writes it): quiz.html and
+  // today's plan offer to continue it. A finished round is forgotten. log = 1 / 0 for each answered word of ids
+  const QUIZ_ROUND_KEY = 'qaraqalpaq_quiz_round';
+  function savedRound() {
+    try {
+      const r = JSON.parse(localStorage.getItem(QUIZ_ROUND_KEY));
+      return r && r.log.length && r.log.length <= r.ids.length && r.ids.every(id => WORD_IDS.has(id)) ? r : null;
+    } catch (e) { return null; }
+  }
+  const savedRoundText = r => t('qz.open', { a: fmtNum(r.log.length), b: fmtNum(r.ids.length) });
 
   // ---- the week row (Mon–Sun): the home "Today" card and the streak pop-up draw the same ----
   // perfect ✓ · active • (streak kept, plan not finished) · rest zz · missed = an empty outline · today =
