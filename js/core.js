@@ -97,8 +97,8 @@
     'tr.detect': 'Detect language', 'tr.translation': 'Translation', 'tr.hint': 'Translation appears here',
     'tr.placeholder': 'Type in Qaraqalpaq, English or Russian…', 'a11y.clear': 'Clear',
     // a whole sentence was typed (v128): an honest note instead of a word salad
-    'tr.sentence': 'Full sentences aren\u2019t translated yet.', 'tr.sentenceSub': 'Here are the words we found:',
-    'tr.notFound': 'not found', 'tr.report': 'Missing a word? Tell us →',
+    'tr.sentence': 'We can\u2019t translate this sentence yet.', 'tr.sentenceSub': 'Here are the words we found:',
+    'tr.notFound': 'not found', 'tr.inGrammar': 'part of the grammar', 'tr.report': 'Missing a word? Tell us →',
     'tr.missNote': "Words we can't find are saved anonymously, so we know what to add.",   // shown only while MISS_LOG is on
     // word request (home + dictionary)
     'req.title': 'Missing a word? Spotted a mistake?', 'req.text': 'Tell us the word — we read every message and keep the dictionary growing.',
@@ -182,6 +182,7 @@
     'duel.usedH': 'This duel already has two players', 'duel.usedP': 'Someone else took this link. Start your own duel.',
     'duel.netErr': 'Couldn’t reach the duel server. Try again soon — or play the bot.', 'duel.busy': 'Lots of duels right now. Try again in a few minutes.',
     'duel.loading': 'Opening the duel…', 'duel.making': 'Making your link…', 'duel.joined': '{name} is here!', 'duel.start': 'Start the duel',
+    'duel.ans.en': 'The answers are in English.', 'duel.ans.ru': 'The answers are in Russian.',
     'duel.joinFrom': '{name} challenged you: the same 10 words, first right answer wins.', 'duel.waitHost': 'Waiting for {name} to start…',
     'duel.playNow': 'Play now — {name} plays later', 'duel.playNowFriend': 'Play now — your friend plays later', 'duel.playWords': 'Play my 10 words',
     'duel.asyncP': 'Play your 10 words now. {name} gets the same words; the result comes when you both have played.',
@@ -268,7 +269,7 @@
     'auth.signIn': 'Sign in', 'auth.create': 'Create an account',
     'auth.tabSignIn': 'Sign in', 'auth.tabCreate': 'Create account',
     'auth.why': 'Keep your progress, streak and rating on every device.',
-    'auth.optional': 'The whole site works without an account.',
+    'auth.optional': 'You can learn and play without an account. You need one for a rating and a place in Top.',
     'auth.username': 'Name on the leaderboard', 'auth.usernameHint': '3–20 letters, digits or _ · no real name needed',
     'auth.email': 'E-mail', 'auth.password': 'Password', 'auth.passwordHint': 'At least 8 characters',
     'auth.submitIn': 'Sign in', 'auth.submitCreate': 'Create account', 'auth.close': 'Close', 'auth.busy': 'One moment…',
@@ -593,6 +594,7 @@
     'duel.usedH': 'В этой дуэли уже двое', 'duel.usedP': 'Эту ссылку уже занял кто-то другой. Начни свою дуэль.',
     'duel.netErr': 'Сервер дуэлей не отвечает. Попробуй чуть позже — или сыграй с ботом.', 'duel.busy': 'Сейчас очень много дуэлей. Попробуй через пару минут.',
     'duel.loading': 'Открываем дуэль…', 'duel.making': 'Создаём ссылку…', 'duel.joined': '{name} на месте!', 'duel.start': 'Начать дуэль',
+    'duel.ans.en': 'Ответы — на английском.', 'duel.ans.ru': 'Ответы — на русском.',
     'duel.joinFrom': '{name} вызывает тебя на дуэль: 10 одинаковых слов, кто первым ответит верно — побеждает.', 'duel.waitHost': 'Ждём, пока {name} начнёт…',
     'duel.playNow': 'Сыграть сейчас — {name} сыграет позже', 'duel.playNowFriend': 'Сыграть сейчас — друг сыграет позже', 'duel.playWords': 'Сыграть мои 10 слов',
     'duel.asyncP': 'Сыграй свои 10 слов сейчас. У {name} будут те же слова; результат появится, когда сыграете оба.',
@@ -655,9 +657,10 @@
     'tr.more': 'Ещё варианты:',
     'tr.didYouMean': 'Может, имелось в виду:',
     'tr.noMatch': 'Этого слова в словаре пока нет — мы его постоянно пополняем.',   // №6: no number on purpose
-    'tr.sentence': 'Целые предложения мы пока не переводим.',
+    'tr.sentence': 'Это предложение мы пока не можем перевести.',
     'tr.sentenceSub': 'Вот слова, которые нашлись:',
     'tr.notFound': 'не нашлось',
+    'tr.inGrammar': 'часть грамматики',
     'tr.report': 'Нет нужного слова? Напиши нам →',
     'tr.missNote': 'Слова, которых нет в словаре, сохраняются анонимно — так мы знаем, что добавить.',
     'tr.phrasebook': 'Из разговорника',                                    // v134
@@ -690,7 +693,7 @@
     'auth.signIn': 'Войти', 'auth.create': 'Создать аккаунт',
     'auth.tabSignIn': 'Вход', 'auth.tabCreate': 'Новый аккаунт',
     'auth.why': 'Прогресс, стрик и рейтинг — на любом устройстве.',
-    'auth.optional': 'Весь сайт работает и без аккаунта.',
+    'auth.optional': 'Учиться и играть можно и без аккаунта. Он нужен для рейтинга и места в Топе.',
     'auth.username': 'Имя в таблице лидеров', 'auth.usernameHint': '3–20 букв, цифр или _ · настоящее имя не нужно',
     'auth.email': 'E-mail', 'auth.password': 'Пароль', 'auth.passwordHint': 'Минимум 8 символов',
     'auth.submitIn': 'Войти', 'auth.submitCreate': 'Создать аккаунт', 'auth.close': 'Закрыть', 'auth.busy': 'Секунду…',
@@ -2261,7 +2264,7 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
   initRealProof();
 
   // ===== ACCOUNTS (v137, Part 3b) =====
-  // The whole site works without an account. "Sign in" (#authBtn, top right) opens the
+  // Learning and games work without an account (a rating and a place in Top need one). "Sign in" (#authBtn, top right) opens the
   // sign-in / create-account window ONLY when pressed — nothing ever pops up by itself.
   // supabase-js is loaded lazily (exact version + SRI) and ONLY when: a session is already
   // stored, the person pressed "Sign in", or a page needs it (the leaderboard, Part 4).
@@ -2755,8 +2758,6 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
     renderAuthBtn();
     LANG_REDRAW.push(renderAuthBtn);
     b.addEventListener('click', () => (ACCOUNT.user || cachedProfile() ? toggleProfilePop() : openAuth('in')));
-    const me = $('#tabBar [data-tab="me"]');   // a guest's "Me" = the sign-in window
-    if (me) me.addEventListener('click', e => { if (!ACCOUNT.user && !cachedProfile()) { e.preventDefault(); openAuth('in'); } });
     document.addEventListener('click', e => {
       // composedPath, not contains(): the menu redraws itself on "Delete account", so the
       // pressed button is already detached when this runs — it must not count as "outside"

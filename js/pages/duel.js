@@ -73,8 +73,11 @@
     du.chan.postMessage('ping');
   }
   // the one small banner: "connection lost" (off = true) or a notice key (du.notice: the server said no)
+  // never over the end of a duel: nothing reconnects there, and a late refused answer must not say so
+  const duOver = () => /^(result|left|expired|used)$/.test(du.screen);
   function duNet(off) {
     const el = $('#duelNet');
+    off = off && !duOver();
     el.hidden = !off && !du.notice;
     el.innerHTML = off ? `${icon('rotate-clockwise')}<b>${escapeHtml(t('duel.offlineH'))}</b> <span>${escapeHtml(t('duel.offlineP'))}</span>`
       : du.notice ? `${icon('rotate-clockwise')}<span>${escapeHtml(t(du.notice))}</span>` : '';
@@ -245,6 +248,7 @@
     // entry animation (NEXT_MESSAGE_15 §3); the countdown and the rounds always draw anew
     const live = s === 'countdown' || s === 'round';
     if (!live) du.leaving = false;
+    const moved = v.dataset.drawn && v.dataset.drawn !== s;
     v.classList.toggle('no-enter', !live && v.dataset.drawn === s);
     v.dataset.drawn = s;
     if (live) v.__html = null;
@@ -253,6 +257,8 @@
       : s.startsWith('net-') ? duNetPanelHtml(s) : duEdgeHtml(s);
     const h1 = s === 'lobby' || s === 'result' ? '' : `<h1 class="sr-only">${escapeHtml(t('duel.h'))}</h1>`;   // those two show their own
     if (live) v.innerHTML = h1 + html; else setHTML(v, h1 + html);
+    if (moved) scrollTo({ top: 0, behavior: 'instant' });   // a new screen starts at its top (the result's heading was under the header)
+    if (duOver()) duNet(false);
     if (s === 'round') duTimeBar();
     if (s === 'round') { const f = $('#duelView .qz-opt'); if (f && !du.leaving && document.activeElement && document.activeElement.closest('#duelView')) f.focus({ preventScroll: true }); }
   }
@@ -310,6 +316,8 @@
   function duVsHtml(left, right, waiting) {
     return `<div class="du-face" aria-hidden="true"><span class="du-side is-me">${duAv(left, 0, 'is-me')}<b class="du-side-n">${escapeHtml(left.name)}</b></span><span class="du-vs is-big">VS</span><span class="du-side is-opp${waiting ? ' is-waiting' : ''}">${right ? duAv(right, 0) : avatarHTML({ name: '?', id: '?' })}<b class="du-side-n">${escapeHtml(right ? right.name : '…')}${duTag(right)}</b><i class="du-dot"></i></span></div>`;
   }
+  // the language of the answers, said before anybody joins: the host's quiz choice decides it for both
+  const duAnsHtml = () => { const l = du.net && du.net.lang; return l ? `<p class="du-ans">${escapeHtml(t('duel.ans.' + l))}</p>` : ''; };
   function duInviteHtml() {
     const link = du.code ? `${location.origin}${location.pathname.replace(/[^/]*$/, '')}duel.html?d=${du.code}` : '', vs = new URLSearchParams(location.search).get('vs');
     const them = du.net && du.net.them, who = them ? them.nick : vs;
@@ -320,6 +328,7 @@
     return `<div class="du-panel">
       ${duVsHtml(duMe(), who ? duOpp(who) : null, !them)}
       <p class="du-wait"><i class="du-dot${them ? '' : ' is-wait'}" aria-hidden="true"></i>${escapeHtml(wait)}</p>
+      ${duAnsHtml()}
       ${them ? '' : `<div class="ui-card du-link"><span class="ui-kicker">${escapeHtml(t('duel.inviteH'))}</span>
         <div class="du-link-row"><input class="ui-input du-link-in" id="duLink" readonly value="${escapeAttr(link)}" placeholder="…" aria-label="${escapeAttr(t('duel.inviteH'))}">
           <button type="button" class="ui-btn ui-btn--primary ui-btn--sm fx-press" data-du="copy"${link ? '' : ' disabled'}>${escapeHtml(t('duel.copy'))}</button>
@@ -332,6 +341,7 @@
     const host = du.net && du.net.host;
     return `<div class="du-panel">${duVsHtml(duMe(), duOpp(host ? host.nick : t('duel.friendName')))}
       <p class="du-wait">${escapeHtml(host ? t('duel.joinFrom', { name: host.nick }) : t('duel.joinP'))}</p>
+      ${duAnsHtml()}
       <div class="du-actions"><button type="button" class="ui-btn ui-btn--primary fx-press" data-du="join">${escapeHtml(t('duel.join'))} ${icon('arrow-right')}</button><button type="button" class="ui-btn ui-btn--ghost fx-press" data-du="lobby">${escapeHtml(t('duel.cancel'))}</button></div></div>`;
   }
   function duCountHtml() {
@@ -480,6 +490,7 @@
     }
     if (s === 'countdown') { du.match = fake().m; du.count = 2; du.screen = 'countdown'; duRender(); return; }
     if (s === 'invite') { du.code = 'k7m2qp9xwz'; }
+    if (/^(invite|join)$/.test(s)) du.net = { lang: quizLangPicked() || LANG };   // the line about the answers' language
     if (s === 'nick') { du.nextAct = 'friend'; }
     if (s === 'offline') { du.screen = 'lobby'; duRender(); duNet(true); return; }
     du.screen = s; duRender();
@@ -616,7 +627,6 @@
     history.replaceState(null, '', 'duel.html');
     if (m.log.length) duKeep(m);
     du.screen = 'left'; duRender();
-    scrollTo({ top: 0, behavior: 'instant' });
   }
   // the words that are left, against the bot, from the same score
   function duFinishWithBot() {
@@ -705,8 +715,11 @@
       if (!res.late && !res.correct) duPaint({ meWrong: i });
       if (res.state) duSync(res.state);
     } catch (e) {
+      if (du.match !== m || du.net !== n) return;   // the duel went on without this answer
+      const no = e && e.code === 'P0001' && !duNetCode(e);   // the server said no (the word or the duel is over already): not a lost connection
+      if (no && !/too_early/.test(e.message)) { if (m.async) duAsyncNextQ(); else duPull(); return; }
       r.me = null; $$('#duelView .qz-opt').forEach(b => { b.disabled = false; });
-      if (duNetCode(e)) duNetFail(e); else duNet(true);
+      if (duNetCode(e)) duNetFail(e); else if (!no) duNet(true);
     }
   }
   // async: the server serves one word at a time and times it (a reload keeps the clock)

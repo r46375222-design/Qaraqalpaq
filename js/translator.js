@@ -127,10 +127,11 @@
   // words are English than Qaraqalpaq ("I love it": "it" is the pronoun, not It = dog).
   // Right after a pronoun a word is looked up as a VERB first ("I love you": Súyiw, not Muhabbat).
   // plain Latin is English when more of its words are English than Qaraqalpaq
-  function latinIsEnglish(keys) {
+  // tie = as many of each is English enough to ask the engine, which knows all the words of a sentence or says no
+  function latinIsEnglish(keys, tie) {
     const en = keys.filter(k => EN_SKIP.has(k) || PRONOUNS.en.has(k) || TRANS_INDEX.en.has(k) || enVerbLookup(k)).length;
     const kk = keys.filter(k => TRANS_INDEX.kk.has(k)).length;
-    return en > kk;
+    return en > kk || (!!tie && en > 0 && en === kk);
   }
   function phraseParts(rawTokens, lang) {
     const keys = rawTokens.map(foldKey);
@@ -351,6 +352,40 @@
     } catch (e) { return null; }
   }
 
+  // The words of a sentence the engine BUILT: none of them is "not found". A dictionary match stays when it stands in the
+  // sentence («есть» in «у меня есть» is bar, not Jew); otherwise the engine says which word it took (books → Kitap);
+  // what is left has no word of its own (am, in, «в»): it is in the endings and the word order.
+  function sentenceParts(parts, raw, kk, lang) {
+    const K = window.KaaSentence, M = window.KaaMorph, parse = lang === 'ru' ? K._parseRu : K._parseEn;
+    const said = foldKey(kk).split(' ');
+    // by the stem, the end changes (kitap → kitabım, ishiw → ishemen)
+    const inKk = w => foldKey(w).split(' ').every(x => {
+      const st = x.replace(/i?w$/, ''), cut = st.length > 3 ? st.slice(0, -1) : st;
+      return said.some(s => s.startsWith(cut));
+    });
+    const inf = v => v.kk.replace(/\S+$/, st => M.infOf(st));   // satıp al → satıp alıw
+    const word = x => {
+      const all = x.t === 'have' || x.t === 'net' ? ['bar', 'joq'] : x.t === 'pron' ? [M.PRON[x.p].nom] : x.t === 'poss' && M.PRON[x.p] ? [M.PRON[x.p].gen]
+        : x.cands ? x.cands.map(c => c.kk || (c.v && inf(c.v))) : [x.kk, window.KaaLexicon.LANG_NOUN[x.kk]];
+      return all.find(k => k && (x.t === 'pron' || inKk(k)));
+    };
+    const took = i => {   // the word alone, else with the next one (my children, wake up), else as the end of a pair (up)
+      const toks = j => K._tokenize(raw[j], lang).toks, first = it => it && it[0] && word(it[0]);
+      const alone = toks(i).map(k => first(k.k === 'есть' ? [{ t: 'have' }] : parse([k]))).find(Boolean);
+      if (alone) return alone;
+      const pair = j => raw[j] && raw[j + 1] && parse([...toks(j), ...toks(j + 1)]), prev = pair(i - 1);
+      return first(pair(i)) || (prev && prev.length === 1 && first(prev)) || '';
+    };
+    return parts.map((p, i) => {
+      if (p.skip) return p;
+      const m = (p.matches || []).find(w => inKk(w.kk)) || (PRONOUNS[lang].has(foldKey(p.raw)) && p.matches && p.matches[0]);
+      if (m) return { ...p, matches: [m] };
+      let w = '';
+      try { w = took(i); } catch (e) {}
+      return { raw: p.raw, src: lang, matches: w ? [{ kk: capWord(w) }] : [], note: 'tr.inGrammar' };
+    });
+  }
+
   // ORDER (v134): template → a whole phrase (2+ words) → a wrapper → the dictionary as before
   // (a 1-word query: the dictionary first, a phrase with the same words under it) → a
   // 1-word phrase the dictionary does not know → [v135: a Russian / English sentence the
@@ -401,9 +436,9 @@
       const parts = phraseParts(rawTokens, lang);
       // v135: a Russian / English sentence the engine can build (never a Karakalpak one) — the
       // sentence big with «бета», the words one by one under it
-      const sLang = lang === 'ru' ? 'ru' : !lang && latinIsEnglish(rawTokens.map(foldKey)) ? 'en' : null;
+      const sLang = lang === 'ru' ? 'ru' : !lang && latinIsEnglish(rawTokens.map(foldKey), true) ? 'en' : null;
       const sent = sLang && sentenceEngine(raw, sLang);
-      if (sent) return { type: 'sentence', src: sLang, kk: sent.kk, parts };
+      if (sent) return { type: 'sentence', src: sLang, kk: sent.kk, parts: sentenceParts(parts, rawTokens, sent.kk, sLang) };
       if (sLang && sentPending()) return { type: 'wait', src: sLang };
       if (parts.some(p => p.matches && p.matches.length)) return { type: 'phrase', parts };
     }
@@ -499,7 +534,7 @@
   function trPhraseRowHtml(part) {
     const m = part.matches[0];
     const target = !m
-      ? `<span class="tr-note">${escapeHtml(t('tr.notFound'))}</span>`
+      ? `<span class="tr-note">${escapeHtml(t(part.note || 'tr.notFound'))}</span>`
       : part.src === 'kk'
         ? meanings(m).map(([text, lang], i) => `<span class="${i ? 'tr-phrase-second' : 'tr-phrase-main'}" lang="${lang}">${escapeHtml(text)}</span>`).join('')
         : `<span class="tr-phrase-kk">${escapeHtml(m.kk)}${lemmaHtml(part.lemma)}</span>`;
