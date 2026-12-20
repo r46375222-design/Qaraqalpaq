@@ -354,7 +354,7 @@
     'h.m.quizP': 'Four options, one right answer',
     'h.m.sozleP': 'Guess the word of the day',
     'h.steps': 'First steps',
-    'h.s1': 'Learn your first 10 words', 'h.s2': 'Keep a 3-day streak', 'h.s3': 'Finish a quiz round', 'h.s4': 'Play a game of Sózle',
+    'h.s1': 'Learn your first 10 words', 'h.s3': 'Finish a quiz round', 'h.s4': 'Play a game of Sózle',
    
     'h.words.one': 'word', 'h.words.many': 'words', 'h.wordsN': '{n} {words}',
     'h.topics': 'Pick a topic', 'h.allTopics': 'All {n} topics', 'h.upNext': 'Up next', 'h.learnedLw': 'learned',
@@ -795,7 +795,7 @@
     'h.m.quizP': 'Четыре варианта, один верный',
     'h.m.sozleP': 'Угадай слово дня',
     'h.steps': 'Первые шаги',
-    'h.s1': 'Выучи первые 10 слов', 'h.s2': 'Держи серию 3 дня', 'h.s3': 'Пройди раунд квиза', 'h.s4': 'Сыграй в Sózle',
+    'h.s1': 'Выучи первые 10 слов', 'h.s3': 'Пройди раунд квиза', 'h.s4': 'Сыграй в Sózle',
    
     'h.words.one': 'слово', 'h.words.few': 'слова', 'h.words.many': 'слов', 'h.wordsN': '{n} {words}',
     'h.topics': 'Выбери тему', 'h.allTopics': 'Все темы ({n})', 'h.upNext': 'Дальше', 'h.learnedLw': 'выучено',
@@ -1216,6 +1216,7 @@
 
   function recordPractice() {
     const today = todayStr();
+    lastMark = null;
     let lit = false;
     if (PROGRESS.lastPracticeDate !== today) {
       lit = true;   // the first practice of the day: the streak grows (or starts again at 1)
@@ -1327,13 +1328,22 @@
     }).join('')}</ol>`;
   }
 
+  // a "learned" mark taken straight back (a mis-tap) also takes back the practice day it started: only while
+  // nothing else was practised or synced since (the day fields are still as the mark left them)
+  const dayFields = () => { const { streak, lastPracticeDate, practiceDays, restDays, perfectDays } = PROGRESS; return JSON.stringify({ streak, lastPracticeDate, practiceDays, restDays, perfectDays }); };
+  let lastMark = null;
   function setLearned(id, learned) {
     if (learned) {
-      if (!PROGRESS.learned[id]) { PROGRESS.learned[id] = { at: Date.now() }; usageAdd('learned'); }
+      const before = dayFields(), isNew = !PROGRESS.learned[id];
+      if (isNew) { PROGRESS.learned[id] = { at: Date.now() }; usageAdd('learned'); }
       recordPractice();
+      lastMark = isNew ? { id, before, after: dayFields() } : null;
     } else {
       delete PROGRESS.learned[id];
+      if (lastMark && lastMark.id === id && lastMark.after === dayFields()) Object.assign(PROGRESS, JSON.parse(lastMark.before));
+      lastMark = null;
       saveProgress();
+      renderStreakBadge();
     }
   }
 

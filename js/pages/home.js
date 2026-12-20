@@ -90,7 +90,7 @@
     const [tLearn, tQuiz, tSoz] = st.tasks;
     const first = (need, ic, title, href) => task({ have: 0, need }, ic, title, '', href);
     const tasks = isNew ? `<ol class="td-tasks">
-      ${first(10, lineTile('copy-s'), t('h.s1'), 'flashcards.html')}${first(1, lineTile('bulb'), t('h.s3'), 'quiz.html')}${first(1, SZ_TILE, t('h.s4'), 'game.html')}${first(3, lineTile('flame'), t('h.s2'), 'flashcards.html')}
+      ${first(10, lineTile('copy-s'), t('h.s1'), 'flashcards.html')}${first(1, lineTile('bulb'), t('h.s3'), 'quiz.html')}${first(1, SZ_TILE, t('h.s4'), 'game.html')}
     </ol>` : `<ol class="td-tasks">
       ${task(tLearn, lineTile('copy-s'), plural(st.goal, 'td.t1').replace('{n}', fmtNum(st.goal)), t('td.topic', { cat: catLabel(rec) }), flashHref(rec))}
       ${task(tQuiz, lineTile('bulb'), t(tQuiz.review ? 'td.t2r' : 'td.t2q'), quizSub, goOn ? 'quiz.html' : redo ? 'quiz.html?review=1' : 'quiz.html?cat=' + encodeURIComponent(rec))}
@@ -100,7 +100,7 @@
       <b id="tdPickH">${escapeHtml(t('td.pickH'))}</b><p>${escapeHtml(t('td.pickP'))}</p>
       <div class="td-pick-row">${Object.entries(PLAN_GOALS).map(([k, n]) => `<button type="button" class="td-goal fx-press" data-goal="${n}" aria-pressed="${st.goal === n && goalSet}"><b>${escapeHtml(t('td.g.' + k))}</b><span>${escapeHtml(t('td.gN', { n: fmtNum(n), words: wordsW(n) }))}</span></button>`).join('')}</div>
     </div>`;
-    const ringC = 2 * Math.PI * 52, hi = homeGreeting(), nTasks = isNew ? 4 : st.tasks.length;
+    const ringC = 2 * Math.PI * 52, hi = homeGreeting(), nTasks = st.tasks.length;
     const month = todayStr().slice(0, 7), mDays = pDays.filter(d => d.startsWith(month)).length;
     setHTML(box, `<div class="ui-head fx-rv"><div><h2 lang="kaa">${klHtml(hi.kk)}</h2><p>${escapeHtml(hi.tr)} ${escapeHtml(t('td.sub'))}</p></div>${!isNew && goalSet && !todayPicking ? `<button type="button" class="ui-link td-change" data-goal-change aria-label="${escapeAttr(t('td.goalAria'))}">${escapeHtml(t('td.goal', { n: fmtNum(st.goal), words: wordsW(st.goal) }))} · <u>${escapeHtml(t('td.change'))}</u></button>` : ''}</div>
       <div class="ui-card td-card${st.perfect ? ' is-perfect' : ''} fx-card fx-rv">${FX_LAYERS}
