@@ -130,7 +130,7 @@
 .h-mode p { margin-top: 4px; font-size: 0.95rem; line-height: 1.5; color: var(--text-dim); }
 
 /* ---------- about: one calm card ---------- */
-#about { scroll-margin-top: 40px; }
+#about { scroll-margin-top: -48px; }
 .h-about { padding: 32px; display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 32px; }
 .h-about-by { display: grid; justify-items: center; align-content: start; gap: 14px; text-align: center; }
 .h-about-av { --s: 112px; }

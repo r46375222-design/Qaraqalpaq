@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#151518">
-<title>Privacy — Qaraqalpaq Tili</title>
+<title data-i18n="ttl.privacy">Privacy — Qaraqalpaq Tili</title>
 <meta name="description" content="What Qaraqalpaq Tili stores, what it does not, and how to delete your account.">
 <link rel="icon" type="image/svg+xml" href="/public/assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/public/assets/favicon-32.png">
@@ -13,11 +13,11 @@
 <link rel="preload" href="/public/fonts/montserrat-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/public/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{if(localStorage.getItem('qaraqalpaq_lang')==='ru')document.head.insertAdjacentHTML('beforeend','<link rel="preload" href="/public/fonts/montserrat-cyrillic-var.woff2" as="font" type="font/woff2" crossorigin>')}catch(e){}</script>
-<link rel="stylesheet" href="/css/styles.css?v=144">
+<link rel="stylesheet" href="/css/styles.css?v=146">
 <!-- the redesign (D5, 2026-12-11): tokens → shared components → this page's layout (design/MASTER.md). Every path starts with "/" -->
-<link rel="stylesheet" href="/css/tokens.css?v=144">
-<link rel="stylesheet" href="/css/ui.css?v=144">
-<link rel="stylesheet" href="/css/privacy.css?v=144">
+<link rel="stylesheet" href="/css/tokens.css?v=146">
+<link rel="stylesheet" href="/css/ui.css?v=146">
+<link rel="stylesheet" href="/css/privacy.css?v=146">
 <script>/* the interface language, before the first paint */try{if(localStorage.getItem('qaraqalpaq_lang')==='ru')document.documentElement.lang='ru'}catch(e){}</script>
 <script>/* THE THEME, before the first paint (no flash): the visitor's remembered choice (sun / moon button), otherwise their system setting. Same script on every redesigned page. */(function(){var d=document.documentElement,t;try{t=localStorage.getItem('qaraqalpaq_theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.setAttribute('data-theme',t);try{if(localStorage.getItem('qaraqalpaq_profile')&&Object.keys(localStorage).some(function(k){return /^sb-.+-auth-token$/.test(k)}))d.classList.add('has-user')}catch(e){}/* signed in: the navbar keeps the avatar's width before core.js (NEXT_MESSAGE_15 §2) */var g=(location.search.match(/[?&]bg=([12])/)||[])[1];if(g)d.setAttribute('data-bg',g);/* ?bg=2 = the second background option (NEXT_MESSAGE_13) */var z=(location.search.match(/[?&]cozy=([01])/)||[])[1];try{if(z)localStorage.setItem('qaraqalpaq_cozy',z);else z=localStorage.getItem('qaraqalpaq_cozy')}catch(e){}if(z==='0')d.classList.remove('cozy');/* ?cozy=0 = the look before NEXT_MESSAGE_17, remembered; ?cozy=1 = back */var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#dfe3ea':z==='0'?'#12151c':'#151518'})();</script>
 <script>/* THE STUDIO LIGHT switches on (css/ui.css §2): "lamp" on the first visit of a browser session, "warm" on a reload and always in the light theme; moving between pages in a session it is already on; reduced motion: simply on. Held at "off" until the page has painted and the fonts are in (max 0.6 s), so it is SEEN switching on; a 2.5 s safety net. Only the light animates, never the text. Same script on every redesigned page. */(function(){var d=document.documentElement;try{var n=performance.getEntriesByType('navigation')[0],again=!!n&&n.type==='reload',seen=sessionStorage.getItem('qaraqalpaq_light'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!still&&(again||!seen)){d.className+=' light-play on-'+(again||d.getAttribute('data-theme')==='light'?'warm':'lamp');var go=function(){d.classList.add('light-go')};document.addEventListener('DOMContentLoaded',function(){Promise.race([document.fonts?document.fonts.ready:0,new Promise(function(r){setTimeout(r,600)})]).then(function(){requestAnimationFrame(function(){requestAnimationFrame(go)})})});setTimeout(go,2500)}sessionStorage.setItem('qaraqalpaq_light','1')}catch(e){}})();</script>
@@ -59,7 +59,7 @@
     <header class="pv-head">
       <h1 class="pv-h1" data-i18n="priv.title">Privacy</h1>
       <p class="pv-lead" data-i18n="priv.lead">Qaraqalpaq Tili is a free, non-commercial project. Here is exactly what it keeps — and what it doesn't.</p>
-      <p class="pv-date ui-chip ui-chip--outline" data-i18n="priv.updated">Last updated: 12 December 2026</p>
+      <p class="pv-date ui-chip ui-chip--outline" data-i18n="priv.updated">Last updated: 20 December 2026</p>
     </header>
     <nav class="pv-toc ui-card" aria-labelledby="pvTocT">
       <p class="ui-kicker" id="pvTocT" data-i18n="priv.toc">On this page</p>
@@ -73,7 +73,7 @@
     <article class="pv-body">
       <section id="pv-store" aria-labelledby="pv-store-h">
         <h2 id="pv-store-h" data-i18n="priv.storeH">What is stored</h2>
-        <ul class="pv-list" data-i18n-html="priv.store"><li><strong>Your e-mail and password</strong> — only if you create an account. The password is kept by Supabase, our database host, as a one-way hash: nobody can read it.</li><li><strong>Your name on the leaderboard</strong> — the one you choose. A real name is not needed.</li><li><strong>Your progress</strong> — learned words, quiz results (each rated answer too) and the words you got wrong (to review them), your daily goal, rating, streak and Sózle stats, so they follow you to other devices. Without an account they stay only in this browser.</li><li><strong>Duels with friends</strong> — the nickname you type (or your account name), your answers and the score. Both players and anyone with the duel link can see the names and the score. Duels are deleted after 90 days. Duels with the bot stay in this browser.</li><li><strong>Anonymous visit counters</strong> — a random device number and, for each day, how many pages, quiz answers, Sózle games and learned words. This shows how many people come back. If you are signed in, the day is linked to your account.</li><li><strong>Words the translator could not find</strong> — saved without anything about you, so we know which words to add.</li><li><strong>What you send in the feedback and “missing word” forms</strong> — it goes to Google Forms.</li></ul>
+        <ul class="pv-list" data-i18n-html="priv.store"><li><strong>Your e-mail and password</strong> — only if you create an account. The password is kept by Supabase, our database host, as a one-way hash: nobody can read it.</li><li><strong>Your name on the leaderboard</strong> — the one you choose. A real name is not needed.</li><li><strong>Your progress</strong> — learned words, quiz results (each rated answer too) and the words you got wrong (to review them), your daily goal, rating, streak and Sózle stats, so they follow you to other devices. Without an account they stay only in this browser. An unfinished quiz round is also kept only in this browser.</li><li><strong>Duels with friends</strong> — the nickname you type (or your account name), your answers and the score. Both players and anyone with the duel link can see the names and the score. Duels are deleted after 90 days. Duels with the bot stay in this browser.</li><li><strong>Anonymous visit counters</strong> — a random device number and, for each day, how many pages, quiz answers, Sózle games and learned words. This shows how many people come back. If you are signed in, the day is linked to your account.</li><li><strong>Words the translator could not find</strong> — saved without anything about you, so we know which words to add.</li><li><strong>What you send in the feedback and “missing word” forms</strong> — it goes to Google Forms.</li></ul>
       </section>
       <section id="pv-not" aria-labelledby="pv-not-h">
         <h2 id="pv-not-h" data-i18n="priv.notH">What is not stored</h2>
@@ -118,7 +118,7 @@
   <a href="/profile.html" data-tab="me"><span class="tb-ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/></svg></span><span data-i18n="nav.me">Me</span></a>
 </nav>
 
-<script defer src="/js/config.js?v=144"></script>
-<script defer src="/js/core.js?v=144"></script>
+<script defer src="/js/config.js?v=146"></script>
+<script defer src="/js/core.js?v=146"></script>
 </body>
 </html>

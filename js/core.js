@@ -16,6 +16,7 @@
     search: '',
     category: 'All',
     page: 1,
+    pick: '',   // dictionary: the word id that was asked for, shown first (At = horse / name)
     flash: { category: 'All', list: [], index: 0, flipped: false },
     quiz: { category: 'All', lang: 'en', pool: [], current: null, score: 0, streak: 0, answered: 0, locked: false },
   };
@@ -47,6 +48,7 @@
   const LANG_KEY = 'qaraqalpaq_lang';
   const STRINGS_EN = {
     // nav and footer (every page)
+    'ttl.home': 'Qaraqalpaq Tili — Learn Karakalpak Online', 'ttl.dictionary': 'Dictionary — Qaraqalpaq Tili', 'ttl.flashcards': 'Flashcards — Qaraqalpaq Tili', 'ttl.quiz': 'Quiz — Qaraqalpaq Tili', 'ttl.game': 'Sózle — The Karakalpak Word Game | Qaraqalpaq Tili', 'ttl.top': 'Leaderboard — Qaraqalpaq Tili', 'ttl.duel': 'Duel — Qaraqalpaq Tili', 'ttl.profile': 'My profile — Qaraqalpaq Tili', 'ttl.privacy': 'Privacy — Qaraqalpaq Tili', 'ttl.404': 'Page not found — Qaraqalpaq Tili',   // the browser tab
     'nav.home': 'Home', 'nav.dictionary': 'Dictionary', 'nav.flashcards': 'Flashcards', 'nav.quiz': 'Quiz', 'nav.top': 'Top', 'nav.duel': 'Duel', 'nav.learn': 'Learn', 'nav.me': 'Me',
     'a11y.logo': 'Qaraqalpaq Tili logo', 'a11y.help': 'How to use this site', 'a11y.tabs': 'Main menu',
     'a11y.skip': 'Skip to content', 'a11y.trInput': 'Text to translate', 'a11y.reqWord': 'The missing word', 'a11y.reqNote': 'Details (optional)', 'a11y.fbComment': 'Your comment',
@@ -107,8 +109,9 @@
     'dc.trSub': 'A word or a short phrase — Karakalpak, English or Russian.',
     'dc.progOf': 'of {total} words learned', 'dc.prog0': 'No words learned yet — tick the check on a card you already know.',
     'dc.noneH': 'No words here', 'dc.noneQ': 'Nothing for “{q}” yet', 'dc.noneP': 'The dictionary is still growing. Ask for this word — we read every request.',
+    'dc.noneIn': 'No “{q}” in {t}', 'dc.noneInP': 'Other topics have it: {n}.', 'dc.inAll': 'Search all topics',
     'dc.request': 'Request this word', 'dc.showAll': 'Show all words', 'dc.failH': 'The words didn’t load', 'dc.retry': 'Try again',
-    'dc.flipTo': '{w} — show the meaning', 'dc.flipBack': '{w} — back to the word', 'dc.more': 'Tap for more', 'dc.learn': 'Mark “{w}” as learned', 'dc.unlearn': '“{w}” is learned — press to undo',
+    'dc.flipTo': '{w} — show the meaning', 'dc.more': 'Tap for more', 'dc.learn': 'Mark “{w}” as learned', 'dc.unlearn': '“{w}” is learned — press to undo',
     'dc.page': 'Page {n}', 'dc.prev': 'Previous page', 'dc.next': 'Next page',
     'fc.sub': 'Flip the card, then say if you knew it. The words you know count as learned.',
     'fc.controls': 'Card controls', 'fc.prev': 'Prev', 'fc.flip': 'Flip', 'fc.next': 'Next', 'fc.know': 'I know it',
@@ -119,7 +122,7 @@
     'a11y.scrollLeft': 'scroll left', 'a11y.scrollRight': 'scroll right',
     'cats.all': 'All Categories', 'cats.allPill': 'All', 'fc.allWords': 'All words',
     // word cards and flashcards
-    'card.tapReveal': 'Tap to reveal', 'card.tapBack': 'Tap to go back', 'btn.markLearned': 'Mark as Learned', 'btn.learned': 'Learned',
+    'ex.h': 'Example:', 'ex.draft': 'Draft', 'card.tapReveal': 'Tap to reveal', 'card.tapBack': 'Tap to go back', 'btn.markLearned': 'Mark as Learned', 'btn.learned': 'Learned',
     'flash.title': 'Flashcard Mode', 'flash.sub': 'Tap the card to flip. Swipe through and lock in new words.',
     'flash.shuffle': 'Shuffle', 'flash.flip': 'Flip Card', 'a11y.prev': 'previous', 'a11y.next': 'next',
     // quiz
@@ -223,6 +226,7 @@
     'tip.lb.me': 'Your place — or how to get on the board.',
     // the redesigned quiz page (D1, 2026-12-07)
     'qz.topic': 'Topic', 'qz.answers': 'Answers in',
+    'qz.cont': 'Continue the round', 'qz.open': 'Unfinished round: {a} of {b}',
     'qz.review': 'Review my mistakes ({n})', 'qz.bestL': 'Best round', 'qz.exit': 'End the round',
     'qz.keys': 'Keys 1–4 pick an answer · Enter = next', 'qz.auto': 'Auto-next', 'qz.wrongH': 'Not quite',
     'qz.words': 'This round’s words', 'qz.rating': 'Rating',
@@ -285,14 +289,14 @@
     'priv.title': 'Privacy', 'priv.toc': 'On this page',
     'priv.lead': 'Qaraqalpaq Tili is a free, non-commercial project. Here is exactly what it keeps — and what it doesn\'t.',
     'priv.storeH': 'What is stored',
-    'priv.store': '<li><strong>Your e-mail and password</strong> — only if you create an account. The password is kept by Supabase, our database host, as a one-way hash: nobody can read it.</li><li><strong>Your name on the leaderboard</strong> — the one you choose. A real name is not needed.</li><li><strong>Your progress</strong> — learned words, quiz results (each rated answer too) and the words you got wrong (to review them), your daily goal, rating, streak and Sózle stats, so they follow you to other devices. Without an account they stay only in this browser.</li><li><strong>Duels with friends</strong> — the nickname you type (or your account name), your answers and the score. Both players and anyone with the duel link can see the names and the score. Duels are deleted after 90 days. Duels with the bot stay in this browser.</li><li><strong>Anonymous visit counters</strong> — a random device number and, for each day, how many pages, quiz answers, Sózle games and learned words. This shows how many people come back. If you are signed in, the day is linked to your account.</li><li><strong>Words the translator could not find</strong> — saved without anything about you, so we know which words to add.</li><li><strong>What you send in the feedback and “missing word” forms</strong> — it goes to Google Forms.</li>',
+    'priv.store': '<li><strong>Your e-mail and password</strong> — only if you create an account. The password is kept by Supabase, our database host, as a one-way hash: nobody can read it.</li><li><strong>Your name on the leaderboard</strong> — the one you choose. A real name is not needed.</li><li><strong>Your progress</strong> — learned words, quiz results (each rated answer too) and the words you got wrong (to review them), your daily goal, rating, streak and Sózle stats, so they follow you to other devices. Without an account they stay only in this browser. An unfinished quiz round is also kept only in this browser.</li><li><strong>Duels with friends</strong> — the nickname you type (or your account name), your answers and the score. Both players and anyone with the duel link can see the names and the score. Duels are deleted after 90 days. Duels with the bot stay in this browser.</li><li><strong>Anonymous visit counters</strong> — a random device number and, for each day, how many pages, quiz answers, Sózle games and learned words. This shows how many people come back. If you are signed in, the day is linked to your account.</li><li><strong>Words the translator could not find</strong> — saved without anything about you, so we know which words to add.</li><li><strong>What you send in the feedback and “missing word” forms</strong> — it goes to Google Forms.</li>',
     'priv.notH': 'What is not stored',
     'priv.not': 'Our database keeps no IP addresses, no browser details, no location and no contacts. There are no ads and no advertising cookies, and no data is sold or shared. Our hosts (Vercel and Supabase) see IP addresses in short-lived technical logs, as every website host does. If your browser sends “Do Not Track” or Global Privacy Control, no visit counters are sent at all.',
     'priv.deleteH': 'How to delete your account',
     'priv.delete': 'Sign in, press your avatar in the top right corner → <strong>Delete account</strong> → <strong>Yes, delete</strong>. The account, your name, your saved progress and your rating are deleted at once and for good. The anonymous day counters stay, but no longer point to you. Finished duels keep the name you played under until they are deleted after 90 days. Progress saved in this browser stays until you clear the site\'s data.',
     'priv.contactH': 'Questions',
     'priv.contact': 'Write to',
-    'priv.updated': 'Last updated: 12 December 2026',
+    'priv.updated': 'Last updated: 20 December 2026',
     'streak.how': 'Every day: a word, a quiz or Sózle',
     'streak.todayDone': 'Today is done',
     'streak.todayNot': 'Not yet today',
@@ -310,6 +314,7 @@
     'sozle.wordWas': 'The word was:', 'sozle.learned': 'You just learned a Karakalpak word',
     'sozle.copy': 'Copy result', 'sozle.copied': 'Copied', 'sozle.tg': 'Share on Telegram',
     'sozle.sharePractice': '(practice)',   // in the copied result instead of "#123"
+    'sz.correct': 'right spot', 'sz.present': 'wrong spot', 'sz.absent': 'not in the word',   // a guessed letter's state, in words
     'sz.kicker': 'Word game', 'sz.exit': 'Leave the game', 'sz.played': 'Played', 'sz.won': 'Won', 'sz.streak': 'Streak',
     'sz.solved': 'Solved in {n} of 6', 'sz.lost': 'Not this time', 'sz.flash': 'Practise in flashcards', 'sz.next': 'Next word in', 'sz.another': 'Play another word', 'sz.todayWon': "Today's word: solved in {n}/6", 'sz.todayLost': "Today's word: not solved", 'sz.nextIn': 'next word in',
     // word request
@@ -350,7 +355,7 @@
     'h.m.quizP': 'Four options, one right answer',
     'h.m.sozleP': 'Guess the word of the day',
     'h.steps': 'First steps',
-    'h.s1': 'Learn your first 10 words', 'h.s2': 'Keep a 3-day streak', 'h.s3': 'Finish a quiz round', 'h.s4': 'Play a game of Sózle',
+    'h.s1': 'Learn your first 10 words', 'h.s3': 'Finish a quiz round', 'h.s4': 'Play a game of Sózle',
    
     'h.words.one': 'word', 'h.words.many': 'words', 'h.wordsN': '{n} {words}',
     'h.topics': 'Pick a topic', 'h.allTopics': 'All {n} topics', 'h.upNext': 'Up next', 'h.learnedLw': 'learned',
@@ -393,6 +398,7 @@
   };
   // Russian, built in portion by portion after Musa's "ок" (tone «ты», gender-neutral wording).
   const STRINGS_RU = {
+    'ttl.home': 'Qaraqalpaq Tili — каракалпакский язык онлайн', 'ttl.dictionary': 'Словарь — Qaraqalpaq Tili', 'ttl.flashcards': 'Карточки — Qaraqalpaq Tili', 'ttl.quiz': 'Квиз — Qaraqalpaq Tili', 'ttl.game': 'Sózle — каракалпакская игра в слова | Qaraqalpaq Tili', 'ttl.top': 'Топ — Qaraqalpaq Tili', 'ttl.duel': 'Дуэль — Qaraqalpaq Tili', 'ttl.profile': 'Мой профиль — Qaraqalpaq Tili', 'ttl.privacy': 'Приватность — Qaraqalpaq Tili', 'ttl.404': 'Страница не найдена — Qaraqalpaq Tili',   // the browser tab
     'nav.home': 'Главная',
     'nav.dictionary': 'Словарь',
     'nav.flashcards': 'Карточки',
@@ -467,6 +473,7 @@
     'mock.all': 'Все',
     'mock.animals': 'Животные',
     'mock.food': 'Еда',
+    'ex.h': 'Пример:', 'ex.draft': 'Черновик',
     'card.tapReveal': 'Нажми, чтобы открыть',
     'quiz.whatMean': 'Что это значит?',
     'mock.hello': 'Привет',
@@ -488,8 +495,9 @@
     'dc.trSub': 'Слово или короткая фраза — по-каракалпакски, по-английски или по-русски.',
     'dc.progOf': 'из {total} слов выучено', 'dc.prog0': 'Пока ни одного выученного слова — отметь галочкой карточку, которую уже знаешь.',
     'dc.noneH': 'Здесь пусто', 'dc.noneQ': 'По запросу «{q}» пока ничего', 'dc.noneP': 'Словарь ещё растёт. Попроси добавить это слово — мы читаем каждую заявку.',
+    'dc.noneIn': 'В теме {t} нет «{q}»', 'dc.noneInP': 'Зато есть в других темах: {n}.', 'dc.inAll': 'Искать во всех темах',
     'dc.request': 'Попросить это слово', 'dc.showAll': 'Показать все слова', 'dc.failH': 'Слова не загрузились', 'dc.retry': 'Попробовать снова',
-    'dc.flipTo': '{w} — показать перевод', 'dc.flipBack': '{w} — вернуться к слову', 'dc.more': 'Подробнее', 'dc.learn': 'Отметить «{w}» как выученное', 'dc.unlearn': '«{w}» выучено — нажми, чтобы отменить',
+    'dc.flipTo': '{w} — показать перевод', 'dc.more': 'Подробнее', 'dc.learn': 'Отметить «{w}» как выученное', 'dc.unlearn': '«{w}» выучено — нажми, чтобы отменить',
     'dc.page': 'Страница {n}', 'dc.prev': 'Предыдущая страница', 'dc.next': 'Следующая страница',
     'fc.sub': 'Переверни карточку и скажи, знаешь ли слово. Знакомые слова идут в выученные.',
     'fc.controls': 'Управление карточкой', 'fc.prev': 'Назад', 'fc.flip': 'Перевернуть', 'fc.next': 'Дальше', 'fc.know': 'Знаю',
@@ -629,6 +637,7 @@
     'tip.lb.me': 'Твоё место — или как попасть в таблицу.',
     // новая страница квиза (D1, 2026-12-07)
     'qz.topic': 'Тема', 'qz.answers': 'Ответы на языке',
+    'qz.cont': 'Продолжить раунд', 'qz.open': 'Незаконченный раунд: {a} из {b}',
     'qz.review': 'Повторить мои ошибки ({n})', 'qz.bestL': 'Лучший раунд', 'qz.exit': 'Закончить раунд',
     'qz.keys': 'Клавиши 1–4 — ответ · Enter — дальше', 'qz.auto': 'Автопереход', 'qz.wrongH': 'Не совсем',
     'qz.words': 'Слова этого раунда', 'qz.rating': 'Рейтинг',
@@ -701,14 +710,14 @@
     'priv.title': 'Приватность', 'priv.toc': 'На этой странице',
     'priv.lead': 'Qaraqalpaq Tili — бесплатный некоммерческий проект. Вот что именно он хранит, а что нет.',
     'priv.storeH': 'Что хранится',
-    'priv.store': '<li><strong>Твой e-mail и пароль</strong> — только если ты создаёшь аккаунт. Пароль хранит Supabase (наша база данных) в виде необратимого хэша: прочитать его не может никто.</li><li><strong>Имя в таблице лидеров</strong> — то, которое ты выберешь. Настоящее имя не нужно.</li><li><strong>Твой прогресс</strong> — выученные слова, результаты квиза (и каждый ответ на рейтинг) и слова с ошибками (чтобы их повторить), цель на день, рейтинг, стрик и статистика Sózle, чтобы они были с тобой на любом устройстве. Без аккаунта всё это остаётся только в этом браузере.</li><li><strong>Дуэли с друзьями</strong> — ник, который ты вводишь (или имя аккаунта), твои ответы и счёт. Имена и счёт видят оба игрока и все, у кого есть ссылка на дуэль. Дуэли удаляются через 90 дней. Дуэли с ботом остаются в этом браузере.</li><li><strong>Анонимные счётчики посещений</strong> — случайный номер устройства и за каждый день: сколько страниц, ответов в квизе, игр Sózle и выученных слов. Так видно, сколько людей возвращается. Если ты в аккаунте, день привязывается к нему.</li><li><strong>Слова, которые не нашёл переводчик</strong> — сохраняются без каких-либо данных о тебе, чтобы мы знали, что добавить.</li><li><strong>То, что ты отправляешь в формах отзыва и «нет слова»</strong> — уходит в Google Forms.</li>',
+    'priv.store': '<li><strong>Твой e-mail и пароль</strong> — только если ты создаёшь аккаунт. Пароль хранит Supabase (наша база данных) в виде необратимого хэша: прочитать его не может никто.</li><li><strong>Имя в таблице лидеров</strong> — то, которое ты выберешь. Настоящее имя не нужно.</li><li><strong>Твой прогресс</strong> — выученные слова, результаты квиза (и каждый ответ на рейтинг) и слова с ошибками (чтобы их повторить), цель на день, рейтинг, стрик и статистика Sózle, чтобы они были с тобой на любом устройстве. Без аккаунта всё это остаётся только в этом браузере. Незаконченный раунд квиза тоже хранится только в этом браузере.</li><li><strong>Дуэли с друзьями</strong> — ник, который ты вводишь (или имя аккаунта), твои ответы и счёт. Имена и счёт видят оба игрока и все, у кого есть ссылка на дуэль. Дуэли удаляются через 90 дней. Дуэли с ботом остаются в этом браузере.</li><li><strong>Анонимные счётчики посещений</strong> — случайный номер устройства и за каждый день: сколько страниц, ответов в квизе, игр Sózle и выученных слов. Так видно, сколько людей возвращается. Если ты в аккаунте, день привязывается к нему.</li><li><strong>Слова, которые не нашёл переводчик</strong> — сохраняются без каких-либо данных о тебе, чтобы мы знали, что добавить.</li><li><strong>То, что ты отправляешь в формах отзыва и «нет слова»</strong> — уходит в Google Forms.</li>',
     'priv.notH': 'Что не хранится',
     'priv.not': 'Наша база не хранит IP-адреса, данные о браузере, местоположение и контакты. Здесь нет рекламы и рекламных cookie, данные никому не продаются и не передаются. Хостинги (Vercel и Supabase) видят IP-адреса в коротких технических журналах — как у любого сайта. Если браузер отправляет «Do Not Track» или Global Privacy Control, счётчики посещений не отправляются вовсе.',
     'priv.deleteH': 'Как удалить аккаунт',
     'priv.delete': 'Войди, нажми на аватар справа вверху → <strong>Удалить аккаунт</strong> → <strong>Да, удалить</strong>. Аккаунт, имя, сохранённый прогресс и рейтинг удаляются сразу и навсегда. Анонимные дневные счётчики остаются, но больше не указывают на тебя. Сыгранные дуэли хранят имя, под которым ты играешь, пока не удалятся через 90 дней. Прогресс в этом браузере остаётся, пока ты не очистишь данные сайта.',
     'priv.contactH': 'Вопросы',
     'priv.contact': 'Пиши',
-    'priv.updated': 'Обновлено: 12 декабря 2026',
+    'priv.updated': 'Обновлено: 20 декабря 2026',
     'streak.how': 'Каждый день: слово, квиз или Sózle',
     'streak.todayDone': 'Сегодня уже засчитано',
     'streak.todayNot': 'Сегодня ещё нет',
@@ -737,6 +746,7 @@
     'sozle.copied': 'Скопировано',
     'sozle.tg': 'Поделиться в Telegram',
     'sozle.sharePractice': '(тренировка)',
+    'sz.correct': 'на своём месте', 'sz.present': 'не на своём месте', 'sz.absent': 'нет в слове',
     'sz.kicker': 'Игра в слова', 'sz.exit': 'Выйти из игры', 'sz.played': 'Сыграно', 'sz.won': 'Побед', 'sz.streak': 'Серия',
     'sz.solved': 'Угадано за {n} из 6', 'sz.lost': 'В этот раз не вышло', 'sz.flash': 'Учить в карточках', 'sz.next': 'Новое слово через', 'sz.another': 'Сыграть ещё слово', 'sz.todayWon': 'Слово дня: угадано за {n}/6', 'sz.todayLost': 'Слово дня: не угадано', 'sz.nextIn': 'новое через',
     'req.empty': 'Сначала напиши слово.',
@@ -788,7 +798,7 @@
     'h.m.quizP': 'Четыре варианта, один верный',
     'h.m.sozleP': 'Угадай слово дня',
     'h.steps': 'Первые шаги',
-    'h.s1': 'Выучи первые 10 слов', 'h.s2': 'Держи серию 3 дня', 'h.s3': 'Пройди раунд квиза', 'h.s4': 'Сыграй в Sózle',
+    'h.s1': 'Выучи первые 10 слов', 'h.s3': 'Пройди раунд квиза', 'h.s4': 'Сыграй в Sózle',
    
     'h.words.one': 'слово', 'h.words.few': 'слова', 'h.words.many': 'слов', 'h.wordsN': '{n} {words}',
     'h.topics': 'Выбери тему', 'h.allTopics': 'Все темы ({n})', 'h.upNext': 'Дальше', 'h.learnedLw': 'выучено',
@@ -1027,7 +1037,7 @@
     // TODAY'S PLAN (Part 3, 2026-12-07): goal = words a day (5 / 10 / 20; null = not picked yet,
     // the plan uses 10), mistakes = {wordId: time of the last wrong quiz answer} (a right answer
     // removes it), restDays / perfectDays = local dates (the last PRACTICE_DAYS_MAX), dayLog =
-    // {d: local date, rounds: quiz rounds finished that day}
+    // {d: local date, rounds: quiz rounds finished that day, reviews: how many of them were on mistakes}
     return { learned: {}, quizCorrect: {}, quizBestRound: null, streak: 0, lastPracticeDate: null, practiceDays: [], goal: null, mistakes: {}, restDays: [], perfectDays: [], dayLog: null };
   }
 
@@ -1209,6 +1219,7 @@
 
   function recordPractice() {
     const today = todayStr();
+    lastMark = null;
     let lit = false;
     if (PROGRESS.lastPracticeDate !== today) {
       lit = true;   // the first practice of the day: the streak grows (or starts again at 1)
@@ -1231,7 +1242,7 @@
 
   // ---- TODAY'S PLAN (Part 3) ----
   // Up to three tasks a day, from the learner's own data: (1) learn GOAL new words (the topic
-  // they are on), (2) finish a quiz round (on their recent mistakes, or on that topic), (3) play
+  // they are on), (2) a round on their recent mistakes, or with none from before today any quiz round, (3) play
   // today's Sózle. The streak rule does not change (any practice keeps it); the whole plan done =
   // a "perfect day" (perfectDays, blue in the week row).
   const PLAN_GOALS = { casual: 5, regular: 10, serious: 20 };
@@ -1241,16 +1252,19 @@
     const since = Date.now() - MISTAKE_DAYS * 86400000;
     return Object.entries(PROGRESS.mistakes || {}).filter(([id, at]) => at >= since && countsAsWord(id)).sort((a, b) => b[1] - a[1]).map(([id]) => id);
   }
-  function roundsToday() { const l = PROGRESS.dayLog; return l && l.d === todayStr() ? l.rounds || 0 : 0; }
+  const dayCount = k => { const l = PROGRESS.dayLog; return l && l.d === todayStr() ? l[k] || 0 : 0; };   // k: rounds | reviews
   function sozleDoneToday() {
     try { return loadSozleStats().lastPlayedNum === sozleDayNum(); } catch (e) { return false; }
   }
   function planStatus() {
     const goal = planGoal();
-    const learned = wordsLearnedToday(), rounds = roundsToday(), soz = sozleDoneToday();
+    const learned = wordsLearnedToday(), soz = sozleDoneToday(), reviews = dayCount('reviews');
+    // "Review your mistakes" is ticked by a review round only. Mistakes made TODAY wait for tomorrow's plan:
+    // a finished quiz round must not turn into an open review
+    const review = reviews > 0 || recentMistakes().some(id => localDateStr(new Date(PROGRESS.mistakes[id])) < todayStr());
     const tasks = [
       { id: 'learn', have: Math.min(learned, goal), need: goal },
-      { id: 'quiz', have: Math.min(rounds, 1), need: 1 },
+      { id: 'quiz', have: Math.min(review ? reviews : dayCount('rounds'), 1), need: 1, review },
       { id: 'sozle', have: soz ? 1 : 0, need: 1 },
     ];
     tasks.forEach(x => { x.done = x.have >= x.need; });
@@ -1264,12 +1278,22 @@
     PROGRESS.perfectDays = trimDays([...(PROGRESS.perfectDays || []), today]);
     return true;
   }
-  function planRoundDone() {
-    const today = todayStr();
-    PROGRESS.dayLog = { d: today, rounds: roundsToday() + 1 };
+  function planRoundDone(review) {
+    PROGRESS.dayLog = { d: todayStr(), rounds: dayCount('rounds') + 1, reviews: dayCount('reviews') + (review ? 1 : 0) };
     planCheck();
     saveProgress();
   }
+
+  // AN UNFINISHED QUIZ ROUND, kept on this device after every answer (js/pages/quiz.js writes it): quiz.html and
+  // today's plan offer to continue it. A finished round is forgotten. log = 1 / 0 for each answered word of ids
+  const QUIZ_ROUND_KEY = 'qaraqalpaq_quiz_round';
+  function savedRound() {
+    try {
+      const r = JSON.parse(localStorage.getItem(QUIZ_ROUND_KEY));
+      return r && r.log.length && r.log.length <= r.ids.length && r.ids.every(id => WORD_IDS.has(id)) ? r : null;
+    } catch (e) { return null; }
+  }
+  const savedRoundText = r => t('qz.open', { a: fmtNum(r.log.length), b: fmtNum(r.ids.length) });
 
   // ---- the week row (Mon–Sun): the home "Today" card and the streak pop-up draw the same ----
   // perfect ✓ · active • (streak kept, plan not finished) · rest zz · missed = an empty outline · today =
@@ -1307,13 +1331,22 @@
     }).join('')}</ol>`;
   }
 
+  // a "learned" mark taken straight back (a mis-tap) also takes back the practice day it started: only while
+  // nothing else was practised or synced since (the day fields are still as the mark left them)
+  const dayFields = () => { const { streak, lastPracticeDate, practiceDays, restDays, perfectDays } = PROGRESS; return JSON.stringify({ streak, lastPracticeDate, practiceDays, restDays, perfectDays }); };
+  let lastMark = null;
   function setLearned(id, learned) {
     if (learned) {
-      if (!PROGRESS.learned[id]) { PROGRESS.learned[id] = { at: Date.now() }; usageAdd('learned'); }
+      const before = dayFields(), isNew = !PROGRESS.learned[id];
+      if (isNew) { PROGRESS.learned[id] = { at: Date.now() }; usageAdd('learned'); }
       recordPractice();
+      lastMark = isNew ? { id, before, after: dayFields() } : null;
     } else {
       delete PROGRESS.learned[id];
+      if (lastMark && lastMark.id === id && lastMark.after === dayFields()) Object.assign(PROGRESS, JSON.parse(lastMark.before));
+      lastMark = null;
       saveProgress();
+      renderStreakBadge();
     }
   }
 
@@ -1596,11 +1629,10 @@
     initWordRequest();
     initFeedbackWidget();
     initRating();
-    // dictionary.html?q=word ("Find in dictionary" pressed on another page): search the
-    // grid for it right away. Last on purpose — everything above the grid has its final
+    // dictionary.html?q=word ("Find in dictionary" pressed on another page): the grid has searched for it
+    // (initDictionaryPage), here it comes into view. Last on purpose — everything above the grid has its final
     // height by now, so the scroll lands on the search field.
-    const q = new URLSearchParams(location.search).get('q');
-    if (q && $('#wordGrid')) findInDictionary(q);
+    if (state.search && navNew()) $('.search-wrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
     setupReveal();
     appReady = true;
   }
@@ -1761,6 +1793,29 @@ function buildSelectOptions(select, allLast) {   // allLast: flashcards ("All wo
   // flashcards.html?cat=<category key> (home "Continue learning", the topic cards, today's plan):
   // opens that topic at its first word not learned yet
   const urlCat = () => { try { const c = new URLSearchParams(location.search).get('cat'); return c && CATEGORIES.includes(c) ? c : null; } catch (e) { return null; } };
+
+  const navNew = () => { const n = performance.getEntriesByType('navigation')[0]; return !n || n.type === 'navigate'; };   // a link was followed (not a reload, not Back)
+  const flashHref = (cat, kk) => `flashcards.html?cat=${encodeURIComponent(cat)}` + (kk ? `&w=${encodeURIComponent(kk)}` : '');
+  const dictHref = w => `dictionary.html?q=${encodeURIComponent(w.kk)}&w=${encodeURIComponent(wordId(w))}`;   // this very entry first
+
+  // the address (o) and history.state (st) keep what is on screen: a reload and Back return to it. Typed text goes to st
+  function urlSet(o, st) {
+    const u = new URL(location.href);
+    Object.entries(o).forEach(([k, v]) => { if (v) u.searchParams.set(k, v); else u.searchParams.delete(k); });
+    try { history.replaceState({ ...history.state, ...st }, '', u); } catch (e) {}   // Safari allows 100 per 30 s
+  }
+
+  // EXAMPLES (public/data/examples.json, by word id): a sentence + a short note for the everyday words (DC_FIRST).
+  // ok: true = Musa has confirmed the Karakalpak. The others are drafts: seen on localhost only, never on the live site
+  const EX_DRAFTS = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  let EXAMPLES = {};
+  const loadExamples = () => fetch('/public/data/examples.json', { priority: 'low' }).then(r => (r.ok ? r.json() : {})).then(x => { EXAMPLES = x; }).catch(() => {});   // no file: just no examples
+  function exampleHtml(id) {
+    const x = EXAMPLES[id], ru = LANG === 'ru';
+    if (!x || !(x.ok || EX_DRAFTS)) return '';
+    return `<span class="ui-ex"><span class="sr-only">${escapeHtml(t('ex.h'))} </span><span class="ui-ex-kk" lang="kaa">${klHtml(x.kk)}</span><span class="ui-ex-tr">${escapeHtml(ru ? x.ru : x.en)}</span>
+      <span class="ui-ex-note">${x.ok ? '' : `<b>${escapeHtml(t('ex.draft'))}</b> `}${escapeHtml(ru ? x.noteRu : x.noteEn)}</span></span>`;
+  }
 
   // The language of the ANSWERS (not of the interface). Musa, 2026-10-09: with the Russian
   // interface the answers are Russian too, unless the person picked English (or Russian)
@@ -2311,7 +2366,7 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
     out.restDays = trimDays([...(a.restDays || []), ...(b.restDays || [])]);
     out.perfectDays = trimDays([...(a.perfectDays || []), ...(b.perfectDays || [])]);
     const la = a.dayLog, lb = b.dayLog;
-    out.dayLog = !la ? lb : !lb ? la : la.d !== lb.d ? (la.d > lb.d ? la : lb) : { d: la.d, rounds: Math.max(la.rounds || 0, lb.rounds || 0) };
+    out.dayLog = !la ? lb : !lb ? la : la.d !== lb.d ? (la.d > lb.d ? la : lb) : { d: la.d, rounds: Math.max(la.rounds || 0, lb.rounds || 0), reviews: Math.max(la.reviews || 0, lb.reviews || 0) };
     return out;
   }
   function mergeSozle(a, b) {
@@ -3022,7 +3077,12 @@ const LB_SAMPLE = (() => { try { return new URLSearchParams(location.search).has
         </div>`;
       catcher.hidden = veil.hidden = hole.hidden = card.hidden = true;
       ui = { catcher, veil, hole, shade, ring, card, text: $('.tour-text', card), count: $('.tour-count', card), skip: $('.tour-skip', card), next: $('.tour-next', card) };
-      catcher.addEventListener('click', close); // a click anywhere outside the caption
+      catcher.addEventListener('click', e => { // a click anywhere outside the caption
+        const el = steps[at].el, field = el.matches('input, textarea') ? el : $('input, textarea', el);
+        close();
+        const r = field && field.getBoundingClientRect(); // on the lit field itself: start typing
+        if (r && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) field.focus();
+      });
       ui.skip.addEventListener('click', close);
       ui.next.addEventListener('click', () => go(1));
     }

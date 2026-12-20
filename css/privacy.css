@@ -16,7 +16,6 @@
 
 /* the text: Inter, ~68 characters a line */
 .pv-body { max-width: 68ch; margin-top: var(--sp-7); font-size: var(--fs-md); line-height: 1.75; color: var(--text-dim); }
-.pv-body section { scroll-margin-top: 90px; }
 .pv-body section + section { margin-top: var(--sp-7); padding-top: var(--sp-7); border-top: 1px solid var(--line); }
 .pv-body h2 { margin-bottom: 12px; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: var(--fs-xl); line-height: 1.25; color: var(--text); }
 .pv-body strong { color: var(--text); font-weight: var(--fw-semi); }

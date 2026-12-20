@@ -83,7 +83,9 @@
   }
   function initFlashcardsPage() {
     buildSelectOptions($('#flashCategory'), true);
-    const startCat = urlCat() || homeTopics().rec;   // ?cat= wins, else the plan's / "Continue learning" topic
+    // ?cat= wins, else the plan's / "Continue learning" topic; ?w= = the word to open (its kk, or its whole id in "All")
+    const url = new URLSearchParams(location.search), want = url.get('w');
+    const startCat = urlCat() || (url.get('cat') === 'All' ? 'All' : homeTopics().rec);
     state.flash.category = startCat; $('#flashCategory').value = startCat;
     $('#flashCategory').addEventListener('change', e => { state.flash.category = e.target.value; refreshFlashList(); });
     const card = $('#flashcard');
@@ -113,12 +115,11 @@
       else if (e.key === ' ' && !/^(button|a)$/i.test(tag)) { e.preventDefault(); flipFlashcard(); }   // Space would scroll
     });
     refreshFlashList();
-    if (startCat) {   // ?w=<kk> (from the Sózle end panel) opens that word, else the first one not learned yet
-      const want = new URLSearchParams(location.search).get('w');
-      let i = want ? state.flash.list.findIndex(w => w.kk === want) : -1;
-      if (i < 0) i = state.flash.list.findIndex(w => !isLearned(wordId(w)));
-      if (i > 0) { state.flash.index = i; showFlashcard(); }
-    }
+    loadExamples().then(() => fcExample());
+    let i = want ? state.flash.list.findIndex(w => wordId(w) === want) : -1;
+    if (i < 0 && want) i = state.flash.list.findIndex(w => w.kk === want);
+    if (i < 0) i = state.flash.list.findIndex(w => !isLearned(wordId(w)));   // else the first one not learned yet
+    if (i > 0) { state.flash.index = i; showFlashcard(); }
     LANG_REDRAW.push(() => {
       buildSelectOptions($('#flashCategory'), true);
       if (!$('#fcEnd').hidden) fcEnd(); else showFlashcard(true);
@@ -173,6 +174,7 @@
       toggle.hidden = true;
       return;
     }
+    urlSet({ cat: state.flash.category, w: state.flash.category === 'All' ? wordId(w) : w.kk });
     const pos = posOf(w.category), len = Array.from(w.kk).length;
     $('#flashCatBadge').textContent = catLabel(w.category);
     $('#flashPos').hidden = !pos;
@@ -182,11 +184,13 @@
     $('#flashWordBack').innerHTML = klHtml(w.kk);
     dcMeanings(w).forEach(([text, lang], i) => { const el = $(i ? '#flashMean2' : '#flashMean1'); el.textContent = text; el.lang = lang; });
     $('#fcFlipFront').setAttribute('aria-label', t('dc.flipTo', { w: w.kk }));
-    $('#fcFlipBack').setAttribute('aria-label', t('dc.flipBack', { w: w.kk }));
+    fcExample(w);
     toggle.hidden = false;
     fcLearnedState(w);
     if (had) $(state.flash.flipped ? '#fcFlipBack' : '#fcFlipFront').focus({ preventScroll: true });
   }
+
+  function fcExample(w = state.flash.list[state.flash.index]) { $('#flashEx').innerHTML = w ? exampleHtml(wordId(w)) : ''; }
 
   function fcLearnedState(w) {
     const on = isLearned(wordId(w)), toggle = $('#flashLearnToggle');

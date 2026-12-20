@@ -432,6 +432,20 @@
     b.title = t(key);
   }
 
+  // THE PAIR ⇄ holds on to: "At" is both a horse and a name, so a word put into the field by ⇄ is not looked up
+  // afresh: it stays the entry it came from, and ⇄ again gives back the text that was typed ("name" → At → "name").
+  // trShown = the answer on screen {type, m, src, to}; trPair = the swapped one, valid while the field holds q.
+  let trShown = null, trPair = null;
+  function trPinned(res) {
+    const p = trPair, r = res || {};
+    const words = (r.type === 'exact' ? r.matches : r.words) || [], phrases = (r.type === 'exact' ? r.phrases : r.items) || [];
+    return p.type === 'exact'
+      ? { type: 'exact', src: p.src, matches: [p.m, ...words.filter(w => w !== p.m)].slice(0, 4), lemma: words.includes(p.m) ? r.lemma : '', phrases }
+      : { type: 'phrasebook', src: p.src, items: [p.m, ...phrases.filter(x => x.kk !== p.m.kk)].slice(0, PHRASE_MAX), words };
+  }
+  // the entry's meanings, the language the learner came from first
+  const trMeanings = m => { const ms = meanings(m); return trPair && ms[1][1] === trPair.backSrc ? [ms[1], ms[0]] : ms; };
+
   function trSetLangs(src) {
     const srcEl = $('#trLangSrc');
     const dstEl = $('#trLangDst');
@@ -456,7 +470,7 @@
         </div>
         <div class="tr-match-side">
           <span class="tr-cat">${escapeHtml(catLabel(w.category))}</span>
-          <button class="tr-find" data-kk="${escapeAttr(w.kk)}">${escapeHtml(t('tr.find'))}</button>
+          <button class="tr-find" data-id="${escapeAttr(wordId(w))}">${escapeHtml(t('tr.find'))}</button>
         </div>
       </div>`;
   }
@@ -502,7 +516,8 @@
   function renderTranslation(raw) {
     const results = $('#translatorResults');
     const out = $('#translatorOutput');
-    const res = translateQuery(raw);
+    if (trPair && trPair.q !== raw) trPair = null;   // typed over: a new question
+    const res = trPair ? trPinned(translateQuery(raw)) : translateQuery(raw);
     if (!res || (res.type !== 'exact' && res.type !== 'phrasebook' && res.type !== 'sentence')) renderTranslation.last = null;
     if (!res) {
       results.hidden = true; results.innerHTML = '';
@@ -524,8 +539,9 @@
       // a Karakalpak word → its main meaning big (English; Russian in the RU interface), the
       // other one under it. An English or Russian word → the Karakalpak word big, under it the
       // meaning in the third language.
-      const [main, second] = meanings(m);
+      const [main, second] = trMeanings(m);
       const big = res.src === 'kk' ? primaryText(main[0]) : m.kk;
+      trShown = { type: 'exact', m, src: res.src, to: res.src === 'kk' ? main[1] : 'kk' };
       const sub = res.src === 'kk' ? second[0] : (res.src === 'ru' ? primaryText(m.en) : m.ru);
       // a NEW translation rises in; typing on while the answer stays the same moves nothing
       trSetSwap('word', big);
@@ -537,7 +553,7 @@
           <span class="tr-output-sub">${escapeHtml(sub)}</span>
           <div class="tr-output-meta">
             <span class="tr-cat">${escapeHtml(catLabel(m.category))}</span>
-            <button class="tr-find" data-kk="${escapeAttr(m.kk)}">${escapeHtml(t('tr.find'))}</button>
+            <button class="tr-find" data-id="${escapeAttr(wordId(m))}">${escapeHtml(t('tr.find'))}</button>
           </div>
         </div>`;
       // under the words: a phrase with the same words («пожалуйста» → Marhamat, then Iltimas.)
@@ -549,8 +565,9 @@
       // (main language first) and «Из разговорника». ⇄ works as for a word.
       const p = res.items[0];
       trSetLangs(res.src);
-      const [main, second] = meanings(p);
+      const [main, second] = trMeanings(p);
       const big = res.src === 'kk' ? main[0] : p.kk;
+      trShown = { type: 'phrasebook', m: p, src: res.src, to: res.src === 'kk' ? main[1] : 'kk' };
       const subs = res.src === 'kk' ? [second] : [main, second];
       trSetSwap('word', big);
       const isNew = MOTION_OK && big !== renderTranslation.last;
@@ -685,10 +702,12 @@
         out.innerHTML = trOutputHint();
         trSetLangs(null);
         trSetSwap('empty');
+        urlSet({}, { tr: '', trPair: null });
         return;
       }
       if (!TRANS_INDEX) buildTranslatorIndex();
       renderTranslation(raw);
+      urlSet({}, { tr: raw, trPair });
     };
 
     input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 160); });
@@ -731,7 +750,9 @@
       }
       swapTip.classList.remove('is-on');
       btn.style.setProperty('--turn', ++turns);
-      input.value = btn.dataset.q;
+      const back = input.value.trim(), q = (trPair && trPair.q === back ? trPair.back : btn.dataset.q).trim();
+      trPair = { q, type: trShown.type, m: trShown.m, src: trShown.to, back, backSrc: trShown.src };
+      input.value = q;
       clearTimeout(timer);
       run();
     };
@@ -745,16 +766,22 @@
       const find = e.target.closest('.tr-find');
       if (find) {
         // Home page has no word grid — hand the query over to the dictionary page
-        if (!$('#searchInput')) location.href = 'dictionary.html?q=' + encodeURIComponent(find.dataset.kk);
-        else findInDictionary(find.dataset.kk);
+        const w = WORDS.find(x => wordId(x) === find.dataset.id);
+        if (!$('#searchInput')) location.href = dictHref(w);
+        else findInDictionary(w);
       }
     });
 
     // dictionary.html?q=word (from the home-page translator and from the Sózle result):
     // the home page has no grid, there the word goes into the translator.
     // On the dictionary page the grid takes it — see initDictionaryPage.
-    const q = new URLSearchParams(location.search).get('q');
-    if (q && !$('#searchInput')) {
+    const q = new URLSearchParams(location.search).get('q'), st = history.state || {};
+    if (st.tr !== undefined) {   // Back or a reload: the text and the swapped word are still here
+      input.value = st.tr;
+      trPair = st.trPair;
+      if (trPair && trPair.type === 'exact') trPair.m = WORDS.find(w => wordId(w) === wordId(trPair.m)) || trPair.m;
+      run();
+    } else if (q && !$('#searchInput')) {
       input.value = q;
       run();
       $('#translator').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -762,14 +789,11 @@
   }
 
   // "Find in dictionary": the word goes into the grid's own search, the grid is filtered
-  // (exact match first — see searchRank) and scrolled into view. Used by the button on
-  // the dictionary page and by an arrival through dictionary.html?q=word, so both give
-  // the same result. The grid must exist already (initDictionaryPage has run).
-  function findInDictionary(word) {
-    const search = $('#searchInput');
-    if (!search) return;
-    search.value = word;
-    state.search = word;
+  // (this very word first — see searchRank) and scrolled into view. A link from another
+  // page (dictHref) gives the same result.
+  function findInDictionary(w) {
+    $('#searchInput').value = state.search = w.kk;
+    state.pick = wordId(w);
     // The word may sit in a different category than the one being filtered —
     // without this reset the grid answered "0 results" for a word that exists
     setActiveCategory('All');

@@ -9,7 +9,7 @@
 .fc-head p { margin-top: 10px; max-width: 560px; font-size: 1.02rem; line-height: 1.55; color: var(--text-dim); }
 
 /* topic select + the blue progress bar "12 / 40" */
-.fc-bar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 260px); gap: 18px; align-items: end; scroll-margin-top: 90px; }
+.fc-bar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 260px); gap: 18px; align-items: end; }
 .fc-topic .qz-sel { margin-top: 8px; }
 .fc-prog { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding-bottom: 18px; }
 .fc-prog .ui-bar { height: 6px; }
@@ -56,6 +56,10 @@
 .fc-word-s { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 1rem; color: var(--text-dim); }
 .fc-mean { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.15; overflow-wrap: break-word; max-width: 100%; }
 .fc-mean2 { margin-top: -4px; font-size: 1.1rem; color: var(--text-dim); overflow-wrap: break-word; max-width: 100%; }
+.fc-ex:empty { display: none; }
+.fc-ex .ui-ex { max-width: 440px; padding-top: 12px; }
+.fc-ex .ui-ex-kk { font-size: 1.15rem; }
+.fc-ex .ui-ex-tr { font-size: 0.95rem; }
 .fc-hint { display: inline-flex; align-items: center; gap: 6px; font-size: max(0.78rem, var(--fs-min)); font-weight: 600; color: var(--text-faint); }
 .fc-hint .ico { width: 15px; height: 15px; }
 .fc-learn { top: 10px; right: 10px; }
@@ -130,7 +134,7 @@
   .fc-know { width: 100%; }
   .fc-keyhint { display: none; }
 }
-@media (max-width: 400px) { .fc-key span { display: none; } .fc-key { gap: 0; } }
+@media (max-width: 400px) { .fc-key { position: relative; gap: 0; } .fc-key span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }   /* icons only, but the words stay the buttons' names for screen readers */
 @media (hover: none) { .fc-keyhint { display: none; } }
 
 /* ---------- phones, NEXT_MESSAGE_18 §3 ---------- */
@@ -143,10 +147,29 @@
   .fc-topic .qz-sel { margin-top: 0; }
   .fc .fc-stage { --fc-h: clamp(164px, calc(100dvh - 504px), 360px); margin-top: 14px; }
 }
+@media (max-width: 480px) and (max-height: 667px) {   /* a short phone: the title is for screen readers, the buttons share one row — all of it above the tab bar */
+  .fc-head { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+  .fc .fc-stage { --fc-h: clamp(164px, calc(100dvh - 390px), 360px); }
+  .fc-controls { flex-flow: row nowrap; gap: 8px; }
+  .fc-keys { flex: 1; }
+  .fc-know { width: auto; padding: 0 16px; }
+  .fc-know .ico { display: none; }
+}
 /* older Safari: no dvh before 15.4, no color-mix() before 16.2 */
 @supports not (height: 100dvh) { @media (max-width: 480px) { .fc .fc-stage { --fc-h: clamp(164px, calc(100vh - 504px), 360px); } } }
 @supports not (color: color-mix(in srgb, red, red)) { .fc-deck.fc-deck-1, .fc-deck.fc-deck-2 { background: var(--surface-2); } }
 /* the face turned away is also hidden once the flip ends: some WebKit builds ignore backface-visibility and showed it mirrored */
 @media (prefers-reduced-motion: no-preference) {
   .fc-card:not(.flipped) .fc-back, .fc-card.flipped .fc-front { visibility: hidden; transition: visibility 0s 0.42s; }
+}
+/* a short screen: the back with an example drops the repeated word and the hint, the shortest also the note (it is in the dictionary) */
+@media (max-width: 480px) and (max-height: 790px), (max-width: 768px) and (max-height: 620px) {
+  .fc-flip:has(.ui-ex) { padding: 14px 18px 12px; gap: 8px; }
+  .fc-flip:has(.ui-ex) .fc-word-s, .fc-flip:has(.ui-ex) .fc-hint { display: none; }
+}
+@media (max-width: 480px) and (max-height: 725px) {
+  .fc-flip:has(.ui-ex) { gap: 6px; justify-content: center; }
+  .fc-ex .ui-ex { padding-top: 6px; }
+  .fc-ex .ui-ex-kk { font-size: 1rem; }
+  .fc-ex .ui-ex-note { display: none; }
 }

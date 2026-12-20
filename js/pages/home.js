@@ -20,7 +20,7 @@
     const d = new Date(Date.now() + offset * 86400000);
     return WORDS[Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000) % WORDS.length];
   }
-  let homeWotdPick = 0;
+  let homeWotdPick = history.state && history.state.wotdDay === todayStr() ? history.state.wotd : 0;   // the day picked before Back / a reload
 
   function renderHomeKeys() {
     const box = $('#homeKeys');
@@ -47,14 +47,13 @@
         <p class="h-word" lang="kaa">${klHtml(w.kk)}</p>
         <div class="h-chips">${pos ? `<span class="ui-chip ui-chip--outline">${escapeHtml(t('h.pos.' + pos))}</span>` : ''}<span class="ui-chip">${escapeHtml(catLabel(w.category))}</span></div>
         <p class="h-mean" lang="${l1}">${escapeHtml(m1)}</p><p class="h-mean2" lang="${l2}">${escapeHtml(m2)}</p>
-        <div class="h-actions">${ctaHtml('primary ui-btn--sm', 'flashcards.html', t('h.learnIt'), 'arrow-right')}${ctaHtml('ghost ui-btn--sm', 'dictionary.html?q=' + encodeURIComponent(w.kk), t('h.inDict'), 'book-open')}</div>
+        <div class="h-actions">${ctaHtml('primary ui-btn--sm', flashHref(w.category, w.kk), t('h.learnIt'), 'arrow-right')}${ctaHtml('ghost ui-btn--sm', dictHref(w), t('h.inDict'), 'book-open')}</div>
         <div class="h-week"><ol aria-label="${escapeAttr(t('h.weekWords'))}">${days}</ol></div>
       </div>
       ${obj3d('bookmark', 'h-wotd-obj', true)}`;
   }
 
   const jewelOf = k => catJewel(k);
-  const flashHref = cat => 'flashcards.html?cat=' + encodeURIComponent(cat);
 
   // ---- TODAY (Part 3): the streak + today's plan + the week row, right after the translator ----
   // The daily goal is asked once, inline, in this card (never a pop-up); "Change" opens the same
@@ -76,7 +75,11 @@
     const total = totalWordsLearned(), played = loadSozleStats().played || 0, quizzed = !!(PROGRESS.quizBestRound && PROGRESS.quizBestRound.score);
     const pDays = PROGRESS.practiceDays || [], isNew = !total && !pDays.length && !played && !quizzed;   // nothing done yet: the first steps are the plan
     const goalSet = !!PROGRESS.goal, picking = !isNew && (!goalSet || todayPicking);
-    const mistakes = recentMistakes().length;
+    const mistakes = recentMistakes().length, quizT = st.tasks[1];
+    // the quiz task says what earns (or earned) its tick; mistakes made today stay in sight under a done quiz round
+    const redo = mistakes > 0 && (quizT.review || quizT.done);
+    const open = quizT.done ? null : savedRound(), goOn = open && open.review === quizT.review;   // the round it asks for is half done
+    const quizSub = goOn ? savedRoundText(open) : redo ? plural(mistakes, 'td.t2rP').replace('{n}', fmtNum(mistakes)) : quizT.review ? t('pf.noMistakes') : t('td.topic', { cat: catLabel(rec) });
     const wordsW = n => plural(n, 'h.words');
     // rest day: this week's one is used (written down or pending) → say so; else the rule
     const wk = weekStates(), restUsed = wk.some(d => d.st === 'rest');
@@ -86,17 +89,17 @@
     const [tLearn, tQuiz, tSoz] = st.tasks;
     const first = (need, ic, title, href) => task({ have: 0, need }, ic, title, '', href);
     const tasks = isNew ? `<ol class="td-tasks">
-      ${first(10, lineTile('copy-s'), t('h.s1'), 'flashcards.html')}${first(1, lineTile('bulb'), t('h.s3'), 'quiz.html')}${first(1, SZ_TILE, t('h.s4'), 'game.html')}${first(3, lineTile('flame'), t('h.s2'), 'flashcards.html')}
+      ${first(10, lineTile('copy-s'), t('h.s1'), 'flashcards.html')}${first(1, lineTile('bulb'), t('h.s3'), 'quiz.html')}${first(1, SZ_TILE, t('h.s4'), 'game.html')}
     </ol>` : `<ol class="td-tasks">
       ${task(tLearn, lineTile('copy-s'), plural(st.goal, 'td.t1').replace('{n}', fmtNum(st.goal)), t('td.topic', { cat: catLabel(rec) }), flashHref(rec))}
-      ${task(tQuiz, lineTile('bulb'), mistakes ? t('td.t2r') : t('td.t2q'), mistakes ? plural(mistakes, 'td.t2rP').replace('{n}', fmtNum(mistakes)) : t('td.topic', { cat: catLabel(rec) }), mistakes ? 'quiz.html?review=1' : 'quiz.html?cat=' + encodeURIComponent(rec))}
+      ${task(tQuiz, lineTile('bulb'), t(tQuiz.review ? 'td.t2r' : 'td.t2q'), quizSub, goOn ? 'quiz.html' : redo ? 'quiz.html?review=1' : 'quiz.html?cat=' + encodeURIComponent(rec))}
       ${task(tSoz, SZ_TILE, t('td.t3'), t('td.t3P'), 'game.html')}
     </ol>`;
     const picker = `<div class="td-pick" role="group" aria-labelledby="tdPickH">
       <b id="tdPickH">${escapeHtml(t('td.pickH'))}</b><p>${escapeHtml(t('td.pickP'))}</p>
       <div class="td-pick-row">${Object.entries(PLAN_GOALS).map(([k, n]) => `<button type="button" class="td-goal fx-press" data-goal="${n}" aria-pressed="${st.goal === n && goalSet}"><b>${escapeHtml(t('td.g.' + k))}</b><span>${escapeHtml(t('td.gN', { n: fmtNum(n), words: wordsW(n) }))}</span></button>`).join('')}</div>
     </div>`;
-    const ringC = 2 * Math.PI * 52, hi = homeGreeting(), nTasks = isNew ? 4 : st.tasks.length;
+    const ringC = 2 * Math.PI * 52, hi = homeGreeting(), nTasks = st.tasks.length;
     const month = todayStr().slice(0, 7), mDays = pDays.filter(d => d.startsWith(month)).length;
     setHTML(box, `<div class="ui-head fx-rv"><div><h2 lang="kaa">${klHtml(hi.kk)}</h2><p>${escapeHtml(hi.tr)} ${escapeHtml(t('td.sub'))}</p></div>${!isNew && goalSet && !todayPicking ? `<button type="button" class="ui-link td-change" data-goal-change aria-label="${escapeAttr(t('td.goalAria'))}">${escapeHtml(t('td.goal', { n: fmtNum(st.goal), words: wordsW(st.goal) }))} · <u>${escapeHtml(t('td.change'))}</u></button>` : ''}</div>
       <div class="ui-card td-card${st.perfect ? ' is-perfect' : ''} fx-card fx-rv">${FX_LAYERS}
@@ -227,6 +230,6 @@
         return;
       }
       const day = e.target.closest('.ui-hit[data-off]');
-      if (day) { homeWotdPick = +day.dataset.off; renderHomeWotd(); const b = $(`.ui-hit[data-off="${homeWotdPick}"]`); if (b) b.focus(); }
+      if (day) { homeWotdPick = +day.dataset.off; urlSet({}, { wotd: homeWotdPick, wotdDay: todayStr() }); renderHomeWotd(); const b = $(`.ui-hit[data-off="${homeWotdPick}"]`); if (b) b.focus(); }
     });
   }

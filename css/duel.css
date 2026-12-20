@@ -29,8 +29,8 @@
 .du-alt { justify-self: center; border: 0; background: none; cursor: pointer; }
 
 /* ---------- lobby ---------- */
-.du-lobby { display: grid; gap: 18px; }
-.du-hero { position: relative; isolation: isolate; display: grid; justify-items: center; text-align: center; padding: 18px 0 8px; }
+.du-lobby { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.du-hero { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding: 18px 0 8px; }
 .du-hero::before { content: ''; position: absolute; z-index: -1; inset: -10% 10% 20%; background: radial-gradient(46% 30% at 50% 22%, var(--pod-pool), transparent 72%); pointer-events: none; }   /* centred on the avatars: at slab height the gap is the same dark stage as around the blocks */
 /* the lobby header: the two of us on small podium blocks (ui.css 5e), facing, a chrome VS, the blue light */
 .du-hero-stage { --av: 64px; display: flex; align-items: flex-start; justify-content: center; gap: 22px; }
@@ -117,7 +117,7 @@
 .du-pill-av { position: relative; display: block; flex-shrink: 0; }
 .du-think { position: absolute; left: 50%; bottom: -9px; display: flex; gap: 3px; padding: 2px 5px; border-radius: var(--r-pill); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); transform: translateX(-50%); }
 .du-think > i { width: 4px; height: 4px; border-radius: 50%; background: var(--accent-warm-hi); opacity: 0.4; }
-.du-miss { position: absolute; left: 50%; top: -12px; padding: 1px 7px; border-radius: var(--r-pill); background: var(--bad); color: #fff; font-family: var(--font-display); font-size: max(0.62rem, var(--fs-min)); font-weight: var(--fw-heavy); white-space: nowrap; transform: translateX(-50%); opacity: 0; }
+.du-miss { position: absolute; left: 50%; top: -12px; padding: 1px 7px; border-radius: var(--r-pill); background: var(--bad); color: #fff; font-family: var(--font-display); font-size: max(0.62rem, var(--fs-min)); font-weight: var(--fw-heavy); white-space: nowrap; translate: -50% 0; opacity: 0; }   /* translate, not transform: the drop-in ends with transform: none */
 .du-pill.is-missed .du-miss { opacity: 1; }
 .du-pill.is-missed .du-think, .du-pill.is-done .du-think { opacity: 0; }
 .du-pill-t { min-width: 0; flex: 1; display: flex; align-items: center; }
@@ -222,6 +222,8 @@ html.du-game .footer { display: none; }
 @keyframes mo-du-rise { from { opacity: 0; transform: translateY(45%) scaleY(0.35); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
 @keyframes mo-du-drop { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
 @keyframes mo-du-hat { from { opacity: 0; transform: translate(-4px, -18px) rotate(-34deg); } to { opacity: 1; transform: rotate(-12deg); } }
+
+@media (max-width: 359px) { .du-hero-stage { gap: 6px; } }
 
 /* ---------- desktop ---------- */
 @media (min-width: 769px) {

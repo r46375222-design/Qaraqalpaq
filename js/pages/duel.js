@@ -182,6 +182,7 @@
     if (!r || r.closed || r[who] !== null || du.screen !== 'round') return;
     const word = m.words[m.n - 1], ok = i === word.right;
     r[who] = { i, ok };
+    if (who === 'me') recordPractice();   // an answer is practice; a duel only watched is not
     if (ok) { duClose(who); return; }
     // a wrong answer is out of this word only; both out → nobody
     if (who === 'me') duPaint({ meWrong: i });
@@ -214,7 +215,7 @@
     du.screen = 'result'; duKeep(m); duRender();
     feedbackMoment(2600);
   }
-  // a played match: the words to review, the day's practice, the local history
+  // a played match: the words to review, the local history
   function duKeep(m) {
     // learning: every word I did not take (they took it, nobody did, or I missed) goes to "My mistakes"
     // and to quiz.html?review=duel
@@ -223,7 +224,7 @@
     missed.forEach(id => { mk[id] = now; });
     m.missed = missed;
     try { localStorage.setItem(DUEL_REVIEW, JSON.stringify(missed)); } catch (e) {}
-    recordPractice();   // a duel is practice: it keeps the day streak (and saves the mistakes above)
+    saveProgress();
     if (m.cont) return;   // the rest of a duel they left, played with the bot: that duel is in the history already
     try {
       const h = JSON.parse(localStorage.getItem(DUEL_HIST) || '[]');
@@ -687,6 +688,7 @@
     const m = du.match, r = m && m.round, n = du.net;
     if (!n || !r || r.closed || r.me || du.screen !== 'round') return;
     r.me = { i };
+    recordPractice();
     $$('#duelView .qz-opt').forEach(b => { b.disabled = true; });
     try {
       const res = await DuelNet.answer(n.code, m.n, i);

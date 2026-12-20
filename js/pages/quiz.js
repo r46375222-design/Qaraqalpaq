@@ -13,12 +13,16 @@
   function initQuizPage() {
     buildSelectOptions($('#quizCategory'));
     $('#quizStart').addEventListener('click', startQuiz);
+    $('#quizCont').addEventListener('click', () => startQuiz({ saved: savedRound() }));
     $('#quizNext').addEventListener('click', nextQuizQuestion);
     $('#quizAgain').addEventListener('click', startQuiz);          // the same category again
     $('#quizOther').addEventListener('click', () => quizToIntro());
     $('#quizExit').addEventListener('click', () => quizToIntro());
     $('#quizReview').addEventListener('click', () => startQuiz({ review: true }));
-    $('#quizCategory').addEventListener('change', renderQuizIntro);
+    $('#quizCategory').addEventListener('change', e => {   // the address follows the picked topic: a reload keeps it
+      urlSet({ cat: e.target.value === 'All' ? '' : e.target.value, review: '' });
+      renderQuizIntro();
+    });
     document.addEventListener('keydown', quizKeys);
     const auto = $('#quizAuto');
     auto.checked = quizAutoOn();
@@ -31,15 +35,16 @@
     opts.addEventListener('focusin', () => quizAutoPause(true));
     opts.addEventListener('focusout', () => quizAutoPause(false));
     setupQuizLangToggle();
-    renderQuizIntro();
-    // quiz.html?review=1 (today's plan: your recent mistakes) or ?cat=<key> (a round on a topic)
-    // starts a round straight away
     const q = new URLSearchParams(location.search), qCat = urlCat();
     if (qCat) $('#quizCategory').value = qCat;
+    renderQuizIntro();
+    // quiz.html?review=1 (today's plan: your recent mistakes) or ?cat=<key> (a round on a topic) starts a round
+    // straight away; not after a reload or Back, and never over an unfinished round: that one is offered first
+    const fresh = navNew() && !savedRound();
     let duelIds = []; try { duelIds = JSON.parse(localStorage.getItem('qaraqalpaq_duel_review') || '[]'); } catch (e) {}
-    if (q.get('review') === '1' && recentMistakes().length) startQuiz({ review: true });
-    else if (q.get('review') === 'duel' && duelIds.length) startQuiz({ review: true, ids: duelIds });   // the words a duel slipped
-    else if (qCat) startQuiz();
+    if (fresh && q.get('review') === '1' && recentMistakes().length) startQuiz({ review: true });
+    else if (fresh && q.get('review') === 'duel' && duelIds.length) startQuiz({ review: true, ids: duelIds });   // the words a duel slipped
+    else if (fresh && qCat) startQuiz();
     LANG_REDRAW.push(() => {
       buildSelectOptions($('#quizCategory')); renderQuizIntro(); renderQuizFeedback(); renderQuizCount();
       if (!$('#quizResult').hidden) renderQuizResult();
@@ -59,6 +64,12 @@
     const m = recentMistakes().length, rb = $('#quizReview');
     rb.hidden = !m;
     rb.textContent = t('qz.review', { n: fmtNum(Math.min(m, QUIZ_ROUND)) });
+    // an unfinished round comes first: Continue is the main button, Start steps back
+    const open = savedRound();
+    $('#quizOpen').hidden = !open;
+    $('#quizStart').classList.toggle('ui-btn--primary', !open);
+    $('#quizStart').classList.toggle('ui-btn--ghost', !!open);
+    if (open) $('#quizOpenP').textContent = `${savedRoundText(open)} · ${open.review ? t('pf.mistakesH') : open.cat === 'All' ? t('cats.all') : catLabel(open.cat)}`;
   }
   // AUTO-NEXT (NEXT_MESSAGE_15 §5): after an answer the next question comes by itself, 1.1 s after a right
   // answer and 2.2 s after a wrong one (time to read the right one). The thin line on Next IS the timer
@@ -130,27 +141,32 @@
   const QUIZ_ROUND = 10;
   // review = a round on the learner's recent mistakes (quiz.html?review=1, from today's plan): the
   // asked words are those, the wrong options come from their topics (or the whole dictionary)
+  // saved = savedRound(): the same words in the same order, from the first one not answered yet
   function startQuiz(e) {
-    const review = !!(e && e.review);
+    const saved = e && e.saved, review = !!(saved || e || {}).review;
     state.quiz.review = review;
+    if (saved) $('#quizCategory').value = saved.cat;
     const cat = $('#quizCategory').value;
     state.quiz.category = cat;
-    let order = null;
+    let order = saved ? saved.ids.map(id => WORDS.find(w => wordId(w) === id)) : null;
     if (review) {
-      const ids = new Set(e.ids || recentMistakes().slice(0, QUIZ_ROUND));
-      order = shuffle(WORDS.filter(w => ids.has(wordId(w))));
+      if (!saved) {
+        const ids = new Set(e.ids || recentMistakes().slice(0, QUIZ_ROUND));
+        order = shuffle(WORDS.filter(w => ids.has(wordId(w))));
+      }
       const cats = new Set(order.map(w => w.category));
       state.quiz.pool = WORDS.filter(w => cats.has(w.category));
       if (state.quiz.pool.length < 8) state.quiz.pool = WORDS.slice();
     } else state.quiz.pool = WORDS.filter(w => cat === 'All' || w.category === cat);
-    state.quiz.score = 0;
-    state.quiz.streak = 0;
-    state.quiz.answered = 0;
+    const log = saved ? saved.log.map((ok, i) => ({ w: order[i], ok: !!ok })) : [];
+    state.quiz.score = log.filter(a => a.ok).length;
+    state.quiz.streak = log.length - 1 - log.map(a => a.ok).lastIndexOf(false);
+    state.quiz.answered = log.length;
     if (state.quiz.pool.length < 4 || (order && !order.length)) return;   // the smallest topic has 7 words
     const asks = order || state.quiz.pool.filter(w => !isGiveaway(w, state.quiz.lang));
-    if (asks.length < 4) asks.push(...shuffle(state.quiz.pool.filter(w => !asks.includes(w))).slice(0, 4 - asks.length));   // a topic made of loanwords (Tech & Gadgets): still 4 questions
+    if (!order && asks.length < 4) asks.push(...shuffle(state.quiz.pool.filter(w => !asks.includes(w))).slice(0, 4 - asks.length));   // a topic made of loanwords (Tech & Gadgets): still 4 questions
     const size = order ? order.length : Math.min(QUIZ_ROUND, asks.length);
-    state.quiz.round = { size, order: order || shuffle(asks).slice(0, size), index: -1, result: null, log: [] };
+    state.quiz.round = { size, order: order || shuffle(asks).slice(0, size), index: log.length - 1, result: null, log, rate: saved ? saved.rate : undefined };
     updateQuizScoreboard.last = null;   // a new round: nothing to bump from
     $('#quizIntro').hidden = true;
     $('#quizResult').hidden = true;
@@ -182,6 +198,9 @@
     state.quiz.feedback = null;
     renderQuizFeedback();
     renderQuizOptions(correct);
+    // the new word must be on screen: after an answer the page may stand lower (short screens)
+    const bar = $('.ui-nav .nav-inner'), over = $('.qz-q').getBoundingClientRect().top - (bar ? bar.getBoundingClientRect().bottom : 0) - 12;
+    if (over < 0) scrollBy({ top: over, behavior: MOTION_OK ? 'smooth' : 'instant' });
     const first = $('#quizOptions .qz-opt');
     if (first && document.activeElement === $('#quizNext')) first.focus({ preventScroll: true });   // keyboard users stay in the round
   }
@@ -250,10 +269,16 @@
       state.quiz.streak = 0;
     }
     recordQuizAnswer(wordId(correct), isCorrect);
+    quizSave();
     quizRate(correct, state.quiz.lang, chosen);
     updateQuizScoreboard();
     quizSheet(true);
     quizAutoStart(isCorrect);
+  }
+
+  function quizSave() {
+    const r = state.quiz.round;
+    try { localStorage.setItem(QUIZ_ROUND_KEY, JSON.stringify({ cat: state.quiz.category, review: state.quiz.review, ids: r.order.map(wordId), log: r.log.map(a => +a.ok), rate: r.rate })); } catch (e) {}
   }
 
   // the bottom sheet: in with a slide (transform), Next gets the focus; the stage keeps room for it
@@ -311,7 +336,8 @@
     const best = PROGRESS.quizBestRound;
     const isNew = score > 0 && !state.quiz.review && (!best || score > best.score);   // a short review round sets no record
     if (isNew) PROGRESS.quizBestRound = { score, size: r.size };
-    planRoundDone();   // today's plan: a quiz round finished (saves)
+    planRoundDone(state.quiz.review);   // today's plan: a quiz round finished (saves)
+    try { localStorage.removeItem(QUIZ_ROUND_KEY); } catch (e) {}
     feedbackMoment();
     r.result = { score, size: r.size, isNew, tier: score === r.size ? 'perfect' : score / r.size >= 0.7 ? 'good' : 'low' };
     $('#quizStage').hidden = true;

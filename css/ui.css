@@ -41,7 +41,7 @@ html.ui body::before {
   content: ''; position: fixed; inset: 0; z-index: var(--z-grain); pointer-events: none; opacity: var(--grain-opacity);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-html.ui main { position: relative; z-index: var(--z-main); padding-top: 0; background: none; }
+html.ui main { position: relative; z-index: calc(var(--z-main) + 1); padding-top: 0; background: none; }   /* over the footer (--z-main): the quiz sheet and Top's bar are fixed INSIDE main, the footer took their taps */
 html.ui ::selection { background: var(--selection); color: var(--selection-text); -webkit-text-fill-color: var(--selection-text); }
 html.ui :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 :where(html.ui a) { color: inherit; }   /* zero specificity: never beats a component's own colour (a silver button keeps its dark text) */
@@ -95,6 +95,11 @@ html.ui main { padding-bottom: 0; }   /* the footer's margin is the gap (styles.
   font-family: var(--font-display); font-weight: var(--fw-semi); font-size: 0.88rem; color: var(--text-dim); text-decoration: none; white-space: nowrap;
 }
 .ui-head > a .ico, .ui-link .ico { width: 16px; height: 16px; }
+/* small buttons keep their look, the finger gets 44px */
+html.ui :is(.tr-find, .auth-tabs button) { position: relative; }
+html.ui :is(.tr-find, .auth-tabs button)::after { content: ''; position: absolute; inset: -7px 0; }
+html.ui :is(.translator-clear, .auth-x)::after { content: ''; position: absolute; inset: -8px; }
+html.ui { scroll-padding-top: 88px; } html.ui:not(.kb-open) { scroll-padding-bottom: calc(var(--tabbar-h, 0px) + 16px); }   /* links, scrollIntoView and Tab: never under the header or the tab bar */
 @media (hover: hover) { .ui-head > a:hover, .ui-link:hover { color: var(--text); } }
 .ui-kicker { display: block; font: var(--kicker); letter-spacing: var(--kicker-ls); text-transform: var(--kicker-tt); color: var(--text-dim); }
 .ui-h1 { font-family: var(--font-display); font-weight: var(--fw-heavy); font-size: var(--fs-h1); line-height: 1; letter-spacing: var(--tracking-tight); color: var(--text); }
@@ -665,7 +670,7 @@ html.ui .tr-pane-src textarea { flex: 1; min-height: 190px; height: auto; paddin
 html.ui .tr-pane-src textarea:focus-visible { outline: none; }   /* the pane's own ring shows the focus; a second one cut through the letters */
 /* the six letters, attached to the field (core.js letterKeys): the hero's keycaps, smaller */
 .tr-keys { display: flex; gap: 8px; min-height: 60px; padding: 0 28px 20px; }
-.tr-keys .ui-key { width: 42px; height: 40px; font-size: 1.1rem; }
+.tr-keys .ui-key { width: var(--touch); height: var(--touch); font-size: 1.1rem; }
 html.ui .tr-pane-src textarea::placeholder { color: var(--text-faint); font-size: 1.15rem; }
 html.ui .tr-output { padding: 26px 28px; background: var(--tint-1); }
 html.ui .tr-output-hint { color: var(--text-dim); font-size: 1.15rem; }
@@ -677,11 +682,11 @@ html.ui .tr-pane-src .translator-clear { top: 20px; right: 14px; }
 @media (max-width: 768px) {
   html.ui .translator { --tr-size: 1.4rem; --tr-out-size: 1.75rem; padding: 14px; border-radius: var(--r-lg); }
   html.ui .tr-lang { font-size: max(0.74rem, var(--fs-min)); }
-  html.ui .tr-panes { grid-template-columns: 1fr; }
+  html.ui .tr-panes { grid-template-columns: minmax(0, 1fr); }
   html.ui .tr-pane-src { border-right: 0; border-bottom: 1px solid var(--line); }
   html.ui .tr-pane, html.ui .tr-output { min-height: 150px; }
-  .tr-keys { gap: 6px; min-height: 54px; padding: 0 12px 14px; }
-  .tr-keys .ui-key { flex: 1; min-width: 40px; max-width: 52px; }
+  .tr-keys { gap: 4px; min-height: 58px; padding: 0 6px 14px; }
+  .tr-keys .ui-key { flex: 1; min-width: 0; max-width: 52px; }
   html.ui .tr-pane-src textarea { min-height: 96px; padding: 16px 44px 10px 16px; }   /* --tr-size 1.4rem = 22px: no iOS zoom */
   html.ui .tr-pane-src textarea::placeholder, html.ui .tr-output-hint { font-size: 1rem; }
   html.ui .tr-output { padding: 16px; }
@@ -776,6 +781,14 @@ html.ui .feedback-sub .ui-link { display: inline; min-height: 0; padding: 0; bor
 @keyframes mo-learn-dip { 20%, 75% { opacity: 0; } }
 @media (max-width: 768px) { .ui-learn { top: 0; right: 0; } }
 
+/* ---------- 5k. EXAMPLE (js/core.js exampleHtml): a sentence, its translation and a short note on the back of a
+   dictionary card or a flashcard ---------- */
+.ui-ex { display: grid; gap: 2px; max-width: 100%; padding-top: 8px; border-top: 1px solid var(--line); line-height: 1.35; overflow-wrap: break-word; }
+.ui-ex-kk { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 0.98rem; color: var(--text); }
+.ui-ex-tr { font-size: 0.88rem; color: var(--text-dim); }
+.ui-ex-note { margin-top: 4px; font-size: max(0.8rem, var(--fs-min)); color: var(--text-dim); }
+.ui-ex-note b { padding: 1px 7px; border-radius: var(--r-pill); background: var(--accent-soft); color: var(--text); font-weight: var(--fw-semi); }
+
 /* ---------- 15. FOOTER ---------- */
 html.ui .footer { position: relative; z-index: var(--z-main); margin-top: 56px; padding: 40px var(--gutter) 56px; background: none; border-top: 1px solid var(--line); color: var(--text-dim); text-align: center; }
 html.ui .footer-brand span { color: var(--text); font-family: var(--font-display); font-weight: var(--fw-bold); letter-spacing: 0.6px; }
@@ -784,7 +797,7 @@ html.ui .footer-contact a, html.ui .footer-guide { color: var(--accent-light); w
 /* ---------- 16. WORD REQUEST (a card with a form) ---------- */
 /* the word-request window (app.js openWordReq): a native dialog on the pop-ups' scrim */
 .h-tr-links { margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; }
-.h-req { border: 0; background: none; cursor: pointer; text-align: left; }
+.h-req { border: 0; background: none; cursor: pointer; text-align: left; white-space: normal; }
 .rq { position: fixed; inset: 0; margin: auto; width: min(480px, calc(100vw - 32px)); height: fit-content; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; padding: 28px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); color: var(--text); box-shadow: var(--sh-deep); }
 .rq::backdrop { background: var(--scrim); }
 .rq-x { width: var(--touch); height: var(--touch); top: 8px; right: 8px; }

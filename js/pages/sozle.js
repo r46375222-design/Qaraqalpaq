@@ -82,6 +82,7 @@
   // what the next drawing of the board should animate: 'type' (the letter just typed lands)
   // or { row, win } (that guess turns over; on a win the tiles hop after it). One drawing only.
   let sozleAnim = null;
+  const sozleSays = (ch, state) => `${ch}: ${t('sz.' + state)}`;   // "k: right spot" — for screen readers, the colours mean nothing there
   function sozleRenderBoard() {
     const board = $('#sozleBoard');
     const anim = MOTION_OK ? sozleAnim : null;
@@ -94,8 +95,9 @@
         let style = '';
         if (r < sozle.guesses.length) {
           ch = sozle.guesses[r][c];
+          style = ` role="img" aria-label="${escapeAttr(sozleSays(ch, sozle.evals[r][c]))}"`;
           cls = ' is-' + sozle.evals[r][c];
-          if (anim && anim.row === r) { cls += anim.win ? ' flip-in win-hop' : ' flip-in'; style = ` style="--i:${c}"`; }
+          if (anim && anim.row === r) { cls += anim.win ? ' flip-in win-hop' : ' flip-in'; style += ` style="--i:${c}"`; }
         } else if (r === sozle.guesses.length && !sozle.done) {
           ch = sozle.cur[c] || '';
           if (ch) cls = ' is-filled';
@@ -122,7 +124,7 @@
         if (k === 'enter') return `<button class="sozle-key sozle-key-wide" data-key="enter">${escapeHtml(t('sozle.enter'))}</button>`;
         if (k === 'back') return `<button class="sozle-key sozle-key-wide" data-key="back" aria-label="${escapeAttr(t('a11y.backspace'))}">${icon('backspace')}</button>`;
         const s = status[k] ? ' is-' + status[k] : '';
-        return `<button class="sozle-key${s}" data-key="${k}">${s ? k : klHtml(k)}</button>`;
+        return `<button class="sozle-key${s}" data-key="${k}"${s ? ` aria-label="${escapeAttr(sozleSays(k, status[k]))}"` : ''}>${s ? k : klHtml(k)}</button>`;
       }).join('') + '</div>'
     ).join('');
   }
@@ -170,8 +172,8 @@
       <p class="sz-end-mean" lang="${l1}">${escapeHtml(m1)}</p><p class="sz-end-mean2" lang="${l2}">${escapeHtml(m2)}</p>
       <div class="sz-end-act">
         <button type="button" class="ui-btn ui-btn--primary ui-btn--sm fx-press" data-sz-another>${icon('arrow-right')} ${escapeHtml(t('sz.another'))}</button>
-        <a class="ui-btn ui-btn--ghost ui-btn--sm fx-press" href="flashcards.html?cat=${encodeURIComponent(w.category)}&w=${encodeURIComponent(w.kk)}">${icon('school')} ${escapeHtml(t('sz.flash'))}</a>
-        <a class="ui-btn ui-btn--ghost ui-btn--sm fx-press" href="dictionary.html?q=${encodeURIComponent(w.kk)}">${escapeHtml(t('tr.find'))}</a>
+        <a class="ui-btn ui-btn--ghost ui-btn--sm fx-press" href="${escapeAttr(flashHref(w.category, w.kk))}">${icon('school')} ${escapeHtml(t('sz.flash'))}</a>
+        <a class="ui-btn ui-btn--ghost ui-btn--sm fx-press" href="${escapeAttr(dictHref(w))}">${escapeHtml(t('tr.find'))}</a>
       </div>
       <div class="sz-end-share">
         <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm fx-press" id="sozleCopy">${escapeHtml(t('sozle.copy'))}</button>
@@ -225,10 +227,11 @@
   }
 
   // a language switch on the Sózle page: the stats, the keys, the "· practice" label, an open
-  // hint and the end panel are drawn again (the board itself has no words)
+  // hint and the end panel are drawn again (and the board: its tiles' names are words)
   PROGRESS_REDRAW.push(() => { if (typeof sozle !== 'undefined' && sozle && $('#sozleBoard')) sozleRenderStats(); });
   LANG_REDRAW.push(() => {
     if (typeof sozle === 'undefined' || !sozle || !$('#sozleBoard')) return;
+    sozleRenderBoard();
     sozleRenderKeys();
     sozleRenderStats();
     sozleRenderNum();
@@ -283,6 +286,7 @@
     sozleAnim = { row: sozle.guesses.length - 1, win: guess === sozle.answer };
     sozleRenderBoard();
     sozleRenderKeys();
+    $('#sozleSay').textContent = `${sozle.guesses.length}. ${ev.map((s, i) => sozleSays(guess[i], s)).join(', ')}`;
     if (guess === sozle.answer) { sozleFinish(true); return; }
     if (sozle.guesses.length >= 6) { sozleFinish(false); return; }
     sozleSaveCurrent();
